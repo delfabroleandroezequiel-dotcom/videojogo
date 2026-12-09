@@ -23,7 +23,7 @@
 
 [ext_resource type="TileSet" path="res://resources/tilesets/MinaRoca_PixelLab.tres" id="ts_mina"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tiles/MinaRocaRelleno.png" id="tx_relleno_mina"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/fondoMIna.png" id="tx_fondo_mina"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/Mina/FondoLejanoLava.png" id="tx_fondo_mina"]
 [ext_resource type="Script" path="res://scripts/world/ParallaxFollow.cs" id="parallax_follow"]
 [node name="Mina07c_Cambio" type="Node2D"]
 script = ExtResource("1_bootstrap")
@@ -680,8 +680,8 @@ position = Vector2(123.1, 0)
 script = ExtResource("parallax_follow")
 ParallaxFactor = Vector2(0.9717, 1)
 FollowCamera = true
-FitViewHeightSource = 887.0
-FitOverscan = 1.15
+FitViewHeightSource = 384.0
+FitOverscan = 1.35
 
 [node name="Sprite" type="Sprite2D" parent="FondoMina"]
 texture = ExtResource("tx_fondo_mina")

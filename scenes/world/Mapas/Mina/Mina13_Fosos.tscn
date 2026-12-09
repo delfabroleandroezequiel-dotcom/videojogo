@@ -27,7 +27,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/ProceduralWater.tscn" id="water"]
 
 [ext_resource type="TileSet" path="res://resources/tilesets/MinaRoca_PixelLab.tres" id="ts_mina"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/fondoMIna.png" id="tx_fondo_mina"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/Mina/FondoLejanoCristal.png" id="tx_fondo_mina"]
 [ext_resource type="Script" path="res://scripts/world/ParallaxFollow.cs" id="parallax_follow"]
 [sub_resource type="RectangleShape2D" id="Rect_20x130"]
 size = Vector2(20, 130)
@@ -246,8 +246,8 @@ position = Vector2(130, 0)
 script = ExtResource("parallax_follow")
 ParallaxFactor = Vector2(0.9, 1)
 FollowCamera = true
-FitViewHeightSource = 887.0
-FitOverscan = 1.15
+FitViewHeightSource = 384.0
+FitOverscan = 1.35
 
 [node name="Sprite" type="Sprite2D" parent="FondoMina"]
 texture = ExtResource("tx_fondo_mina")
