@@ -1,0 +1,222 @@
+# Don Bozz #6 — Trinity. v2 (2026-12-08): por escenas, no por párrafo.
+# Pedido del autor: nada de microcortes, no importa la monetización. Una escena corre de corrido ("cont")
+# debajo de varios párrafos y las escenas clave van enteras con su audio original.
+# v1 (corte cada ~2,5 s) guardada en edl_v1_cortes.txt.
+MUSIC|ruins
+
+# ===== 1. GANCHO: la cena muda, de corrido =====
+NARR|1|1
+SHOT|CENA|0|1
+NARR|1|2
+SHOT|CENA|cont|1
+NARR|1|3
+SHOT|CENA|cont|1
+NARR|1|4
+SHOT|CENA|cont|1
+NARR|1|5|pad=0.8
+SHOT|CENA|40|1
+TXT|otra cosa|Estaba haciendo otra cosa.
+
+# ===== 2. SPOILERS + 3. MAPA =====
+NARR|1|6|bg=SEP:Temporada 4 · 2009
+NARR|1|7
+SHOT|BEST|452|1
+CARD|placa|2.2
+
+# ===== 4. ACTO 1 =====
+NARR|1|8
+SHOT|RIT|100|1
+NARR|1|9
+SHOT|E01|461|1
+SHOT|E01|226|1.4
+SHOT|E01|1174|1.6
+NARR|1|10
+SHOT|RIT|118|1
+NARR|1|11
+SHOT|R4|115|1
+SHOT|E01|106|1|at=una mujer joven
+SHOT|R4|232|1|at=una madre de dos hijos
+SHOT|E05|1352|1|at=y un padre de dos hijos
+TXT|mata de a tres|Mata de a tres.
+NARR|1|12
+SHOT|E04|520|1
+TXT|un solitario|Un solitario.
+NARR|1|13
+SHOT|E04|cont|1
+NARR|1|14
+SHOT|E04|1228|1
+SHOT|R4|530|1|at=debra sobrevive
+NARR|1|15
+SHOT|R4|637|1
+SEP|1.9
+SFX|SFX/dz6Lp_PyX_Q.wav|0.0|0.85
+NARR|1|16
+SHOT|BEST|303|1
+NARR|2|1
+SHOT|FAMILIA|0|1
+TXT|el vecino|El vecino ejemplar.
+NARR|2|2
+SHOT|BEST|452|1
+TXT|Kyle Butler|"Kyle Butler"
+NARR|2|3
+SHOT|E06|283|1
+SHOT|E08|242|1
+NARR|2|4
+SHOT|BEST|582|1
+NARR|2|5
+SHOT|BEST|590|1
+SHOT|BEST|618|1|at=pero una mañana
+NARR|2|6|pad=0.8
+SHOT|BEST|cont|1
+NARR|2|7
+SHOT|BEST|cont|1
+NARR|2|8
+SHOT|E06|680|1
+NARR|2|9
+SHOT|E12|826|1
+NARR|2|10
+SHOT|E08|1240|1
+
+# ===== 5. ACTO 2: LA CENA =====
+MUSIC|home
+NARR|2|11
+SHOT|E08|cont|1
+NARR|2|12
+SHOT|RIT|525|1
+NARR|2|13
+SHOT|R4|780|1
+NARR|2|14|pad=0.8
+SHOT|CENA|40|1
+TXT|tener una familia|¿Se puede ser un monstruo y tener una familia?|3.4
+NARR|2|15
+SHOT|R4|925|1
+NARR|3|1
+SHOT|E09|900|1
+NARR|3|2|pad=0.6
+SHOT|CENA|66|1
+NARR|3|3
+SHOT|CENA|cont|1
+# Arthur se queja de que nadie agradeció por él
+CLIP|CENA|117.5|131.6
+SUB|0.6|3.5|Nadie dijo que estaba agradecido por mí.
+SUB|6.8|3.4|¿Lo dijiste tú, Jonah?
+SUB|10.3|3.3|¿Dijiste que estabas agradecido por mí, Jonah?
+NARR|3|4
+SHOT|CENA|161|1
+# Jonah revolea la urna con las cenizas de Vera
+CLIP|CENA|192.4|198.6
+SUB|0.2|1.4|Se terminó.
+SUB|1.7|1.9|Al carajo contigo, y con Vera.
+SUB|3.6|1.2|¡No!
+NARR|3|5
+SHOT|CENA|198.6|1
+NARR|3|6
+SHOT|CENA|cont|1
+NARR|3|7|pad=0.6
+SHOT|CENA|cont|1
+NARR|3|8
+SHOT|CENA|cont|1
+NARR|3|9
+SHOT|E09|1340|1
+NARR|3|10
+SHOT|E09|cont|1
+CLIP|CENA|246.9|269.6
+SUB|0.0|2.5|Le mostraste a Trinity el monstruo que llevas dentro.
+SUB|2.6|1.7|Ahora te va a ver venir.
+SUB|4.3|4.2|No sé… verlos así. Destruyó a todos en esa familia.
+SUB|8.6|2.1|Eso es lo que les pasa a los que viven con el monstruo.
+SUB|10.7|3.9|Yo no me parezco en nada a él. Mi familia no es así.
+SUB|14.9|3.2|¿Qué les van a hacer dieciocho años más contigo?
+SUB|18.2|1.3|Arthur los aterrorizó.
+SUB|19.6|3.0|Para mantener su fachada, no son más que escudos humanos.
+NARR|3|11|pad=0.8
+SHOT|CENA|cont|1
+
+# ===== 6. TESIS =====
+MUSIC|fallen
+NARR|3|12
+SHOT|E08|700|1
+NARR|3|13
+SHOT|E08|cont|1
+NARR|3|14
+SHOT|BEST|452|1
+SHOT|BEST|640|1
+NARR|3|15
+SHOT|R4|cont|1
+NARR|3|16
+SHOT|E09|1345|1
+
+# ===== 7. COMPARACIÓN =====
+NARR|3|17|pad=0.6
+SHOT|CENA|100|1
+NARR|4|1|bg=SEP:Brian — el pasado
+NARR|4|2|bg=SEP:Lila — el deseo
+NARR|4|3|bg=SEP:Miguel Prado — el amigo
+NARR|4|4
+SHOT|CENA|40|1
+TXT|del futuro|El futuro.
+NARR|4|5
+SHOT|E08|1143|1
+NARR|4|6
+SHOT|E08|cont|1
+NARR|4|7
+SHOT|METRO|1430|1
+SHOT|E10|293|1|at=lo entierra vivo
+NARR|4|8
+SHOT|E10|cont|1
+NARR|4|9
+SHOT|E06|1300|1
+TXT|un espejo de Dexter|"Un espejo de Dexter."
+NARR|4|10|pad=0.8
+SHOT|E06|cont|1
+
+# ===== 8. EL FINAL =====
+MUSIC|memory
+NARR|4|11
+SHOT|RIT|708|1
+CLIP|MUERTE|80.4|89.8
+SUB|0.3|4.0|No puedo creer que hubo un momento en que pensé que podía aprender algo de ti.
+SUB|4.3|2.0|¿Crees que eres mejor que yo?
+SUB|6.3|0.9|No.
+SUB|7.3|2.1|Pero quiero serlo.
+CLIP|MUERTE|171.8|182.0
+SUB|0.8|2.0|Es inevitable.
+SUB|2.8|2.5|Ya terminó.
+SUB|8.1|1.8|Ya terminó.
+NARR|4|12
+SHOT|MUERTE|cont|1
+NARR|4|13
+SHOT|E12|1530|1
+MUSIC|off
+NARR|4|14|pad=1.0
+SHOT|RITA|40|1
+# audio de Dexter sobre negro: nada de sangre ni del bebé en pantalla
+CLIP|RITA|146.5|183.5|pic=SEP
+SUB|1.0|2.4|Nacidos en sangre.
+SUB|5.4|2.5|Los dos.
+SUB|8.4|1.9|Harry tenía razón.
+SUB|10.4|3.4|Creí que podía cambiar lo que soy, mantener a salvo a mi familia,
+SUB|14.6|1.2|pero…
+SUB|24.0|2.0|no importa lo que haga.
+SUB|27.3|2.0|Lo que elija…
+SUB|29.4|2.4|yo soy lo que está mal.
+SUB|34.9|1.6|Es el destino.
+MUSIC|memory
+NARR|4|15|pad=1.0
+SHOT|RITA|20|1
+
+# ===== 9. CIERRE =====
+NARR|5|1
+SHOT|E12|1560|1
+NARR|5|2
+SHOT|RESU|5|1
+# la escena entera de Resurrection, en latino
+CLIP|RESU|30.0|92.0
+NARR|5|3
+SHOT|RESU|cont|1
+NARR|5|4
+SHOT|CENA|40|1
+NARR|5|5
+SHOT|CENA|230|1
+NARR|5|6|pad=2.5
+SHOT|E08|1240|1

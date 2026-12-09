@@ -1,0 +1,245 @@
+# Don Bozz #3 — Homero, "Hazlo por ella". Ver build.py para el formato.
+# Tomas: 1 gancho/acto1 (p1 y p5 se reemplazan por la toma 6: "Burns" mal pronunciado)
+#        7 detalle placa + Flanders · 8 narración que reemplaza clips
+#        2 giro (p1 reemplazado por toma 6 p3) · 3 tesis · 4 cierre · 5 spoilers+mapa · 6 arreglos y párrafos nuevos
+MUSIC|snowdin
+
+# ===== 1. GANCHO =====
+NARR|6|1
+SHOT|MAG|359.2|4|freeze
+SHOT|MAG|338|3
+NARR|1|2
+SHOT|AHO2|31.5|2.2
+SHOT|INSP|5|2.2
+SHOT|SIESTA|7.6|1.3
+SHOT|AHO2|33|2
+NARR|1|3|pad=1.2
+SHOT|MAG|346|3
+SHOT|MAG|359.2|3|freeze
+TXT|esta placa|Una placa.
+# ===== 2. SPOILERS + 3. MAPA =====
+NARR|5|1|bg=SEP:Temporada 6 · «Y con Maggie son tres»
+NARR|5|2
+SHOT|AHO2|34|2.5
+SHOT|MAG|352|3
+CARD|placa|2.2
+
+# ===== 4. ACTO 1: el Homero que todos conocemos =====
+NARR|1|4
+SHOT|INSP|1|2.5
+SHOT|SIESTA|10|3|freeze
+SHOT|SIESTA|14|2.5
+SHOT|INSP|6|2.5
+SHOT|AHO2|34|2
+SHOT|AHO2|32.5|2
+NARR|8|1
+SHOT|INSP|31|2.5
+SHOT|INSP|36|2.5
+SHOT|SIESTA|10|2.5|freeze
+SHOT|INSP|63.6|2.5
+SHOT|INSP|65.5|2.5
+TXT|inspector de seguridad|Inspector de seguridad.
+NARR|6|2
+SHOT|BURNS|37|3
+SHOT|BURNS|42|3
+CLIP|BURNS|43.2|49.5
+NARR|8|2
+SHOT|INSP|22.5|2.5
+SHOT|REN|7.5|2.5
+SHOT|BURNS|52|2.5
+NARR|6|4
+SHOT|PIDE|30|3
+CLIP|PIDE|35.1|40.4
+NARR|6|5
+SHOT|PIDE|69.3|2.5
+SHOT|PIDE|40|3
+NARR|1|6
+SHOT|SIESTA|22|1.5
+SHOT|INSP|12|1.5
+SHOT|AHO2|33|1.5
+SHOT|MAG|40|1.5
+SHOT|BURNS|52|1.5
+SHOT|MAG|44|1.5
+SHOT|MAG|32|3
+TXT|por qué sigue|¿Por qué sigue?
+NARR|1|7
+SHOT|MAG|4.5|3
+SHOT|MAG|16.5|2.5
+CLIP|MAG|17.2|19.2
+CTXT|0.3|¿Dónde están las fotos de Maggie?|2.6
+SEP|2.9|«Y con Maggie son tres»
+
+# ===== 5. ACTO 2: el giro =====
+MUSIC|home
+NARR|6|3
+SHOT|MAG|24|3
+SHOT|MAG|28|2.5
+SHOT|MAG|56|3
+CLIP|REN|0|6.7
+NARR|8|3
+SHOT|REN|29.5|3
+SHOT|REN|35|2.5
+SHOT|REN|20|2.5
+SHOT|REN|64|2.5
+NARR|2|2
+SHOT|MAG|88|2.5
+SHOT|MAG|92|3
+SHOT|MAG|96|3
+CLIP|BOLF|14.3|18.5
+NARR|2|3
+SHOT|MAG|108|2.5
+SHOT|MAG|84|3
+TXT|feliz en un trabajo|Por primera vez, feliz.
+NARR|2|4
+SHOT|MAG|236|2.5
+CLIP|MAG|241.2|246.6
+NARR|2|5
+SHOT|MAG|251|3
+CLIP|MAG|250.4|255.8
+CLIP|MAG|255.8|261.6
+NARR|8|4
+SHOT|MAG|264|2.5
+SHOT|MAG|270|2.5
+SHOT|MAG|273|2|freeze
+NARR|2|6
+SHOT|MAG|275|2.5
+SHOT|MAG|282|2
+SHOT|MAG|286|2
+SHOT|MAG|290|2
+CLIP|MAG|318.4|324.9
+NARR|2|7
+SHOT|MAG|330|3
+SHOT|MAG|334|3
+# --- la escena: sin música ---
+MUSIC|off
+CLIP|HAZ|7.6|24.3
+NARR|2|8|pad=1.6
+SHOT|MAG|359.2|4|freeze
+TXT|una condena|Una condena.
+CLIP|MAGH|78.6|87.2
+MUSIC|home
+NARR|2|9
+SHOT|MAG|346|3
+SHOT|MAG|338|3
+TXT|soportar la carga|"Tengo que soportar la carga yo solo."|3.2
+NARR|2|10
+SHOT|MAG|92|4|freeze
+SHOT|MAG|362|3
+NARR|2|11
+SHOT|MAG|374|3
+SHOT|MAG|378|3
+MUSIC|off
+CLIP|MAGH|162.7|172.2
+NARR|2|12
+SHOT|MAGH|175|3.5
+SHOT|MAGH|177.8|2|freeze
+NARR|2|13
+SHOT|MAG|402|3
+SHOT|MAGH|186|2.5
+CLIP|MAGH|191.5|205.8
+CTXT|10.7|Hazlo por ella.|3.4
+NARR|7|1|pad=1.4
+SHOT|MAG|359.2|5|freeze
+SHOT|MAGH|201|6|freeze
+TXT|la reescribió|La reescribió.
+SEP|2.9|Lo que de grande entiendes
+
+# ===== 6. TESIS =====
+MUSIC|fallen
+NARR|3|1
+SHOT|MAGH|201|4|freeze
+SHOT|MAG|414|3
+NARR|3|2
+SHOT|MAG|359.2|3|freeze
+SHOT|MAG|346|3
+TXT|por quién está ahí|Por quién.
+NARR|3|3
+SHOT|SIESTA|22|1.5
+SHOT|INSP|6|1.5
+SHOT|BURNS|45|1.5
+SHOT|PIDE|40|1.5
+SHOT|MAGH|201.5|3.5|freeze
+TXT|eligió quedarse|Eligió quedarse.
+NARR|3|4|pad=1.6
+SHOT|MAGH|205|3|freeze
+TXT|nunca estuvo ahí por él|Nunca estuvo ahí por él.
+CARD|tesis|10
+SEP|2.9|El resto de Springfield
+
+# ===== 7. COMPARACIÓN =====
+NARR|3|5
+SHOT|BMEJ|372|3
+SHOT|BMEJ|588|2.5
+SHOT|MOEN|24|3
+SHOT|MOET|26|2.5
+SHOT|MAG|402|3
+NARR|7|2
+SHOT|FLAN|8|3
+SHOT|FLAN|30|3
+SHOT|FLAN|26|2.5
+NARR|3|6
+SHOT|PLK|597|3
+SHOT|MAG|410|3
+NARR|3|7|pad=1.2
+SHOT|MAG|32|3
+SHOT|MAG|346|3
+SHOT|MAGH|198|3
+SHOT|MAGH|201|3|freeze
+TXT|tenían nuestras fotos|Alguien tapó su placa con tu foto.|3.4
+NARR|8|7|pad=1.4
+SHOT|MAGH|198|3
+SHOT|MAG|402|3
+SHOT|MAGH|205|3|freeze
+TXT|no las muestra|El que las tapa no las muestra.|3
+SEP|2.9|«El pony de Lisa»
+
+# ===== 8. SEGUNDA CITA: El pony de Lisa =====
+MUSIC|memory
+NARR|4|1
+SHOT|FELIZ|2|3
+SHOT|PONY2|3|3
+SHOT|APU|21|3
+NARR|6|6
+SHOT|LBEBE|5|3
+NARR|8|5
+SHOT|LBEBE|12|3
+SHOT|LBEBE|15|3
+SHOT|LBEBE|27|2
+CLIP|LBEBE|28.8|34.4
+NARR|6|7
+SHOT|PREST|12|3
+CLIP|PREST|39.9|43.1
+CLIP|APU|9.4|15.0
+NARR|8|6
+SHOT|APU|21|2.5
+SHOT|APU|27|2.5
+SHOT|LECH|19|2.5
+SHOT|LECH|31|3
+NARR|4|2
+SHOT|SUENO|6|2.5
+SHOT|SUENO|12|2.5
+SHOT|SUENO|72|2.5
+SHOT|APU|72|2.5
+SHOT|APU|78|2.5
+SHOT|SUENO|102|2.5
+NARR|4|3
+SHOT|APU|96|2
+CLIP|APU|102.9|108.3
+CLIP|APU|109.6|112.6
+CLIP|APU|115.5|117.4
+NARR|4|4|pad=1.8
+SHOT|APU|135|3|freeze
+TXT|siempre fue por ellos|Siempre fue por ellos.
+SEP|2.6|Para siempre.
+
+# ===== 9. CIERRE =====
+NARR|4|5
+SHOT|SIESTA|22.2|2.5
+SHOT|MAGH|177.8|3|freeze
+SHOT|MAGH|201|3|freeze
+TXT|tapó su placa|Tapó su placa.|1.5
+NARR|4|6|bg=SEP:Ya de grande lo entendí.|pad=1.3
+NARR|4|8|pad=2.4
+SHOT|MAG|410|3
+SHOT|MAGH|205|4|freeze
+SEP|8|Don Bozz

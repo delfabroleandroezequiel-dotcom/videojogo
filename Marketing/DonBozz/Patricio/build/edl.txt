@@ -1,0 +1,220 @@
+# Don Bozz #5 — Patricio inteligente. Ver build.py para el formato.
+# Tomas: 1 gancho/acto1 (11 párrafos) · 2 giro (13) · 3 tesis/comparación (11) · 4 segunda cita/cierre (8)
+# SP = recopilación oficial "80 minutos de Patricio siendo SUPERLISTO" (uRLmcO5ffVk): el capítulo clásico va de 5:37 a 9:45
+# LT = "La inteligencia repentina de Patricio" (LtVNn6kIDBA, audio en inglés: solo planos mudos del arranque)
+# H1 = "1 hora de Patricio siendo toda una estrella" (uvD6V0SFPe8) · PK = Plankton falla 10 min · KR = Robar las cangreburguer
+MUSIC|snowdin
+
+# ===== 1. GANCHO =====
+NARR|1|1
+SHOT|SP|562|2.5
+SHOT|SP|566|2.5
+CLIP|SP|570.1|574.5
+CTXT|2.9|Prefiero ser un tonto.|2.2
+NARR|1|2
+SHOT|KR|129|2.5
+SHOT|H1|2840|2.5
+SHOT|H1|960|2.5
+SHOT|H1|3480|2.5
+NARR|1|3
+SHOT|H1|880|2.5
+SHOT|H1|920|2.5
+SHOT|SP|340|2.5
+SHOT|H1|880|2.5
+NARR|1|4|pad=1.2
+SHOT|LT|6|3
+SHOT|LT|18|2.5
+SHOT|SP|573|3|freeze
+TXT|una decision|Una decisión.
+
+# ===== 2. SPOILERS + 3. MAPA =====
+NARR|1|5|bg=SEP:Bob Esponja · «Patricio inteligente»
+NARR|1|6
+SHOT|SP|338|3
+SHOT|SP|385|3
+CARD|placa|2.2
+
+# ===== 4. ACTO 1: el Patricio que todos conocemos =====
+NARR|1|7
+SHOT|KR|126|2.5
+SHOT|KR|132|2.5
+SHOT|SP|337|2.5
+SHOT|SP|361|2.5
+SHOT|H1|2520|2.5
+SHOT|H1|1400|2
+TXT|siempre|Siempre.
+NARR|1|8
+SHOT|H1|1160|2.5
+SHOT|H1|2520|2.5
+SHOT|H1|2120|2.5
+SHOT|H1|2560|2.5
+SHOT|H1|1320|2.5
+NARR|1|9
+SHOT|H1|2840|2.5
+SHOT|H1|3840|2.5
+SHOT|H1|2120|2.5
+NARR|1|10
+SHOT|H1|960|2
+SHOT|H1|3480|2
+SHOT|H1|920|2
+TXT|es solo un chiste|Es solo un chiste.
+NARR|1|11|pad=0.8
+SHOT|SP|343|3|freeze
+
+# ===== 5. ACTO 2: Patricio inteligente =====
+MUSIC|home
+NARR|2|1
+SHOT|LT|0|2.5
+SHOT|LT|3|2.5
+SHOT|LT|6|2.5
+SHOT|SP|556|3
+TXT|un coral cerebro|Un coral cerebro.
+NARR|2|2
+SHOT|LT|15|2
+SHOT|LT|18|2
+SHOT|LT|21|2.5
+CLIP|SP|342.8|353.4
+NARR|2|3
+SHOT|SP|346|2.5
+SHOT|SP|370|2.5
+SHOT|SP|367|2.5
+SHOT|SP|373|2.5
+SHOT|SP|376|2.5
+NARR|2|4
+SHOT|SP|361|3
+NARR|2|5
+SHOT|SP|394|2.5
+SHOT|SP|397|2.5
+SHOT|SP|406|2.5
+SHOT|SP|409|2.5
+SHOT|SP|412|2.5
+CLIP|SP|416.6|421.2
+CTXT|3.0|Eso es porque raramente piensas.|2.2
+NARR|2|6
+SHOT|SP|431|2.5
+SHOT|SP|434|2.5
+CLIP|SP|437.2|446.6
+NARR|2|7
+SHOT|SP|445|3
+SHOT|SP|447|3
+SHOT|SP|412|2.5
+TXT|habla como calamardo|Habla como Calamardo.|2.5
+NARR|2|8
+SHOT|SP|475|2.5
+SHOT|SP|478|2.5
+SHOT|SP|493|2.5
+SHOT|SP|496|2.5
+CLIP|SP|500.8|516.2
+NARR|2|9
+SHOT|SP|517|2.5
+SHOT|SP|523|2.5
+CLIP|SP|516.7|525.4
+NARR|2|10
+SHOT|SP|60|2.5
+SHOT|SP|100|2.5
+SHOT|SP|409|2.5
+SHOT|SP|442|2.5
+NARR|2|11
+SHOT|SP|358|2.5
+SHOT|SP|445|2.5
+SHOT|SP|481|2.5
+SHOT|SP|527|3
+
+# ----- la decisión: sin música -----
+MUSIC|off
+NARR|2|12
+SHOT|SP|531|2.5
+SHOT|SP|538|2.5
+SHOT|SP|547|2.5
+SHOT|SP|550|2.5
+SHOT|SP|552|2.5
+SHOT|SP|556|2.5
+NARR|2|13|pad=1.2
+SHOT|SP|559|3
+SHOT|SP|562|3
+CLIP|SP|564.1|574.5
+CTXT|8.9|¡Prefiero ser un tonto!|2.6
+# el cambio de cabeza con su sonido original y Fallen Down entrando debajo: sin hueco de silencio
+MUSIC|fallen
+CLIP|SP|577.5|581.8
+
+# ===== 6. TESIS =====
+NARR|3|1
+SHOT|SP|573|3|freeze
+NARR|3|2
+SHOT|SP|578|2.5
+SHOT|SP|581|2.5
+SHOT|SP|583|2.5
+NARR|3|3
+SHOT|SP|60|2.5
+SHOT|SP|100|2.5
+SHOT|SP|570|2.5
+SHOT|SP|575|2.5
+TXT|la devolvio|No la perdió. La devolvió.|3
+NARR|3|4
+SHOT|SP|337|2.5
+SHOT|H1|2520|2.5
+SHOT|SP|361|2.5
+SHOT|H1|1400|2.5
+NARR|3|5
+SHOT|SP|445|3
+SHOT|SP|527|3
+
+# ===== 7. COMPARACIÓN =====
+NARR|3|6
+SHOT|PK|25|2.5
+NARR|3|7
+SHOT|SP|394|2.5
+SHOT|SP|403|2.5
+SHOT|SP|415|2.5
+SHOT|SP|454|2.5
+NARR|3|8
+SHOT|PK|200|2.5
+SHOT|KR|30|2.5
+SHOT|KR|204|2.5
+SHOT|PK|220|2.5
+NARR|3|9
+SHOT|PK|405|2.5
+SHOT|PK|375|2.5
+SHOT|KR|42|2.5
+NARR|3|10
+SHOT|PK|200|2.5
+SHOT|SP|454|2.5
+SHOT|SP|574|3
+TXT|los que mas saben|Los que más saben…|2.2
+TXT|el que menos sabe|…el que menos sabe.|2.4
+NARR|3|11
+SHOT|SP|436|2.5
+SHOT|SP|457|2.5
+
+# ===== 8. SEGUNDA CITA =====
+MUSIC|memory
+NARR|4|1
+SHOT|H1|2520|2.5
+SHOT|H1|2840|2.5
+SHOT|SP|337|2.5
+NARR|4|2
+SHOT|SP|412|2.5
+SHOT|SP|454|2.5
+SHOT|SP|493|2.5
+NARR|4|3
+SHOT|SP|568|3
+CLIP|SP|574.6|577.4
+CTXT|0.2|No solo un tonto. También eres mi amigo.|2.6
+NARR|4|4
+SHOT|SP|576|3|freeze
+TXT|es otra cosa|Para Bob Esponja, es otra cosa.|2.6
+
+# ===== 9. CIERRE =====
+NARR|4|5
+SHOT|H1|3840|2.5
+SHOT|H1|1160|2.5
+SHOT|SP|361|2.5
+NARR|4|6|pad=0.8
+SHOT|SP|583|3
+NARR|4|7|bg=SEP
+TXT|ya de grande lo entendi|Ya de grande lo entendí.|3
+NARR|4|8
+SHOT|SP|337|3
+SHOT|SP|361|3
+SEP|3

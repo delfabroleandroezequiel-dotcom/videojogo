@@ -175,3 +175,69 @@ El autor notó que los shorts con la música de Undertale gustan, sobre todo **F
 - Script `Marketing/DonBozz/Shorts/build3/mk3.py` (reusa `build()` de `build2/mk2.py`). Planos de las fuentes limpias, no del largo: `Downloads/Patricio/uRLmcO5ffVk.mp4` (16:9 HD) y `Downloads/Chavo/tuieZWj9lq4.mp4` (4:3 con bordes; el recorte 1440 en x=240 los saca).
 - En los de Patricio queda visible el logo chico de Nickelodeon arriba a la derecha (está dentro del 4:3 central de la fuente HD).
 - Publicar los de Patricio antes del largo del 29 nov; los del Chavo, la semana de su largo.
+
+## 7. Diagnóstico del 8 dic y límite de decisión
+
+### 7.1 Números al 8 dic 2026
+
+| Video | Publicado | Vistas | Impresiones | CTR | Duración media | A los 0:30 |
+|---|---|---|---|---|---|---|
+| #1 Calamardo (9:16) | 12 nov | 299 | — | — | — | — |
+| #2 Plankton (9:24) | 15 nov | 945 | 34.8K | 1.4% | 2:35 (27%) | 53.9% |
+| #3 Homero (9:51) | 22 nov | 321 | 3.3K | 3.2% | **4:48 (48%)** | **61.2%** |
+| #4 Patricio (8:46) | 29 nov | 324 | — | — | — | — |
+| #5 Chavo (9:14) | 6 dic | 353 | — | — | — | — (2 días) |
+
+- **Homero, por fuente:** sugeridos 2,314 impresiones, CTR 3.4%, **4:56**. Exploración 873 impresiones, CTR **2.2%**, **2:36**. Lo sugieren videos de curiosidades de Los Simpson (iceberg, "escena más INQUIETANTE", predicciones 2027, capítulos desconcertantes).
+- **Plankton, por fuente:** sugeridos 30.9K impresiones, CTR 1.3%, 2:35. Exploración 3.7K impresiones, CTR 1.8%, 2:39. Lo sugieren videos muy repartidos (el Calamardo propio, "MAYOR ERROR de Bob Esponja", y en inglés *World's CRAZIEST Discoveries* y *Zack D Films*). La curva de vistas está plana desde ~1 dic.
+- **Curvas:** la de Homero queda casi plana después de los 0:30 y termina en ~35%. La de Plankton sigue cayendo todo el video y termina en ~15%.
+
+### 7.2 Lecciones
+
+1. **El formato retiene.** Homero promedia 48% en 10 minutos con una curva casi plana. El que entra desde el público correcto ve el video entero.
+2. **Lo que decide es el público, no el CTR.** En sugeridos el CTR siempre va a estar en ~1–3%, así que no se usa para juzgar el canal. YouTube le dio 10 veces más impresiones a Plankton (público amplio, retiene mal) que a Homero (público de nicho, retiene bien).
+3. **Los temas se eligen por el ecosistema de anfitriones.** Conviene un personaje con muchos videos grandes y recientes de curiosidades, teorías o icebergs de otros canales, como Los Simpson. Bob Esponja dejó al canal con un público disperso.
+4. **El molde es Homero, no Plankton.** Sigue valiendo la regla del 17 nov: sin aviso de spoilers ni índice de partes, y la escena clave antes del minuto.
+5. **Pendiente:** la página de inicio (exploración) de Homero retiene la mitad que sugeridos (2:36 contra 4:56). El título "La ESCENA de X que solo entiendes de grande" necesita que el espectador ya esté pensando en el personaje. Probar títulos que se entiendan sin contexto, como el de Plankton ("el personaje más SOLO").
+
+### 7.3 Límite de decisión (acordado el 8 dic 2026)
+
+- **Videos #6 a #10**, uno por semana; el #10 sale alrededor del **10 ene 2027**.
+- **El test es justo solo si los 5 aplican §7.2:** temas con ecosistema de anfitriones grande, el guion de Homero como molde, la intro sin aviso ni índice.
+- **Se decide el 7 feb 2027**, 28 días después del #10. Hasta esa fecha no se decide nada, aunque un video salga mal.
+- **Don Bozz sigue si cumple al menos una** (cada video medido a sus 28 días):
+  1. Algún video llega a **5,000 vistas**.
+  2. El promedio de impresiones de #6–#10 es **por lo menos el doble** que el de #1–#5.
+  3. El canal suma **+150 suscriptores** entre el 8 dic y el 7 feb.
+  4. **Al menos 3 de los 5** superan el 40% de duración media **y** tienen más de 1,000 vistas.
+- **Si no cumple ninguna:** Don Bozz se congela (los videos quedan publicados, pero no se produce más) y ese tiempo pasa a otro canal.
+- **Punto de partida del criterio 3:** el canal tenía **50 suscriptores** el 8 dic 2026.
+
+### 7.4 Saturación medida: Dexter (2026-12-08)
+
+El usuario propuso cambiar el tema del canal (con 50 suscriptores, cambiar el banner no cuesta nada). Medición: búsquedas de YouTube con yt-dlp, 20 primeros resultados de cada una, en dos versiones: sin filtro y "este año". Igual que en noviembre, no es un censo.
+
+**Demanda reciente: alta.** *Dexter: Resurrection* T2 se está emitiendo ahora mismo (los episodios 2x04 a 2x07 son de las últimas semanas), así que hay videos frescos de los que colgarse.
+- Ensayos de personaje del último año:
+  - "¿Podría DEXTER cazar a los PEORES PSICÓPATAS?" (Cris Grayson) 506K.
+  - "Por ESTO Dexter le tenía MIEDO a Doakes" (Abollado) 289K.
+  - "El ÚNICO DETECTIVE que descubrió a Dexter | Quinn" (Abollado) 160K.
+  - "LUMEN era la NOVIA PERFECTA" (Vurifa) 131K.
+  - "El PRIMER CAPÍTULO de DEXTER es PERFECTO" (Vurifa) 122K.
+  - Ensayos por temporada de Entre Diálogos, 95–111K.
+- El formato del canal (un personaje, una escena, una tesis) ya rinde 100–500K en esta serie.
+
+**Competencia: media-alta y activa.**
+- Canales fijos: **Vurifa y Vurifa 2** (Doakes 1.6M, el más fuerte), Abollado, Entre Diálogos, WillsonPlayDex (mucho volumen, 10–50K), Mundo Dexter y PiroxenoReviews/BrainPilot (resúmenes de episodios).
+- Más competencia que Los Simpson, pero los nuevos todavía sacan 100K+.
+
+**Ángulos libres (sin ensayo grande en español):**
+- **Trinity / Arthur Mitchell:** solo hay un resumen (773K) y clips oficiales en inglés.
+- **Harry y su código:** 49K y 8K.
+- **Debra:** ninguno.
+- **Rita:** ninguno.
+- **Ángulos ya tomados:** Doakes (1.6M + 289K), Lundy (140K), Brian Moser (178K).
+
+**Riesgos:** Content ID de Paramount/Showtime con los clips (mismo criterio que con Los Simpson: narración arriba y audio original ≤15 s por clip). Además, el público de dramas es el terreno de Alanseries, aunque él no tocó Dexter.
+
+**Lectura:** Dexter tiene **más demanda reciente** que Los Simpson (por la temporada en emisión) y **más competencia**. Hay huecos claros de personaje. Puede ser un tema fuerte para el canal si se pivota a series.

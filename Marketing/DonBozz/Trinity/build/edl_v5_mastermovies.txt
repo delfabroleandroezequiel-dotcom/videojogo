@@ -1,0 +1,248 @@
+# Don Bozz #6 — Trinity. v2 (2026-12-08): por escenas, no por párrafo.
+# Pedido del autor: nada de microcortes, no importa la monetización. Una escena corre de corrido ("cont")
+# debajo de varios párrafos y las escenas clave van enteras con su audio original.
+# v1 (corte cada ~2,5 s) guardada en edl_v1_cortes.txt.
+MUSIC|ruins
+
+# ===== 1. GANCHO: la cena muda, de corrido =====
+NARR|1|1
+SHOT|CENA|0|1
+NARR|1|2
+SHOT|CENA|cont|1
+NARR|1|3
+SHOT|CENA|cont|1
+NARR|1|4
+SHOT|CENA|cont|1
+NARR|1|5|pad=0.8
+SHOT|CENA|40|1|freeze
+TXT|otra cosa|Estaba haciendo otra cosa.
+
+# ===== 2. SPOILERS + 3. MAPA =====
+NARR|1|6|bg=SEP:Temporada 4 · 2009
+NARR|1|7
+SHOT|E08|660|1
+CARD|placa|2.2
+
+# ===== 4. ACTO 1 =====
+NARR|1|8
+SHOT|E01|1150|1
+NARR|1|9
+SHOT|E01|461|1
+SHOT|E01|226|1.4
+SHOT|E01|1174|1.6
+NARR|1|10
+SHOT|E01|181|1
+NARR|1|11
+SHOT|E01|615|1
+# las 3 víctimas, cada una cuando la voz la nombra
+SHOT|E01|106|1|at=una mujer joven
+SHOT|E03|184|1|at=una madre de dos hijos
+SHOT|E05|1349|1|at=y un padre de dos hijos
+TXT|mata de a tres|Mata de a tres.
+NARR|1|12
+SHOT|E04|520|1
+TXT|un solitario|Un solitario.
+NARR|1|13
+SHOT|E04|cont|1
+NARR|1|14
+SHOT|E04|1228|1
+NARR|1|15
+SHOT|E05|40|1
+# "…afilando los cuchillos." → corte a negro con un golpe seco y silencio antes de "Y lo encuentra"
+SEP|1.9
+SFX|SFX/dz6Lp_PyX_Q.wav|0.0|0.85
+NARR|1|16
+SHOT|E05|1330|1
+NARR|2|1
+SHOT|FAMILIA|0|1
+TXT|el vecino|El vecino ejemplar.
+NARR|2|2
+SHOT|E06|496|1
+SHOT|E06|656|1
+TXT|Kyle Butler|"Kyle Butler"
+NARR|2|3
+SHOT|E06|283|1
+SHOT|E08|242|1
+NARR|2|4
+SHOT|E06|1300|1
+NARR|2|5
+SHOT|E08|1628|1
+SHOT|E08|1686|1
+NARR|2|6|pad=0.8
+SHOT|E08|cont|1
+NARR|2|7
+SHOT|E08|cont|1
+NARR|2|8
+SHOT|E06|680|1
+NARR|2|9
+SHOT|E12|826|1
+NARR|2|10
+SHOT|E08|1240|1
+
+# ===== 5. ACTO 2: LA CENA =====
+MUSIC|home
+NARR|2|11
+SHOT|E08|cont|1
+NARR|2|12
+SHOT|E08|250|1
+NARR|2|13
+SHOT|E09|560|1
+NARR|2|14|pad=0.8
+SHOT|CENA|40|1|freeze
+TXT|tener una familia|¿Se puede ser un monstruo y tener una familia?|3.4
+NARR|2|15
+SHOT|E09|900|1
+NARR|3|1
+SHOT|E09|cont|1
+NARR|3|2|pad=0.6
+SHOT|CENA|66|1
+NARR|3|3
+SHOT|CENA|cont|1
+NARR|3|4
+SHOT|CENA|cont|1
+# la explosión entera, con su audio
+CLIP|CENA|117.5|206.0
+SUB|0.6|3.5|Nadie dijo que estaba agradecido por mí.
+SUB|6.8|3.4|¿Lo dijiste tú, Jonah?
+SUB|10.3|3.5|¿Dijiste que estabas agradecido por mí, Jonah?
+SUB|14.0|1.0|¿Qué?
+SUB|15.0|5.0|No dije que estaba agradecido por ti, porque no lo estoy.
+SUB|22.9|2.0|Yo estoy muy agradecida por ti, Arthur.
+SUB|24.9|2.0|¡Cállate, perra!
+SUB|27.2|1.0|Epa, Arthur.
+SUB|28.2|3.2|Kyle, quizás sea hora de que te vayas.
+SUB|31.6|1.5|Creo que debería quedarme.
+SUB|33.2|2.2|Sí, claro, quédate. Mira el espectáculo.
+SUB|35.4|1.4|Estoy agradecida por ti, papi.
+SUB|36.8|1.2|Ve a tu cuarto, Vera.
+SUB|38.0|2.0|¡No es Vera!
+SUB|40.0|1.7|Y no es tu maldita prisionera.
+SUB|41.7|2.3|Ya no tiene ocho años.
+SUB|44.1|3.7|Toda tu vida es una mentira.
+SUB|47.9|2.5|Son mentiras.
+SUB|50.8|1.9|¿Héroe de la comunidad?
+SUB|52.7|3.5|Jonah, esto no es una mentira.
+SUB|56.6|1.3|Sé quién eres en realidad.
+SUB|58.0|1.3|Ah, ¿y quién soy?
+SUB|59.3|4.0|Un asesino.
+SUB|63.4|3.8|Nos estás chupando la vida a todos.
+SUB|67.2|1.8|A mamá, a Becca, a mí.
+SUB|69.0|3.0|¡Deja de decir eso!
+SUB|75.1|1.4|Se terminó.
+SUB|76.6|1.9|Al carajo contigo, y con Vera.
+SUB|78.5|1.4|¡No!
+SUB|79.9|2.0|¡Al carajo contigo!
+NARR|3|6
+SHOT|CENA|cont|1
+NARR|3|7|pad=0.6
+SHOT|CENA|cont|1
+NARR|3|8
+SHOT|CENA|cont|1
+NARR|3|9
+SHOT|E09|1340|1
+NARR|3|10
+SHOT|E09|cont|1
+CLIP|CENA|246.9|269.6
+SUB|0.0|2.5|Le mostraste a Trinity el monstruo que llevas dentro.
+SUB|2.6|1.7|Ahora te va a ver venir.
+SUB|4.3|4.2|No sé… verlos así. Destruyó a todos en esa familia.
+SUB|8.6|2.1|Eso es lo que les pasa a los que viven con el monstruo.
+SUB|10.7|3.9|Yo no me parezco en nada a él. Mi familia no es así.
+SUB|14.9|3.2|¿Qué les van a hacer dieciocho años más contigo?
+SUB|18.2|1.3|Arthur los aterrorizó.
+SUB|19.6|3.0|Para mantener su fachada, no son más que escudos humanos.
+NARR|3|11|pad=0.8
+SHOT|CENA|cont|1
+
+# ===== 6. TESIS =====
+MUSIC|fallen
+NARR|3|12
+SHOT|E08|700|1
+NARR|3|13
+SHOT|E08|cont|1
+NARR|3|14
+SHOT|E06|496|1
+SHOT|E06|656|1
+SHOT|E08|1690|1
+NARR|3|15
+SHOT|E08|1185|1
+NARR|3|16
+SHOT|E09|1345|1
+
+# ===== 7. COMPARACIÓN =====
+NARR|3|17|pad=0.6
+SHOT|CENA|100|1
+NARR|4|1|bg=SEP:Brian — el pasado
+NARR|4|2|bg=SEP:Lila — el deseo
+NARR|4|3|bg=SEP:Miguel Prado — el amigo
+NARR|4|4
+SHOT|CENA|40|1|freeze
+TXT|del futuro|El futuro.
+NARR|4|5
+SHOT|E08|1143|1
+NARR|4|6
+SHOT|E08|cont|1
+NARR|4|7
+SHOT|E10|293|1
+NARR|4|8
+SHOT|E10|cont|1
+NARR|4|9
+SHOT|E06|1300|1
+TXT|un espejo de Dexter|"Un espejo de Dexter."
+NARR|4|10|pad=0.8
+SHOT|E06|cont|1
+
+# ===== 8. EL FINAL =====
+MUSIC|memory
+NARR|4|11
+SHOT|E12|1380|1
+CLIP|MUERTE|80.4|89.8
+SUB|0.3|4.0|No puedo creer que hubo un momento en que pensé que podía aprender algo de ti.
+SUB|4.3|2.0|¿Crees que eres mejor que yo?
+SUB|6.3|0.9|No.
+SUB|7.3|2.1|Pero quiero serlo.
+CLIP|MUERTE|135.5|200.0
+SUB|0.6|3.6|Yo también tengo una familia, Arthur.
+SUB|4.4|3.5|Soy bueno para ellos.
+SUB|8.4|4.5|Eres como un niño.
+SUB|13.3|2.8|Un niño con un cuchillo grande.
+SUB|16.3|2.0|Sueñas con un cielo que nunca vas a ver.
+SUB|18.3|2.0|No creo en el cielo.
+SUB|22.3|2.8|Esto no es obra tuya.
+SUB|25.3|2.0|Es el plan de Dios.
+SUB|27.3|3.4|Ahora lo acepto.
+SUB|31.0|2.0|Tú tienes que hacer lo mismo.
+SUB|37.1|2.0|Es inevitable.
+SUB|39.1|2.5|Ya terminó.
+SUB|44.4|2.0|Ya terminó.
+NARR|4|12
+SHOT|MUERTE|cont|1
+NARR|4|13
+SHOT|E12|1530|1
+MUSIC|off
+NARR|4|14|pad=1.0
+SHOT|RITA|40|1
+CLIP|RITA|100.0|166.0
+SUB|51.9|4.2|Arthur tenía razón. Creí que podía cambiar lo que soy,
+SUB|56.1|4.0|mantener a salvo a mi familia.
+SUB|60.7|2.6|Pero no importa lo que haga, ni a quién elija.
+SUB|63.3|2.8|Yo soy lo que está mal. Es el destino.
+MUSIC|memory
+NARR|4|15|pad=1.0
+SHOT|RITA|140|1|freeze
+
+# ===== 9. CIERRE =====
+NARR|5|1
+SHOT|E12|1560|1
+NARR|5|2
+SHOT|RESU|5|1
+# la escena entera de Resurrection, en latino
+CLIP|RESU|30.0|92.0
+NARR|5|3
+SHOT|RESU|cont|1
+NARR|5|4
+SHOT|CENA|40|1|freeze
+NARR|5|5
+SHOT|CENA|230|1|freeze
+NARR|5|6|pad=2.5
+SHOT|E08|1240|1|freeze

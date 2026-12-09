@@ -1,0 +1,192 @@
+# Don Bozz #4 — El Chavo, la Navidad. Ver build.py para el formato.
+# Tomas: 1 gancho/acto1 (11 párrafos) · 2 giro (9) · 3 tesis/comparación (10) · 4 ratero/cierre (7)
+# NAV = Navidad 1973 (tuieZWj9lq4) · NAV2 = después de Navidad, el peso (vYYgZgOW7NA) · RAT = el ratero (DM-AWV-VG2k)
+MUSIC|snowdin
+
+# ===== 1. GANCHO =====
+NARR|1|1
+SHOT|NAV|115|2.5
+SHOT|NAV|121|2.5
+CLIP|NAV|125.9|130.4
+CTXT|2.3|Una torta de jamón.|2.2
+NARR|1|2
+SHOT|RAT|24|2.5
+SHOT|NAV2|281|2.5
+SHOT|RAT|75|2.5
+NARR|1|3
+SHOT|RAT|170|2.5
+SHOT|NAV|310|2
+SHOT|NAV|655|2.5
+SHOT|NAV|117|2
+NARR|1|4|pad=1.2
+SHOT|NAV|786|3
+SHOT|NAV|870|3|freeze
+TXT|su unico regalo|Su único regalo.
+
+# ===== 2. SPOILERS + 3. MAPA =====
+NARR|1|5|bg=SEP:El Chavo del 8 · «Navidad» (1973)
+NARR|1|6
+SHOT|NAV|470|3
+SHOT|NAV|820|3
+CARD|placa|2.2
+
+# ===== 4. ACTO 1: el Chavo que todos conocemos =====
+NARR|1|7
+SHOT|RAT|75|2.5
+SHOT|NAV2|322|2.5
+SHOT|RAT|80|2
+SHOT|NAV|320|2.5
+SHOT|NAV|310|2.5
+SHOT|NAV|360|2
+TXT|sin querer queriendo|Sin querer queriendo.
+NARR|1|8
+SHOT|NAV|655|3
+SHOT|NAV|665|2.5
+SHOT|RAT|805|3
+SHOT|NAV|670|2.5
+NARR|1|9
+SHOT|RAT|800|2.5
+SHOT|RAT|815|2.5
+SHOT|NAV2|285|2.5
+NARR|1|10
+SHOT|NAV|340|2
+SHOT|NAV|525|2
+SHOT|NAV|360|2
+SHOT|RAT|24|2.5
+NARR|1|11|pad=0.8
+SHOT|NAV|118|3|freeze
+
+# ===== 5. ACTO 2: Nochebuena =====
+MUSIC|home
+NARR|2|1
+SHOT|NAV|20|2.5
+SHOT|NAV|30|2.5
+SHOT|NAV|117|3
+NARR|2|2
+SHOT|NAV|135|2.5
+SHOT|NAV|148|3
+SHOT|NAV|152|2.5
+NARR|2|3
+SHOT|NAV|155|3
+SHOT|NAV|160|3
+CLIP|NAV|304.3|309.2
+NARR|2|4
+SHOT|NAV|310|2.5
+SHOT|NAV|335|2.5
+SHOT|NAV|525|2.5
+SHOT|NAV|375|2.5
+CLIP|NAV|375.0|382.3
+CTXT|4.8|Que todos los días del año sea Navidad.|3.2
+NARR|2|5
+SHOT|NAV2|165|3
+SHOT|NAV|660|3
+
+# ----- el camión: sin música, planos largos -----
+MUSIC|off
+NARR|2|6
+SHOT|NAV|710|2.5
+SHOT|NAV|720|2.5
+SHOT|NAV|745|2.5
+SHOT|NAV|780|3
+SHOT|NAV|788|3
+NARR|2|7
+SHOT|NAV|802|4
+SHOT|NAV|810|4
+CLIP|NAV|814.4|824.2
+NARR|2|8
+SHOT|NAV|825|3
+SHOT|NAV|830|2.5
+NARR|2|9|pad=1.2
+SHOT|NAV|840|4
+SHOT|NAV|848|4
+CLIP|NAV|855.3|874.6
+CTXT|17.0|¿Qué no ves que es un niño pobre?|3.5
+
+# ===== 6. TESIS =====
+MUSIC|fallen
+SEP|1.5
+NARR|3|1
+SHOT|NAV|870|3|freeze
+NARR|3|2
+SHOT|NAV|812|3
+SHOT|NAV|831|3
+SHOT|NAV|862|3
+NARR|3|3
+SHOT|NAV|655|2.5
+SHOT|RAT|75|2.5
+SHOT|NAV2|322|2.5
+SHOT|RAT|805|2.5
+SHOT|NAV|118|3
+TXT|nunca fue un chiste|No era un chiste. Era hambre.|3.2
+NARR|3|4
+SHOT|NAV|470|3
+SHOT|NAV2|280|3
+
+# ===== 7. COMPARACIÓN =====
+NARR|3|5
+SHOT|NAV|25|2.5
+SHOT|NAV|700|2.5
+SHOT|NAV|175|2.5
+SHOT|NAV|742|2.5
+NARR|3|6
+SHOT|NAV|712|2.5
+SHOT|NAV|541|3
+SHOT|NAV|545|2.5
+SHOT|NAV|310|2
+NARR|3|7
+SHOT|NAV|425|3
+SHOT|NAV|440|2.5
+SHOT|NAV2|335|3
+SHOT|NAV2|375|2.5
+SHOT|NAV2|426|2.5
+CLIP|NAV2|437.3|446.6
+CLIP|NAV2|466.3|469.0
+NARR|3|8
+SHOT|NAV|745|2.5
+SHOT|NAV2|378|3
+TXT|los que menos tienen|Los que menos tienen…|2.2
+TXT|son los que mas dan|…son los que más dan.|2.6
+NARR|3|9
+SHOT|NAV|788|3
+SHOT|NAV|870|3
+NARR|3|10
+SHOT|NAV|660|3
+SHOT|NAV2|378|3
+SHOT|NAV|440|3
+
+# ===== 8. SEGUNDA CITA: el ratero =====
+MUSIC|memory
+NARR|4|1
+SHOT|RAT|80|2.5
+SHOT|RAT|160|2.5
+SHOT|RAT|240|2.5
+CLIP|RAT|437.9|452.4
+NARR|4|2
+SHOT|RAT|275|3
+SHOT|RAT|305|3
+SHOT|RAT|340|3
+SHOT|RAT|640|3
+SHOT|RAT|660|2.5
+TXT|su unica familia|Su única familia.
+CLIP|RAT|760.5|772.8
+CTXT|8.6|Para que se vuelva bueno.|3
+NARR|4|3
+SHOT|RAT|780|2.5
+SHOT|RAT|800|3
+SHOT|RAT|810|3
+
+# ===== 9. CIERRE =====
+NARR|4|4
+SHOT|NAV|655|2.5
+SHOT|NAV|310|2.5
+SHOT|NAV2|322|3
+NARR|4|5|pad=0.8
+SHOT|NAV|118|3
+SHOT|NAV|862|3
+SHOT|NAV|870|3|freeze
+NARR|4|6|bg=SEP
+TXT|ya de grande lo entendi|Ya de grande lo entendí.|3
+NARR|4|7
+SHOT|NAV2|378|3
+SHOT|NAV|470|3
+SEP|3

@@ -10,14 +10,20 @@
 | Voz (Tess "Direct and Grounded", eleven_v4, 2 tomas) | `Voz/toma1.mp3`, `Voz/toma2.mp3` |
 | Fondo sin voz (Demucs htdemucs) | `sep/htdemucs/original/no_vocals.wav` |
 | Armado | `build/mix.py` (mezcla) → `build/build.sh` (render) |
+| Miniatura | `Miniatura_MaleniaHongo.jpg`: misma fórmula que la de Artemisa (casco de Malenia → flecha verde → el hongo en pixel art con contorno blanco, sobre la cueva del video con halo rojo, sin texto). Se arma con `mini/mini.py`. |
 
 **Cómo está hecho:** la imagen es la del original, sin tocar. La voz en español se sacó con Demucs y cada párrafo en inglés arranca donde arrancaba el párrafo en español. P10 va al 1.043× para no pisar el chiste del "manco"; el resto está a velocidad normal. En los huecos sin narración (los clips de Bob Esponja, el grito) vuelve el audio original completo.
 
-## Pendientes / avisos
+## Arreglos (25 nov)
 
-- **Bob Esponja en español:** los clips de 0:18–0:31 ("No la necesito… la necesito"), 1:23 y 3:36 suenan con el doblaje latino. Para un público en inglés, lo ideal sería el audio del doblaje original en inglés de esas mismas escenas.
-- **"0,78" y "0,58"** (3:46–3:50 y 3:55–3:58) quedan con coma decimal; en inglés se escribe 0.78 / 0.58.
-- **"BOSQUE DE LOS LOBOS"** (4:18) es el cartel de zona del juego en español.
+- **Bob Esponja en inglés:** 0:21–0:32 usa el audio original de "I don't need it… I NEED IT!" (`fuente/en/m5uayeTCYJQ.mp4`, alineado por correlación de música y efectos, `build/align.py`). En 1:23, "Acércate, viejo" pasa a ser "Bring it on, old man! Bring it on!" (Band Geeks, `fuente/en/pRDY6lmvAF4.mp4`).
+- **"0.78" y "0.58":** la coma se borra con delogo y en su lugar se dibuja el punto (en `build/build.sh`).
+
+## Quedan como están
+
+- El grito de 1:40 ("¡Golía!") es de un meme con una persona real. Es solo un grito, no un clip doblado.
+- El grito de Bob Esponja de 3:36 viene del doblaje latino, pero no tiene palabras.
+- "BOSQUE DE LOS LOBOS" (4:18) es el cartel de zona del propio juego.
 
 ## Título (elegir uno)
 

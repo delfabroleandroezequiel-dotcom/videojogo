@@ -1,0 +1,18 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Short,Georgia,84,&H00D0E8F6,&H00D0E8F6,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,6,3,8,70,70,330,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.38,Short,,0,0,0,,Para Don Cangrejo,
+Dialogue: 0,0:00:01.38,0:00:03.02,Short,,0,0,0,,Plankton es una amenaza.
+Dialogue: 0,0:00:03.02,0:00:03.90,Short,,0,0,0,,Para Plankton,
+Dialogue: 0,0:00:03.90,0:00:05.42,Short,,0,0,0,,Don Cangrejo es el único
+Dialogue: 0,0:00:05.42,0:00:06.70,Short,,0,0,0,,que todavía lo ve.
