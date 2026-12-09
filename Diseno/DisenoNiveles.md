@@ -356,6 +356,78 @@ Vistos completos (transcripción): **"Super Mario 3D World's 4 Step Level Design
 - Cada crisol tiene **dos caminos** de llegada.
 - **Migas de pan** hacia la ruta crítica y **un secreto de verdad** por rama.
 - Un **punto de no retorno** al entrar a cada rama, y un **atajo** que la cierra al salir.
+## 6f. Aprendido mirando Afterimage (2026-12-08, pedido del autor)
+
+Mirado: gameplay completo sin comentarios (Kryogen, 5 h 42 min), un cuadro cada 5 minutos (68 cuadros) recorriendo todas las zonas. Lo que se repite en todas:
+
+**1. Cuatro planos, cada uno con su trabajo.**
+- **Fondo lejano:** neblinoso, poco contraste, casi de un solo color por zona. Puede tener formas grandes (montañas, un castillo, árboles gigantes), pero siempre lejos, desdibujadas por la niebla y sin detalle a escala del personaje.
+- **Fondo de escenario:** muros, arcos de piedra, columnas o raíces detrás de donde se juega, más oscuros y apagados que las plataformas. Es lo que dice "estás en una catedral, en un bosque, en una mina".
+- **Plano de juego:** las plataformas son lo más nítido y contrastado de la pantalla. Se leen al instante como "acá se pisa".
+- **Primer plano:** siluetas casi negras (follaje, un tronco, rocas, lianas) en los bordes y las esquinas de arriba, pocas. A veces una sola silueta grande cruza la pantalla, pero no tapa el camino.
+
+**2. Las plataformas son piezas, no grilla.**
+- Cada plataforma es un objeto dibujado: un tronco colgado de sogas, un andamio, una losa con musgo, una viga. Grosores distintos, bordes irregulares.
+- **El detalle va en el borde, no en el relleno:** la cara de arriba lleva pasto, musgo o tablas; de abajo cuelgan raíces, lianas o estalactitas. El interior de la roca y de los muros es plano y oscuro, casi sin textura.
+- Por eso no se ve la grilla. En nuestra mina el tileset repite el mismo bloque de 32 px con detalle en todo el relleno, y eso es lo que delata los tiles.
+
+**3. Una luz y un color por zona.**
+- Otoño naranja, bosque de hongos violeta, selva verde, catedral dorada, ruinas azules. La identidad de la zona la da el color y la luz, más que los objetos.
+- El contraste entre fondo y juego es de valor: el fondo más claro y lavado (o más oscuro y plano), y las plataformas en el medio, con su borde marcado.
+
+**4. Cosas de diseño de nivel que se ven en los cuadros.**
+- Techos que sobresalen y voladizos con cosas colgando: dan forma a la sala sin cerrarla.
+- Lianas y sogas trepables a la vista, y peligros que se leen de lejos (espinas con brillo naranja).
+- Salas largas en horizontal con varios pisos, conectadas por pozos verticales. El mapa se ve como pasillos apilados, no como cajas sueltas.
+
+**Cómo lo aplico a la mina:**
+- Rocas: detalle solo en un borde de uno o dos tiles; el relleno, casi negro y liso. Así la grilla desaparece sin tapar nada con piezas encima.
+- Bordes de plataformas: tapa de arriba (tablas, grava) y colgante de abajo (estalactitas, sogas, raíces) como piezas propias del borde, no losas macizas.
+- Primer plano: siluetas negras sólo en esquinas y bordes de pantalla, una o dos por sala.
+- Fondo lejano: el que ya está (roca y niebla); el de escenario (vigas, muros de mina) va aparte, más oscuro que el juego.
+
+**5. La forma de las salas, medida (2026-12-08, segunda pasada).** Medí en "alturas de personaje" sobre clips y el mapa del juego. Solo el diseño de las salas; la velocidad no importa.
+- **3-4 pisos caminables por pantalla**, separados entre 1,2 y 2 alturas.
+- **6-10 superficies por pantalla** (piso, cornisa, tablón, viga).
+- **El piso cambia de altura cada 3-6 alturas** de recorrido. Ningún tramo plano pasa de ~1 pantalla, salvo las arenas.
+- **Techos de pasillo de 2-4 alturas**: el techo también tiene forma (bajadas, voladizos), no es una línea recta.
+- **Las salas son túneles excavados en roca maciza**, no cajas vacías con plataformas adentro. Los patrones que se repiten son pasillos paralelos unidos en los extremos (bucle), bolsillos laterales con premio y pozos que unen los pisos.
+
+**Traducido a nuestras medidas** (jugador 32×64 = 1 altura, salto ~90 px, doble salto ~183 px, pantalla 768×432 con zoom 1,5):
+
+| Regla | Valor |
+|---|---|
+| Pisos distintos por pantalla | 3 o más |
+| Superficies por pantalla | 6 o más |
+| Escalón entre pisos vecinos | 32-96 px (hasta 75 px es salto limpio; 2 celdas) |
+| Cambio de altura del piso | cada 200-380 px |
+| Tramo plano máximo | 640 px (las arenas aparte) |
+| Techo de pasillo | 3-5 alturas |
+| Por sala | un camino alto y uno bajo que se juntan en los extremos, o un pozo con pisos a los costados |
+
+**Diagnóstico de la Mina vieja con estas reglas:** Mina01 y Mina02 cumplen (3,4-3,6 pisos y 6-7 superficies por pantalla). Mina03, 04 y 09 son cajas vacías. Mina11 tiene un plano de 40 alturas y Mina05 uno de 33.
+
+## 6g. Zona: La Mina nueva (greybox, 2026-12-08)
+
+La Quebrada queda **sin usar** (no se borra) y la prioridad pasa a la mina. En vez de remendar la Mina vieja, se diseña una **nueva desde cero con las reglas de §6f.5**, en una carpeta aparte: `scenes/world/Mapas/MinaNueva/`. La Mina vieja (`Mapas/Mina/`) queda igual, sin usar y sin borrar.
+
+**Cómo se hacen:** cada sala se dibuja en una grilla de celdas de 32 px (roca, aire, tablón, rampa 2:1) con un script que la exporta a `.tscn`: bloques de `Colisiones` unidos en rectángulos, rampas como `CollisionPolygon2D`, tablones en `PlataformasOneWay`, un borde claro de 4 px arriba de cada roca pisable (el detalle va en el borde) y el relleno oscuro. Antes de exportar, otro script dibuja la sala, cuenta pisos y superficies por pantalla, busca tramos planos largos y prueba con saltos aproximados que se llegue a cada salida, cofre y palanca, con la reja cerrada y con el derrumbe antes y después. En headless se cargan las 4 y se prueban todas las llegadas.
+
+**Lote 1 (4 salas), un bucle con atajo a la hoguera:**
+
+| Sala | Forma | Qué tiene |
+|---|---|---|
+| `MinaN01_Bocamina` | dos rutas paralelas | Ruta alta de madera con dos puentes (uno con tablón podrido) y ruta baja de roca; se juntan al este. Un cofre se ve desde el puente y se agarra por abajo; otro pide doble salto (cerradura para volver). |
+| `MinaN02_Malacate` | pozo vertical (hub) | Hoguera arriba. Se baja por cornisas alternadas, demasiado altas para volver a subir. Reja con la palanca del lado de atrás. El malacate (ascensor) con palancas de llamada es el atajo de vuelta desde el fondo. |
+| `MinaN03_Andamios` | caverna con andamios | Andamios de 3 pisos con un bandido en cada uno. Tirar el derrumbe del techo deja los escombros como único escalón a la salida de arriba. Un muro cargado esconde un cofre. |
+| `MinaN04_DobleGaleria` | dos túneles paralelos | Túnel bajo con domo de grisú y túnel alto, unidos por escaleras en los extremos. El túnel alto sale del lado de la palanca de la reja de N02: abrirla es el atajo a la hoguera. Cornisa con doble salto hacia la N05 (`ConexionPendiente_MinaN05`). |
+
+**Recorrido:** N01 → N02 (bajada sin vuelta) → N03 → derrumbe → N04 túnel bajo → escalera → túnel alto → reja de N02 abierta, de vuelta a la hoguera. Resultado medido: 2,6-5,8 pisos por pantalla y planos de 448-576 px como máximo.
+
+**Sin probar a mano:** saltos justos, tablón podrido, derrumbe y malacate. Al bajar de N04 a N03 por la escalera el jugador no aparece agarrado: cae ~230 px a la cornisa (queda parado bien). Sin tileset ni decoración todavía. Imagen del lote: `Diseno/MinaNueva_lote1.png`.
+
+**Trampas nuevas:** se pueden diseñar con arte de PixelLab, pero solo si una sala pide algo que el kit de `Rehusables` no hace. Para la mina ya hay grisú, derrumbe, vagoneta suelta, emboscada de vagoneta, estalactita, géiser de vapor, piso agrietado, poza de ácido y andamio de mina.
+
 ## 7. Lo que el autor rechazó (no repetir)
 
 - **Plantilla repetida:** La Sima v1, 40 pisos en zigzag con un obstáculo cada uno ("bastante repetitivo"). Mezclar tipos: pozos verticales, cavernas anchas, diagonales, chimeneas de viento, salas de rebote, santuarios.
@@ -397,6 +469,9 @@ Vistos completos (transcripción): **"Super Mario 3D World's 4 Step Level Design
 | 2026-11-11 | Mina Honda: 5 salas de vuelta atrás desde la cornisa de Mina01, cada una pide una habilidad posterior. Raíces: 12 mapas hacia la izquierda de Raices1, con lianas y poco piso, terminan en la comunidad de los lobos (neutrales) tras el Lobo de Fuego (§6c) | Pedido del autor |
 | 2026-11-12 | Raíces v2: las 12 salas rehechas como circuito (hub en la Cuna, bucle por la copa del Pantano con reja de una vía, 2-3 pisos por sala, cerraduras de dash, cargado, nado, Sombra, raíz trepable y Espada de Dios) (§6c) | Rechazo del autor a la v1 |
 | 2026-11-11 | Ullatorp es un pueblo "normal": un corredor plano del largo de Nix (`Mapas/Ullatorp/Ullatorp.tscn`), sin barrios en altura ni pista de obstáculos en el mapa. Greybox sin arte, conectado al borde este de BosqueLobos6 | Pedido del autor |
+| 2026-12-08 | Reglas medidas de forma de sala (§6f.5): 3+ pisos y 6+ superficies por pantalla, escalones de 32-96 px, el piso cambia cada 200-380 px, nada plano de más de 640 px, rutas alta y baja que se juntan | Análisis de Afterimage, pedido del autor ("solo el diseño de las salas") |
+| 2026-12-08 | La Quebrada queda sin usar; la Mina se rehace desde cero en `Mapas/MinaNueva/` con esas reglas, sin tocar la vieja. Lote 1: 4 salas en bucle con atajo a la hoguera (§6g) | Pedido del autor ("hoy la prioridad son las minas") |
+| 2026-12-08 | Se pueden hacer trampas nuevas con arte de PixelLab, solo cuando el kit existente no alcanza | Pedido del autor |
 
 ## 10. Mapa del mundo (generado)
 
