@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Paseante.tscn" id="paseante"]
+[ext_resource type="Script" path="res://scripts/world/VozAmbiente.cs" id="voz"]
+[ext_resource type="Script" path="res://scripts/world/CharlaAldeano.cs" id="charla"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/InterioresNix/InterioresNixDadosASpriteFrames.tres" id="sf_DadosA"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/InterioresNix/InterioresNixDadosBSpriteFrames.tres" id="sf_DadosB"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/InterioresNix/InterioresNixCapatazSpriteFrames.tres" id="sf_Capataz"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/InterioresNix/InterioresNixEstibadorSpriteFrames.tres" id="sf_Estibador"]
+
+[node name="GenteMuelleNix" type="Node2D"]
+
+[node name="Estibador" parent="." instance=ExtResource("paseante")]
+position = Vector2(-170, 63)
+Frames = ExtResource("sf_Estibador")
+RangoIzquierda = 110.0
+RangoDerecha = 110.0
+Velocidad = 22.0
+
+[node name="Voz" type="Node2D" parent="Estibador"]
+script = ExtResource("voz")
+LineKeys = PackedStringArray("AMB_MUE_ESTIBADOR_1", "AMB_MUE_ESTIBADOR_2")
+Conversation = false
+MinInterval = 16.0
+MaxInterval = 32.0
+HearDistance = 450.0
+MaxDistance = 650.0
+VolumeDb = -6.0
+SubtitleHeight = 80.0
+
+[node name="DadosA" parent="." instance=ExtResource("paseante")]
+position = Vector2(-30, 63)
+Frames = ExtResource("sf_DadosA")
+Quieto = true
+
+[node name="DadosB" parent="." instance=ExtResource("paseante")]
+position = Vector2(42, 63)
+Frames = ExtResource("sf_DadosB")
+Quieto = true
+
+[node name="CharlaDados" type="Node2D" parent="."]
+position = Vector2(6, 63)
+script = ExtResource("voz")
+LineKeys = PackedStringArray("AMB_MUE_DADOS_A1", "AMB_MUE_DADOS_A2", "AMB_MUE_DADOS_A3", "-", "AMB_MUE_DADOS_B1", "AMB_MUE_DADOS_B2", "AMB_MUE_DADOS_B3", "AMB_MUE_DADOS_B4")
+Speakers = [NodePath("../DadosA"), NodePath("../DadosB"), NodePath("../DadosA"), NodePath(""), NodePath("../DadosB"), NodePath("../DadosA"), NodePath("../DadosA"), NodePath("../DadosB")]
+MinInterval = 10.0
+MaxInterval = 20.0
+HearDistance = 500.0
+MaxDistance = 700.0
+VolumeDb = -6.0
+SubtitleHeight = 80.0
+
+[node name="Capataz" parent="." instance=ExtResource("paseante")]
+position = Vector2(230, 63)
+Frames = ExtResource("sf_Capataz")
+RangoIzquierda = 90.0
+RangoDerecha = 110.0
+Velocidad = 18.0
+
+[node name="Charla" type="Node2D" parent="Capataz"]
+script = ExtResource("charla")
+NombreKey = "NPC_DORRAN_NAME"
+Charlas = PackedStringArray("NPC_DORRAN_C1", "-", "NPC_DORRAN_C2", "-", "NPC_DORRAN_C3")

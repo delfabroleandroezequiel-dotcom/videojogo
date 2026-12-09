@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dwgsommb60mbk" path="res://scenes/world/LevelTransition.tscn" id="4_transition"]
 [ext_resource type="Resource" uid="uid://beqplhalhp4r6" path="res://resources/camera/ClosedRoomCamera.tres" id="5_camera_profile"]
 [ext_resource type="PackedScene" path="res://scenes/world/iluminacion/FlickerLight.tscn" id="6_flicker"]
+[ext_resource type="PackedScene" path="res://scenes/world/NpcAmbiente/GenteMuelleNix.tscn" id="gente_muelle"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(860, 30)
@@ -63,3 +64,5 @@ position = Vector2(-378, -25)
 
 [node name="FlickerLight2" parent="." instance=ExtResource("6_flicker")]
 position = Vector2(371, -25)
+
+[node name="GenteMuelleNix" parent="." instance=ExtResource("gente_muelle")]

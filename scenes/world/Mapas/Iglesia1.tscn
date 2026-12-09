@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://d8tq20x6upcu" path="res://scenes/world/Npc.tscn" id="6_buob0"]
 [ext_resource type="SpriteFrames" uid="uid://c8e6uq50cgn7" path="res://assets/external/gandalfhardcore/Male Pixel Art characters/BishopNpcSpriteFrames.tres" id="7_0c2r8"]
 [ext_resource type="Texture2D" uid="uid://n15h1ayqm7" path="res://assets/backgrounds/Iglesia1 - copia.png" id="8_4krmj"]
+[ext_resource type="PackedScene" path="res://scenes/world/NpcAmbiente/GenteIglesiaNix.tscn" id="gente_iglesia"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(928, 32)
@@ -90,3 +91,5 @@ CustomSpriteYOffset = -5.4
 position = Vector2(225, 164)
 scale = Vector2(0.5952381, 0.5778685)
 texture = ExtResource("8_4krmj")
+
+[node name="GenteIglesiaNix" parent="." instance=ExtResource("gente_iglesia")]

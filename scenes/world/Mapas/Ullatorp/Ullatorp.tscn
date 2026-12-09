@@ -55,6 +55,7 @@
 [ext_resource type="SpriteFrames" path="res://resources/sprites/Ullatorp/UllatorpPerroSpriteFrames.tres" id="sf_Perro"]
 [ext_resource type="SpriteFrames" path="res://resources/sprites/Ullatorp/UllatorpSacerdoteSpriteFrames.tres" id="sf_Sacerdote"]
 [ext_resource type="SpriteFrames" path="res://resources/sprites/Ullatorp/UllatorpVendedorSalchichasSpriteFrames.tres" id="sf_VendedorSalchichas"]
+[ext_resource type="PackedScene" path="res://scenes/world/NpcAmbiente/PuebloUllatorp.tscn" id="pueblo_ullatorp"]
 
 [sub_resource type="RectangleShape2D" id="Rect_suelo"]
 size = Vector2(7040, 80)
@@ -4620,3 +4621,5 @@ position = Vector2(1300, -53)
 TargetScenePath = "res://scenes/world/Mapas/Ullatorp/TabernaUllatorp.tscn"
 TargetSpawnPosition = Vector2(-263, -5)
 RequireInteract = true
+
+[node name="PuebloUllatorp" parent="." instance=ExtResource("pueblo_ullatorp")]

@@ -8,8 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://3jdj5trpq0qa" path="res://assets/sprites/misprite/ChatGPT_Image_3_jul_2026__16_08_43-removebg-preview.png" id="6_4lgvp"]
 [ext_resource type="Texture2D" uid="uid://b5l8budx7n772" path="res://assets/sprites/misprite/ChatGPT_Image_5_jul_2026__16_34_47-removebg-preview.png" id="6_24ren"]
 [ext_resource type="PackedScene" uid="uid://d8tq20x6upcu" path="res://scenes/world/Npc.tscn" id="6_npc"]
-[ext_resource type="Resource" path="res://resources/quests/ayuda_nix.tres" id="quest_ayuda_nix"]
-[ext_resource type="Resource" path="res://resources/items/tela_emblema.tres" id="item_tela_emblema"]
 [ext_resource type="Texture2D" uid="uid://cn2r5e0g836s5" path="res://assets/sprites/misprite/ChatGPT_Image_5_jul_2026__16_41_35-removebg-preview.png" id="7_o41q6"]
 [ext_resource type="Texture2D" uid="uid://cg4i8u5soknn2" path="res://assets/sprites/misprite/ChatGPT_Image_3_jul_2026__16_17_50-removebg-preview.png" id="7_vffn0"]
 [ext_resource type="Texture2D" uid="uid://g0fypoysvun" path="res://assets/sprites/misprite/ChatGPT_Image_6_jul_2026__19_37_56-removebg-preview.png" id="11_dpwbv"]
@@ -41,7 +39,6 @@
 [ext_resource type="PackedScene" path="res://scenes/world/Helecho.tscn" id="48_ml2dl"]
 [ext_resource type="PackedScene" path="res://scenes/world/BanderinOndeante.tscn" id="49_llmny"]
 [ext_resource type="PackedScene" path="res://scenes/world/GaviotaVoladora.tscn" id="50_bnuq0"]
-[ext_resource type="SpriteFrames" uid="uid://dtlw2ll86ngrs" path="res://resources/sprites/MedievalWarrior2SpriteFrames.tres" id="54_guardianix"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/BigShip2.tscn" id="57_476li"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/CargoCrane2.tscn" id="58_5u8xx"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/CatOrange.tscn" id="64_cat"]
@@ -52,22 +49,17 @@
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Sawmill.tscn" id="86_2cv5s"]
 [ext_resource type="Texture2D" uid="uid://c8p41flfyppjd" path="res://assets/sprites/misprite/muelle_2.png" id="91_muelle"]
 [ext_resource type="Script" uid="uid://krksx73xr6n7" path="res://scripts/world/ParallaxFollow.cs" id="91_parallaxfollow"]
-[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/GoldenRetriever.tscn" id="92_goldenretriever"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Akita.tscn" id="93_akita"]
-[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Schnauzer.tscn" id="95_schnauzer"]
-[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/SiberianHusky.tscn" id="97_siberianhusky"]
 [ext_resource type="Texture2D" uid="uid://cev0cpkd5k600" path="res://scenes/world/Mapas/SecoyaSalida.png" id="98_on71r"]
 [ext_resource type="Script" uid="uid://c66cvo06t25i2" path="res://scripts/world/AtmosphereHaze.cs" id="113_haze"]
 [ext_resource type="Script" uid="uid://bgg0sgbr3un2" path="res://scripts/world/FogWisps.cs" id="114_fog"]
 [ext_resource type="Texture2D" uid="uid://cv75eoysrwmj2" path="res://assets/sprites/deco/CapaArboles.png" id="190_capaarboles"]
 [ext_resource type="Texture2D" uid="uid://da2pbv8kd0qss" path="res://assets/sprites/CapaCasasTira.png" id="191_capacasas"]
+[ext_resource type="Resource" path="res://resources/quests/anillo_capulino.tres" id="anillo_quest"]
 [ext_resource type="SpriteFrames" path="res://resources/sprites/AlatheaPixelLabSpriteFrames.tres" id="cm_alathea"]
 [ext_resource type="SpriteFrames" path="res://resources/sprites/NixBrunoSpriteFrames.tres" id="cm_bruno"]
 [ext_resource type="SpriteFrames" path="res://resources/sprites/NixMorlokSpriteFrames.tres" id="cm_morlok"]
 [ext_resource type="Resource" path="res://resources/quests/carro_morlok.tres" id="cm_quest"]
-[ext_resource type="Resource" path="res://resources/quests/rescate_capulino.tres" id="sela_quest"]
-[ext_resource type="Resource" path="res://resources/quests/anillo_capulino.tres" id="anillo_quest"]
-[ext_resource type="SpriteFrames" path="res://resources/sprites/NixCapulinoSpriteFrames.tres" id="pob_capulino"]
 [ext_resource type="Texture2D" uid="uid://bmeutsyc06bj" path="res://assets/sprites/deco/pixellab/nix/Abrevadero.png" id="dpl_Abrevadero"]
 [ext_resource type="Texture2D" uid="uid://bh2dtu5sktmq2" path="res://assets/sprites/deco/pixellab/nix/Bote.png" id="dpl_Bote"]
 [ext_resource type="Texture2D" uid="uid://puvv8dutt4lp" path="res://assets/sprites/deco/pixellab/nix/CajonesVerdura.png" id="dpl_CajonesVerdura"]
@@ -89,16 +81,21 @@
 [ext_resource type="SpriteFrames" path="res://resources/sprites/NixGarrikHerreroSpriteFrames.tres" id="enc_garrik"]
 [ext_resource type="Resource" path="res://resources/items/pescado_ayer.tres" id="enc_pescado"]
 [ext_resource type="Resource" path="res://resources/items/red_arthur.tres" id="enc_red"]
+[ext_resource type="Resource" path="res://resources/items/tela_emblema.tres" id="item_tela_emblema"]
 [ext_resource type="SpriteFrames" path="res://resources/sprites/NixBramCarniceroSpriteFrames.tres" id="pob_bram"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/NixCapulinoSpriteFrames.tres" id="pob_capulino"]
 [ext_resource type="Texture2D" uid="uid://g7aftrwsqugr" path="res://assets/sprites/deco/pixellab/nix/ColgaderoCarnes.png" id="pob_ColgaderoCarnes"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/NixEddaSpriteFrames.tres" id="pob_edda"]
 [ext_resource type="SpriteFrames" path="res://resources/sprites/NixHalvarSpriteFrames.tres" id="pob_halvar"]
 [ext_resource type="Texture2D" uid="uid://b7rvoswuc64cl" path="res://assets/sprites/deco/pixellab/nix/MostradorCarnicero.png" id="pob_MostradorCarnicero"]
 [ext_resource type="SpriteFrames" path="res://resources/sprites/NixPipJuegoSpriteFrames.tres" id="pob_pip"]
 [ext_resource type="Texture2D" uid="uid://de5rpg3y34e3m" path="res://assets/sprites/deco/pixellab/nix/PuestoPescado.png" id="pob_PuestoPescado"]
 [ext_resource type="SpriteFrames" path="res://resources/sprites/NixSelaSpriteFrames.tres" id="pob_sela"]
-[ext_resource type="SpriteFrames" path="res://resources/sprites/NixEddaSpriteFrames.tres" id="pob_edda"]
 [ext_resource type="SpriteFrames" path="res://resources/sprites/NixTomoJuegoSpriteFrames.tres" id="pob_tomo"]
 [ext_resource type="Texture2D" uid="uid://b21ubcwf4tahu" path="res://assets/sprites/deco/pixellab/nix/TroncoCarnicero.png" id="pob_TroncoCarnicero"]
+[ext_resource type="PackedScene" path="res://scenes/world/NpcAmbiente/PuebloNix.tscn" id="pueblo_nix"]
+[ext_resource type="Resource" path="res://resources/quests/ayuda_nix.tres" id="quest_ayuda_nix"]
+[ext_resource type="Resource" path="res://resources/quests/rescate_capulino.tres" id="sela_quest"]
 [ext_resource type="SpriteFrames" path="res://resources/sprites/TobiasSpriteFrames.tres" id="tobias_frames"]
 [ext_resource type="Script" uid="uid://4mtch3ihux0j" path="res://scripts/world/VozAmbiente.cs" id="voz_amb_ninos"]
 
@@ -15184,7 +15181,7 @@ texture = ExtResource("23_groundshadow")
 
 [node name="Furnace" parent="." unique_id=401195284 instance=ExtResource("85_5r7fk")]
 z_index = -10
-position = Vector2(3569, 416.00003)
+position = Vector2(3567.0002, 415.00003)
 scale = Vector2(1.5, 1.5)
 
 [node name="DockFloor" type="StaticBody2D" parent="." unique_id=129704495]
@@ -15351,7 +15348,7 @@ position = Vector2(1750, 420)
 position = Vector2(2850, 420)
 
 [node name="Cat1" parent="." unique_id=2072895830 instance=ExtResource("64_cat")]
-position = Vector2(1155, 430)
+position = Vector2(1046.8522, 313.22137)
 
 [node name="TrainingDummy" parent="." unique_id=1832157128 instance=ExtResource("82_trainingdummy")]
 position = Vector2(1513, 430)
@@ -15555,17 +15552,8 @@ scale = Vector2(1.5, 1.5)
 position = Vector2(-458.99976, 422.00003)
 scale = Vector2(1.3, 1.3)
 
-[node name="GoldenRetriever" parent="." unique_id=442503181 instance=ExtResource("92_goldenretriever")]
-position = Vector2(-1300, 430)
-
 [node name="Akita" parent="." unique_id=974902604 instance=ExtResource("93_akita")]
 position = Vector2(885, 448)
-
-[node name="Schnauzer" parent="." unique_id=180524163 instance=ExtResource("95_schnauzer")]
-position = Vector2(-265, 444)
-
-[node name="SiberianHusky" parent="." unique_id=2101496355 instance=ExtResource("97_siberianhusky")]
-position = Vector2(-1400, 351)
 
 [node name="NpcHerrero" parent="." unique_id=1257441973 instance=ExtResource("6_npc")]
 position = Vector2(816, 435)
@@ -15605,9 +15593,9 @@ DialogueLines = PackedStringArray("NPC_CAPULINO_ANILLO_L1", "NPC_CAPULINO_ANILLO
 InProgressDialogueLines = PackedStringArray("NPC_CAPULINO_ANILLO_L1")
 CompletedDialogueLines = PackedStringArray("NPC_CAPULINO_ANILLO_DONE_1", "NPC_CAPULINO_ANILLO_DONE_2")
 AfterCompletedDialogueLines = PackedStringArray("NPC_CAPULINO_NIX_L1")
+QuestCompleteGold = 150
 Quest = ExtResource("anillo_quest")
 GrantsOwnObjective = false
-QuestCompleteGold = 150
 AppearOnlyWhenQuestCompleted = "rescate_capulino"
 CustomSpriteFrames = ExtResource("pob_capulino")
 CustomSpriteYOffset = 2.0
@@ -15678,14 +15666,14 @@ offset = Vector2(0, -31)
 
 [node name="Pozo" type="Sprite2D" parent="DecoPixelLab" unique_id=613562444]
 texture_filter = 1
-position = Vector2(77, 466)
+position = Vector2(423.99997, 461)
 scale = Vector2(1.4, 1.4)
 texture = ExtResource("dpl_Pozo")
 offset = Vector2(0, -31)
 
 [node name="FarolCalle" type="Sprite2D" parent="DecoPixelLab" unique_id=1191861718]
 texture_filter = 1
-position = Vector2(337, 466)
+position = Vector2(512.1749, 462.41962)
 scale = Vector2(1.4, 1.4)
 texture = ExtResource("dpl_FarolCalle")
 offset = Vector2(0, -31)
@@ -15749,14 +15737,14 @@ offset = Vector2(0, -27)
 
 [node name="Cartel" type="Sprite2D" parent="DecoPixelLab" unique_id=1583282830]
 texture_filter = 1
-position = Vector2(2337, 466)
+position = Vector2(4768, 463)
 scale = Vector2(1.4, 1.4)
 texture = ExtResource("dpl_Cartel")
 offset = Vector2(0, -31)
 
 [node name="Fardos" type="Sprite2D" parent="DecoPixelLab" unique_id=2063601994]
 texture_filter = 1
-position = Vector2(2697, 466)
+position = Vector2(969, 464)
 scale = Vector2(1.4, 1.4)
 texture = ExtResource("dpl_Fardos")
 offset = Vector2(0, -30)
@@ -15777,21 +15765,21 @@ offset = Vector2(0, -30)
 
 [node name="TablonAnuncios" type="Sprite2D" parent="DecoPixelLab" unique_id=1944063612]
 texture_filter = 1
-position = Vector2(4180, 466)
+position = Vector2(4653, 464)
 scale = Vector2(1.4, 1.4)
 texture = ExtResource("dpl_TablonAnuncios")
 offset = Vector2(0, -31)
 
 [node name="Tendedero" type="Sprite2D" parent="DecoPixelLab" unique_id=1042960758]
 texture_filter = 1
-position = Vector2(2207, 466)
+position = Vector2(2381, 463)
 scale = Vector2(1.4, 1.4)
 texture = ExtResource("dpl_Tendedero")
 offset = Vector2(0, -29)
 
 [node name="FarolCalle2" type="Sprite2D" parent="DecoPixelLab" unique_id=1375285093]
 texture_filter = 1
-position = Vector2(4057, 466)
+position = Vector2(3985.4124, 462.6)
 scale = Vector2(1.4, 1.4)
 texture = ExtResource("dpl_FarolCalle")
 offset = Vector2(0, -31)
@@ -15817,20 +15805,6 @@ scale = Vector2(1.4, 1.4)
 texture = ExtResource("dpl_Macetas")
 offset = Vector2(0, -30)
 
-[node name="FarolCalle3" type="Sprite2D" parent="DecoPixelLab" unique_id=1790699191]
-texture_filter = 1
-position = Vector2(4917, 466)
-scale = Vector2(1.4, 1.4)
-texture = ExtResource("dpl_FarolCalle")
-offset = Vector2(0, -31)
-
-[node name="Luz" type="PointLight2D" parent="DecoPixelLab/FarolCalle3" unique_id=21440654]
-position = Vector2(10, -38)
-color = Color(1, 0.7, 0.35, 1)
-energy = 1.1
-texture = ExtResource("dpl_glow")
-texture_scale = 0.8
-
 [node name="Carniceria" type="Node2D" parent="DecoPixelLab" unique_id=864563695]
 
 [node name="TroncoCarnicero" type="Sprite2D" parent="DecoPixelLab/Carniceria" unique_id=721209537]
@@ -15842,7 +15816,7 @@ offset = Vector2(0, -31)
 
 [node name="ColgaderoCarnes" type="Sprite2D" parent="DecoPixelLab/Carniceria" unique_id=1117317427]
 texture_filter = 1
-position = Vector2(-625, 466)
+position = Vector2(-598.00006, 466)
 scale = Vector2(1.4, 1.4)
 texture = ExtResource("pob_ColgaderoCarnes")
 offset = Vector2(0, -30)
@@ -15856,7 +15830,7 @@ offset = Vector2(0, -31)
 
 [node name="PuestoPescado" type="Sprite2D" parent="DecoPixelLab" unique_id=249286760]
 texture_filter = 1
-position = Vector2(-1015, 466)
+position = Vector2(-803.99994, 462)
 scale = Vector2(1.4, 1.4)
 texture = ExtResource("pob_PuestoPescado")
 offset = Vector2(0, -31)
@@ -15868,11 +15842,11 @@ DialogueLines = PackedStringArray("NPC_ALATHEA_CARRO_L1", "NPC_ALATHEA_CARRO_L2"
 InProgressDialogueLines = PackedStringArray("NPC_ALATHEA_CARRO_PROG")
 CompletedDialogueLines = PackedStringArray("NPC_ALATHEA_CARRO_DONE")
 AfterCompletedDialogueLines = PackedStringArray("NPC_ALATHEA_CARRO_AFTER")
+AfterItemId = "item_espada_arthur"
+AfterItemDialogueLines = PackedStringArray("NPC_ALATHEA_ESPADA_1", "NPC_ALATHEA_ESPADA_2", "NPC_ALATHEA_ESPADA_3", "NPC_ALATHEA_ESPADA_4")
 Quest = ExtResource("cm_quest")
 GrantsOwnObjective = false
 HideWhileQuestActive = "carro_morlok"
-AfterItemId = "item_espada_arthur"
-AfterItemDialogueLines = PackedStringArray("NPC_ALATHEA_ESPADA_1", "NPC_ALATHEA_ESPADA_2", "NPC_ALATHEA_ESPADA_3", "NPC_ALATHEA_ESPADA_4")
 CustomSpriteFrames = ExtResource("cm_alathea")
 CustomSpriteYOffset = 2.0
 CustomSpriteScale = Vector2(1.158, 1.158)
@@ -15921,7 +15895,7 @@ CustomSpriteYOffset = 2.0
 CustomSpriteScale = Vector2(1.158, 1.158)
 CollisionSize = Vector2(30, 64)
 
-[node name="NpcEdda" parent="." instance=ExtResource("6_npc")]
+[node name="NpcEdda" parent="." unique_id=1913833500 instance=ExtResource("6_npc")]
 position = Vector2(3300, 428)
 NpcName = "NPC_EDDA_NAME"
 DialogueLines = PackedStringArray("NPC_EDDA_L1")
@@ -15933,7 +15907,7 @@ CustomSpriteScale = Vector2(1.158, 1.158)
 CollisionSize = Vector2(30, 64)
 
 [node name="NpcPip" parent="." unique_id=549346339 instance=ExtResource("6_npc")]
-position = Vector2(4472, 431)
+position = Vector2(4382, 431)
 NpcName = "NPC_PIP_NAME"
 DialogueLines = PackedStringArray("NPC_PIP_L1")
 FacePlayerEnabled = false
@@ -15943,7 +15917,7 @@ CustomSpriteScale = Vector2(1.158, 1.158)
 CollisionSize = Vector2(24, 48)
 
 [node name="NpcTomo" parent="." unique_id=652916199 instance=ExtResource("6_npc")]
-position = Vector2(4533, 433)
+position = Vector2(4463, 434)
 NpcName = "NPC_TOMO_NAME"
 DialogueLines = PackedStringArray("NPC_TOMO_L1")
 FacePlayerEnabled = false
@@ -15955,16 +15929,16 @@ CollisionSize = Vector2(24, 48)
 [node name="NpcHalvar" parent="." unique_id=1025140242 instance=ExtResource("6_npc")]
 position = Vector2(5080, 428)
 NpcName = "NPC_HALVAR_NAME"
-DisappearWhenQuestCompleted = "carro_morlok"
 DialogueLines = PackedStringArray("NPC_HALVAR_L1")
 AfterItemId = "item_espada_arthur"
 AfterItemDialogueLines = PackedStringArray("NPC_HALVAR_ESPADA_1", "NPC_HALVAR_ESPADA_2", "NPC_HALVAR_ESPADA_3")
+DisappearWhenQuestCompleted = "carro_morlok"
 CustomSpriteFrames = ExtResource("pob_halvar")
 CustomSpriteYOffset = 2.0
 CustomSpriteScale = Vector2(1.158, 1.158)
 CollisionSize = Vector2(30, 64)
 
-[node name="NpcHalvarTela" parent="." instance=ExtResource("6_npc")]
+[node name="NpcHalvarTela" parent="." unique_id=226779352 instance=ExtResource("6_npc")]
 position = Vector2(5080, 428)
 NpcName = "NPC_HALVAR_NAME"
 DialogueLines = PackedStringArray("NPC_HALVAR_ESPADA_1", "NPC_HALVAR_ESPADA_2", "NPC_HALVAR_ESPADA_3", "NPC_HALVAR_TELA_1", "NPC_HALVAR_TELA_2", "NPC_HALVAR_TELA_3", "NPC_HALVAR_TELA_4")
@@ -16027,3 +16001,5 @@ MinInterval = 10.0
 MaxInterval = 18.0
 HearDistance = 450.0
 SubtitleHeight = 70.0
+
+[node name="PuebloNix" parent="." unique_id=1081331434 instance=ExtResource("pueblo_nix")]

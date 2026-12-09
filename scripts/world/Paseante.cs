@@ -98,6 +98,19 @@ public partial class Paseante : Node2D
 		_sprite.Position = new Vector2(0f, -(bottom + 1 - img.GetHeight() / 2f) * Escala);
 	}
 
+	// The player stopped to talk (CharlaAldeano): stand still facing them, and stay put a while
+	// after the chat instead of walking off mid-sentence.
+	public void Atender(Vector2 globalPos, float quedarse = 4f)
+	{
+		if (Quieto)
+			return;
+		_dir = 0f;
+		_timer = quedarse;
+		Play(AnimIdle);
+		if (Mathf.Abs(globalPos.X - GlobalPosition.X) > 1f)
+			_sprite.FlipH = globalPos.X < GlobalPosition.X;
+	}
+
 	private void Play(string anim)
 	{
 		if (_sprite.SpriteFrames != null && _sprite.SpriteFrames.HasAnimation(anim) && (_sprite.Animation != anim || !_sprite.IsPlaying()))

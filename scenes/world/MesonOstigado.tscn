@@ -12,11 +12,12 @@
 [ext_resource type="Resource" uid="uid://beqplhalhp4r6" path="res://resources/camera/ClosedRoomCamera.tres" id="7_camera_profile"]
 [ext_resource type="SpriteFrames" uid="uid://bvkqlsyfqh51m" path="res://resources/sprites/TavernBartenderSpriteFrames.tres" id="8_isvp4"]
 [ext_resource type="Texture2D" uid="uid://bnxhpt62p5fd2" path="res://scenes/world/MesonOstigadobarra.png" id="9_o0uk4"]
-[ext_resource type="Resource" path="res://resources/quests/rescue_gransin.tres" id="10_gransinquest"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Merchant.tscn" id="14_bfv42"]
-[ext_resource type="Script" path="res://scripts/world/VozAmbiente.cs" id="voz_amb"]
 [ext_resource type="SpriteFrames" path="res://resources/sprites/EsfianerSpriteFrames.tres" id="esf_frames"]
 [ext_resource type="SpriteFrames" path="res://resources/sprites/NixLioSpriteFrames.tres" id="lio_frames"]
+[ext_resource type="PackedScene" path="res://scenes/world/NpcAmbiente/MusicosMeson.tscn" id="musicos_meson"]
+[ext_resource type="Script" uid="uid://4mtch3ihux0j" path="res://scripts/world/VozAmbiente.cs" id="voz_amb"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(816.4462, 24.48)
 
@@ -65,13 +66,13 @@ shape = SubResource("RectangleShape2D_bn06r")
 one_way_collision = true
 
 [node name="TavernGuest1" parent="." unique_id=1205701924 instance=ExtResource("4_fnkqi")]
-position = Vector2(-164, 53)
+position = Vector2(-249, 61)
 
 [node name="TavernGuest2" parent="." unique_id=1070819981 instance=ExtResource("5_m7xmo")]
-position = Vector2(-42, 72)
+position = Vector2(-159, 65)
 
 [node name="TavernGuest3" parent="." unique_id=427580685 instance=ExtResource("6_bfv42")]
-position = Vector2(-258, 49)
+position = Vector2(-339, 63)
 flip_h = true
 
 [node name="ReturnTransition" parent="." unique_id=893934910 instance=ExtResource("4_transition")]
@@ -116,7 +117,7 @@ CustomSpriteFrames = ExtResource("6_goddess_frames")
 CustomSpriteYOffset = -5.4
 
 [node name="Esfianer" parent="." unique_id=1730452301 instance=ExtResource("5_npc")]
-position = Vector2(-110, 40)
+position = Vector2(24, 78)
 NpcName = "NPC_ESFIANER_NAME"
 DialogueLines = PackedStringArray("NPC_ESFIANER_L1", "NPC_ESFIANER_L2", "NPC_ESFIANER_L3", "NPC_ESFIANER_L4", "NPC_ESFIANER_L5", "NPC_ESFIANER_L6")
 AfterItemId = "item_espada_arthur"
@@ -125,39 +126,41 @@ CustomSpriteFrames = ExtResource("esf_frames")
 CustomSpriteScale = Vector2(1.158, 1.158)
 CollisionSize = Vector2(30, 64)
 
-[node name="Lio" parent="." instance=ExtResource("5_npc")]
+[node name="Lio" parent="." unique_id=1176817144 instance=ExtResource("5_npc")]
 position = Vector2(320, 40)
 NpcName = "NPC_LIO_NAME"
 DialogueLines = PackedStringArray("NPC_LIO_L1")
 CustomSpriteFrames = ExtResource("lio_frames")
-CustomSpriteScale = Vector2(1.158, 1.158)
 CustomSpriteYOffset = 2.0
+CustomSpriteScale = Vector2(1.158, 1.158)
 CollisionSize = Vector2(30, 64)
 
 [node name="Player" parent="." unique_id=695195560 instance=ExtResource("1_player")]
-position = Vector2(-263, -5)
+position = Vector2(-302, 70)
 
 [node name="Merchant" parent="." unique_id=1530698171 instance=ExtResource("14_bfv42")]
-position = Vector2(54, 79)
+position = Vector2(93, 79)
 ShopId = ""
 
-[node name="CharlaParroquianos" type="Node2D" parent="."]
+[node name="CharlaParroquianos" type="Node2D" parent="." unique_id=1978832898]
 position = Vector2(-210, 30)
 script = ExtResource("voz_amb")
 LineKeys = PackedStringArray("AMB_BAR_A1", "AMB_BAR_A2", "AMB_BAR_A3", "AMB_BAR_A4", "-", "AMB_BAR_B1", "AMB_BAR_B2", "AMB_BAR_B3", "AMB_BAR_B4")
-Speakers = Array[NodePath]([NodePath("../TavernGuest1"), NodePath("../TavernGuest3"), NodePath("../TavernGuest1"), NodePath("../TavernGuest3"), NodePath(""), NodePath("../TavernGuest3"), NodePath("../TavernGuest1"), NodePath("../TavernGuest3"), NodePath("../TavernGuest1")])
+Speakers = [NodePath("../TavernGuest1"), NodePath("../TavernGuest3"), NodePath("../TavernGuest1"), NodePath("../TavernGuest3"), NodePath(""), NodePath("../TavernGuest3"), NodePath("../TavernGuest1"), NodePath("../TavernGuest3"), NodePath("../TavernGuest1")]
 MinInterval = 6.0
 MaxInterval = 12.0
 HearDistance = 900.0
 SubtitleHeight = 62.0
 
-[node name="VozOstigada" type="Node2D" parent="."]
+[node name="VozOstigada" type="Node2D" parent="." unique_id=866714374]
 position = Vector2(273, 19)
 script = ExtResource("voz_amb")
 LineKeys = PackedStringArray("AMB_OSTIGADA_1", "AMB_OSTIGADA_2", "AMB_OSTIGADA_3", "AMB_OSTIGADA_4")
-Speakers = Array[NodePath]([NodePath("../TavernKeeper"), NodePath("../TavernKeeper"), NodePath("../TavernKeeper"), NodePath("../TavernKeeper")])
+Speakers = [NodePath("../TavernKeeper"), NodePath("../TavernKeeper"), NodePath("../TavernKeeper"), NodePath("../TavernKeeper")]
 Conversation = false
 MinInterval = 11.0
 MaxInterval = 22.0
 HearDistance = 900.0
 SubtitleHeight = 75.0
+
+[node name="MusicosMeson" parent="." unique_id=872658782 instance=ExtResource("musicos_meson")]

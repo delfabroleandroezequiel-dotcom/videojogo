@@ -1,0 +1,195 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Paseante.tscn" id="paseante"]
+[ext_resource type="PackedScene" path="res://scenes/world/Npc.tscn" id="npc"]
+[ext_resource type="Script" path="res://scripts/world/VozAmbiente.cs" id="voz"]
+[ext_resource type="Script" path="res://scripts/world/CharlaAldeano.cs" id="charla"]
+[ext_resource type="Script" path="res://scripts/world/MusicaBardo.cs" id="musica"]
+[ext_resource type="AudioStream" path="res://assets/audio/Musica/Nix/FlautaMuelle_A.mp3" id="flauta_a"]
+[ext_resource type="AudioStream" path="res://assets/audio/Musica/Nix/FlautaMuelle_B.mp3" id="flauta_b"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2FlautistaSpriteFrames.tres" id="sf_flautista"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2PescadoraSpriteFrames.tres" id="sf_pescadora"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2RemendadorSpriteFrames.tres" id="sf_remendador"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2MarineroSpriteFrames.tres" id="sf_marinero"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2ChismosaSpriteFrames.tres" id="sf_chismosa"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2CuranderaSpriteFrames.tres" id="sf_curandera"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2BrenaSpriteFrames.tres" id="sf_brena"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2PescaderoSpriteFrames.tres" id="sf_pescadero"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2CarpinteroSpriteFrames.tres" id="sf_carpintero"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2AguateraSpriteFrames.tres" id="sf_aguatera"]
+[ext_resource type="Resource" path="res://resources/quests/carta_brena.tres" id="q_carta"]
+[ext_resource type="Resource" path="res://resources/items/carta_brena.tres" id="it_carta"]
+[ext_resource type="Resource" path="res://resources/items/respuesta_joel.tres" id="it_respuesta"]
+
+[node name="PuebloNix" type="Node2D"]
+
+[node name="Flautista" parent="." instance=ExtResource("paseante")]
+z_index = 0
+position = Vector2(-720, 466)
+Frames = ExtResource("sf_flautista")
+Quieto = true
+
+[node name="Musica" type="Node2D" parent="Flautista"]
+position = Vector2(0, -30)
+script = ExtResource("musica")
+Canciones = [ExtResource("flauta_a"), ExtResource("flauta_b")]
+VolumeDb = -8.0
+MaxDistance = 800.0
+
+[node name="Remendador" parent="." instance=ExtResource("paseante")]
+z_index = 0
+position = Vector2(-600, 466)
+Frames = ExtResource("sf_remendador")
+RangoIzquierda = 60.0
+RangoDerecha = 60.0
+Velocidad = 16.0
+PausaMin = 3.0
+PausaMax = 8.0
+
+[node name="Voz" type="Node2D" parent="Remendador"]
+script = ExtResource("voz")
+LineKeys = PackedStringArray("AMB_NIX_REMENDADOR_1", "AMB_NIX_REMENDADOR_2")
+Conversation = false
+MinInterval = 16.0
+MaxInterval = 32.0
+HearDistance = 380.0
+MaxDistance = 600.0
+VolumeDb = -6.0
+SubtitleHeight = 80.0
+
+[node name="Pescadora" parent="." instance=ExtResource("paseante")]
+z_index = 0
+position = Vector2(-250, 466)
+Frames = ExtResource("sf_pescadora")
+RangoIzquierda = 180.0
+RangoDerecha = 180.0
+
+[node name="Voz" type="Node2D" parent="Pescadora"]
+script = ExtResource("voz")
+LineKeys = PackedStringArray("AMB_NIX_PESCADORA_1", "AMB_NIX_PESCADORA_2")
+Conversation = false
+MinInterval = 16.0
+MaxInterval = 32.0
+HearDistance = 380.0
+MaxDistance = 600.0
+VolumeDb = -6.0
+SubtitleHeight = 80.0
+
+[node name="Carpintero" parent="." instance=ExtResource("paseante")]
+z_index = 0
+position = Vector2(20, 466)
+Frames = ExtResource("sf_carpintero")
+RangoIzquierda = 100.0
+RangoDerecha = 100.0
+Velocidad = 24.0
+
+[node name="Voz" type="Node2D" parent="Carpintero"]
+script = ExtResource("voz")
+LineKeys = PackedStringArray("AMB_NIX_CARPINTERO_1", "AMB_NIX_CARPINTERO_2")
+Conversation = false
+MinInterval = 16.0
+MaxInterval = 32.0
+HearDistance = 380.0
+MaxDistance = 600.0
+VolumeDb = -6.0
+SubtitleHeight = 80.0
+
+[node name="Marinero" parent="." instance=ExtResource("paseante")]
+z_index = 0
+position = Vector2(520, 466)
+Frames = ExtResource("sf_marinero")
+RangoIzquierda = 180.0
+RangoDerecha = 180.0
+
+[node name="Voz" type="Node2D" parent="Marinero"]
+script = ExtResource("voz")
+LineKeys = PackedStringArray("AMB_NIX_MARINERO_1", "AMB_NIX_MARINERO_2")
+Conversation = false
+MinInterval = 16.0
+MaxInterval = 32.0
+HearDistance = 380.0
+MaxDistance = 600.0
+VolumeDb = -6.0
+SubtitleHeight = 80.0
+
+[node name="Chismosa" parent="." instance=ExtResource("paseante")]
+z_index = 0
+position = Vector2(1400, 466)
+Frames = ExtResource("sf_chismosa")
+RangoIzquierda = 150.0
+RangoDerecha = 150.0
+Velocidad = 22.0
+
+[node name="Charla" type="Node2D" parent="Chismosa"]
+script = ExtResource("charla")
+NombreKey = "NPC_ROSALBA_NAME"
+Charlas = PackedStringArray("NPC_ROSALBA_C1", "-", "NPC_ROSALBA_C2", "-", "NPC_ROSALBA_C3", "-", "NPC_ROSALBA_C4A", "NPC_ROSALBA_C4B")
+
+[node name="NpcBrena" parent="." instance=ExtResource("npc")]
+position = Vector2(2050, 428)
+NpcName = "NPC_BRENA_NAME"
+DialogueLines = PackedStringArray("NPC_BRENA_L1", "NPC_BRENA_L2")
+InProgressDialogueLines = PackedStringArray("NPC_BRENA_PROG")
+CompletedDialogueLines = PackedStringArray("NPC_BRENA_AFTER")
+AfterCompletedDialogueLines = PackedStringArray("NPC_BRENA_AFTER")
+Quest = ExtResource("q_carta")
+GrantsOwnObjective = false
+QuestStartGivesItem = ExtResource("it_carta")
+QuestStepQuestId = "carta_brena"
+QuestStepTakesItem = ExtResource("it_respuesta")
+QuestStepGold = 40
+QuestStepLines = PackedStringArray("NPC_BRENA_DONE_1", "NPC_BRENA_DONE_2")
+CustomSpriteFrames = ExtResource("sf_brena")
+CustomSpriteYOffset = 2.0
+CustomSpriteScale = Vector2(1.158, 1.158)
+CollisionSize = Vector2(30, 64)
+
+[node name="Curandera" parent="." instance=ExtResource("paseante")]
+z_index = 0
+position = Vector2(2450, 466)
+Frames = ExtResource("sf_curandera")
+RangoIzquierda = 150.0
+RangoDerecha = 150.0
+Velocidad = 22.0
+
+[node name="Charla" type="Node2D" parent="Curandera"]
+script = ExtResource("charla")
+NombreKey = "NPC_MAELA_NAME"
+Charlas = PackedStringArray("NPC_MAELA_C1", "-", "NPC_MAELA_C2", "-", "NPC_MAELA_C3")
+
+[node name="Pescadero" parent="." instance=ExtResource("paseante")]
+z_index = 0
+position = Vector2(3050, 466)
+Frames = ExtResource("sf_pescadero")
+RangoIzquierda = 200.0
+RangoDerecha = 200.0
+
+[node name="Voz" type="Node2D" parent="Pescadero"]
+script = ExtResource("voz")
+LineKeys = PackedStringArray("AMB_NIX_PESCADERO_1", "AMB_NIX_PESCADERO_2")
+Conversation = false
+MinInterval = 14.0
+MaxInterval = 28.0
+HearDistance = 380.0
+MaxDistance = 600.0
+VolumeDb = -6.0
+SubtitleHeight = 80.0
+
+[node name="Aguatera" parent="." instance=ExtResource("paseante")]
+z_index = 0
+position = Vector2(3550, 466)
+Frames = ExtResource("sf_aguatera")
+RangoIzquierda = 150.0
+RangoDerecha = 150.0
+Velocidad = 22.0
+
+[node name="Voz" type="Node2D" parent="Aguatera"]
+script = ExtResource("voz")
+LineKeys = PackedStringArray("AMB_NIX_AGUATERA_1", "AMB_NIX_AGUATERA_2")
+Conversation = false
+MinInterval = 16.0
+MaxInterval = 32.0
+HearDistance = 380.0
+MaxDistance = 600.0
+VolumeDb = -6.0
+SubtitleHeight = 80.0

@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Paseante.tscn" id="paseante"]
+[ext_resource type="Script" path="res://scripts/world/MusicaBardo.cs" id="musica"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/InterioresNix/InterioresNixLaudistaSpriteFrames.tres" id="sf_laudista"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/InterioresNix/InterioresNixZanfonistaSpriteFrames.tres" id="sf_zanfonista"]
+[ext_resource type="AudioStream" path="res://assets/audio/Musica/Nix/MesonDuo_A.mp3" id="duo_a"]
+[ext_resource type="AudioStream" path="res://assets/audio/Musica/Nix/MesonDuo_B.mp3" id="duo_b"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/MesonOstigado.png" id="fondo"]
+
+[node name="MusicosMeson" type="Node2D"]
+
+[node name="Laudista" parent="." instance=ExtResource("paseante")]
+position = Vector2(22, -42)
+Frames = ExtResource("sf_laudista")
+Quieto = true
+
+[node name="Musica" type="Node2D" parent="Laudista"]
+position = Vector2(35, -30)
+script = ExtResource("musica")
+Canciones = [ExtResource("duo_a"), ExtResource("duo_b")]
+VolumeDb = -9.0
+MaxDistance = 1200.0
+Attenuation = 1.0
+
+[node name="Zanfonista" parent="." instance=ExtResource("paseante")]
+position = Vector2(96, -42)
+Frames = ExtResource("sf_zanfonista")
+Quieto = true
+MirarIzquierda = true
+
+[node name="BarandaDelante" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(59.5, -51.24)
+scale = Vector2(0.447525, 0.447525)
+texture = ExtResource("fondo")
+region_enabled = true
+region_rect = Rect2(880, 292, 280, 74)

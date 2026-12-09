@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Paseante.tscn" id="paseante"]
+[ext_resource type="Script" path="res://scripts/world/VozAmbiente.cs" id="voz"]
+[ext_resource type="Script" path="res://scripts/world/CharlaAldeano.cs" id="charla"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/InterioresNix/InterioresNixAcolitoSpriteFrames.tres" id="sf_Acolito"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/InterioresNix/InterioresNixFeligresaSpriteFrames.tres" id="sf_Feligresa"]
+
+[node name="GenteIglesiaNix" type="Node2D"]
+
+[node name="Acolito" parent="." instance=ExtResource("paseante")]
+position = Vector2(-150, 223)
+Frames = ExtResource("sf_Acolito")
+RangoIzquierda = 130.0
+RangoDerecha = 150.0
+Velocidad = 16.0
+PausaMin = 3.0
+PausaMax = 7.0
+
+[node name="Voz" type="Node2D" parent="Acolito"]
+script = ExtResource("voz")
+LineKeys = PackedStringArray("AMB_IGL_ACOLITO_1", "AMB_IGL_ACOLITO_2")
+Conversation = false
+MinInterval = 16.0
+MaxInterval = 32.0
+HearDistance = 450.0
+MaxDistance = 650.0
+VolumeDb = -10.0
+SubtitleHeight = 80.0
+
+[node name="Feligresa" parent="." instance=ExtResource("paseante")]
+position = Vector2(110, 223)
+Frames = ExtResource("sf_Feligresa")
+Quieto = true
+
+[node name="Charla" type="Node2D" parent="Feligresa"]
+script = ExtResource("charla")
+NombreKey = "NPC_ODILA_NAME"
+Charlas = PackedStringArray("NPC_ODILA_C1", "-", "NPC_ODILA_C2", "-", "NPC_ODILA_C3")
+AlturaPrompt = 60.0

@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Paseante.tscn" id="paseante"]
+[ext_resource type="Script" path="res://scripts/world/VozAmbiente.cs" id="voz"]
+[ext_resource type="Script" path="res://scripts/world/CharlaAldeano.cs" id="charla"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/InterioresNix/InterioresNixCaballoSpriteFrames.tres" id="sf_Caballo"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/InterioresNix/InterioresNixMozoSpriteFrames.tres" id="sf_Mozo"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/InterioresNix/InterioresNixHerradoraSpriteFrames.tres" id="sf_Herradora"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/InterioresNix/InterioresNixDurmienteSpriteFrames.tres" id="sf_Durmiente"]
+
+[node name="GenteEstablo" type="Node2D"]
+
+[node name="Herradora" parent="." instance=ExtResource("paseante")]
+position = Vector2(-120, 92)
+Frames = ExtResource("sf_Herradora")
+Quieto = true
+
+[node name="Charla" type="Node2D" parent="Herradora"]
+script = ExtResource("charla")
+NombreKey = "NPC_AGNES_NAME"
+Charlas = PackedStringArray("NPC_AGNES_C1", "-", "NPC_AGNES_C2", "-", "NPC_AGNES_C3")
+
+[node name="Caballo" parent="." instance=ExtResource("paseante")]
+position = Vector2(40, 92)
+Frames = ExtResource("sf_Caballo")
+Quieto = true
+MirarIzquierda = true
+
+[node name="Mozo" parent="." instance=ExtResource("paseante")]
+position = Vector2(170, 92)
+Frames = ExtResource("sf_Mozo")
+RangoIzquierda = 120.0
+RangoDerecha = 120.0
+Velocidad = 24.0
+
+[node name="Voz" type="Node2D" parent="Mozo"]
+script = ExtResource("voz")
+LineKeys = PackedStringArray("AMB_EST_MOZO_1", "AMB_EST_MOZO_2")
+Conversation = false
+MinInterval = 16.0
+MaxInterval = 32.0
+HearDistance = 450.0
+MaxDistance = 650.0
+VolumeDb = -6.0
+SubtitleHeight = 80.0
+
+[node name="Durmiente" parent="." instance=ExtResource("paseante")]
+z_index = -3
+position = Vector2(300, 92)
+Frames = ExtResource("sf_Durmiente")
+Quieto = true
+
+[node name="Charla" type="Node2D" parent="Durmiente"]
+script = ExtResource("charla")
+NombreKey = "NPC_BERTIN_NAME"
+Charlas = PackedStringArray("NPC_BERTIN_C1", "-", "NPC_BERTIN_C2", "-", "NPC_BERTIN_C3")
+Distancia = 55.0
+AlturaPrompt = 40.0

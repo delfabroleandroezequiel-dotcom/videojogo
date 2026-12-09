@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Paseante.tscn" id="paseante"]
+[ext_resource type="PackedScene" path="res://scenes/world/Npc.tscn" id="npc"]
+[ext_resource type="Script" path="res://scripts/world/VozAmbiente.cs" id="voz"]
+[ext_resource type="Script" path="res://scripts/world/CharlaAldeano.cs" id="charla"]
+[ext_resource type="Script" path="res://scripts/world/MusicaBardo.cs" id="musica"]
+[ext_resource type="AudioStream" path="res://assets/audio/Musica/Ullatorp/DuoViolinTambor_A.mp3" id="duo_a"]
+[ext_resource type="AudioStream" path="res://assets/audio/Musica/Ullatorp/DuoViolinTambor_B.mp3" id="duo_b"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2ViolinistaSpriteFrames.tres" id="sf_violinista"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2TamborileraSpriteFrames.tres" id="sf_tamborilera"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2PregoneroSpriteFrames.tres" id="sf_pregonero"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2AfiladorSpriteFrames.tres" id="sf_afilador"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2MonjaSpriteFrames.tres" id="sf_monja"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2LecheraSpriteFrames.tres" id="sf_lechera"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2TeleraSpriteFrames.tres" id="sf_telera"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2VeteranoSpriteFrames.tres" id="sf_veterano"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2MendigoSpriteFrames.tres" id="sf_mendigo"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/Aldeanos2/Aldeanos2ReclutaSpriteFrames.tres" id="sf_recluta"]
+[ext_resource type="Resource" path="res://resources/quests/pipa_ulrik.tres" id="q_pipa"]
+[ext_resource type="Resource" path="res://resources/items/pipa_ulrik.tres" id="it_pipa"]
+[ext_resource type="Resource" path="res://resources/items/carta_brena.tres" id="it_carta"]
+[ext_resource type="Resource" path="res://resources/items/respuesta_joel.tres" id="it_respuesta"]
+
+[node name="PuebloUllatorp" type="Node2D"]
+
+[node name="Afilador" parent="." instance=ExtResource("paseante")]
+position = Vector2(1000, 0)
+Frames = ExtResource("sf_afilador")
+RangoIzquierda = 150.0
+RangoDerecha = 150.0
+Velocidad = 22.0
+
+[node name="Voz" type="Node2D" parent="Afilador"]
+script = ExtResource("voz")
+LineKeys = PackedStringArray("AMB_ULL_AFILADOR_1", "AMB_ULL_AFILADOR_2")
+Conversation = false
+MinInterval = 16.0
+MaxInterval = 32.0
+HearDistance = 380.0
+MaxDistance = 600.0
+VolumeDb = -6.0
+SubtitleHeight = 80.0
+
+[node name="NpcGaspar" parent="." instance=ExtResource("npc")]
+position = Vector2(1880, -40)
+NpcName = "NPC_GASPAR_NAME"
+DialogueLines = PackedStringArray("NPC_GASPAR_L1")
+FacePlayerEnabled = false
+QuestStepQuestId = "pipa_ulrik"
+QuestStepGivesItem = ExtResource("it_pipa")
+QuestStepLines = PackedStringArray("NPC_GASPAR_PIPA_1", "NPC_GASPAR_PIPA_2")
+CustomSpriteFrames = ExtResource("sf_mendigo")
+CustomSpriteYOffset = 2.0
+CustomSpriteScale = Vector2(1.158, 1.158)
+CollisionSize = Vector2(30, 64)
+
+[node name="Telera" parent="." instance=ExtResource("paseante")]
+position = Vector2(2750, 0)
+Frames = ExtResource("sf_telera")
+RangoIzquierda = 150.0
+RangoDerecha = 150.0
+Velocidad = 22.0
+
+[node name="Charla" type="Node2D" parent="Telera"]
+script = ExtResource("charla")
+NombreKey = "NPC_ISMENIA_NAME"
+Charlas = PackedStringArray("NPC_ISMENIA_C1", "-", "NPC_ISMENIA_C2", "-", "NPC_ISMENIA_C3")
+
+[node name="NpcUlrik" parent="." instance=ExtResource("npc")]
+position = Vector2(2920, -40)
+NpcName = "NPC_ULRIK_NAME"
+DialogueLines = PackedStringArray("NPC_ULRIK_L1", "NPC_ULRIK_L2")
+InProgressDialogueLines = PackedStringArray("NPC_ULRIK_PROG")
+CompletedDialogueLines = PackedStringArray("NPC_ULRIK_AFTER")
+AfterCompletedDialogueLines = PackedStringArray("NPC_ULRIK_AFTER")
+Quest = ExtResource("q_pipa")
+GrantsOwnObjective = false
+QuestStepQuestId = "pipa_ulrik"
+QuestStepTakesItem = ExtResource("it_pipa")
+QuestStepGold = 50
+QuestStepLines = PackedStringArray("NPC_ULRIK_DONE_1", "NPC_ULRIK_DONE_2")
+CustomSpriteFrames = ExtResource("sf_veterano")
+CustomSpriteYOffset = 2.0
+CustomSpriteScale = Vector2(1.158, 1.158)
+CollisionSize = Vector2(30, 64)
+
+[node name="Pregonero" parent="." instance=ExtResource("paseante")]
+position = Vector2(3150, 0)
+Frames = ExtResource("sf_pregonero")
+Quieto = true
+
+[node name="Voz" type="Node2D" parent="Pregonero"]
+script = ExtResource("voz")
+LineKeys = PackedStringArray("AMB_ULL_PREGONERO_1", "AMB_ULL_PREGONERO_2", "AMB_ULL_PREGONERO_3")
+Conversation = false
+MinInterval = 12.0
+MaxInterval = 22.0
+HearDistance = 500.0
+MaxDistance = 750.0
+VolumeDb = -4.0
+SubtitleHeight = 85.0
+
+[node name="Monja" parent="." instance=ExtResource("paseante")]
+position = Vector2(3550, 0)
+Frames = ExtResource("sf_monja")
+RangoIzquierda = 150.0
+RangoDerecha = 150.0
+Velocidad = 20.0
+
+[node name="Voz" type="Node2D" parent="Monja"]
+script = ExtResource("voz")
+LineKeys = PackedStringArray("AMB_ULL_MONJA_1", "AMB_ULL_MONJA_2")
+Conversation = false
+MinInterval = 16.0
+MaxInterval = 32.0
+HearDistance = 380.0
+MaxDistance = 600.0
+VolumeDb = -6.0
+SubtitleHeight = 80.0
+
+[node name="NpcJoel" parent="." instance=ExtResource("npc")]
+position = Vector2(4980, -40)
+NpcName = "NPC_JOEL_NAME"
+DialogueLines = PackedStringArray("NPC_JOEL_L1")
+AfterQuestId = "carta_brena"
+AfterQuestDialogueLines = PackedStringArray("NPC_JOEL_AFTER")
+QuestStepQuestId = "carta_brena"
+QuestStepTakesItem = ExtResource("it_carta")
+QuestStepGivesItem = ExtResource("it_respuesta")
+QuestStepLines = PackedStringArray("NPC_JOEL_CARTA_1", "NPC_JOEL_CARTA_2", "NPC_JOEL_CARTA_3")
+CustomSpriteFrames = ExtResource("sf_recluta")
+CustomSpriteYOffset = 2.0
+CustomSpriteScale = Vector2(1.158, 1.158)
+CollisionSize = Vector2(30, 64)
+
+[node name="Lechera" parent="." instance=ExtResource("paseante")]
+position = Vector2(5100, 0)
+Frames = ExtResource("sf_lechera")
+RangoIzquierda = 200.0
+RangoDerecha = 150.0
+
+[node name="Voz" type="Node2D" parent="Lechera"]
+script = ExtResource("voz")
+LineKeys = PackedStringArray("AMB_ULL_LECHERA_1", "AMB_ULL_LECHERA_2")
+Conversation = false
+MinInterval = 16.0
+MaxInterval = 32.0
+HearDistance = 380.0
+MaxDistance = 600.0
+VolumeDb = -6.0
+SubtitleHeight = 80.0
+
+[node name="Violinista" parent="." instance=ExtResource("paseante")]
+position = Vector2(5520, 0)
+Frames = ExtResource("sf_violinista")
+Quieto = true
+
+[node name="Musica" type="Node2D" parent="Violinista"]
+position = Vector2(30, -30)
+script = ExtResource("musica")
+Canciones = [ExtResource("duo_a"), ExtResource("duo_b")]
+VolumeDb = -8.0
+MaxDistance = 750.0
+
+[node name="Tamborilera" parent="." instance=ExtResource("paseante")]
+position = Vector2(5590, 0)
+Frames = ExtResource("sf_tamborilera")
+Quieto = true
+MirarIzquierda = true
