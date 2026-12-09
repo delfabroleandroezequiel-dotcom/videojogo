@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/world/Enemigos/SpiderEnemy.tscn" id="1_base"]
 [ext_resource type="Texture2D" path="res://resources/lighting/PointLightGradient.tres" id="2_glow_tex"]
-[ext_resource type="SpriteFrames" path="res://resources/sprites/AranaOscuraSpriteFrames.tres" id="3_frames"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/AranaChicaOscuraSpriteFrames.tres" id="3_frames"]
 
 [node name="SpiderEnemyDark" instance=ExtResource("1_base")]
 
