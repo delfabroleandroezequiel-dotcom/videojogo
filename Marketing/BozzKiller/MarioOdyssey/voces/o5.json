@@ -1,0 +1,116 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\b8wvnxTjZlA\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Mario.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Mario.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioOdyssey\\voces\\o5_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioOdyssey\\Short05_BloqueCorazon.mp4",
+ "body": 7.65,
+ "clips": [
+  {
+   "t": 392.0,
+   "d": 1.2,
+   "mode": "fit",
+   "x": 380,
+   "w": 1180,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 393.0,
+   "d": 1.75,
+   "mode": "fit",
+   "x": 380,
+   "w": 1180,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 394.0,
+   "d": 1.1,
+   "mode": "fit",
+   "x": 380,
+   "w": 1180,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 395.5,
+   "d": 1.9,
+   "mode": "fit",
+   "x": 380,
+   "w": 1180,
+   "y": 0,
+   "h": 1040
+  },
+  {
+   "t": 397.95,
+   "d": 0.45,
+   "mode": "fit",
+   "x": 380,
+   "w": 1180,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 398.25,
+   "d": 1.25,
+   "mode": "still",
+   "x": 470,
+   "y": 90,
+   "w": 551,
+   "h": 980,
+   "zoom": 0.12
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.56
+  ],
+  [
+   "EN MARIO|ODYSSEY",
+   "white,yellow",
+   0.56,
+   1.24
+  ],
+  [
+   "PUEDES JUGAR|EL 1-1",
+   "white,yellow",
+   1.24,
+   2.38
+  ],
+  [
+   "DE MARIO BROS",
+   "white",
+   2.38,
+   3.5
+  ],
+  [
+   "Y EL BLOQUE|INVISIBLE",
+   "white,yellow",
+   3.5,
+   4.62
+  ],
+  [
+   "SIGUE AHI",
+   "white",
+   4.62,
+   5.28
+  ],
+  [
+   "PERO EN VEZ|DE UNA VIDA",
+   "white,yellow",
+   5.28,
+   6.2
+  ],
+  [
+   "TE DA UN|CORAZON",
+   "white,yellow",
+   6.2,
+   7.55
+  ]
+ ]
+}

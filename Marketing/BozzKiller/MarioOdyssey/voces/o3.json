@@ -1,0 +1,101 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\b8wvnxTjZlA\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Mario.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Mario.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioOdyssey\\voces\\o3_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioOdyssey\\Short03_PerroNombre.mp4",
+ "body": 7.65,
+ "clips": [
+  {
+   "t": 480.0,
+   "d": 0.75,
+   "mode": "crop",
+   "x": 380
+  },
+  {
+   "t": 482.5,
+   "d": 1.4,
+   "mode": "crop",
+   "x": 740
+  },
+  {
+   "t": 493.0,
+   "d": 1.2,
+   "mode": "crop",
+   "x": 560
+  },
+  {
+   "t": 491.5,
+   "d": 2.2,
+   "mode": "still",
+   "x": 40,
+   "y": 130,
+   "w": 520,
+   "h": 925,
+   "zoom": 0.12
+  },
+  {
+   "t": 494.2,
+   "d": 1.2,
+   "mode": "crop",
+   "x": 560
+  },
+  {
+   "t": 496.0,
+   "d": 0.9,
+   "mode": "crop",
+   "x": 600
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.54
+  ],
+  [
+   "EL PERRITO|DE MARIO ODYSSEY",
+   "white,yellow",
+   0.54,
+   1.64
+  ],
+  [
+   "TIENE NOMBRE",
+   "yellow",
+   1.64,
+   2.96
+  ],
+  [
+   "SE LLAMA",
+   "white",
+   2.96,
+   3.32
+  ],
+  [
+   "BRIGADIER|MOLLUSQUE",
+   "yellow",
+   3.32,
+   4.32
+  ],
+  [
+   "LANCEUR|TERCERO",
+   "yellow",
+   4.32,
+   5.64
+  ],
+  [
+   "NI NAPOLEON",
+   "white",
+   5.64,
+   6.28
+  ],
+  [
+   "TENIA UN NOMBRE|ASI",
+   "white,yellow",
+   6.28,
+   7.55
+  ]
+ ]
+}

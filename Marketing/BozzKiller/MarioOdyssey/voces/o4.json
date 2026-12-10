@@ -1,0 +1,124 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\b8wvnxTjZlA\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Mario.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Mario.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioOdyssey\\voces\\o4_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioOdyssey\\Short04_CallesDonkey.mp4",
+ "body": 6.9,
+ "clips": [
+  {
+   "t": 467.0,
+   "d": 1.5,
+   "mode": "fit",
+   "x": 360,
+   "w": 1200,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 468.5,
+   "d": 2.05,
+   "mode": "fit",
+   "x": 360,
+   "w": 1200,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 471.0,
+   "d": 0.7,
+   "mode": "box",
+   "x": 420,
+   "y": 0,
+   "w": 520,
+   "h": 925
+  },
+  {
+   "t": 478.0,
+   "d": 0.6,
+   "mode": "fit",
+   "x": 360,
+   "w": 1200,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 474.5,
+   "d": 0.6,
+   "mode": "fit",
+   "x": 360,
+   "w": 1200,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 475.5,
+   "d": 0.85,
+   "mode": "fit",
+   "x": 360,
+   "w": 1200,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 476.5,
+   "d": 0.6,
+   "mode": "fit",
+   "x": 360,
+   "w": 1200,
+   "y": 0,
+   "h": 1080
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.48
+  ],
+  [
+   "LAS CALLES|DE NUEVA DONK",
+   "white,yellow",
+   0.48,
+   1.56
+  ],
+  [
+   "SE LLAMAN COMO",
+   "white",
+   1.56,
+   2.12
+  ],
+  [
+   "PERSONAJES DE|DONKEY KONG",
+   "white,yellow",
+   2.12,
+   3.52
+  ],
+  [
+   "DIXIE",
+   "yellow",
+   3.52,
+   4.14
+  ],
+  [
+   "CRANKY",
+   "yellow",
+   4.14,
+   4.76
+  ],
+  [
+   "RAMBI",
+   "yellow",
+   4.76,
+   5.22
+  ],
+  [
+   "Y HASTA|KING K. ROOL",
+   "white,yellow",
+   5.22,
+   6.8
+  ]
+ ]
+}

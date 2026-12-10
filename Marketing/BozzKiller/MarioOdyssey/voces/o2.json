@@ -1,0 +1,101 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\b8wvnxTjZlA\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Mario.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Mario.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioOdyssey\\voces\\o2_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioOdyssey\\Short02_FrioTraje.mp4",
+ "body": 6.9,
+ "clips": [
+  {
+   "t": 402.0,
+   "d": 1.2,
+   "mode": "fit",
+   "x": 360,
+   "w": 1200,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 408.45,
+   "d": 2.05,
+   "mode": "fit",
+   "x": 360,
+   "w": 1200,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 404.35,
+   "d": 1.95,
+   "mode": "fit",
+   "x": 360,
+   "w": 1200,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 406.3,
+   "d": 1.05,
+   "mode": "fit",
+   "x": 360,
+   "w": 1200,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 407.2,
+   "d": 0.65,
+   "mode": "still",
+   "x": 656,
+   "y": 0,
+   "w": 608,
+   "h": 1080,
+   "zoom": 0.12
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.56
+  ],
+  [
+   "EN MARIO|ODYSSEY",
+   "white",
+   0.56,
+   1.26
+  ],
+  [
+   "MARIO TIEMBLA|DE FRIO",
+   "white,yellow",
+   1.26,
+   2.58
+  ],
+  [
+   "EN LA NIEVE",
+   "white",
+   2.58,
+   3.56
+  ],
+  [
+   "PERO SI LE PONES",
+   "white",
+   3.56,
+   4.54
+  ],
+  [
+   "UN TRAJE|ABRIGADO",
+   "white,yellow",
+   4.54,
+   5.32
+  ],
+  [
+   "DEJA DE|TEMBLAR",
+   "yellow",
+   5.32,
+   6.8
+  ]
+ ]
+}

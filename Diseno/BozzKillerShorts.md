@@ -150,3 +150,25 @@ Ejemplos de referencia, que el usuario dejó el 2026-11-18 en `Downloads/`:
   - **Voces largas:** de 20 guiones, 4 se regeneraron más cortos (~20 palabras para Mario/Cuphead) y 4 llevan `atempo` 1.03-1.08. Las pausas de la PVC no bajan de -35 dB, así que `silenceremove` no acorta nada.
   - **Chequear que la imagen coincide con el guion antes de grabar la voz:** la fuente decía "mariposas del desierto" pero mostraba otro nivel → se regrabó sin "del desierto".
   - **Plantilla GTA:** la intro y los gatitos muestran el logo de **GTA VI**; "GTA" en este canal es **GTA 6**: el lote de GTA 5 fue un error y quedó aparte en `GTA5/`. Los de GTA 6 de este lote son `GTA/Short08-12` (fuente T5G "30 Secrets & Easter Eggs In GTA 6!" `V9JgeA64VYE`, specs `mkspecs_gta6b.py`; los subtítulos de YouTube dieron 429 y se transcribió con faster-whisper small).
+- **2026-12-09, Cuphead lote 4 (Short17-21):** fuente The Battle Bee "39 Things You Missed About Cuphead DLC" (`XL11rbIg0b8`, en inglés). Specs `Herramientas/specs/mkspecs_cuphead4.py`, voces `Cuphead/voces4/`, flow ElevenLabs Cuphead `8xhoSTVTOkNEYS6vdUZH`.
+  - **REGLA DEL USUARIO: nunca usar canales en español como fuente de datos** (lo acusaron de plagiar a un canal hispano). Nintendúo (español) queda prohibido para lotes nuevos. Ojo con canales que *parecen* ingleses pero son hispanos doblados: Powerbazinga TV ("15 CUPHEAD SECRETS") tiene carteles "SECRETOS DEL MUNDO 2" → descartado. Revisar la hoja de fotogramas antes de usar una fuente.
+  - Battle Bee no tiene marca en las esquinas, así que el `fit` puede ir casi a lo ancho (`x=60 w=1800`) para que entre el jefe completo (la vaca y su carreta están en el borde derecho). Pero mete placas negras con número, memes pegados (The Rock, un hombre de traje a la derecha en 43.3-44.5 s), textos amarillos propios y zooms con barra negra: todos se esquivan con la hoja fina.
+  - Revisar que no se repita un dato de lotes anteriores (grep de los subtítulos en `specs/`).
+- **2026-12-09, Mario Odyssey lote 1 (Short01-05 en `MarioOdyssey/`):**
+  - **Fuente:** Glitchtastick "45 Secrets You Missed in Super Mario Odyssey" (`b8wvnxTjZlA`, en inglés, 1080p60, en `Descargas/b8wvnxTjZlA/`). Specs en `Herramientas/specs/mkspecs_odyssey.py`. Flow ElevenLabs: "Bozz Killer - Shorts Mario Odyssey" `DeYdqcWvrJEIMSSJAhCT`. Se usan las plantillas de Mario (el logo "Super Mario" sirve para cualquier juego de la saga).
+  - **Marcas de la fuente:**
+    - Número de dato grande arriba a la izquierda (x<330 y algo más: en el fit asomaba el borde, así que va `x=380 w=1180`).
+    - "Assist Mode" abajo a la derecha y el contador de lunas arriba a la derecha.
+    - **Montajes propios del autor**, que se esquivan con la hoja fina: placas de texto, gente en T sobre la luna, el perro gigante superpuesto, el retrato de Napoleón en fantasma y el subtítulo "How are my kids".
+  - **Descartados por falta de imagen limpia:** las cartas Hanafuda (solo hay una tabla del autor) y la civilización lunar (solo montaje).
+  - **Canales a evitar como fuente:** "Jump Of Time" y "La Venganza de los Electroalces" tienen títulos en inglés pero parecen hispanos. Glitchtastick e IGN son ingleses.
+  - **La fuente corta cada ~0.5–1 s** (un plano por reino): hay que planear los clips sobre la hoja de 0.5 s, si no se cuelan planos ajenos.
+  - **Voces:**
+    - Guiones de ~25 palabras dieron 8.5–9.6 s: demasiado. Para el cuerpo de Mario hay que escribir **~20–22 palabras**, lo que da 6.4–7.5 s.
+    - Nombres extranjeros escritos a lo fonético ("Molusc Lansér") salen bien en la PVC; whisper los transcribe como "Molusk Lancer".
+    - Bajadas con el `preview_url` de `creative_get_generations` + curl, sin tocar la firma.
+  - **Freezedetect:**
+    - Mario dormido y Mario flotando en el aire son quietos de verdad → still con zoom.
+    - El 1-1 de NES en pantalla chica da falsos positivos (Mario se mueve).
+  - **Subtítulos:** desfasar el corte del plano ~0.15 s después del comienzo de la palabra que lo nombra. Si el corte cae justo en la palabra, la imagen llega tarde: "DIXIE" se veía sobre el cartel de Cranky.
+  - **Nuevo en el scratchpad:** `hoja.py` (hoja de seek exacto con etiqueta de tiempo). Si la sesión se borra, se rehace en un minuto: ffmpeg `-ss T -frames:v 1` por cuadro, después `tile`.

@@ -1,0 +1,134 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\b8wvnxTjZlA\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Mario.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Mario.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioOdyssey\\voces\\o1_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioOdyssey\\Short01_PajaroNariz.mp4",
+ "body": 7.65,
+ "clips": [
+  {
+   "t": 228.4,
+   "d": 1.2,
+   "mode": "fit",
+   "x": 360,
+   "w": 1200,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 229.9,
+   "d": 1.4,
+   "mode": "still",
+   "x": 800,
+   "y": 80,
+   "w": 560,
+   "h": 995,
+   "zoom": 0.12
+  },
+  {
+   "t": 234.0,
+   "d": 0.6,
+   "mode": "fit",
+   "x": 360,
+   "w": 1200,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 236.5,
+   "d": 1.4,
+   "mode": "fit",
+   "x": 360,
+   "w": 1200,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 238.6,
+   "d": 0.9,
+   "mode": "fit",
+   "x": 360,
+   "w": 1200,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 239.5,
+   "d": 0.5,
+   "mode": "fit",
+   "x": 360,
+   "w": 1200,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 240.0,
+   "d": 0.95,
+   "mode": "fit",
+   "x": 360,
+   "w": 1200,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 242.0,
+   "d": 0.7,
+   "mode": "fit",
+   "x": 360,
+   "w": 1200,
+   "y": 0,
+   "h": 1080
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.4
+  ],
+  [
+   "SI DEJAS A MARIO|QUIETO",
+   "white,yellow",
+   0.4,
+   1.64
+  ],
+  [
+   "EN ODYSSEY",
+   "white",
+   1.64,
+   2.42
+  ],
+  [
+   "SE QUEDA|DORMIDO",
+   "white,yellow",
+   2.42,
+   3.26
+  ],
+  [
+   "Y UN PAJARO",
+   "white",
+   3.26,
+   3.8
+  ],
+  [
+   "SE LE PARA|EN LA NARIZ",
+   "white,yellow",
+   3.8,
+   5.16
+  ],
+  [
+   "Y EN CADA REINO",
+   "white",
+   5.16,
+   5.94
+  ],
+  [
+   "ES UN PAJARO|DISTINTO",
+   "white,yellow",
+   5.94,
+   7.55
+  ]
+ ]
+}

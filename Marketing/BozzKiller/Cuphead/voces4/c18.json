@@ -1,0 +1,106 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\XL11rbIg0b8\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Cuphead.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Cuphead.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\voces4\\c18_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\Short18_OsoHormiguero.mp4",
+ "body": 7.5,
+ "clips": [
+  {
+   "t": 42.0,
+   "d": 1.6,
+   "mode": "fit",
+   "x": 60,
+   "w": 1500,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 43.6,
+   "d": 1.4,
+   "mode": "fit",
+   "x": 60,
+   "w": 1500,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 45.2,
+   "d": 1.3,
+   "mode": "fit",
+   "x": 60,
+   "w": 1800,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 51.2,
+   "d": 1.6,
+   "mode": "fit",
+   "x": 60,
+   "w": 1800,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "t": 52.8,
+   "d": 1.6,
+   "mode": "fit",
+   "x": 60,
+   "w": 1800,
+   "y": 0,
+   "h": 1080
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.47
+  ],
+  [
+   "EL OSO|HORMIGUERO",
+   "white,yellow",
+   0.47,
+   1.4
+  ],
+  [
+   "DE CUPHEAD",
+   "white",
+   1.4,
+   1.93
+  ],
+  [
+   "ES EL|GUARDAESPALDAS",
+   "white,yellow",
+   1.93,
+   2.88
+  ],
+  [
+   "DE LA MAFIA",
+   "yellow",
+   2.88,
+   3.9
+  ],
+  [
+   "Y AL FINAL",
+   "white",
+   3.9,
+   4.6
+  ],
+  [
+   "SE COME A LOS|POLICIAS HORMIGA",
+   "white,yellow",
+   4.6,
+   5.85
+  ],
+  [
+   "QUE VENIAN A|ARRESTARLOS",
+   "white,yellow",
+   5.85,
+   7.4
+  ]
+ ]
+}

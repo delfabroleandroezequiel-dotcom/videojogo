@@ -4,17 +4,19 @@
 # v1 (corte cada ~2,5 s) guardada en edl_v1_cortes.txt.
 MUSIC|ruins
 
-# ===== 1. GANCHO: la cena muda, de corrido =====
+# ===== 1. GANCHO =====
+# 2026-12-09: sin material del 4x09 acá. YouTube bloqueó la v1 en todo el mundo por Content ID
+# ("Dexter - Hungry Man - S4 E9"), detectado solo en el gancho (la cena muda de CENA 0-42 s).
 NARR|1|1
-SHOT|CENA|0|1
+SHOT|R4|925|1
 NARR|1|2
-SHOT|CENA|cont|1
+SHOT|R4|637|1
 NARR|1|3
-SHOT|CENA|cont|1
+SHOT|BEST|618|1
 NARR|1|4
-SHOT|CENA|cont|1
+SHOT|R4|780|1
 NARR|1|5|pad=0.8
-SHOT|CENA|40|1
+SHOT|E06|656|1
 TXT|otra cosa|Estaba haciendo otra cosa.
 
 # ===== 2. SPOILERS + 3. MAPA =====

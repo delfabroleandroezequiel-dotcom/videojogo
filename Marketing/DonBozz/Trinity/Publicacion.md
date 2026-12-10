@@ -34,6 +34,9 @@ Arthur Mitchell, el Asesino Trinity, es para muchos el mejor villano de Dexter. 
 
 #Dexter #Trinity #DexterResurrection
 
+## Etiquetas (para el campo de YouTube, ~470 caracteres)
+dexter, trinity, asesino trinity, arthur mitchell, dexter temporada 4, dexter trinity, dexter resurrection, dexter resurrección, dexter new blood, john lithgow, dexter morgan, trinity killer, dexter analisis, dexter explicacion, dexter final temporada 4, rita dexter, muerte de rita, dexter accion de gracias, kyle butler, dexter series, mejor villano de dexter, dexter español latino, analisis de series, michael c hall, dexter original sin
+
 ## Al subir
 - Categoría Cine y animación (o Entretenimiento), idioma español, **"No, no es para niños"**. Tiene violencia narrada, así que revisar si corresponde marcar restricción de edad.
 - Subir el `.srt` en español.
@@ -57,6 +60,12 @@ Arthur Mitchell, el Asesino Trinity, es para muchos el mejor villano de Dexter. 
   - **Música:** "Ruins" de Undertale en lugar de Snowdin.
   - **Golpe seco:** antes de "Y lo encuentra" hay un PUM.
 - **Subtítulo corregido:** Dexter en la bañera dice "Born in blood. Both of us. Harry was right" (verificado con Whisper medium), no "Arthur".
+
+## Content ID (2026-12-09)
+- **Primera subida:** bloqueada en todo el mundo por "Dexter - Hungry Man - S4 E9" (derechos audiovisuales), detectado solo en el gancho, donde iba la cena muda del 4x09. "Dexter: Resurrection #101" también reclamó, pero sin efecto. No es falta para el canal.
+- **v2 del archivo:** el gancho (0:00–0:42) se rearmó con planos de otros episodios (iglesia, Dexter, azotea de Tampa, casa de los Mitchell, obra). Hay que borrar el video bloqueado y subir este como nuevo.
+- **Siguen siendo del 4x09:** los clips con audio de la cena (5:35, 6:01) y Harry en el auto (7:04). Si el escaneo nuevo los marca, usar "Recortar segmento" en Studio.
+- **Lección para los próximos:** Showtime bloquea, no monetiza. No poner material largo de un episodio debajo de la narración en el primer minuto.
 
 ## Notas
 - Guion: `Guion_Trinity.md`. Narración para ElevenLabs: `Narracion.md` (5 tomas, 69 párrafos).
