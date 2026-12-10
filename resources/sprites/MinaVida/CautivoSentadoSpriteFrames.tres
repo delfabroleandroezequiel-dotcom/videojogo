@@ -1,0 +1,53 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaVida/CautivoSentado.png" id="t1"]
+
+[sub_resource type="AtlasTexture" id="at1"]
+atlas = ExtResource("t1")
+region = Rect2(45, 0, 45, 47)
+
+[sub_resource type="AtlasTexture" id="at2"]
+atlas = ExtResource("t1")
+region = Rect2(90, 0, 45, 47)
+
+[sub_resource type="AtlasTexture" id="at3"]
+atlas = ExtResource("t1")
+region = Rect2(135, 0, 45, 47)
+
+[sub_resource type="AtlasTexture" id="at4"]
+atlas = ExtResource("t1")
+region = Rect2(180, 0, 45, 47)
+
+[sub_resource type="AtlasTexture" id="at5"]
+atlas = ExtResource("t1")
+region = Rect2(135, 0, 45, 47)
+
+[sub_resource type="AtlasTexture" id="at6"]
+atlas = ExtResource("t1")
+region = Rect2(90, 0, 45, 47)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("at1")
+}, {
+"duration": 1.0,
+"texture": SubResource("at2")
+}, {
+"duration": 1.0,
+"texture": SubResource("at3")
+}, {
+"duration": 1.0,
+"texture": SubResource("at4")
+}, {
+"duration": 1.0,
+"texture": SubResource("at5")
+}, {
+"duration": 1.0,
+"texture": SubResource("at6")
+}],
+"loop": true,
+"name": &"respira",
+"speed": 3.0
+}]

@@ -47,6 +47,10 @@ public partial class Door : Node2D
 		}
 	}
 
+	// Optional art for the gate (e.g. the N02 iron portcullis): tiled along the door in place of the
+	// flat colour. Empty = the old greybox look, so existing doors don't change.
+	[Export] public Texture2D Arte;
+
 	private const float BodyThickness = 32f;
 	private const float DetectorThickness = 64f;
 
@@ -116,6 +120,16 @@ public partial class Door : Node2D
 				new Vector2(-halfThickness, -halfWidth), new Vector2(halfThickness, -halfWidth),
 				new Vector2(halfThickness, halfWidth), new Vector2(-halfThickness, halfWidth),
 			};
+		if (Arte != null)
+		{
+			_visual.Texture = Arte;
+			_visual.Color = Colors.White;
+			_visual.TextureRepeat = CanvasItem.TextureRepeatEnum.Enabled;
+			_visual.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
+			// No UVs: Polygon2D maps vertex positions to texture pixels, so this puts the tile's
+			// top-left on the door's top-left.
+			_visual.TextureOffset = Horizontal ? new Vector2(halfWidth, halfThickness) : new Vector2(halfThickness, halfWidth);
+		}
 	}
 
 	private void OnBodyEntered(Node2D body)

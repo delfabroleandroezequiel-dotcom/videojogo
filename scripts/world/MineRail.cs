@@ -1,3 +1,4 @@
+using System.Linq;
 using Godot;
 
 namespace Metroidvania.World;
@@ -73,6 +74,28 @@ public static class MineRail
 		if (points.Length < 2)
 			return root;
 
+		// Riel con arte (PixelLab, 2026-12-09): una tira que se repite a lo largo del recorrido, con
+		// la cara de arriba del riel justo sobre los puntos (ahi apoyan las ruedas). Sin la textura,
+		// queda el riel greybox de siempre.
+		if (RailTexture != null)
+		{
+			float h = RailTexture.GetHeight();
+			// Siempre de izquierda a derecha: asi "abajo" es abajo y la tira no sale dada vuelta.
+			Vector2[] pts = points[^1].X < points[0].X ? points.Reverse().ToArray() : points;
+			root.AddChild(new Line2D
+			{
+				Points = Offset(pts, h / 2f),
+				Width = h,
+				Texture = RailTexture,
+				TextureMode = Line2D.LineTextureMode.Tile,
+				TextureRepeat = CanvasItem.TextureRepeatEnum.Enabled,
+				TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+				JointMode = Line2D.LineJointMode.Round,
+				DefaultColor = Colors.White,
+			});
+			return root;
+		}
+
 		var steel = new Color(0.55f, 0.56f, 0.6f, 1f);
 		var wood = new Color(0.36f, 0.24f, 0.14f, 1f);
 
@@ -115,17 +138,72 @@ public static class MineRail
 			// Snapped rail end pointing into the gap.
 			Vector2 t = (points[i + 1] - points[i]).Normalized();
 			if (i == 0 || !gaps[i - 1])
-				root.AddChild(new Line2D { Points = new[] { points[i], points[i] + t * 10f + new Vector2(0f, 5f) }, Width = 2f, DefaultColor = steel });
+				AddSnappedEnd(root, points[i], t, steel);
 			run.Clear();
 			run.Add(points[i + 1]);
 			// …and the other side's, pointing back.
 			bool nextGap = i + 1 < gaps.Length && gaps[i + 1];
 			if (!nextGap)
-				root.AddChild(new Line2D { Points = new[] { points[i + 1], points[i + 1] - t * 10f + new Vector2(0f, 5f) }, Width = 2f, DefaultColor = steel });
+				AddSnappedEnd(root, points[i + 1], -t, steel);
 		}
 		if (run.Count >= 2)
 			LayRun(root, run.ToArray());
 		return root;
+	}
+
+	// Snapped rail end at `p`, sticking out over the pit along `dir` and bent down. With the rail art
+	// only the iron (RielPunta.png, the top rows of Riel.png) bends: the sleepers stop at the edge.
+	private static void AddSnappedEnd(Node2D root, Vector2 p, Vector2 dir, Color steel)
+	{
+		if (RailEndTexture == null)
+		{
+			root.AddChild(new Line2D { Points = new[] { p, p + dir * 10f + new Vector2(0f, 5f) }, Width = 2f, DefaultColor = steel });
+			return;
+		}
+		Vector2[] pts = { p - dir * 2f, p + dir * 7f, p + dir * 15f + new Vector2(0f, 7f) };
+		if (pts[^1].X < pts[0].X)
+			pts = pts.Reverse().ToArray();
+		float h = RailEndTexture.GetHeight();
+		root.AddChild(new Line2D
+		{
+			Points = Offset(pts, h / 2f),
+			Width = h,
+			Texture = RailEndTexture,
+			TextureMode = Line2D.LineTextureMode.Tile,
+			TextureRepeat = CanvasItem.TextureRepeatEnum.Enabled,
+			TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+			JointMode = Line2D.LineJointMode.Round,
+			EndCapMode = Line2D.LineCapMode.None,
+			DefaultColor = Colors.White,
+		});
+	}
+
+	private const string RailEndTexturePath = "res://assets/sprites/tiles/MinaBordes/RielPunta.png";
+	private static Texture2D _railEndTexture;
+	private static Texture2D RailEndTexture =>
+		_railEndTexture ??= ResourceLoader.Exists(RailEndTexturePath) ? GD.Load<Texture2D>(RailEndTexturePath) : null;
+
+	private const string RailTexturePath = "res://assets/sprites/tiles/MinaBordes/Riel.png";
+	private static Texture2D _railTexture;
+	private static Texture2D RailTexture =>
+		_railTexture ??= ResourceLoader.Exists(RailTexturePath) ? GD.Load<Texture2D>(RailTexturePath) : null;
+
+	// The polyline pushed `dist` px to the "down" side of the rail (normal (-t.y, t.x) for a
+	// left-to-right rail), mitered at the joints so both segments stay at the same distance.
+	private static Vector2[] Offset(Vector2[] points, float dist)
+	{
+		var outPts = new Vector2[points.Length];
+		for (int i = 0; i < points.Length; i++)
+		{
+			Vector2 n = Vector2.Zero;
+			if (i > 0) { Vector2 t = (points[i] - points[i - 1]).Normalized(); n += new Vector2(-t.Y, t.X); }
+			if (i < points.Length - 1) { Vector2 t = (points[i + 1] - points[i]).Normalized(); n += new Vector2(-t.Y, t.X); }
+			n = n.Normalized();
+			Vector2 seg = i < points.Length - 1 ? (points[i + 1] - points[i]).Normalized() : (points[i] - points[i - 1]).Normalized();
+			float cos = Mathf.Max(0.5f, n.Dot(new Vector2(-seg.Y, seg.X)));
+			outPts[i] = points[i] + n * dist / cos;
+		}
+		return outPts;
 	}
 
 	private static void LayRun(Node2D root, Vector2[] run)

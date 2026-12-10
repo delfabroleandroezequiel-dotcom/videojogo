@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://resources/sprites/MinaVida/MurcielagoMinaSpriteFrames.tres" id="1_frames"]
+[ext_resource type="Script" path="res://scripts/world/MurcielagoDormido.cs" id="2_script"]
+
+[node name="MurcielagoDormido" type="AnimatedSprite2D"]
+sprite_frames = ExtResource("1_frames")
+animation = &"colgado"
+script = ExtResource("2_script")

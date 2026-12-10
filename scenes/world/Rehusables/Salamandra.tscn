@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://resources/sprites/MinaVida/SalamandraSpriteFrames.tres" id="1_frames"]
+[ext_resource type="Script" path="res://scripts/world/WanderingCritter.cs" id="2_script"]
+
+[sub_resource type="RectangleShape2D" id="forma"]
+size = Vector2(20, 8)
+
+[node name="Salamandra" type="CharacterBody2D"]
+collision_layer = 4
+script = ExtResource("2_script")
+RunSpeed = 26.0
+MinIdleTime = 2.0
+MaxIdleTime = 6.0
+MinRunTime = 1.0
+MaxRunTime = 2.5
+LedgeCheckAheadX = 16
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+self_modulate = Color(0.62, 0.52, 0.46, 1)
+scale = Vector2(1.0, 1.0)
+sprite_frames = ExtResource("1_frames")
+animation = &"idle"
+autoplay = "idle"
+centered = true
+offset = Vector2(0, -7)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("forma")
+
+[node name="LedgeCheck" type="RayCast2D" parent="."]
+target_position = Vector2(0, 40)

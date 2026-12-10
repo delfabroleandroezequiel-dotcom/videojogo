@@ -1,0 +1,51 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaVida/Escarabajo.png" id="t1"]
+
+[sub_resource type="AtlasTexture" id="at1"]
+atlas = ExtResource("t1")
+region = Rect2(0, 0, 26, 15)
+
+[sub_resource type="AtlasTexture" id="at2"]
+atlas = ExtResource("t1")
+region = Rect2(26, 0, 26, 15)
+
+[sub_resource type="AtlasTexture" id="at3"]
+atlas = ExtResource("t1")
+region = Rect2(52, 0, 26, 15)
+
+[sub_resource type="AtlasTexture" id="at4"]
+atlas = ExtResource("t1")
+region = Rect2(78, 0, 26, 15)
+
+[sub_resource type="AtlasTexture" id="at5"]
+atlas = ExtResource("t1")
+region = Rect2(104, 0, 26, 15)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("at1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("at2")
+}, {
+"duration": 1.0,
+"texture": SubResource("at3")
+}, {
+"duration": 1.0,
+"texture": SubResource("at4")
+}, {
+"duration": 1.0,
+"texture": SubResource("at5")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]

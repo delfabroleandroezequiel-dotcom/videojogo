@@ -78,12 +78,13 @@ public partial class MineCart : AnimatableBody2D
 	[Export] public float Width = 112f;
 	[Export] public float DeckHeight = 30f;
 
-	// Side walls of the tub (height above the deck) so a ride doesn't end with one careless step;
-	// a full jump still clears them. Only solid while the cart is boarding/rolling — parked, you can
-	// step on and off from either side.
+	// Invisible side guards (height above the deck) so a ride doesn't end with one careless step off
+	// the board; a full jump still clears them. Only solid while the cart is boarding/rolling — parked,
+	// you can step on and off from either side.
 	[Export] public float WallHeight = 48f;
-	// Draw order of the cart art over the player (Player.tscn z_index = 1), so the rider looks inside the tub.
-	[Export] public int ArtZIndex = 2;
+	// Draw order of the handcar art. The rider stands ON the board, so it goes behind the player
+	// (Player.tscn z_index = 1).
+	[Export] public int ArtZIndex = 0;
 
 	[Export] public float BoardDelay = 0.6f;
 	[Export] public float StartSpeed = 90f;
@@ -137,9 +138,21 @@ public partial class MineCart : AnimatableBody2D
 	private Node2D _visual;
 	private Node2D _tilt;
 	private readonly List<Node2D> _wheels = new();
-	private const string CartArtPath = "res://assets/sprites/deco/pixellab/mina/Vagoneta.png";
-	// Centre of the lantern's lit pixels in Vagoneta.png.
-	private static readonly Vector2 CartLampPixel = new(85.6f, 12.1f);
+	// Zorra (railway handcar, PixelLab): the body, the seesaw pump bar and one wheel, as separate
+	// pieces so the wheels spin with the distance rolled and the bar rocks while it moves.
+	// Pixel coordinates below are in ZorraCuerpo.png (128x64; the bar sprite shares that canvas).
+	private const string CartArtPath = "res://assets/sprites/deco/pixellab/mina/ZorraCuerpo.png";
+	private const string HandleArtPath = "res://assets/sprites/deco/pixellab/mina/ZorraPalanca.png";
+	private const string WheelArtPath = "res://assets/sprites/deco/pixellab/mina/ZorraRueda.png";
+	// The plank deck spans x 4..114, its top at y 39; the rail (wheel bottoms) is at y 72.
+	private const float DeckLeftPixel = 4f, DeckRightPixel = 114f, DeckTopPixel = 39f, RailPixel = 72f;
+	private static readonly Vector2[] WheelPixels = { new(27f, 57f), new(89f, 57f) };
+	private const float WheelRadiusPixel = 15f;
+	// The pump bar's pivot (top of the A-frame) and the lantern's flame.
+	private static readonly Vector2 HandlePivotPixel = new(59.5f, 13f);
+	private static readonly Vector2 CartLampPixel = new(121f, 44f);
+	private Sprite2D _handle;
+	private float _pump;
 	private Sprite2D _lampGlow;
 	private PointLight2D _lampLight;
 	private CpuParticles2D _sparks;
@@ -677,22 +690,45 @@ public partial class MineCart : AnimatableBody2D
 		_tilt = new Node2D { Name = "Inclinacion" };
 		_visual.AddChild(_tilt);
 
-		// PixelLab mine cart (Vagoneta.png, wheels and lantern drawn in), scaled to Width and standing
-		// with its wheels on the rail (y = 0). The player rides inside the tub: the deck collision sits
-		// below the rim on purpose.
+		// The handcar, scaled so its plank deck is Width wide, centred on the node with the wheels on
+		// the rail (y = 0). ToLocal maps an art pixel to the cart's local space.
 		var art = GD.Load<Texture2D>(CartArtPath);
-		float k = Width / art.GetWidth();
+		float k = Width / (DeckRightPixel - DeckLeftPixel);
+		var origin = new Vector2((DeckLeftPixel + DeckRightPixel) / 2f, RailPixel);
+		Vector2 ToLocal(Vector2 pixel) => (pixel - origin) * k;
+		var size = new Vector2(art.GetWidth(), art.GetHeight());
+
+		// Wheels first (behind the frame's axle boxes), then the body, then the pump bar on top.
+		var wheelArt = GD.Load<Texture2D>(WheelArtPath);
+		float wk = WheelRadiusPixel * 2f / wheelArt.GetWidth() * k;
+		foreach (Vector2 w in WheelPixels)
+		{
+			var wheel = new Sprite2D { Texture = wheelArt, TextureFilter = TextureFilterEnum.Nearest, ZIndex = ArtZIndex, Scale = new Vector2(wk, wk), Position = ToLocal(w) };
+			_tilt.AddChild(wheel);
+			_wheels.Add(wheel);
+		}
 		_tilt.AddChild(new Sprite2D
 		{
 			Texture = art,
 			TextureFilter = TextureFilterEnum.Nearest,
 			ZIndex = ArtZIndex,
 			Scale = new Vector2(k, k),
-			Position = new Vector2(0f, -art.GetHeight() * k / 2f),
+			Position = ToLocal(size / 2f),
 		});
+		// The bar is drawn on the same canvas; offset it so it turns about the A-frame's pivot.
+		_handle = new Sprite2D
+		{
+			Texture = GD.Load<Texture2D>(HandleArtPath),
+			TextureFilter = TextureFilterEnum.Nearest,
+			ZIndex = ArtZIndex,
+			Scale = new Vector2(k, k),
+			Position = ToLocal(HandlePivotPixel),
+			Offset = size / 2f - HandlePivotPixel,
+		};
+		_tilt.AddChild(_handle);
 
 		// The "it's about to move" tell (blinks while boarding) and a light for dark mines, on the art's lantern.
-		var lampPos = (CartLampPixel - new Vector2(art.GetWidth() / 2f, art.GetHeight())) * k;
+		var lampPos = ToLocal(CartLampPixel);
 		_lampGlow = new Sprite2D { Texture = Dot, Material = Additive, Position = lampPos, Scale = Vector2.One * 0.14f, Modulate = new Color(1f, 0.7f, 0.3f), ZIndex = ArtZIndex + 1 };
 		_tilt.AddChild(_lampGlow);
 		if (!Engine.IsEditorHint())
@@ -735,8 +771,17 @@ public partial class MineCart : AnimatableBody2D
 			_facing = Mathf.Sign(RailVelocity.X);
 		_tilt.Scale = new Vector2(_facing, 1f);
 		_tilt.Rotation = Mathf.LerpAngle(_tilt.Rotation, tangent.Angle(), Mathf.Min(1f, dt * 10f));
+		// Wheels roll with the distance travelled (sign by direction, in the art's own facing), and
+		// the pump bar rocks: one full see-saw per ~2 wheel turns.
+		float wheelRadius = WheelRadiusPixel * Width / (DeckRightPixel - DeckLeftPixel);
+		float roll = moved.Length() / wheelRadius * Mathf.Sign(moved.X == 0f ? 1f : moved.X) * _facing;
 		foreach (Node2D wheel in _wheels)
-			wheel.Rotation += moved.Length() * Direction / 6f;
+			wheel.Rotation += roll;
+		if (_handle != null)
+		{
+			_pump += Mathf.Abs(roll) * 0.5f;
+			_handle.Rotation = Mathf.Sin(_pump) * 0.22f;
+		}
 
 		_shake = Mathf.MoveToward(_shake, 0f, dt * 10f);
 		_visual.Position = _shake > 0f ? new Vector2((float)GD.RandRange(-_shake, _shake), (float)GD.RandRange(-_shake, _shake) * 0.5f) : Vector2.Zero;

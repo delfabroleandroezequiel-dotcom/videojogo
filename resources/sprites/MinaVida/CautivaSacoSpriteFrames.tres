@@ -1,0 +1,79 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaVida/CautivaSaco.png" id="t1"]
+
+[sub_resource type="AtlasTexture" id="at1"]
+atlas = ExtResource("t1")
+region = Rect2(0, 0, 35, 59)
+
+[sub_resource type="AtlasTexture" id="at2"]
+atlas = ExtResource("t1")
+region = Rect2(35, 0, 35, 59)
+
+[sub_resource type="AtlasTexture" id="at3"]
+atlas = ExtResource("t1")
+region = Rect2(70, 0, 35, 59)
+
+[sub_resource type="AtlasTexture" id="at4"]
+atlas = ExtResource("t1")
+region = Rect2(105, 0, 35, 59)
+
+[sub_resource type="AtlasTexture" id="at5"]
+atlas = ExtResource("t1")
+region = Rect2(140, 0, 35, 59)
+
+[sub_resource type="AtlasTexture" id="at6"]
+atlas = ExtResource("t1")
+region = Rect2(175, 0, 35, 59)
+
+[sub_resource type="AtlasTexture" id="at7"]
+atlas = ExtResource("t1")
+region = Rect2(210, 0, 35, 59)
+
+[sub_resource type="AtlasTexture" id="at8"]
+atlas = ExtResource("t1")
+region = Rect2(245, 0, 35, 59)
+
+[sub_resource type="AtlasTexture" id="at9"]
+atlas = ExtResource("t1")
+region = Rect2(280, 0, 35, 59)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("at1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("at2")
+}, {
+"duration": 1.0,
+"texture": SubResource("at3")
+}, {
+"duration": 1.0,
+"texture": SubResource("at4")
+}, {
+"duration": 1.0,
+"texture": SubResource("at5")
+}, {
+"duration": 1.0,
+"texture": SubResource("at6")
+}, {
+"duration": 1.0,
+"texture": SubResource("at7")
+}, {
+"duration": 1.0,
+"texture": SubResource("at8")
+}, {
+"duration": 1.0,
+"texture": SubResource("at9")
+}],
+"loop": true,
+"name": &"run",
+"speed": 7.0
+}]
