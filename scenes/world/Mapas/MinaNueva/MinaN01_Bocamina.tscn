@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/Enemigos/RataPlaga.tscn" id="rata"]
 [ext_resource type="PackedScene" path="res://scenes/world/LevelTransition.tscn" id="transicion"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/Mina/FondoLejanoBase.png" id="tx_fondo"]
+[ext_resource type="PackedScene" path="res://scenes/world/Mapas/MinaNueva/MinaN01_Bocamina_Arte.tscn" id="arte"]
 
 [sub_resource type="RectangleShape2D" id="R_128x12"]
 size = Vector2(128, 12)
@@ -152,7 +153,7 @@ offset_bottom = 752
 color = Color(0.17, 0.18, 0.22, 1)
 
 [node name="FondoMina" type="Node2D" parent="."]
-modulate = Color(0.55, 0.55, 0.62, 1)
+modulate = Color(0.85, 0.85, 0.92, 1)
 z_index = -20
 script = ExtResource("parallax")
 ParallaxFactor = Vector2(0.9, 1)
@@ -169,7 +170,10 @@ texture = ExtResource("tx_fondo")
 collision_layer = 49
 
 [node name="Visible" type="Node2D" parent="."]
+visible = false
 z_index = -1
+
+[node name="Arte" parent="." instance=ExtResource("arte")]
 
 [node name="Objetos" type="Node2D" parent="."]
 

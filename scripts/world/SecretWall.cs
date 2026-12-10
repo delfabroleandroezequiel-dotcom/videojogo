@@ -59,6 +59,10 @@ public partial class SecretWall : StaticBody2D
 	// blocking after the reveal (the wall's collision is what blocks, this layer is only the art).
 	[Export] public TileMapLayer OverlayLayer;
 
+	// Same idea for rooms dressed with painted art instead of tiles (Mina Nueva): any node drawn
+	// over the opening (rock fill + wall edge + crack) that fades and frees on break.
+	[Export] public CanvasItem OverlayArte;
+
 	// Seconds the overlay takes to fade out once the wall breaks; 0 removes it instantly.
 	[Export] public float OverlayFadeDuration = 0.25f;
 
@@ -106,6 +110,9 @@ public partial class SecretWall : StaticBody2D
 
 		if (IsInstanceValid(OverlayLayer))
 			OverlayLayer.QueueFree();
+
+		if (IsInstanceValid(OverlayArte))
+			OverlayArte.QueueFree();
 
 		QueueFree();
 	}
@@ -169,6 +176,14 @@ public partial class SecretWall : StaticBody2D
 
 	private void RevealBehindOverlay()
 	{
+		if (IsInstanceValid(OverlayArte))
+		{
+			CanvasItem arte = OverlayArte;
+			Tween fade = arte.CreateTween();
+			fade.TweenProperty(arte, "modulate:a", 0f, Mathf.Max(OverlayFadeDuration, 0.01f));
+			fade.TweenCallback(Callable.From(arte.QueueFree));
+		}
+
 		if (!IsInstanceValid(OverlayLayer))
 			return;
 

@@ -11,12 +11,19 @@
 [ext_resource type="PackedScene" path="res://scenes/world/Enemigos/RataPlaga.tscn" id="rata"]
 [ext_resource type="PackedScene" path="res://scenes/world/LevelTransition.tscn" id="transicion"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/Mina/FondoLejanoBase.png" id="tx_fondo"]
+[ext_resource type="PackedScene" path="res://scenes/world/Mapas/MinaNueva/MinaN04_DobleGaleria_Arte.tscn" id="arte"]
 
 [sub_resource type="RectangleShape2D" id="R_1056x128"]
 size = Vector2(1056, 128)
 
+[sub_resource type="RectangleShape2D" id="R_128x12"]
+size = Vector2(128, 12)
+
 [sub_resource type="RectangleShape2D" id="R_128x160"]
 size = Vector2(128, 160)
+
+[sub_resource type="RectangleShape2D" id="R_128x192"]
+size = Vector2(128, 192)
 
 [sub_resource type="RectangleShape2D" id="R_128x32"]
 size = Vector2(128, 32)
@@ -29,9 +36,6 @@ size = Vector2(192, 12)
 
 [sub_resource type="RectangleShape2D" id="R_192x128"]
 size = Vector2(192, 128)
-
-[sub_resource type="RectangleShape2D" id="R_192x224"]
-size = Vector2(192, 224)
 
 [sub_resource type="RectangleShape2D" id="R_192x64"]
 size = Vector2(192, 64)
@@ -75,6 +79,9 @@ size = Vector2(64, 160)
 [sub_resource type="RectangleShape2D" id="R_64x192"]
 size = Vector2(64, 192)
 
+[sub_resource type="RectangleShape2D" id="R_64x224"]
+size = Vector2(64, 224)
+
 [sub_resource type="RectangleShape2D" id="R_64x64"]
 size = Vector2(64, 64)
 
@@ -109,7 +116,7 @@ offset_bottom = 528
 color = Color(0.17, 0.18, 0.22, 1)
 
 [node name="FondoMina" type="Node2D" parent="."]
-modulate = Color(0.55, 0.55, 0.62, 1)
+modulate = Color(0.85, 0.85, 0.92, 1)
 z_index = -20
 script = ExtResource("parallax")
 ParallaxFactor = Vector2(0.9, 1)
@@ -126,7 +133,10 @@ texture = ExtResource("tx_fondo")
 collision_layer = 49
 
 [node name="Visible" type="Node2D" parent="."]
+visible = false
 z_index = -1
+
+[node name="Arte" parent="." instance=ExtResource("arte")]
 
 [node name="Objetos" type="Node2D" parent="."]
 
@@ -190,296 +200,307 @@ offset_bottom = -384
 color = Color(0.1, 0.1, 0.12, 1)
 
 [node name="Roca6" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(2464, -304)
-shape = SubResource("R_192x224")
+position = Vector2(2528, -304)
+shape = SubResource("R_64x224")
 
 [node name="Roca6" type="ColorRect" parent="Visible"]
-offset_left = 2368
+offset_left = 2496
 offset_top = -416
 offset_right = 2560
 offset_bottom = -192
 color = Color(0.1, 0.1, 0.12, 1)
 
 [node name="Roca7" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(2432, -288)
+shape = SubResource("R_128x192")
+
+[node name="Roca7" type="ColorRect" parent="Visible"]
+offset_left = 2368
+offset_top = -384
+offset_right = 2496
+offset_bottom = -192
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca8" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(1776, -256)
 shape = SubResource("R_352x128")
 
-[node name="Roca7" type="ColorRect" parent="Visible"]
+[node name="Roca8" type="ColorRect" parent="Visible"]
 offset_left = 1600
 offset_top = -320
 offset_right = 1952
 offset_bottom = -192
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca8" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca9" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(704, -208)
 shape = SubResource("R_128x160")
 
-[node name="Roca8" type="ColorRect" parent="Visible"]
+[node name="Roca9" type="ColorRect" parent="Visible"]
 offset_left = 640
 offset_top = -288
 offset_right = 768
 offset_bottom = -128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca9" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca10" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(1280, -208)
 shape = SubResource("R_128x160")
 
-[node name="Roca9" type="ColorRect" parent="Visible"]
+[node name="Roca10" type="ColorRect" parent="Visible"]
 offset_left = 1216
 offset_top = -288
 offset_right = 1344
 offset_bottom = -128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca10" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca11" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(1568, -208)
 shape = SubResource("R_64x160")
 
-[node name="Roca10" type="ColorRect" parent="Visible"]
+[node name="Roca11" type="ColorRect" parent="Visible"]
 offset_left = 1536
 offset_top = -288
 offset_right = 1600
 offset_bottom = -128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca11" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca12" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(144, -224)
 shape = SubResource("R_288x64")
 
-[node name="Roca11" type="ColorRect" parent="Visible"]
+[node name="Roca12" type="ColorRect" parent="Visible"]
 offset_left = 0
 offset_top = -256
 offset_right = 288
 offset_bottom = -192
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca12" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca13" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(512, -224)
 shape = SubResource("R_256x64")
 
-[node name="Roca12" type="ColorRect" parent="Visible"]
+[node name="Roca13" type="ColorRect" parent="Visible"]
 offset_left = 384
 offset_top = -256
 offset_right = 640
 offset_bottom = -192
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca13" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca14" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(992, -224)
 shape = SubResource("R_448x64")
 
-[node name="Roca13" type="ColorRect" parent="Visible"]
+[node name="Roca14" type="ColorRect" parent="Visible"]
 offset_left = 768
 offset_top = -256
 offset_right = 1216
 offset_bottom = -192
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca14" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca15" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(1440, -192)
 shape = SubResource("R_192x128")
 
-[node name="Roca14" type="ColorRect" parent="Visible"]
+[node name="Roca15" type="ColorRect" parent="Visible"]
 offset_left = 1344
 offset_top = -256
 offset_right = 1536
 offset_bottom = -128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca15" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca16" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(2160, -224)
 shape = SubResource("R_416x64")
 
-[node name="Roca15" type="ColorRect" parent="Visible"]
+[node name="Roca16" type="ColorRect" parent="Visible"]
 offset_left = 1952
 offset_top = -256
 offset_right = 2368
 offset_bottom = -192
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca16" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca17" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(64, -32)
 shape = SubResource("R_128x320")
 
-[node name="Roca16" type="ColorRect" parent="Visible"]
+[node name="Roca17" type="ColorRect" parent="Visible"]
 offset_left = 0
 offset_top = -192
 offset_right = 128
 offset_bottom = 128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca17" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca18" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(608, -160)
 shape = SubResource("R_64x64")
 
-[node name="Roca17" type="ColorRect" parent="Visible"]
+[node name="Roca18" type="ColorRect" parent="Visible"]
 offset_left = 576
 offset_top = -192
 offset_right = 640
 offset_bottom = -128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca18" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca19" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(816, -160)
 shape = SubResource("R_96x64")
 
-[node name="Roca18" type="ColorRect" parent="Visible"]
+[node name="Roca19" type="ColorRect" parent="Visible"]
 offset_left = 768
 offset_top = -192
 offset_right = 864
 offset_bottom = -128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca19" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca20" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(1120, -160)
 shape = SubResource("R_192x64")
 
-[node name="Roca19" type="ColorRect" parent="Visible"]
+[node name="Roca20" type="ColorRect" parent="Visible"]
 offset_left = 1024
 offset_top = -192
 offset_right = 1216
 offset_bottom = -128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca20" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca21" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(1632, -160)
 shape = SubResource("R_64x64")
 
-[node name="Roca20" type="ColorRect" parent="Visible"]
+[node name="Roca21" type="ColorRect" parent="Visible"]
 offset_left = 1600
 offset_top = -192
 offset_right = 1664
 offset_bottom = -128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca21" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca22" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(928, 32)
 shape = SubResource("R_64x192")
 
-[node name="Roca21" type="ColorRect" parent="Visible"]
+[node name="Roca22" type="ColorRect" parent="Visible"]
 offset_left = 896
 offset_top = -64
 offset_right = 960
 offset_bottom = 128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca22" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca23" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(496, 48)
 shape = SubResource("R_96x160")
 
-[node name="Roca22" type="ColorRect" parent="Visible"]
+[node name="Roca23" type="ColorRect" parent="Visible"]
 offset_left = 448
 offset_top = -32
 offset_right = 544
 offset_bottom = 128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca23" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca24" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(1984, 48)
 shape = SubResource("R_128x160")
 
-[node name="Roca23" type="ColorRect" parent="Visible"]
+[node name="Roca24" type="ColorRect" parent="Visible"]
 offset_left = 1920
 offset_top = -32
 offset_right = 2048
 offset_bottom = 128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca24" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca25" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(288, 64)
 shape = SubResource("R_320x128")
 
-[node name="Roca24" type="ColorRect" parent="Visible"]
+[node name="Roca25" type="ColorRect" parent="Visible"]
 offset_left = 128
 offset_top = 0
 offset_right = 448
 offset_bottom = 128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca25" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca26" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(720, 64)
 shape = SubResource("R_352x128")
 
-[node name="Roca25" type="ColorRect" parent="Visible"]
+[node name="Roca26" type="ColorRect" parent="Visible"]
 offset_left = 544
 offset_top = 0
 offset_right = 896
 offset_bottom = 128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca26" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca27" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(992, 64)
 shape = SubResource("R_64x128")
 
-[node name="Roca26" type="ColorRect" parent="Visible"]
+[node name="Roca27" type="ColorRect" parent="Visible"]
 offset_left = 960
 offset_top = 0
 offset_right = 1024
 offset_bottom = 128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca27" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca28" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(1792, 64)
 shape = SubResource("R_256x128")
 
-[node name="Roca27" type="ColorRect" parent="Visible"]
+[node name="Roca28" type="ColorRect" parent="Visible"]
 offset_left = 1664
 offset_top = 0
 offset_right = 1920
 offset_bottom = 128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca28" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca29" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(2224, 64)
 shape = SubResource("R_352x128")
 
-[node name="Roca28" type="ColorRect" parent="Visible"]
+[node name="Roca29" type="ColorRect" parent="Visible"]
 offset_left = 2048
 offset_top = 0
 offset_right = 2400
 offset_bottom = 128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca29" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca30" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(2528, 64)
 shape = SubResource("R_64x128")
 
-[node name="Roca29" type="ColorRect" parent="Visible"]
+[node name="Roca30" type="ColorRect" parent="Visible"]
 offset_left = 2496
 offset_top = 0
 offset_right = 2560
 offset_bottom = 128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca30" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca31" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(1056, 80)
 shape = SubResource("R_64x96")
 
-[node name="Roca30" type="ColorRect" parent="Visible"]
+[node name="Roca31" type="ColorRect" parent="Visible"]
 offset_left = 1024
 offset_top = 32
 offset_right = 1088
 offset_bottom = 128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca31" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca32" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(1632, 80)
 shape = SubResource("R_64x96")
 
-[node name="Roca31" type="ColorRect" parent="Visible"]
+[node name="Roca32" type="ColorRect" parent="Visible"]
 offset_left = 1600
 offset_top = 32
 offset_right = 1664
 offset_bottom = 128
 color = Color(0.1, 0.1, 0.12, 1)
 
-[node name="Roca32" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca33" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(1344, 96)
 shape = SubResource("R_512x64")
 
-[node name="Roca32" type="ColorRect" parent="Visible"]
+[node name="Roca33" type="ColorRect" parent="Visible"]
 offset_left = 1088
 offset_top = 64
 offset_right = 1600
@@ -494,132 +515,139 @@ offset_bottom = -412
 color = Color(0.45, 0.4, 0.33, 1)
 
 [node name="Borde2" type="ColorRect" parent="Visible"]
-offset_left = 2368
+offset_left = 2496
 offset_top = -416
 offset_right = 2560
 offset_bottom = -412
 color = Color(0.45, 0.4, 0.33, 1)
 
 [node name="Borde3" type="ColorRect" parent="Visible"]
+offset_left = 2368
+offset_top = -384
+offset_right = 2496
+offset_bottom = -380
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde4" type="ColorRect" parent="Visible"]
 offset_left = 1600
 offset_top = -320
 offset_right = 1952
 offset_bottom = -316
 color = Color(0.45, 0.4, 0.33, 1)
 
-[node name="Borde4" type="ColorRect" parent="Visible"]
+[node name="Borde5" type="ColorRect" parent="Visible"]
 offset_left = 640
 offset_top = -288
 offset_right = 768
 offset_bottom = -284
 color = Color(0.45, 0.4, 0.33, 1)
 
-[node name="Borde5" type="ColorRect" parent="Visible"]
+[node name="Borde6" type="ColorRect" parent="Visible"]
 offset_left = 1216
 offset_top = -288
 offset_right = 1344
 offset_bottom = -284
 color = Color(0.45, 0.4, 0.33, 1)
 
-[node name="Borde6" type="ColorRect" parent="Visible"]
+[node name="Borde7" type="ColorRect" parent="Visible"]
 offset_left = 0
 offset_top = -256
 offset_right = 288
 offset_bottom = -252
 color = Color(0.45, 0.4, 0.33, 1)
 
-[node name="Borde7" type="ColorRect" parent="Visible"]
+[node name="Borde8" type="ColorRect" parent="Visible"]
 offset_left = 384
 offset_top = -256
 offset_right = 640
 offset_bottom = -252
 color = Color(0.45, 0.4, 0.33, 1)
 
-[node name="Borde8" type="ColorRect" parent="Visible"]
+[node name="Borde9" type="ColorRect" parent="Visible"]
 offset_left = 768
 offset_top = -256
 offset_right = 1216
 offset_bottom = -252
 color = Color(0.45, 0.4, 0.33, 1)
 
-[node name="Borde9" type="ColorRect" parent="Visible"]
+[node name="Borde10" type="ColorRect" parent="Visible"]
 offset_left = 1344
 offset_top = -256
 offset_right = 1472
 offset_bottom = -252
 color = Color(0.45, 0.4, 0.33, 1)
 
-[node name="Borde10" type="ColorRect" parent="Visible"]
+[node name="Borde11" type="ColorRect" parent="Visible"]
 offset_left = 1952
 offset_top = -256
 offset_right = 2368
 offset_bottom = -252
 color = Color(0.45, 0.4, 0.33, 1)
 
-[node name="Borde11" type="ColorRect" parent="Visible"]
+[node name="Borde12" type="ColorRect" parent="Visible"]
 offset_left = 896
 offset_top = -64
 offset_right = 960
 offset_bottom = -60
 color = Color(0.45, 0.4, 0.33, 1)
 
-[node name="Borde12" type="ColorRect" parent="Visible"]
+[node name="Borde13" type="ColorRect" parent="Visible"]
 offset_left = 448
 offset_top = -32
 offset_right = 544
 offset_bottom = -28
 color = Color(0.45, 0.4, 0.33, 1)
 
-[node name="Borde13" type="ColorRect" parent="Visible"]
+[node name="Borde14" type="ColorRect" parent="Visible"]
 offset_left = 1920
 offset_top = -32
 offset_right = 2048
 offset_bottom = -28
 color = Color(0.45, 0.4, 0.33, 1)
 
-[node name="Borde14" type="ColorRect" parent="Visible"]
+[node name="Borde15" type="ColorRect" parent="Visible"]
 offset_left = 128
 offset_top = 0
 offset_right = 448
 offset_bottom = 4
 color = Color(0.45, 0.4, 0.33, 1)
 
-[node name="Borde15" type="ColorRect" parent="Visible"]
+[node name="Borde16" type="ColorRect" parent="Visible"]
 offset_left = 544
 offset_top = 0
 offset_right = 896
 offset_bottom = 4
 color = Color(0.45, 0.4, 0.33, 1)
 
-[node name="Borde16" type="ColorRect" parent="Visible"]
+[node name="Borde17" type="ColorRect" parent="Visible"]
 offset_left = 960
 offset_top = 0
 offset_right = 1024
 offset_bottom = 4
 color = Color(0.45, 0.4, 0.33, 1)
 
-[node name="Borde17" type="ColorRect" parent="Visible"]
+[node name="Borde18" type="ColorRect" parent="Visible"]
 offset_left = 1664
 offset_top = 0
 offset_right = 1920
 offset_bottom = 4
 color = Color(0.45, 0.4, 0.33, 1)
 
-[node name="Borde18" type="ColorRect" parent="Visible"]
+[node name="Borde19" type="ColorRect" parent="Visible"]
 offset_left = 2048
 offset_top = 0
 offset_right = 2400
 offset_bottom = 4
 color = Color(0.45, 0.4, 0.33, 1)
 
-[node name="Borde19" type="ColorRect" parent="Visible"]
+[node name="Borde20" type="ColorRect" parent="Visible"]
 offset_left = 2496
 offset_top = 0
 offset_right = 2560
 offset_bottom = 4
 color = Color(0.45, 0.4, 0.33, 1)
 
-[node name="Borde20" type="ColorRect" parent="Visible"]
+[node name="Borde21" type="ColorRect" parent="Visible"]
 offset_left = 1152
 offset_top = 64
 offset_right = 1536
@@ -674,6 +702,18 @@ offset_right = 1088
 offset_bottom = -344
 color = Color(0.62, 0.46, 0.27, 1)
 
+[node name="Tablon2" type="CollisionShape2D" parent="PlataformasOneWay"]
+position = Vector2(2240, -314)
+shape = SubResource("R_128x12")
+one_way_collision = true
+
+[node name="Tablon2" type="ColorRect" parent="Visible"]
+offset_left = 2176
+offset_top = -320
+offset_right = 2304
+offset_bottom = -312
+color = Color(0.62, 0.46, 0.27, 1)
+
 [node name="Rata1" parent="Enemigos" instance=ExtResource("rata")]
 position = Vector2(1872, -40)
 
@@ -693,16 +733,20 @@ position = Vector2(976, -296)
 [node name="Murcielago2" parent="Enemigos" instance=ExtResource("murcielago")]
 position = Vector2(1456, -368)
 
-[node name="ConexionPendiente_MinaN05" type="Marker2D" parent="."]
-position = Vector2(2544, -456)
-
 [node name="Escalera1" parent="Objetos" instance=ExtResource("escalera")]
-position = Vector2(2448, -32)
-Length = 320
+position = Vector2(2448, 48)
+Length = 160
 
 [node name="Escalera2" parent="Objetos" instance=ExtResource("escalera")]
-position = Vector2(336, -208)
-Length = 416
+position = Vector2(336, -144)
+Length = 288
+
+[node name="HaciaCocheras" parent="." instance=ExtResource("transicion")]
+position = Vector2(2545, -384)
+TargetScenePath = "res://scenes/world/Mapas/MinaNueva/MinaN05_Cocheras.tscn"
+TargetSpawnPosition = Vector2(80, -40)
+Width = 30
+Height = 200
 
 [node name="HaciaMalacate" parent="." instance=ExtResource("transicion")]
 position = Vector2(15, -256)

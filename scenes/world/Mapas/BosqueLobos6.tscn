@@ -7495,8 +7495,8 @@ Height = 900.0
 
 [node name="HaciaMina01" parent="." unique_id=1778843008 instance=ExtResource("11_transition")]
 position = Vector2(482, 245)
-TargetScenePath = "res://scenes/world/Mapas/Mina/Mina01_Bocamina.tscn"
-TargetSpawnPosition = Vector2(2470, -40)
+TargetScenePath = "res://scenes/world/Mapas/MinaNueva/MinaN14_Montacargas.tscn"
+TargetSpawnPosition = Vector2(1168, -1192)
 RequireInteract = true
 Width = 90.0
 Height = 100.0

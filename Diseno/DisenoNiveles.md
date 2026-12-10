@@ -420,13 +420,116 @@ La Quebrada queda **sin usar** (no se borra) y la prioridad pasa a la mina. En v
 | `MinaN01_Bocamina` | dos rutas paralelas | Ruta alta de madera con dos puentes (uno con tablón podrido) y ruta baja de roca; se juntan al este. Un cofre se ve desde el puente y se agarra por abajo; otro pide doble salto (cerradura para volver). |
 | `MinaN02_Malacate` | pozo vertical (hub) | Hoguera arriba. Se baja por cornisas alternadas, demasiado altas para volver a subir. Reja con la palanca del lado de atrás. El malacate (ascensor) con palancas de llamada es el atajo de vuelta desde el fondo. |
 | `MinaN03_Andamios` | caverna con andamios | Andamios de 3 pisos con un bandido en cada uno. Tirar el derrumbe del techo deja los escombros como único escalón a la salida de arriba. Un muro cargado esconde un cofre. |
-| `MinaN04_DobleGaleria` | dos túneles paralelos | Túnel bajo con domo de grisú y túnel alto, unidos por escaleras en los extremos. El túnel alto sale del lado de la palanca de la reja de N02: abrirla es el atajo a la hoguera. Cornisa con doble salto hacia la N05 (`ConexionPendiente_MinaN05`). |
+| `MinaN04_DobleGaleria` | dos túneles paralelos | Túnel bajo con domo de grisú y túnel alto, unidos por escaleras en los extremos. El túnel alto sale del lado de la palanca de la reja de N02: abrirla es el atajo a la hoguera. Cornisa con un tablón de escalón hacia la N05 (lote 2, §6i). |
 
 **Recorrido:** N01 → N02 (bajada sin vuelta) → N03 → derrumbe → N04 túnel bajo → escalera → túnel alto → reja de N02 abierta, de vuelta a la hoguera. Resultado medido: 2,6-5,8 pisos por pantalla y planos de 448-576 px como máximo.
 
 **Sin probar a mano:** saltos justos, tablón podrido, derrumbe y malacate. Al bajar de N04 a N03 por la escalera el jugador no aparece agarrado: cae ~230 px a la cornisa (queda parado bien). Sin tileset ni decoración todavía. Imagen del lote: `Diseno/MinaNueva_lote1.png`.
 
 **Trampas nuevas:** se pueden diseñar con arte de PixelLab, pero solo si una sala pide algo que el kit de `Rehusables` no hace. Para la mina ya hay grisú, derrumbe, vagoneta suelta, emboscada de vagoneta, estalactita, géiser de vapor, piso agrietado, poza de ácido y andamio de mina.
+
+## 6h. Las tres llaves antes de la araña (greybox, 2026-12-08)
+
+Las salas de las llaves del sello (las que abren la compuerta de candados de la Cueva7 hacia la `SpiderBossArena`) se rehicieron con el mismo generador y las mismas reglas que la Mina nueva (§6f.5, §6g). Antes eran: Cueva8 y Cueva9, escaleras en diagonal flotando en el vacío; Cueva10, una caja casi vacía con un plano de 2816 px. Ahora cada llave es un recorrido de **2 salas** en `scenes/world/Mapas/Cueva1/Llaves/`. Las Cueva8, 9 y 10 viejas quedan sin usar, sin borrar.
+
+**El cubo (`BloqueFurioso`) es la trampa de la zona.** Te mira en línea recta, junta bronca y se lanza hasta chocar con una pared; quieto es sólido. Se usa de cuatro maneras:
+- **Barre pasillos** (modo lateral) en túneles bajos que no se pueden saltar: te escondés en **trincheras** de 2 celdas en el piso y el cubo pasa por arriba. Un escalón o un escombro en el pasillo lo frena.
+- **Cae del techo** (modo vertical) sobre tablones, pilares y el altar de la llave: cruzás debajo sin frenar.
+- **Cruza una chimenea** (lateral, flotando) a la altura de las cornisas: hay que esperar a que pase.
+- **Cuida un altar** (bidireccional y multidireccional) junto a la llave violeta.
+
+| Llave | Sala | Forma | Qué tiene |
+|---|---|---|---|
+| Roja (oeste) | `LlaveRoja1_Galeria` | dos pasillos y un túnel de atajo | Pasillo bajo barrido por un cubo, con trincheras; pasillo alto con bandido como otro camino; hoguera en la entrada. Abajo, el túnel de atajo que viene de la grieta de la R2, con su propio cubo y una reja con la palanca del lado de la grieta, que vuelve por escalera a la entrada. **Opcional (cargado):** muro en la grieta con un cofre. |
+| | `LlaveRoja2_Pozo` | pozo alto | Subida hacia el oeste por piezas distintas (montículo, roca, tablón, pilar, tablón) con 2 cubos que caen del techo y uno que barre el piso. La llave está en la repisa de arriba; de ahí la grieta baja al túnel de atajo de la R1. **Opcional (Sombra):** placa en la hondonada que abre una reja hacia una bóveda bajo la entrada. |
+| Verde (este) | `LlaveVerde1_Campamento` | caverna con pasarelas | Campamento bandido: la hondonada con fogata y un cubo que la barre, pasarelas de tablones arriba con un cubo que cae en el hueco, y la trepada por la pared este hasta el pasillo a la chimenea. |
+| | `LlaveVerde2_Chimenea` | chimenea de una pantalla | 16 cornisas alternadas con 3 cubos que cruzan la chimenea. La llave está arriba y la salida va al Árbol 2_7. **Opcional (cargado):** bolsillo con cofre en la pared oeste. |
+| Violeta (arriba) | `LlaveVioleta1_Cubos` | zigzag de 3 pasillos | Pasillo bajo y medio barridos por cubos (con trincheras); el de arriba con 2 cubos en nichos del techo. Hoguera en la llegada y un pozo de vuelta a la Cueva7. |
+| | `LlaveVioleta2_Raices` | pasarela sobre caverna | Llave en un altar con un cubo que cae encima, uno que barre el piso y otro multidireccional. Trepada al este hacia el Árbol, que también entra por acá. **Opcional (Sombra y después cargado):** la placa abre una reja, detrás hay un muro cargado y después la bóveda. |
+
+**Conexiones cambiadas:** en `InteriorCueva7.tscn`, `HaciaRoja`, `HaciaVerde` y `HaciaVioleta` apuntan a las salas nuevas. En `InteriorArbolBosqueLobos2_7.tscn`, `LevelTransition3` entra a `LlaveVioleta2_Raices`. Las vueltas a la Cueva7 usan los mismos puntos de llegada que antes.
+
+**Probado:** recorrido con el verificador (también con la reja abierta) y las 23 llegadas en headless. **Sin probar a mano:** el tiempo de los cubos contra las trincheras y las cornisas, y si la Sombra llega bien a las placas. La vuelta del campamento a la Cueva7 cae en (1440, −40), el mismo punto que usaba la Cueva9, y ahí el jugador no queda apoyado en el piso: hay que revisarlo. Las llaves son apilables y se recuerdan por ruta del nodo, así que una partida que ya agarró una llave en las salas viejas la puede volver a encontrar. Imagen: `Diseno/SalasLlaves_lote1.png`.
+
+## 6i. La Mina nueva, lote 2: las vagonetas (greybox, 2026-12-09)
+
+En Afterimage no hay vagonetas, así que de ahí sale solo la forma de las salas (§6f.5). La idea propia: **la vagoneta es una herramienta dentro de la sala, no un viaje largo y lineal** como el de la Mina vieja. Cada sala la usa para una cosa distinta: cruzar, elegir piso, abrir paso o volver. Nunca vienen vagonetas sueltas de frente mientras viajás (el autor las rechazó en el viaje viejo).
+
+| Sala | La vagoneta como... | Qué tiene |
+|---|---|---|
+| `MinaN05_Cocheras` | puente y cambio de vía (hub) | Hoguera. Lago de ácido que a pie no se cruza. La palanca de cambio de vía elige: rama alta (pasa bajo un tablón con cofre) o rama baja (se tira abajo, a la orilla con otro cofre y escalera de vuelta). Las dos llegan a la estación este: vía muerta por arriba, escalera a la Rampa por abajo. Palancas de llamada en las dos estaciones. Murciélagos que salen delante del carro. |
+| `MinaN06_Rampa` | ariete | Galería llena de grisú tapada por escombro, con dos bandidos. Se sube por la caverna oeste (escalones, escalera, tablones) hasta el muelle de mineral; la palanca de freno suelta una vagoneta por la rampa: choca en el gas, explota y se lleva el tapón. Detrás, un pozo baja a la N08. La vagoneta se ve desde arriba antes de soltarla. |
+| `MinaN07_ViaMuerta` | plataforma | Viaje corto sobre ácido. Bandidos que caen sobre el carro en la subida lenta. En la cima pasa bajo un tablón: hay que saltar del carro ahí para llegar al pasillo alto que sigue (`ConexionPendiente_MinaN09`). Si te quedás, la vía termina en una estación sin salida con un cofre. |
+| `MinaN08_ViaDeVuelta` | atajo | Se entra desde el pozo de la N06. La vagoneta sube hacia el oeste sobre una zanja de ácido (murciélagos y un bandido en el camino) hasta una estación con cofre, y de ahí sale a una cornisa alta nueva de la N02: se baja del lado de la palanca de la reja, al lado de la hoguera. Cierra el bucle grande. |
+
+**Recorrido:** N04 → N05 (hoguera) → rama baja → escalera → N06 → vagoneta contra el grisú → pozo → N08 → vagoneta de vuelta → N02. La N07 sale de la estación alta de la N05 y queda abierta hacia la N09.
+
+**Cambios en salas del lote 1:** la N04 cambia su conexión pendiente por la salida a la N05; la N02 suma la cornisa alta del este (llegada de la N08, se baja y no se vuelve a subir). La N03 no se tocó (tiene ediciones del autor).
+
+**Probado:** el verificador cuenta el viaje en vagoneta como camino de ida y vuelta por la vía, y el tapón de la N06 roto o no; las 24 llegadas en headless; soltar la vagoneta de la N06 rompe el tapón. **Sin probar a mano:** el cambio de vía en marcha, saltar del carro bajo el tablón de la N07, el momento de las emboscadas y si la explosión lastima de más a quien esté arriba. Las salas de vagoneta tienen menos pisos por pantalla (1-1,5) porque son abismos que se cruzan en el carro; el muelle y las estaciones cargan las alturas. Imagen: `Diseno/MinaNueva_lote2.png`.
+
+## 6j. Arte de sala con las cuatro capas de Afterimage (2026-12-09, MinaN01)
+
+Primera sala de la Mina nueva vestida entera siguiendo §6f.1-2: `MinaN01_Bocamina` instancia `MinaN01_Bocamina_Arte.tscn` y oculta su greybox (`Visible`, que queda como guía). Imagen: `Diseno/MinaN01_Arte.png`.
+
+| Capa | Qué es | Nodo en el Arte |
+|---|---|---|
+| Fondo lejano | `FondoLejanoBase` más claro (modulate 0,85): el fondo lavado contrasta con la roca negra | `FondoMina` de la sala |
+| Fondo de escenario | marcos de mina (2 `PuntalMadera` + `VigaMadera`) oscurecidos, uno cada ~450 px de piso | `Escenario` (z −15) |
+| Juego | relleno liso casi negro + bordes repetidos: `BordeSuelo` (grava), `BordePared` (filo), `BordeTecho` (estalactitas); tablones con sogas | `Roca`, `Tablones` |
+| Luces | `FarolPared` de a pares en los marcos, con PointLight2D cálida | `Luces` |
+| Primer plano | `SiluetaTecho` a 0,6, pegada a la pared en la punta de un techo, solo si deja ≥ 80 px libres sobre el piso | `PrimerPlano` (z 20) |
+
+**Herramientas** (`tools/arte/`):
+- `vestir_sala.py <sala.tscn> <arte.tscn>` lee las colisiones (bloques de 32 px y rampas) y genera el Arte. `unir_contornos.gd` (Godot, `Geometry2D.merge_polygons`) une todo en contornos. Cada esquina se redondea con un arco de radio 14 (variable `RADIO`), y el relleno sale como una imagen lisa con esa misma forma (`MinaBordes/Rellenos/Relleno_<sala>.png`). Los bordes son `Line2D` continuos que siguen la curva y cambian de textura según hacia dónde mira la superficie: suelo hasta 55° de la vertical, techo, y pared en el medio. Los tramos de menos de 20 px toman el tipo del vecino. **Regenerar pisa el Arte entero**: los retoques a mano van en la sala, no en el Arte, o se regenera solo antes de retocar.
+- **Una sola paleta en todo el borde.** La pared había salido gris azulada y "desentona" (el autor) al lado del piso y el techo marrones. `BordePared` se repintó con los tonos del labio del techo; el azul original quedó en `Referencias/PixelLab/ArteMinaN01/pared_2.png`. Al pedir piezas nuevas, pasar como estilo la pieza vecina ya aprobada, no el tileset viejo.
+- 2026-12-09 (2): la pared repintada seguía "distinta": se pidió una pared nueva a PixelLab con las tiras aprobadas como estilo (`pared2_1`). Las "manchas negras" eran el relleno asomando entre las piedras del labio; el relleno ahora se achica 5 px hacia adentro (`ACHIQUE`). Siluetas colgantes desactivadas por pedido del autor (`SILUETAS=1` las vuelve a poner). Los marcos de madera le gustaron.
+- Las siluetas de primer plano van solo donde hay pared bajando desde el techo, metidas 8 px en la roca, porque su lado recto no puede quedar en el aire.
+- Primera versión con esquinas en ángulo recto: el autor marcó que "no tiene las curvas de los bordes". Desde entonces, contorno redondeado (2026-12-09).
+- `render_sala.gd`: `godot --path . --script tools/arte/render_sala.gd -- <res://sala.tscn> <carpeta> auto [res://arte.tscn]` abre el juego en una ventana propia, recorre la sala con la cámara a zoom 1,5 y guarda un PNG por toma. Con esto veo lo que armo, sin mirar la pantalla del autor. `montar_tomas.py <carpeta> <salida.png>` arma la hoja.
+- Texturas nuevas de PixelLab, originales en `Referencias/PixelLab/ArteMinaN01/`. Los bordes se espejan (pieza + pieza volteada) para repetirse sin costura, y el relleno se unificó en #191c22.
+
+**Sin probar a mano.** Falta ver si los marcos repetidos cansan, si las siluetas molestan al pasar y si el tablón podrido (que dibuja su propio relleno) desentona con los tablones nuevos.
+
+## 6k. La Mina nueva, lote 3: norias, contrapesos y los dos jefes (2026-12-09)
+
+Seis salas que siguen a la N07 y terminan en la entrada de mina de **BosqueLobos6**, camino a Ullatorp. Generador: `tools/salas/salas_lote3.py`, con `SALAS_MOD=salas_lote3` para `exportar.py` y `verificar.py`.
+
+- **Recorrido:** N07 (salida alta) → **N09 Noria** → **N10 Capataz** (minijefe) → **N11 Contrapesos** → **N12 Antesala** (hoguera) → **N13 Jefe** → **N14 Montacargas** → BosqueLobos6.
+- **Conexiones existentes tocadas a mano** (con backup y diff):
+  - N07: el marcador `ConexionPendiente_MinaN09` ahora es la transición `HaciaNoria`.
+  - BosqueLobos6: `HaciaMina01` apunta a N14 arriba, en vez de a la Mina vieja.
+- **Trampas nuevas:**
+  - `Cangilones` (`scripts/world/Cangilones.cs`): una cadena de baldes en bucle, vertical u horizontal. Solo se puede pisar el lado de carga, y el balde se inclina antes de volcar al llegar a la rueda (`AvisoVuelco`).
+  - `Contrapeso` (`scripts/world/Contrapeso.cs`): dos plataformas colgadas de la misma soga. Si te parás en una, se hunde y la otra sube; si te bajás, vuelven al equilibrio.
+  - Las dos llevan arte de PixelLab en `assets/sprites/deco/MinaKit/Trampas/`.
+- **Cada sala en 4 tiempos:**
+  - **N09:** el balde sube sobre piso firme. La noria horizontal cruza el ácido y vuelca al final. La vuelta es otra noria, más abajo, hacia el oeste. La noria alta va con murciélagos. Arriba, la hoguera.
+  - **N11:** primer par de contrapesos sobre un foso seco, con escalera para volver. Después, dos pares sobre el ácido. Un bandido de bombas te apura desde una repisa.
+- **Jefes de relleno:**
+  - **N10:** minijefe `Boss.tscn`, id `minan10_capataz`, con tres nieblas.
+  - **N13:** `LargeSkullBoss`, id `minan13_jefe`, con dos nieblas y PuntoAlathea en la atalaya.
+  - Se cambian cuando estén los jefes de verdad.
+- **Backtracking con doble salto:** el doble salto llega en Ullatorp, después de la mina. Cada sala tiene una cornisa a 5 filas que se ve antes de poder alcanzarla:
+  - repisa sobre el ácido en N09;
+  - repisa sobre el andamio en N10;
+  - repisa sobre el lago en N11;
+  - chimenea a la bóveda con cofre grande en N12;
+  - repisa al pie del pozo en N14.
+- **Salas secretas:** son tres, cada una detrás de una pared rajada que se rompe de un golpe (`SecretWall`, persistente por partida). Cada una tiene su razón en el recorrido:
+  - **N09:** en el escalón donde subís a la noria de vuelta, la pared de al lado esconde un cuarto con cofre.
+  - **N11:** al fondo del foso seco, donde caés si fallás el primer contrapeso, junto a la escalera; hay un cuarto debajo de la llegada.
+  - **N12:** el túnel del atajo sigue de largo después de la escalera y muere en la grieta, que da a un depósito.
+  - **La pista:** una grieta y piedritas al pie de la pared.
+  - **Cómo se dibuja:** el arte de la sala dibuja el cuarto abierto, y encima va `ArteSecreto` (roca pintada, cara de pared y grieta), que se desvanece al romper el muro. Para eso `SecretWall` tiene ahora `OverlayArte`, además de `OverlayLayer`.
+  - **Regla:** el cuarto tiene que quedar a 2 celdas de cualquier otro aire, porque la tapa crece un bloque para cubrir los bordes del cuarto.
+  - Hoja de revisión: `Diseno/MinaSecretos_lote3.png`.
+- **Atajo:** en N12 hay un túnel bajo con una reja que se abre desde la Antesala y vuelve a la arena del capataz, así no repetís los contrapesos.
+- **Verificación:**
+  - `verificar.py` sin doble salto: todo el camino principal es alcanzable y ningún cofre de doble salto lo es.
+  - Con `DOBLE=1`: los cofres de doble salto son alcanzables.
+  - Pruebas headless: `tools/salas/probar_lote3.gd` (llegadas) y `probar_trampas_lote3.gd` (norias, contrapeso, jefes).
+- **Arte:** vestidas con `vestir_sala.py`. Hojas en `Diseno/MinaN09..N14_Arte.png`.
 
 ## 7. Lo que el autor rechazó (no repetir)
 
@@ -472,6 +575,8 @@ La Quebrada queda **sin usar** (no se borra) y la prioridad pasa a la mina. En v
 | 2026-12-08 | Reglas medidas de forma de sala (§6f.5): 3+ pisos y 6+ superficies por pantalla, escalones de 32-96 px, el piso cambia cada 200-380 px, nada plano de más de 640 px, rutas alta y baja que se juntan | Análisis de Afterimage, pedido del autor ("solo el diseño de las salas") |
 | 2026-12-08 | La Quebrada queda sin usar; la Mina se rehace desde cero en `Mapas/MinaNueva/` con esas reglas, sin tocar la vieja. Lote 1: 4 salas en bucle con atajo a la hoguera (§6g) | Pedido del autor ("hoy la prioridad son las minas") |
 | 2026-12-08 | Se pueden hacer trampas nuevas con arte de PixelLab, solo cuando el kit existente no alcanza | Pedido del autor |
+| 2026-12-08 | Las 3 llaves antes de la araña pasan a ser 6 salas nuevas (`Cueva1/Llaves/`), con el cubo furioso como trampa de la zona y zonas opcionales de cargado y Sombra; Cueva8, 9 y 10 quedan sin usar (§6h) | Pedido del autor |
+| 2026-12-09 | Lote 2 de la Mina nueva (N05-N08): la vagoneta como herramienta dentro de cada sala (puente con cambio de vía, ariete contra el grisú, plataforma para saltar, atajo de vuelta a la hoguera), nunca de frente (§6i) | Pedido del autor ("algo con los vagones en base a Afterimage") |
 
 ## 10. Mapa del mundo (generado)
 
