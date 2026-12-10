@@ -6741,8 +6741,8 @@ Height = 100.0
 
 [node name="LevelTransition3" parent="." unique_id=281766969 instance=ExtResource("6_fhj5p")]
 position = Vector2(-1352, -344)
-TargetScenePath = "res://scenes/world/Mapas/Cueva1/InteriorCueva10.tscn"
-TargetSpawnPosition = Vector2(3813, -639)
+TargetScenePath = "res://scenes/world/Mapas/Cueva1/Llaves/LlaveVioleta2_Raices.tscn"
+TargetSpawnPosition = Vector2(2128, -40)
 Width = 500.0
 Height = 500.0
 
