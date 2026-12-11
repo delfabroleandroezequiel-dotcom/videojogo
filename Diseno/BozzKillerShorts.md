@@ -172,3 +172,13 @@ Ejemplos de referencia, que el usuario dejó el 2026-11-18 en `Downloads/`:
     - El 1-1 de NES en pantalla chica da falsos positivos (Mario se mueve).
   - **Subtítulos:** desfasar el corte del plano ~0.15 s después del comienzo de la palabra que lo nombra. Si el corte cae justo en la palabra, la imagen llega tarde: "DIXIE" se veía sobre el cartel de Cranky.
   - **Nuevo en el scratchpad:** `hoja.py` (hoja de seek exacto con etiqueta de tiempo). Si la sesión se borra, se rehace en un minuto: ffmpeg `-ss T -frames:v 1` por cuadro, después `tile`.
+- 2026-12-10, lote 5 (Cuphead Short22-26): rehecho tras "curiosidades medias pelotudas". Datos elegidos por solidez (secreto real, referencia clara, detrás de escena con número), sin remates raros.
+  - Fuentes en inglés: Wildfire `ZLFwhGHA-tI` (gameplay limpio de fases secretas), The Leaderboard `1xwGjvpAP4Y` (escudo amarillo con número arriba-izq, x<230 → nunca recortar con x<240) y DYKG `8PFg7zrFz34` (720p → reescalar a 1080; bordes de sprites a los lados).
+  - Las pantallas fijas (retrato de la tortuga, selección de M. Bison) disparan freezedetect: usarlas como `still` con zoom.
+  - Specs en `Herramientas/specs/mkspecs_cuphead5.py`; ahora cada clip puede llevar su propio `src`, así que un short mezcla varias fuentes.
+- **2026-12-11, lote Mario 2D (Short01-05 en `Mario2D/`):** el usuario pidió Marios viejos en 2D porque Odyssey no es popular en su público. Specs en `Herramientas/specs/mkspecs_mario2d.py`, voces en `Mario2D/voces/`, flow ElevenLabs "Bozz Killer - Shorts Mario 2D" `3ZmEL1OcBKaEW5G48ebA`.
+  - **Datos sacados de varias fuentes en inglés, una por dato** (no un solo largo de N curiosidades): DidYouKnowGaming SMB3 `_55s6H_49Rk` (traje centauro, Mario 3 para PC de id Software, Chomp por el perro del vecino de Miyamoto), IGN News `yzeKIoMKI2E` (Mario le pega a Yoshi, lo confirma Hino) y Gaming Historian `2EUYSN5aFcE` (SMB2 es un sueño).
+  - **"Nintenduo World" es el canal inglés de Nintendúo:** probablemente el mismo guion traducido, así que se evita igual que el español.
+  - **Imagen de gameplay limpio aparte** (longplays y clips sin marcas). El `src` por clip permite mezclar 2-3 fuentes por short. Los planos `box` sobre un NES de 4:3 a 560x480 o 320x240 dejan a Mario grande en el vertical. Hay que medir la posición con un fotograma con `drawgrid` antes de fijar el recorte.
+  - **Las entrevistas de DYKG (Miyamoto, gente sentada) disparan freezedetect** → van como `still` con zoom. Ojo: un `box` que cruza un corte de plano deja un fondo gris vacío.
+  - **Verificar lo que muestra el final antes de grabar la voz:** en SMB2, Mario aparece durmiendo; no se ve que despierte. Se regrabó "aparece durmiendo" en vez de "se despierta".
