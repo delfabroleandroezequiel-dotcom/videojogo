@@ -58,7 +58,9 @@ public partial class WanderingCritter : CharacterBody2D
 		Velocity = velocity;
 		MoveAndSlide();
 
-		if (_isRunning && GetSlideCollisionCount() > 0)
+		// Only a wall stops the walk: the floor it stands on is a slide collision every frame too, and
+		// counting it sent every critter straight back to idle the frame it set off (2026-12-10).
+		if (_isRunning && IsOnWall())
 			EnterIdle();
 	}
 

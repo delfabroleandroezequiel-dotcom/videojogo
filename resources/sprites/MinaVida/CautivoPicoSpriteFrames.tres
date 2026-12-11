@@ -1,6 +1,6 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://bbj4q2fyrv81k"]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaVida/CautivoPico.png" id="t1"]
+[ext_resource type="Texture2D" uid="uid://64f0k8ymy141" path="res://assets/sprites/deco/MinaVida/CautivoPico.png" id="t1"]
 
 [sub_resource type="AtlasTexture" id="at1"]
 atlas = ExtResource("t1")
@@ -54,7 +54,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("at7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"pica",
 "speed": 9.0
 }]

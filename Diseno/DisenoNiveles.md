@@ -457,7 +457,7 @@ En Afterimage no hay vagonetas, así que de ahí sale solo la forma de las salas
 
 | Sala | La vagoneta como... | Qué tiene |
 |---|---|---|
-| `MinaN05_Cocheras` | puente y cambio de vía (hub) | Hoguera. Lago de ácido que a pie no se cruza. La palanca de cambio de vía elige: rama alta (pasa bajo un tablón con cofre) o rama baja (se tira abajo, a la orilla con otro cofre y escalera de vuelta). Las dos llegan a la estación este: vía muerta por arriba, escalera a la Rampa por abajo. Palancas de llamada en las dos estaciones. Murciélagos que salen delante del carro. |
+| `MinaN05_Cocheras` | puente y cambio de vía (hub) | Hoguera. Lago de ácido que a pie no se cruza. La palanca de cambio de vía elige: rama alta (pasa bajo un tablón con cofre) o rama baja (te tirás del carro a una cornisa con otro cofre; sin escalera: se sale por 6 piedras sobre el ácido hacia la orilla este, y la cornisa queda 192 px sobre la primera piedra, así que no se vuelve ni con doble salto — cambio del autor 2026-12-10). Las dos llegan a la estación este: vía muerta por arriba, escalera a la Rampa por abajo. Carro en **lanzadera** (`MineCart.Lanzadera`, 2026-12-10, también en N07 y N08): vacío va y viene solo entre las estaciones, espera 3 s en cada una y no se va si el jugador está cerca; ya no hay palancas de llamada. La palanca de cambio de vía va teñida de naranja para distinguirla (falta un sprite propio). Arquero bandido con flechas rápidas (650 px/s) en el tablón del cofre. Murciélagos que salen delante del carro. |
 | `MinaN06_Rampa` | ariete | Galería llena de grisú tapada por escombro, con dos bandidos. Se sube por la caverna oeste (escalones, escalera, tablones) hasta el muelle de mineral; la palanca de freno suelta una vagoneta por la rampa: choca en el gas, explota y se lleva el tapón. Detrás, un pozo baja a la N08. La vagoneta se ve desde arriba antes de soltarla. |
 | `MinaN07_ViaMuerta` | plataforma | Viaje corto sobre ácido. Bandidos que caen sobre el carro en la subida lenta. En la cima pasa bajo un tablón: hay que saltar del carro ahí para llegar al pasillo alto que sigue (`ConexionPendiente_MinaN09`). Si te quedás, la vía termina en una estación sin salida con un cofre. |
 | `MinaN08_ViaDeVuelta` | atajo | Se entra desde el pozo de la N06. La vagoneta sube hacia el oeste sobre una zanja de ácido (murciélagos y un bandido en el camino) hasta una estación con cofre, y de ahí sale a una cornisa alta nueva de la N02: se baja del lado de la palanca de la reja, al lado de la hoguera. Cierra el bucle grande. |
@@ -530,6 +530,46 @@ Seis salas que siguen a la N07 y terminan en la entrada de mina de **BosqueLobos
   - Con `DOBLE=1`: los cofres de doble salto son alcanzables.
   - Pruebas headless: `tools/salas/probar_lote3.gd` (llegadas) y `probar_trampas_lote3.gd` (norias, contrapeso, jefes).
 - **Arte:** vestidas con `vestir_sala.py`. Hojas en `Diseno/MinaN09..N14_Arte.png`.
+- **Jefes de verdad (decidido por el autor, 2026-12-10; los ataques se diseñan otro día):**
+  - **N10, el Capataz (primer jefe):** bandido grandulón, el triple de alto que Delfrad. Armadura completa, casco con pinchos, hombreras y un espadón enorme. Pelea junto a **un perro grande**. Habla poco.
+  - **N13, el líder de los bandidos:** bandido samurái pelirrojo, con colita y katana.
+  - **Pelea del Capataz (autor, 2026-12-11):** el grandulón es una referencia a Roberto de Sekiro, y el perro se llama **Roberto**. Hay **dos barras de vida**, una para el Capataz y otra para el perro. Con la armadura, al Capataz no se le puede bajar la vida, así que primero hay que matar al perro. Eso lo enfurece: **se saca la armadura** y arranca una segunda fase difícil. Esa fase toma como referencia a Bui, el de la armadura que pelea contra Hiei en Yu Yu Hakusho.
+  - **Pelea del líder samurái (autor, 2026-12-11):** la primera fase copia mucho a **Eigong**, la jefa final de Nine Sols. La segunda fase es **bestial** y toma como referencia a **Kenshin**.
+  - Arte hecho: diseños, idle/walk/run de los dos y del perro, salto del samurái, un golpe del Capataz y la cinemática (comer, levantarse, grito con explosión), en `assets/external/Chars/PixelLab/JefesMina/`. Falta: el Capataz sin armadura y todos los ataques.
+  - **Implementado (2026-12-11):** `CapatazJefe.cs` y `RobertoPerro.cs`, con las escenas `Enemigos/Capataz.tscn` y `Roberto.tscn`, ya puestos en `MinaN10_Capataz`. Funciona la segunda barra (`IJefeConCompanero`). Con la armadura los golpes rebotan con chispas mientras Roberto vive; al morir el perro, el Capataz tiembla, la armadura sale volando y pasa a la fase 2 (más rápido y con golpes encadenados). Los ataques son **provisionales**: el Capataz solo tiene el golpe de arriba y Roberto un salto con mordida. Faltan: los ataques reales y los sonidos de manzana y ronquido.
+  - **Fase 1, estalactitas (autor, 2026-12-11):** cada espadazo con armadura hace caer estalactitas del techo, que está fuera de la pantalla.
+    - **Patrón en ciclo:** pares, impares (los huecos seguros se invierten) y una cascada de tres que arranca donde estás y se aleja del jefe.
+    - **Aviso:** el polvillo que cae sobre cada punto, unas 1,2 s antes del impacto. El autor dijo que le alcanza; se descartó una sombra en el piso.
+    - Nunca caen a menos de 110 px del Capataz. Le pegan a Roberto, así que atraerlo abajo de una vale, y se rompen contra los tablones, que sirven de techo.
+    - **Arte:** PixelLab, con el techo de la mina como estilo (`MinaKit/Estalactita1-3.png`). `FallingStalactite` ahora acepta un `RockTexture` opcional.
+  - **Roberto se entierra (idea del autor, 2026-12-11):** cada unos 7 s, si estás a más de 150 px y en el mismo piso, escarba y se mete bajo tierra.
+    - **Bajo tierra:** no se le puede pegar. Un montículo de tierra te persigue por el piso.
+    - **Último aviso:** abajo tuyo se frena, la tierra tiembla y saltan terrones durante 0,5 s.
+    - **Salida:** sale de un salto con la boca abierta. Si te agarra, te sacude y te muerde hasta 5 veces (unos 5 de vida cada una, no se puede parar). Apretando ataque 6 veces te zafás y queda aturdido; si no, te revolea.
+    - **Si falla:** queda expuesto 1,1 s, que es tu ventana para pegarle.
+    - Rechazadas: el chiflido "agarralo", la manzana que lo cura y el perro como escudo vivo.
+    - Arte: PixelLab (escarbar, salir y morder) en `PerroCapataz/`, armado con `tools/jefes/armar_capataz.py`.
+  - **Iluminación de cueva (2026-12-11):** N10 tiene `Iluminacion/Oscuridad` (CanvasModulate 0.05,0.05,0.08, igual que Cueva1) y cuatro marcos de madera con farol y FlickerLight (x 480/880/1280/1640). Están en la sala, no en `_Arte` (que se regenera). El fondo pintado no se oscurece, igual que en Cueva1.
+  - **Fase 2, set de ataques (idea del autor, 2026-12-11, "un puntapié de lo que se viene"):**
+    - **Martillazo + rayos en acordeón** (`OlaRayos.cs`): cada golpe a dos manos agrieta el piso. Salen rayos blancos bajos (64 px, se saltan) cada 74 px hacia los dos lados, una pausa con la grieta latiendo, vuelven hacia él y cierran con un par a 58 px. Él queda con los puños clavados hasta que se cierra: esa es la ventana. Cada rayo pega una vez por ola, daño AttackPower×0,8. El martillazo ya no encadena el gancho.
+    - **Meteorito**: salta y sale por arriba (sube solo el dibujo, así la cámara no lo sigue). Una marca blanca con un haz de luz y polvo del techo te sigue el 60 % del aviso (1 s) y después se queda fija. Cae en 0,14 s con estela blanca: golpe ×1,3 y la misma ola. Cooldown 11 s, primero a los 6 s, desde 170 px.
+    - **Clon de sombra** (`SombraCapataz.cs`): se planta de frente concentrándose (animación PixelLab `invocar`, aura ×2,4) y suelta una copia negra con el borde de su aura y la tinta de sombra del clon del jugador. Persigue, hace dash, martillazo→gancho y salta a los tablones; 6 s o 5 ataques, daño ×0,75. Pegarle al Capataz rompe la concentración: el clon se deshace y él queda tambaleando. Cooldown 16 s, primero a los 12 s.
+    - Sonidos de ElevenLabs en `Sonidos/Voice/Capataz/`: Trueno, Rayo, MeteoroSube, MeteoroCae (el silbido termina justo en el impacto), Clon, ClonSale.
+  - **Fase 2, definida con el autor (2026-12-11):** la referencia es Bui contra Hiei.
+    - **Transformación:** al morir Roberto, el Capataz levanta el espadón y grita "¡ROBERTOOOO!" (texto flotante; voz opcional en `Sonidos/Voice/Capataz/Roberto N.mp3`). Clava el espadón, se arranca el casco y las placas, y el espadón y la chatarra quedan en la sala. Es invulnerable mientras dura (unos 5 s).
+    - **Diseño:** pelado, cara totalmente lisa (sin ojos, nariz ni boca), en cuero, rabo rojo y guanteletes de hierro.
+    - **Combate:** a piñas, 2,6× más rápido, con aura de neón naranja que respira, estelas al correr y al golpear, y luz propia.
+    - **Golpes provisionales:** martillazo con los dos puños al piso, y gancho bajo a la altura de las rodillas. El directo al pecho le pasaba por arriba a Delfrad, así que se descartó. Con combo, el martillazo encadena el gancho.
+    - **Movilidad (pedido del autor, 2026-12-11):** salta tras el jugador si sube a un tablón (cae con el martillazo) y atraviesa el tablón para bajar. Corre en cargas largas: arranca a más de 200 px, acelera hasta 340 y frena deslizando; la zancada acompaña la velocidad.
+    - **Arena aplanada:** se sacaron los dos escalones de roca (Roca6 y Roca7) y el piso va de x 320 a 1536. El autor descartó prenderlos fuego para encerrar al jugador: prefirió sacarlos. Se regeneró solo la capa Roca del arte, sin tocar la utilería ni la vida.
+  - Reemplazan a los de relleno (`Boss.tscn` en N10, `LargeSkullBoss` en N13). Cada uno lleva su propio script (regla de jefes únicos).
+- **Trampas reutilizadas (2026-12-10):** se sumaron trampas que ya existían y casi no se usaban, solo en salas sin enseñanza propia ni jefe (N09, N10 y N13 quedan como estaban). Todas hacen 40 de daño, sin muerte instantánea.
+  - **N11, galería de salida:** roca rodante (radio 40) que cae del escalón alto, rueda al hueco del cofre y se rompe contra el escalón oeste. El garrote pasó a la columna 88 porque la roca lo aplastaba.
+  - **N12, pasillo al jefe:** dos péndulos (baldes colgados) desfasados. Al fondo del arco pegan aunque estés agachado; en los extremos dejan pasar.
+  - **N12, túnel del secreto:** trituradora chica (`CrushingPlatformSmall`, en modo Timed) que cuida el depósito.
+  - **N14, pie del pozo:** chorro de veneno (`PoisonPool`) antes del ascensor. **Galería de arriba:** sierra que va y viene 128 px.
+  - Están en `salas_lote3.py` (tipos `pendulo`, `sierra`, `aplastante`, `roca_rodante` y `veneno` en `exportar.py`, con posición en px), pero se metieron a mano en las `.tscn` sin regenerar, para no pisar las ediciones posteriores.
+  - Probado headless: cargan y se mueven donde se calculó. Falta que el autor las juegue.
 
 ## 7. Lo que el autor rechazó (no repetir)
 

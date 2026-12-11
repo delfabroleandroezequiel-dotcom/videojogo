@@ -1,6 +1,6 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cwe6b3uua6r03"]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaVida/Salamandra.png" id="t1"]
+[ext_resource type="Texture2D" uid="uid://dxpx0w4mwi7cs" path="res://assets/sprites/deco/MinaVida/Salamandra.png" id="t1"]
 
 [sub_resource type="AtlasTexture" id="at1"]
 atlas = ExtResource("t1")
@@ -36,7 +36,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("at1")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 1.0
 }, {
@@ -59,7 +59,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("at7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run",
 "speed": 8.0
 }]

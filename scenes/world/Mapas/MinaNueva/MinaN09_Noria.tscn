@@ -456,12 +456,16 @@ Velocidad = 60
 StartOffset = 0
 
 [node name="CofreDobleSalto" parent="Objetos" instance=ExtResource("cofre")]
-position = Vector2(1808, -184)
+position = Vector2(1808, -160)
 GoldReward = 300
+SkinIndex = 9
+VisualScale = 1.5
 
 [node name="CofreCornisa" parent="Objetos" instance=ExtResource("cofre")]
-position = Vector2(2224, -56)
+position = Vector2(2224, -32)
 GoldReward = 60
+SkinIndex = 2
+VisualScale = 1.5
 
 [node name="Rata1" parent="Enemigos" instance=ExtResource("rata")]
 position = Vector2(656, 152)
@@ -529,8 +533,10 @@ color = Color(0.36, 0.3, 0.25, 1)
 polygon = PackedVector2Array(2115, 128, 2118, 128, 2117, 126, 2116, 125)
 
 [node name="CofreSecreto" parent="Objetos" instance=ExtResource("cofre")]
-position = Vector2(2352, 104)
+position = Vector2(2352, 128)
 GoldReward = 450
+SkinIndex = 9
+VisualScale = 1.5
 
 [node name="HaciaViaMuerta" parent="." instance=ExtResource("transicion")]
 position = Vector2(15, 192)

@@ -95,7 +95,7 @@ joint_mode = 2
 
 [node name="Pared8" type="Line2D" parent="Roca/Bordes"]
 texture_repeat = 2
-points = PackedVector2Array(624.9, -115.9, 626.0, -114.0, 626.0, -112.9, 626.0, 16.9, 626.0, 18.0, 624.9, 19.9)
+points = PackedVector2Array(608.9, -115.9, 610.0, -114.0, 610.0, -112.9, 610.0, 16.9, 610.0, 18.0, 608.9, 19.9)
 width = 32.0
 texture = ExtResource("tx_pared")
 texture_mode = 1
@@ -143,7 +143,7 @@ joint_mode = 2
 
 [node name="Pared14" type="Line2D" parent="Roca/Bordes"]
 texture_repeat = 2
-points = PackedVector2Array(687.1, 19.9, 686.0, 18.0, 686.0, 16.9, 686.0, -112.9, 686.0, -114.0, 687.1, -115.9)
+points = PackedVector2Array(703.1, 19.9, 702.0, 18.0, 702.0, 16.9, 702.0, -112.9, 702.0, -114.0, 703.1, -115.9)
 width = 32.0
 texture = ExtResource("tx_pared")
 texture_mode = 1
@@ -239,7 +239,7 @@ joint_mode = 2
 
 [node name="Techo26" type="Line2D" parent="Roca/Bordes"]
 texture_repeat = 2
-points = PackedVector2Array(632.4, 21.3, 630.1, 23.7, 628.2, 24.7, 625.5, 25.0, 0.0, 25.0)
+points = PackedVector2Array(616.4, 21.3, 614.1, 23.7, 612.2, 24.7, 609.5, 25.0, 0.0, 25.0)
 width = 32.0
 texture = ExtResource("tx_techo")
 texture_mode = 1
@@ -263,7 +263,7 @@ joint_mode = 2
 
 [node name="Techo29" type="Line2D" parent="Roca/Bordes"]
 texture_repeat = 2
-points = PackedVector2Array(994.3, 32.8, 990.3, 29.0, 984.5, 26.0, 978.5, 25.0, 686.5, 25.0, 683.8, 24.7, 681.9, 23.7, 679.6, 21.3)
+points = PackedVector2Array(994.3, 32.8, 990.3, 29.0, 984.5, 26.0, 978.5, 25.0, 702.5, 25.0, 699.8, 24.7, 697.9, 23.7, 695.6, 21.3)
 width = 32.0
 texture = ExtResource("tx_techo")
 texture_mode = 1
@@ -295,7 +295,7 @@ joint_mode = 2
 
 [node name="Suelo33" type="Line2D" parent="Roca/Bordes"]
 texture_repeat = 2
-points = PackedVector2Array(-2.0, -115.0, 625.0, -115.0, 626.3, -115.0, 626.6, -114.8, 629.4, -111.5)
+points = PackedVector2Array(-2.0, -115.0, 609.0, -115.0, 610.3, -115.0, 610.6, -114.8, 613.4, -111.5)
 width = 32.0
 texture = ExtResource("tx_suelo")
 texture_mode = 1
@@ -327,7 +327,7 @@ joint_mode = 2
 
 [node name="Suelo37" type="Line2D" parent="Roca/Bordes"]
 texture_repeat = 2
-points = PackedVector2Array(682.6, -111.5, 685.4, -114.8, 685.7, -115.0, 687.0, -115.0, 1043.0, -115.0, 1050.3, -116.3, 1057.9, -120.2, 1064.0, -126.0)
+points = PackedVector2Array(698.6, -111.5, 701.4, -114.8, 701.7, -115.0, 703.0, -115.0, 1043.0, -115.0, 1050.3, -116.3, 1057.9, -120.2, 1064.0, -126.0)
 width = 32.0
 texture = ExtResource("tx_suelo")
 texture_mode = 1

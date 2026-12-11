@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" path="res://assets/backgrounds/Mina/FondoLejanoBase.png" id="tx_fondo"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tiles/MinaBordes/BordePared.png" id="tx_pared"]
 [ext_resource type="PackedScene" path="res://scenes/world/Mapas/MinaNueva/MinaN11_Contrapesos_Arte.tscn" id="arte"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/RocaRodante.tscn" id="roca_rodante"]
 
 [sub_resource type="RectangleShape2D" id="R_1056x64"]
 size = Vector2(1056, 64)
@@ -470,22 +471,28 @@ color = Color(0.36, 0.3, 0.25, 1)
 polygon = PackedVector2Array(319, 192, 322, 192, 321, 190, 320, 189)
 
 [node name="CofreSecreto" parent="Objetos" instance=ExtResource("cofre")]
-position = Vector2(112, 168)
+position = Vector2(112, 192)
 GoldReward = 400
+SkinIndex = 9
+VisualScale = 1.5
 
 [node name="Murcielago1" parent="Enemigos" instance=ExtResource("murcielago")]
 position = Vector2(1424, -208)
 
 [node name="CofreDobleSalto" parent="Objetos" instance=ExtResource("cofre")]
-position = Vector2(1200, -184)
+position = Vector2(1200, -160)
 GoldReward = 300
+SkinIndex = 9
+VisualScale = 1.5
 
 [node name="CofreGaleria" parent="Objetos" instance=ExtResource("cofre")]
-position = Vector2(2256, -24)
+position = Vector2(2256, 0)
 GoldReward = 120
+SkinIndex = 2
+VisualScale = 1.5
 
 [node name="BandidoGarrote1" parent="Enemigos" instance=ExtResource("garrote")]
-position = Vector2(2576, -104)
+position = Vector2(2832, -40)
 
 [node name="Escalera1" parent="Objetos" instance=ExtResource("escalera")]
 position = Vector2(304, 80)
@@ -508,3 +515,10 @@ Height = 200
 [node name="Player" parent="." instance=ExtResource("jugador")]
 position = Vector2(112, -40)
 
+[node name="RocaRodanteGaleria" parent="Trampas" instance=ExtResource("roca_rodante")]
+position = Vector2(2610, -104)
+Radius = 40.0
+Direction = -1
+RespawnDelay = 1.6
+InstantKill = false
+Damage = 40

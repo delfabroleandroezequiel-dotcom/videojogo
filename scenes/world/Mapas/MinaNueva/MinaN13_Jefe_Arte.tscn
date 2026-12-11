@@ -120,9 +120,9 @@ z_index = -1
 [node name="Tablon1" type="NinePatchRect" parent="Tablones"]
 texture_repeat = 2
 offset_left = 540
-offset_top = -65
+offset_top = -68
 offset_right = 740
-offset_bottom = -35
+offset_bottom = -38
 mouse_filter = 2
 texture = ExtResource("tx_tablon")
 patch_margin_left = 24
@@ -132,9 +132,9 @@ axis_stretch_horizontal = 1
 [node name="Tablon2" type="NinePatchRect" parent="Tablones"]
 texture_repeat = 2
 offset_left = 1180
-offset_top = -65
+offset_top = -68
 offset_right = 1380
-offset_bottom = -35
+offset_bottom = -38
 mouse_filter = 2
 texture = ExtResource("tx_tablon")
 patch_margin_left = 24

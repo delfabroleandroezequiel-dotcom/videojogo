@@ -295,10 +295,12 @@ L.append('[node name="Bordes" type="Node2D" parent="Roca"]\n\n')
 for idx, (kind, pts) in enumerate(sorted(corridas, key=lambda c: ORDEN[c[0]]), 1):
     L.append(linea(kind, pts, idx))
 L.append('[node name="Tablones" type="Node2D" parent="."]\nz_index = -1\n\n')
+# Tablon.png tiene 4 filas transparentes arriba (solo las sogas): la madera empieza en la fila 4,
+# asi que la textura sube 4 px para que el borde de la madera quede justo en la colision.
 for n, (a, b, c, d) in enumerate(tablones, 1):
     L.append(f'[node name="Tablon{n}" type="NinePatchRect" parent="Tablones"]\n'
              f'texture_repeat = 2\n'
-             f'offset_left = {a - 4:g}\noffset_top = {b - 1:g}\noffset_right = {c + 4:g}\noffset_bottom = {b + 29:g}\n'
+             f'offset_left = {a - 4:g}\noffset_top = {b - 4:g}\noffset_right = {c + 4:g}\noffset_bottom = {b + 26:g}\n'
              f'mouse_filter = 2\ntexture = ExtResource("tx_tablon")\n'
              f'patch_margin_left = 24\npatch_margin_right = 24\naxis_stretch_horizontal = 1\n\n')
 # ---------- Escenario: marcos de mina (puntal + viga) oscuros detras del juego ----------

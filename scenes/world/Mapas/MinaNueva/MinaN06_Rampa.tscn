@@ -72,6 +72,12 @@ size = Vector2(96, 160)
 [sub_resource type="RectangleShape2D" id="R_96x32"]
 size = Vector2(96, 32)
 
+[sub_resource type="RectangleShape2D" id="R_80x32"]
+size = Vector2(80, 32)
+
+[sub_resource type="RectangleShape2D" id="R_112x32"]
+size = Vector2(112, 32)
+
 [node name="MinaN06_Rampa" type="Node2D"]
 script = ExtResource("bootstrap")
 ScenePath = "res://scenes/world/Mapas/MinaNueva/MinaN06_Rampa.tscn"
@@ -164,24 +170,24 @@ offset_bottom = -160
 color = Color(0.1, 0.1, 0.12, 1)
 
 [node name="Roca5" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(368, -688)
-shape = SubResource("R_96x32")
+position = Vector2(360, -688)
+shape = SubResource("R_80x32")
 
 [node name="Roca5" type="ColorRect" parent="Visible"]
-offset_left = 320
+offset_left = 320.0
 offset_top = -704
-offset_right = 416
+offset_right = 400.0
 offset_bottom = -672
 color = Color(0.1, 0.1, 0.12, 1)
 
 [node name="Roca6" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(512, -688)
-shape = SubResource("R_128x32")
+position = Vector2(520, -688)
+shape = SubResource("R_112x32")
 
 [node name="Roca6" type="ColorRect" parent="Visible"]
-offset_left = 448
+offset_left = 464.0
 offset_top = -704
-offset_right = 576
+offset_right = 576.0
 offset_bottom = -672
 color = Color(0.1, 0.1, 0.12, 1)
 
@@ -451,8 +457,10 @@ Size = Vector2(64, 160)
 PersistenceId = "minan06_escombro"
 
 [node name="CofreMuelle" parent="Objetos" instance=ExtResource("cofre")]
-position = Vector2(1008, -728)
+position = Vector2(1008, -704)
 GoldReward = 150
+SkinIndex = 2
+VisualScale = 1.5
 
 [node name="BandidoGarrote1" parent="Enemigos" instance=ExtResource("garrote")]
 position = Vector2(1616, -40)

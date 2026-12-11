@@ -78,10 +78,6 @@ public partial class MineCart : AnimatableBody2D
 	[Export] public float Width = 112f;
 	[Export] public float DeckHeight = 30f;
 
-	// Invisible side guards (height above the deck) so a ride doesn't end with one careless step off
-	// the board; a full jump still clears them. Only solid while the cart is boarding/rolling — parked,
-	// you can step on and off from either side.
-	[Export] public float WallHeight = 48f;
 	// Draw order of the handcar art. The rider stands ON the board, so it goes behind the player
 	// (Player.tscn z_index = 1).
 	[Export] public int ArtZIndex = 0;
@@ -96,6 +92,15 @@ public partial class MineCart : AnimatableBody2D
 	[Export] public float Friction = 25f;
 	[Export] public bool ReturnWhenEmpty = true;
 	[Export] public float ReturnDelay = 2.5f;
+
+	// Lanzadera (pedido del autor 2026-12-10: "los carros loopeados, sin llamarlos"): the empty cart
+	// shuttles on its own between both ends, waiting EsperaEstacion s at each one, so it always comes
+	// back to wherever the player is. It never leaves while the player is near it (RadioEstacion px
+	// sideways, 160 px up/down), so it can't slip away just as they walk up to board. Replaces the
+	// ReturnWhenEmpty roll-back home and makes call levers unnecessary.
+	[Export] public bool Lanzadera;
+	[Export] public float EsperaEstacion = 3f;
+	[Export] public float RadioEstacion = 220f;
 
 	// Where the cart starts: 0 = rail start, 1 = rail end.
 	[Export(PropertyHint.Range, "0,1,1")] public int StartAtEnd;
@@ -191,7 +196,7 @@ public partial class MineCart : AnimatableBody2D
 		Node parent = GetParent();
 		Callable.From(() =>
 		{
-			_mainRails = MineRail.BuildVisual(parent, _railPoints, GapFlags(_railPoints.Length - 1, TramosSalto), Name + "_Rieles");
+			_mainRails = MineRail.BuildVisual(parent, _railPoints, GapFlags(_railPoints.Length - 1, TramosSalto), Name + "_Rieles", Width / 2f + 6f);
 			_mainRails.Position = _origin;
 			if (HasBranch)
 			{
@@ -311,7 +316,6 @@ public partial class MineCart : AnimatableBody2D
 		Vector2 before = _railPos;
 
 		UpdateRider();
-		UpdateWalls();
 
 		switch (_state)
 		{
@@ -341,6 +345,12 @@ public partial class MineCart : AnimatableBody2D
 					_state = State.Boarding;
 					_timer = BoardDelay;
 				}
+				else if (Lanzadera)
+				{
+					_emptyTimer = PlayerNearStation() ? 0f : _emptyTimer + dt;
+					if (_emptyTimer >= EsperaEstacion)
+						Depart();
+				}
 				else if (ReturnWhenEmpty && !AtHome() && !_arrivedWithRider)
 				{
 					_emptyTimer += dt;
@@ -361,7 +371,7 @@ public partial class MineCart : AnimatableBody2D
 			case State.Rolling:
 				// Rider knocked off mid-ride (or jumped off): after a beat the cart gives up and rolls
 				// back home, so a retry doesn't mean waiting for it at the far end.
-				if (ReturnWhenEmpty && _rider == null && Direction == HomeDirection * -1)
+				if (ReturnWhenEmpty && !Lanzadera && _rider == null && Direction == HomeDirection * -1)
 				{
 					_lostTimer += dt;
 					if (_lostTimer > 1f)
@@ -421,6 +431,27 @@ public partial class MineCart : AnimatableBody2D
 			_rider.MoveAndCollide(moved);
 
 		UpdateVisual(dt, moved);
+		KeepRiderOnTiltedDeck(dt);
+	}
+
+	// The deck collider is flat (a body a character rides must not rotate) but the art tilts with the
+	// rail, so away from the centre the flat top drifts off the drawn deck by offset·tan(tilt): on a
+	// 60° climb the deck's end floats ~100 px from the cart. Pull a standing rider in to where the
+	// gap stays under TiltSlack; at the centre the two always meet.
+	private const float TiltSlack = 5f;
+	private const float RiderCenterSpeed = 500f;
+
+	private void KeepRiderOnTiltedDeck(float dt)
+	{
+		if (_tilt == null || !RiderStandingOnDeck())
+			return;
+		float tan = Mathf.Abs(Mathf.Tan(_tilt.Rotation));
+		float allowed = tan < 0.0001f ? Width / 2f : Mathf.Min(Width / 2f, TiltSlack / tan);
+		float offset = _rider.GlobalPosition.X - GlobalPosition.X;
+		if (Mathf.Abs(offset) <= allowed)
+			return;
+		float target = GlobalPosition.X + Mathf.Clamp(offset, -allowed, allowed);
+		_rider.GlobalPosition = new Vector2(Mathf.MoveToward(_rider.GlobalPosition.X, target, RiderCenterSpeed * dt), _rider.GlobalPosition.Y);
 	}
 
 	private void Depart()
@@ -587,6 +618,14 @@ public partial class MineCart : AnimatableBody2D
 		}
 	}
 
+	private bool PlayerNearStation()
+	{
+		if (GetTree().GetFirstNodeInGroup("player") is not Node2D p)
+			return false;
+		Vector2 d = p.GlobalPosition - GlobalPosition;
+		return Mathf.Abs(d.X) < RadioEstacion && Mathf.Abs(d.Y) < 160f;
+	}
+
 	private int HomeDirection => StartAtEnd == 1 ? 1 : -1;
 
 	private bool AtHome() => StartAtEnd == 1 ? _distance >= _railLength - 0.5f : _distance <= 0.5f;
@@ -651,34 +690,9 @@ public partial class MineCart : AnimatableBody2D
 		shape.Position = new Vector2(0f, -DeckHeight + 5f);
 		shape.OneWayCollision = true;
 
-		_walls.Clear();
-		foreach (float side in new[] { -1f, 1f })
-		{
-			string name = side < 0f ? "ParedIzquierda" : "ParedDerecha";
+		// No side guards: the deck is a plank, you can walk or fall off either side (pedido del autor 2026-12-10).
+		foreach (string name in new[] { "ParedIzquierda", "ParedDerecha" })
 			GetNodeOrNull<Node>(name)?.Free();
-			var wall = new CollisionShape2D
-			{
-				Name = name,
-				Shape = new RectangleShape2D { Size = new Vector2(6f, WallHeight) },
-				Position = new Vector2(side * (Width / 2f - 3f), -DeckHeight - WallHeight / 2f),
-				Disabled = true,
-			};
-			AddChild(wall);
-			_walls.Add(wall);
-		}
-	}
-
-	private readonly List<CollisionShape2D> _walls = new();
-	private bool _wallsOn;
-
-	private void UpdateWalls()
-	{
-		bool on = _state != State.Parked;
-		if (on == _wallsOn)
-			return;
-		_wallsOn = on;
-		foreach (CollisionShape2D wall in _walls)
-			wall.SetDeferred(CollisionShape2D.PropertyName.Disabled, !on);
 	}
 
 	private void BuildVisual()

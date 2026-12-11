@@ -55,6 +55,11 @@ RES = {
     "jefe": ("PackedScene", "res://scenes/world/Boss.tscn"),
     "calavera": ("PackedScene", "res://scenes/world/Enemys/LargeSkullBoss.tscn"),
     "niebla_jefe": ("PackedScene", "res://scenes/world/Rehusables/BossFogWall.tscn"),
+    "pendulo": ("PackedScene", "res://scenes/world/Rehusables/PendulumTrap.tscn"),
+    "sierra": ("PackedScene", "res://scenes/world/Rehusables/SawTrap.tscn"),
+    "aplastante": ("PackedScene", "res://scenes/world/Rehusables/CrushingPlatformSmall.tscn"),
+    "roca_rodante": ("PackedScene", "res://scenes/world/Rehusables/RocaRodante.tscn"),
+    "veneno": ("PackedScene", "res://scenes/world/Rehusables/PoisonPool.tscn"),
     "alathea": ("Script", "res://scripts/world/PuntoAlathea.cs"),
     "alathea_frames": ("SpriteFrames", "res://resources/sprites/AlatheaPixelLabSpriteFrames.tres"),
 }
@@ -312,6 +317,10 @@ def exportar(s):
                  [f"position = Vector2({f(c['x_px'])}, {f(yv)})", f"Separacion = {f(c['sep'])}",
                   f"Cuerda = {f(piso - yv)}", f"Rango = {f(c.get('rango', 128))}", f"Equilibrio = {f(c.get('equilibrio', 0))}",
                   f"VelocidadHundir = {f(c.get('vel', 120))}"])
+        elif t in ("pendulo", "sierra", "aplastante", "roca_rodante", "veneno"):
+            # trampas reutilizables: posición en px (x_px, y_px) y propiedades tal cual (props)
+            nodo(f'[node name="{c["nombre"]}" parent="Trampas" instance=ExtResource("{t}")]',
+                 [f"position = Vector2({f(c['x_px'])}, {f(c['y_px'])})"] + list(c.get("props", [])))
         elif t == "jefe":
             nodo(f'[node name="{c["nombre"]}" parent="Enemigos" instance=ExtResource("jefe")]',
                  [f"position = Vector2({f(x)}, {f(piso - 40)})", f'CustomPersistenceId = "{c["id"]}"'])

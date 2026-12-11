@@ -103,7 +103,10 @@ def contrapesos():
     s.cosa("murcielago", 44, 13)
     s.cosa("cofre", 37, 14, oro=300, nombre="CofreDobleSalto")
     s.cosa("cofre", 70, 19, oro=120, nombre="CofreGaleria")
-    s.cosa("garrote", 80, 17)
+    s.cosa("garrote", 88, 19)                                # al este del escalón (la roca lo aplastaba)
+    # roca rodante (2026-12-10): cae del escalón alto y rueda al hueco del cofre; se rompe contra el escalón oeste
+    s.cosa("roca_rodante", 81, 17, nombre="RocaRodanteGaleria", x_px=2610, y_px=-104,
+           props=["Radius = 40.0", "Direction = -1", "RespawnDelay = 1.6", "InstantKill = false", "Damage = 40"])
     s.cosa("jugador", 3, 19)
     s.salida("HaciaCapataz", "oeste", 0, 19, ruta("MinaN10_Capataz"), (60, 13))
     s.salida("HaciaAntesala", "este", 95, 19, ruta("MinaN12_Antesala"), (3, 19))
@@ -135,6 +138,14 @@ def antesala():
     s.cosa("palanca", 10, 29, nombre="PalancaTunel", reja="RejaTunel")
     s.cosa("cofre", 14, 4, oro=500, nombre="CofreBoveda")
     s.cosa("dagas", 55, 19)
+    # trampas (2026-12-10): dos baldes colgados en el pasillo al jefe, desfasados, y una trituradora
+    # que cuida el túnel del secreto (cae sola cada tanto)
+    s.cosa("pendulo", 44, 15, nombre="PenduloPasillo1", x_px=1424, y_px=-288,
+           props=["ChainLength = 118.0", "BallDiameter = 48.0", "MaxAngleDegrees = 55.0", "StartPhase = 0.0"])
+    s.cosa("pendulo", 62, 15, nombre="PenduloPasillo2", x_px=2000, y_px=-288,
+           props=["ChainLength = 118.0", "BallDiameter = 48.0", "MaxAngleDegrees = 55.0", "StartPhase = 0.5"])
+    s.cosa("aplastante", 26, 25, nombre="TrituradoraTunel", x_px=848, y_px=64,
+           props=["Trigger = 1", "IdleDuration = 1.4", "InstantKill = false", "Damage = 40"])
     s.cosa("jugador", 3, 19)
     s.salida("HaciaContrapesos", "oeste", 0, 19, ruta("MinaN11_Contrapesos"), (92, 19))
     s.salida("TunelCapataz", "oeste", 0, 29, ruta("MinaN10_Capataz"), (60, 21))
@@ -173,6 +184,10 @@ def montacargas():
     s.cosa("ascensor", 27, 43, hasta=8, abajo_dx=-3, arriba_dx=4)
     s.cosa("cofre", 12, 38, oro=300, nombre="CofreDobleSalto")
     s.cosa("murcielago", 18, 20)
+    # trampas (2026-12-10): chorro de veneno al pie del pozo y una sierra en la galería de arriba
+    s.cosa("veneno", 19, 43, nombre="VenenoPozo", x_px=624, y_px=-25)
+    s.cosa("sierra", 33, 7, nombre="SierraGaleria", x_px=1056, y_px=-1172,
+           props=["TravelOffset = Vector2(128, 0)", "TravelSpeed = 110.0", "EndPause = 0.5"])
     s.cosa("jugador", 3, 43)
     s.salida("HaciaJefe", "oeste", 0, 43, ruta("MinaN13_Jefe"), (56, 19))
     s.salida("HaciaBosqueLobos6", "este", 39, 7, "res://scenes/world/Mapas/BosqueLobos6.tscn", mundo=(482, 260))

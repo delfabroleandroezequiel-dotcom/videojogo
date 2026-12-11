@@ -230,6 +230,7 @@ color = Color(0.62, 0.46, 0.27, 1)
 
 [node name="VagonetaVia" parent="Objetos" instance=ExtResource("via")]
 position = Vector2(336, 0)
+Lanzadera = true
 RailPoints = PackedVector2Array(0, 0, 192, 0, 512, 96, 832, 96, 1280, -160, 1472, -160, 1664, -64, 2048, 0, 2368, 0)
 
 [node name="PozaAcido" parent="Trampas" instance=ExtResource("acido")]
@@ -254,16 +255,10 @@ Count = 2
 Direction = 1
 
 [node name="CofreViaMuerta" parent="Objetos" instance=ExtResource("cofre")]
-position = Vector2(2768, -24)
+position = Vector2(2768, 0)
 GoldReward = 150
-
-[node name="PalancaLlamar" parent="." instance=ExtResource("palanca")]
-position = Vector2(2576, -16)
-SingleUse = true
-
-[node name="PalancaLlamarOeste" parent="." instance=ExtResource("palanca")]
-position = Vector2(144, -16)
-SingleUse = true
+SkinIndex = 2
+VisualScale = 1.5
 
 [node name="BandidoDagas1" parent="Enemigos" instance=ExtResource("dagas")]
 position = Vector2(2192, -296)
@@ -285,5 +280,3 @@ Height = 200
 [node name="Player" parent="." instance=ExtResource("jugador")]
 position = Vector2(112, -40)
 
-[connection signal="Activated" from="PalancaLlamar" to="Objetos/VagonetaVia" method="CallToEnd"]
-[connection signal="Activated" from="PalancaLlamarOeste" to="Objetos/VagonetaVia" method="CallToStart"]

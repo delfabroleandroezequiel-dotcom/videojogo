@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/LevelTransition.tscn" id="transicion"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/Mina/FondoLejanoBase.png" id="tx_fondo"]
 [ext_resource type="PackedScene" path="res://scenes/world/Mapas/MinaNueva/MinaN14_Montacargas_Arte.tscn" id="arte"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/SawTrap.tscn" id="sierra"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/PoisonPool.tscn" id="veneno"]
 
 [sub_resource type="RectangleShape2D" id="R_1280x96"]
 size = Vector2(1280, 96)
@@ -208,8 +210,10 @@ ElevatorPath = NodePath("../Malacate")
 CallsToTop = true
 
 [node name="CofreDobleSalto" parent="Objetos" instance=ExtResource("cofre")]
-position = Vector2(400, -184)
+position = Vector2(400, -160)
 GoldReward = 300
+SkinIndex = 9
+VisualScale = 1.5
 
 [node name="Murcielago1" parent="Enemigos" instance=ExtResource("murcielago")]
 position = Vector2(592, -752)
@@ -231,3 +235,11 @@ Height = 200
 [node name="Player" parent="." instance=ExtResource("jugador")]
 position = Vector2(112, -40)
 
+[node name="VenenoPozo" parent="Trampas" instance=ExtResource("veneno")]
+position = Vector2(624, -25)
+
+[node name="SierraGaleria" parent="Trampas" instance=ExtResource("sierra")]
+position = Vector2(1056, -1172)
+TravelOffset = Vector2(128, 0)
+TravelSpeed = 110.0
+EndPause = 0.5

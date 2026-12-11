@@ -57,9 +57,10 @@ public partial class MurcielagoDormido : AnimatedSprite2D
 		_dir = new Vector2(side, _rng.RandfRange(-0.7f, -0.2f)).Normalized();
 		FlipH = side < 0f; // el sprite de vuelo mira a la derecha
 		Offset = Vector2.Zero;
-		// Volando pasa por detras de la roca (Roca z -2): se mete en la pared en vez de cruzarla por encima.
+		// Volando cruza por delante de la roca (Roca z -2) pero detras del jugador (z 0): detras de
+		// la roca casi no se veian.
 		ZAsRelative = false;
-		ZIndex = -3;
+		ZIndex = -1;
 		Play("vuela");
 		SpeedScale = _rng.RandfRange(0.9f, 1.15f);
 	}

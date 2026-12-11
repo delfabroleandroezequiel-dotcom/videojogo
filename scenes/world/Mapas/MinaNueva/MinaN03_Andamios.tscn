@@ -476,8 +476,10 @@ color = Color(0.62, 0.46, 0.27, 1)
 [node name="Objetos" type="Node2D" parent="." unique_id=300107133]
 
 [node name="CofreMuro" parent="Objetos" unique_id=1069778621 instance=ExtResource("cofre")]
-position = Vector2(2256, -24)
+position = Vector2(2256, 0)
 GoldReward = 250
+SkinIndex = 2
+VisualScale = 1.5
 
 [node name="Escalera1" parent="Objetos" unique_id=1232459367 instance=ExtResource("escalera")]
 position = Vector2(1200, -80)

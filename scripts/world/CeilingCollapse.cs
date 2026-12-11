@@ -9,8 +9,8 @@ namespace Metroidvania.World;
 //   1. The player enters the zone below → WarningTime of creaking: dust and pebbles trickle from
 //      the whole width, the cracked beam glows, a small camera shake. Time to sprint through or
 //      back off — the warning is the whole stretch, so you know exactly where it will land.
-//   2. A slab of rubble (Width x RubbleHeight) drops with gravity; it hurts and knocks back anyone
-//      under it (enemies too).
+//   2. A slab of rubble (Width x RubbleHeight) drops with gravity; it crushes the player to death
+//      (CrushKills) and hurts/knocks back enemies under it.
 //   3. It lands and STAYS as solid ground — that's the point of the trap in a level: the pile
 //      either becomes a step up to a ledge you couldn't reach before, or seals the way you came.
 //      If the player is standing where it lands, they're shoved out to the nearer side (never stuck).
@@ -39,6 +39,8 @@ public partial class CeilingCollapse : Node2D
 	[Export] public float RubbleHeight = 56f;
 	[Export] public float WarningTime = 0.9f;
 	[Export] public float Gravity = 1400f;
+	// true = standing under the slab when it falls is death; false = PlayerDamage + knockback.
+	[Export] public bool CrushKills = true;
 	[Export] public int PlayerDamage = 35;
 	[Export] public int EnemyDamage = 80;
 	[Export] public float Knockback = 360f;
@@ -149,6 +151,13 @@ public partial class CeilingCollapse : Node2D
 		if (!_hitPlayer && GetTree().GetFirstNodeInGroup("player") is Node2D player && rect.HasPoint(player.GlobalPosition))
 		{
 			_hitPlayer = true;
+			// Crushed: a slab landing on your head kills outright (even mid-dash), so the player is never
+			// left alive wedged under the rubble.
+			if (CrushKills && player.GetNodeOrNull<Stats>("Stats") is { } crushed)
+			{
+				crushed.Kill();
+				return;
+			}
 			if (player.GetNodeOrNull<Stats>("Stats") is { } stats && !stats.IsInvulnerable)
 				stats.TakeDamage(PlayerDamage);
 			if (player.HasMethod("ApplyKnockback"))

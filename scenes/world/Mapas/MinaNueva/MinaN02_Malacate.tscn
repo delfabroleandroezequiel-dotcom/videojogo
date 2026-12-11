@@ -463,8 +463,10 @@ position = Vector2(1040, -1232)
 SingleUse = true
 
 [node name="CofreGaleria" parent="Objetos" instance=ExtResource("cofre")]
-position = Vector2(144, -600)
+position = Vector2(144, -576)
 GoldReward = 80
+SkinIndex = 2
+VisualScale = 1.5
 
 [node name="Murcielago1" parent="Enemigos" instance=ExtResource("murcielago")]
 position = Vector2(656, -880)

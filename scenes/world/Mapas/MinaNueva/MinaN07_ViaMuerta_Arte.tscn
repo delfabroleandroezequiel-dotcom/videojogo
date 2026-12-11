@@ -176,9 +176,9 @@ z_index = -1
 [node name="Tablon1" type="NinePatchRect" parent="Tablones"]
 texture_repeat = 2
 offset_left = 1532
-offset_top = -257
+offset_top = -260
 offset_right = 2020
-offset_bottom = -227
+offset_bottom = -230
 mouse_filter = 2
 texture = ExtResource("tx_tablon")
 patch_margin_left = 24

@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" path="res://assets/backgrounds/Mina/FondoLejanoBase.png" id="tx_fondo"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tiles/MinaBordes/BordePared.png" id="tx_pared"]
 [ext_resource type="PackedScene" path="res://scenes/world/Mapas/MinaNueva/MinaN12_Antesala_Arte.tscn" id="arte"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/CrushingPlatformSmall.tscn" id="aplastante"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/PendulumTrap.tscn" id="pendulo"]
 
 [sub_resource type="RectangleShape2D" id="R_128x192"]
 size = Vector2(128, 192)
@@ -66,6 +68,12 @@ size = Vector2(960, 288)
 
 [sub_resource type="RectangleShape2D" id="R_96x160"]
 size = Vector2(96, 160)
+
+[sub_resource type="RectangleShape2D" id="R_624x160"]
+size = Vector2(624, 160)
+
+[sub_resource type="RectangleShape2D" id="R_368x160"]
+size = Vector2(368, 160)
 
 [node name="MinaN12_Antesala" type="Node2D"]
 script = ExtResource("bootstrap")
@@ -214,24 +222,24 @@ offset_bottom = 320
 color = Color(0.1, 0.1, 0.12, 1)
 
 [node name="Roca10" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(320, -48)
-shape = SubResource("R_640x160")
+position = Vector2(312, -48)
+shape = SubResource("R_624x160")
 
 [node name="Roca10" type="ColorRect" parent="Visible"]
-offset_left = 0
+offset_left = 0.0
 offset_top = -128
-offset_right = 640
+offset_right = 624.0
 offset_bottom = 32
 color = Color(0.1, 0.1, 0.12, 1)
 
 [node name="Roca11" type="CollisionShape2D" parent="Colisiones"]
-position = Vector2(864, -48)
-shape = SubResource("R_384x160")
+position = Vector2(872, -48)
+shape = SubResource("R_368x160")
 
 [node name="Roca11" type="ColorRect" parent="Visible"]
-offset_left = 672
+offset_left = 688.0
 offset_top = -128
-offset_right = 1056
+offset_right = 1056.0
 offset_bottom = 32
 color = Color(0.1, 0.1, 0.12, 1)
 
@@ -453,8 +461,10 @@ color = Color(0.36, 0.3, 0.25, 1)
 polygon = PackedVector2Array(963, 192, 967, 192, 966, 189, 964, 188)
 
 [node name="CofreSecreto" parent="Objetos" instance=ExtResource("cofre")]
-position = Vector2(1200, 168)
+position = Vector2(1200, 192)
 GoldReward = 500
+SkinIndex = 9
+VisualScale = 1.5
 
 [node name="RejaTunel" parent="." instance=ExtResource("reja")]
 position = Vector2(208, 112)
@@ -469,8 +479,10 @@ position = Vector2(336, 176)
 SingleUse = true
 
 [node name="CofreBoveda" parent="Objetos" instance=ExtResource("cofre")]
-position = Vector2(464, -632)
+position = Vector2(464, -608)
 GoldReward = 500
+SkinIndex = 9
+VisualScale = 1.5
 
 [node name="BandidoDagas1" parent="Enemigos" instance=ExtResource("dagas")]
 position = Vector2(1776, -168)
@@ -502,5 +514,26 @@ Height = 200
 
 [node name="Player" parent="." instance=ExtResource("jugador")]
 position = Vector2(112, -168)
+
+[node name="PenduloPasillo1" parent="Trampas" instance=ExtResource("pendulo")]
+position = Vector2(1424, -288)
+ChainLength = 118.0
+BallDiameter = 48.0
+MaxAngleDegrees = 55.0
+StartPhase = 0.0
+
+[node name="PenduloPasillo2" parent="Trampas" instance=ExtResource("pendulo")]
+position = Vector2(2000, -288)
+ChainLength = 118.0
+BallDiameter = 48.0
+MaxAngleDegrees = 55.0
+StartPhase = 0.5
+
+[node name="TrituradoraTunel" parent="Trampas" instance=ExtResource("aplastante")]
+position = Vector2(848, 64)
+Trigger = 1
+IdleDuration = 1.4
+InstantKill = false
+Damage = 40
 
 [connection signal="Activated" from="PalancaTunel" to="RejaTunel" method="Open"]

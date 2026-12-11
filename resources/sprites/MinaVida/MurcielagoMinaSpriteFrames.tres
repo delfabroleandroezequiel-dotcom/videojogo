@@ -1,7 +1,7 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cka4l0ce4g1nd"]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaVida/MurcielagoColgado.png" id="t1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaVida/MurcielagoVuela.png" id="t2"]
+[ext_resource type="Texture2D" uid="uid://cjcbx40r6kksa" path="res://assets/sprites/deco/MinaVida/MurcielagoColgado.png" id="t1"]
+[ext_resource type="Texture2D" uid="uid://bq222qomfcj0w" path="res://assets/sprites/deco/MinaVida/MurcielagoVuela.png" id="t2"]
 
 [sub_resource type="AtlasTexture" id="at1"]
 atlas = ExtResource("t1")
@@ -45,7 +45,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("at1")
 }],
-"loop": true,
+"loop": 1,
 "name": &"colgado",
 "speed": 1.0
 }, {
@@ -74,7 +74,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("at9")
 }],
-"loop": true,
+"loop": 1,
 "name": &"vuela",
 "speed": 14.0
 }]

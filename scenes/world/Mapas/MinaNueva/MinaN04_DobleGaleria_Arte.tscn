@@ -167,7 +167,7 @@ joint_mode = 2
 
 [node name="Pared17" type="Line2D" parent="Roca/Bordes"]
 texture_repeat = 2
-points = PackedVector2Array(854.2, -192.6, 851.4, -186.7, 850.0, -179.1, 850.0, -143.1, 850.0, -142.0, 848.9, -140.1)
+points = PackedVector2Array(822.2, -192.6, 819.4, -186.7, 818.0, -179.1, 818.0, -143.1, 818.0, -142.0, 816.9, -140.1)
 width = 32.0
 texture = ExtResource("tx_pared")
 texture_mode = 1
@@ -311,7 +311,7 @@ joint_mode = 2
 
 [node name="Techo35" type="Line2D" parent="Roca/Bordes"]
 texture_repeat = 2
-points = PackedVector2Array(1026.3, -191.2, 1022.3, -195.0, 1016.5, -198.0, 1010.5, -199.0, 877.5, -199.0, 871.5, -198.0, 865.7, -195.0, 861.7, -191.2)
+points = PackedVector2Array(1026.3, -191.2, 1022.3, -195.0, 1016.5, -198.0, 1010.5, -199.0, 845.5, -199.0, 839.5, -198.0, 833.7, -195.0, 829.7, -191.2)
 width = 32.0
 texture = ExtResource("tx_techo")
 texture_mode = 1
@@ -319,7 +319,7 @@ joint_mode = 2
 
 [node name="Techo36" type="Line2D" parent="Roca/Bordes"]
 texture_repeat = 2
-points = PackedVector2Array(856.4, -138.7, 854.1, -136.3, 852.2, -135.3, 849.5, -135.0, 590.5, -135.0, 587.8, -135.3, 585.9, -136.3, 583.6, -138.7)
+points = PackedVector2Array(824.4, -138.7, 822.1, -136.3, 820.2, -135.3, 817.5, -135.0, 590.5, -135.0, 587.8, -135.3, 585.9, -136.3, 583.6, -138.7)
 width = 32.0
 texture = ExtResource("tx_techo")
 texture_mode = 1
@@ -483,9 +483,9 @@ z_index = -1
 [node name="Tablon1" type="NinePatchRect" parent="Tablones"]
 texture_repeat = 2
 offset_left = 892
-offset_top = -353
+offset_top = -356
 offset_right = 1092
-offset_bottom = -323
+offset_bottom = -326
 mouse_filter = 2
 texture = ExtResource("tx_tablon")
 patch_margin_left = 24
@@ -495,9 +495,9 @@ axis_stretch_horizontal = 1
 [node name="Tablon2" type="NinePatchRect" parent="Tablones"]
 texture_repeat = 2
 offset_left = 2172
-offset_top = -321
+offset_top = -324
 offset_right = 2308
-offset_bottom = -291
+offset_bottom = -294
 mouse_filter = 2
 texture = ExtResource("tx_tablon")
 patch_margin_left = 24

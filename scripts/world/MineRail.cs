@@ -65,7 +65,10 @@ public static class MineRail
 
 	// Same, leaving out the segments flagged in `gaps` (jumps: no steel, no sleepers, a broken
 	// rail end on each side).
-	public static Node2D BuildVisual(Node parent, Vector2[] points, bool[] gaps, string name)
+	// `terminal` > 0: the rail's two ends are stations. The strip runs on about that far past each end
+	// (under the parked cart instead of stopping at its middle) and finishes on a whole sleeper, not
+	// cut through the gravel.
+	public static Node2D BuildVisual(Node parent, Vector2[] points, bool[] gaps, string name, float terminal = 0f)
 	{
 		if (gaps != null && System.Array.IndexOf(gaps, true) >= 0)
 			return BuildBroken(parent, points, gaps, name);
@@ -82,11 +85,17 @@ public static class MineRail
 			float h = RailTexture.GetHeight();
 			// Siempre de izquierda a derecha: asi "abajo" es abajo y la tira no sale dada vuelta.
 			Vector2[] pts = points[^1].X < points[0].X ? points.Reverse().ToArray() : points;
+			Texture2D tex = RailTexture;
+			if (terminal > 0f && pts.Length >= 2)
+			{
+				pts = WithStationEnds(pts, terminal);
+				tex = RailTextureFromSleeper;
+			}
 			root.AddChild(new Line2D
 			{
 				Points = Offset(pts, h / 2f),
 				Width = h,
-				Texture = RailTexture,
+				Texture = tex,
 				TextureMode = Line2D.LineTextureMode.Tile,
 				TextureRepeat = CanvasItem.TextureRepeatEnum.Enabled,
 				TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
@@ -182,6 +191,59 @@ public static class MineRail
 	private static Texture2D _railEndTexture;
 	private static Texture2D RailEndTexture =>
 		_railEndTexture ??= ResourceLoader.Exists(RailEndTexturePath) ? GD.Load<Texture2D>(RailEndTexturePath) : null;
+
+	// Riel.png's sleepers (bottom row): x 14-24, 40-50, 65-75, 90-100 of a 103 px tile. The station
+	// version of the strip starts on a sleeper's left edge, so a rail laid from u = 0 opens on wood.
+	private const int SleeperStartPixel = 14;
+	private static readonly float[] SleeperEnds = { 11f, 37f, 62f, 87f }; // right edges, shifted tile
+	private static Texture2D _railTextureFromSleeper;
+	private static Texture2D RailTextureFromSleeper
+	{
+		get
+		{
+			if (_railTextureFromSleeper != null)
+				return _railTextureFromSleeper;
+			Image src = RailTexture.GetImage();
+			if (src.IsCompressed())
+				src.Decompress();
+			int w = src.GetWidth();
+			Image img = Image.CreateEmpty(w, src.GetHeight(), false, src.GetFormat());
+			img.BlitRect(src, new Rect2I(SleeperStartPixel, 0, w - SleeperStartPixel, src.GetHeight()), Vector2I.Zero);
+			img.BlitRect(src, new Rect2I(0, 0, SleeperStartPixel, src.GetHeight()), new Vector2I(w - SleeperStartPixel, 0));
+			return _railTextureFromSleeper = ImageTexture.CreateFromImage(img);
+		}
+	}
+
+	// Left-to-right points with both ends pushed out ~`run` px, the far end then trimmed or stretched
+	// (at most half a sleeper gap) so the tiled strip stops right after a sleeper. An end that arrives
+	// on a slope isn't pushed out (it would carry on into the air), only trimmed back to a sleeper.
+	private static Vector2[] WithStationEnds(Vector2[] pts, float run)
+	{
+		var outPts = (Vector2[])pts.Clone();
+		Vector2 t0 = (pts[1] - pts[0]).Normalized();
+		Vector2 t1 = (pts[^1] - pts[^2]).Normalized();
+		float run0 = Mathf.Abs(t0.Y) < 0.1f ? run : 0f;
+		float run1 = Mathf.Abs(t1.Y) < 0.1f ? run : 0f;
+		outPts[0] = pts[0] - t0 * run0;
+		float tile = RailTexture.GetWidth();
+		float length = Length(pts) + run0 + run1;
+		float bestEnd = length;
+		float bestDelta = float.MaxValue;
+		float baseTile = Mathf.Floor(length / tile) * tile;
+		foreach (float k in new[] { -tile, 0f, tile })
+			foreach (float e in SleeperEnds)
+			{
+				float delta = baseTile + k + e - length;
+				if (run1 == 0f && (delta > 0f || delta < -tile))
+					continue;
+				if (Mathf.Abs(delta) < Mathf.Abs(bestDelta))
+					bestDelta = delta;
+			}
+		if (bestDelta == float.MaxValue)
+			bestDelta = 0f;
+		outPts[^1] = pts[^1] + t1 * (run1 + bestDelta);
+		return outPts;
+	}
 
 	private const string RailTexturePath = "res://assets/sprites/tiles/MinaBordes/Riel.png";
 	private static Texture2D _railTexture;

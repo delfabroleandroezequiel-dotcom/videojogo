@@ -372,9 +372,9 @@ z_index = -1
 [node name="Tablon1" type="NinePatchRect" parent="Tablones"]
 texture_repeat = 2
 offset_left = 1084
-offset_top = -385
+offset_top = -388
 offset_right = 1508
-offset_bottom = -355
+offset_bottom = -358
 mouse_filter = 2
 texture = ExtResource("tx_tablon")
 patch_margin_left = 24
@@ -384,9 +384,9 @@ axis_stretch_horizontal = 1
 [node name="Tablon2" type="NinePatchRect" parent="Tablones"]
 texture_repeat = 2
 offset_left = 1276
-offset_top = -257
+offset_top = -260
 offset_right = 1700
-offset_bottom = -227
+offset_bottom = -230
 mouse_filter = 2
 texture = ExtResource("tx_tablon")
 patch_margin_left = 24
@@ -396,9 +396,9 @@ axis_stretch_horizontal = 1
 [node name="Tablon3" type="NinePatchRect" parent="Tablones"]
 texture_repeat = 2
 offset_left = 1148
-offset_top = -129
+offset_top = -132
 offset_right = 1508
-offset_bottom = -99
+offset_bottom = -102
 mouse_filter = 2
 texture = ExtResource("tx_tablon")
 patch_margin_left = 24
@@ -611,7 +611,7 @@ modulate = Color(0.8, 0.8, 0.86, 1)
 z_index = -1
 
 [node name="CautivoPico" parent="Vida" instance=ExtResource("sc_CautivoPico")]
-position = Vector2(1896, -383)
+position = Vector2(1700, -383)
 modulate = Color(0.86, 0.84, 0.86, 1)
 flip_h = false
 
