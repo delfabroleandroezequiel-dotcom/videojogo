@@ -107,6 +107,16 @@ Documento vivo con todo lo que hace falta para diseñar o tocar la IA de un enem
 - **Trampas de los tests:** teletransportar al jugador a la Y del jefe lo deja flotando y `MaxAirborneTime` lo mata a los ~17 s; mover solo la X. Seguir al jefe a distancia fija puede dejarlo del otro lado de una pared.
 - **Prueba:** `test_artemisa_ia.gd` (jugador con GodMode teletransportado cerca/lejos/encima cada 6 s, cuenta las animaciones que arranca y los `HitDealt`); la fase 2 se fuerza con `TakeDamage(480, false, 0, true, false)` a los 2 s y avanzando diálogos con `interact`; el robo de vida, con un jugador sin GodMode y 100000 de vida.
 
+### Arquero pata de palo (`ArqueroPataPalo.cs`) — élite de MinaN05
+Bandido pelado, traje gris, pata de palo (PixelLab, 2026-12-10). Élite: 90 de vida, defensa 2, postura 90, 3-5 monedas (`arqueropatapalo.tres`).
+- **Ráfaga:** apunta 0,35 s (frame 6 del arco tenso) y suelta 3 flechas rojas a 620 con 0,16 s entre cada una; cada flecha se parryea sola.
+- **Tiro cargado:** cada 3 ráfagas, apunta 0,9 s brillando en rojo y suelta una flecha a 950 con daño ×2,2 y empuje fuerte.
+- **Trompadas:** con el jugador a menos de 62 px, combo de dos piñas (nodo `Trompada`, anim `puno`, golpes en los frames 2 y 5); la segunda atraviesa los i-frames del primer golpe.
+- **Pata de palo:** nunca retrocede caminando y cojea al acercarse (0,6 de velocidad). Con el ataque en enfriamiento y el jugador a menos de 170 px salta hacia atrás (anim `salto`, golpe seco de madera al caer).
+- **Furia:** con la mitad de la vida o menos, las ráfagas son de 4 flechas y un 20% más rápidas.
+- **Voz:** `Voice/ArqueroPataPalo/Burla N` (inglés) al detectar al jugador y a veces antes de una ráfaga, con un enfriamiento de 4 s; `Golpeado` y `Muerte` siguen la regla de pocos quejidos.
+- **Prueba:** `test_arquero.gd` (Player real sobre un piso; de lejos cuenta los impactos y las flechas vivas, después lo deja pegado para ver `puno` y `salto`).
+
 ### Otros con IA propia, para consultar
 - **Bandido5:** salto y explosiones con `GroundSlamFx`.
 - **BandidoCorpulento:** fisuras, rocas y erupciones.

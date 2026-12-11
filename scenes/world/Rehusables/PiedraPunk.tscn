@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/ElfArrow.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/Bandidos/BandidoPunk/piedra.png" id="2_piedra"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_piedra"]
+size = Vector2(10, 10)
+
+[node name="PiedraPunk" instance=ExtResource("1_base")]
+TrailColor = Color(0.85, 0.8, 0.7, 1)
+TrailWidth = 3.0
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(0, 0)
+shape = SubResource("RectangleShape2D_piedra")
+
+[node name="Visual" parent="." index="1"]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_piedra")

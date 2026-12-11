@@ -68,6 +68,10 @@ public partial class MeleeEnemy : Enemy
 	// Multiplier a subclass's own wind-up/telegraph should apply to its next Attack() (punish and
 	// anti-air attacks come out faster); Attack() implementations read it and reset it to 1.
 	protected float WindupScale = 1f;
+	// The sprite's Y as placed in the scene (feet on the floor). AttackSpriteYOffset is relative to it,
+	// and attacks return the sprite here, not to 0 — sheets lowered in the scene (Bandido5Garrote 10.6)
+	// used to pop up and stay floating after their first swing.
+	private float _spriteRestY;
 	private static readonly RandomNumberGenerator JitterRng = new();
 
 	static MeleeEnemy()
@@ -83,6 +87,7 @@ public partial class MeleeEnemy : Enemy
 
 		StopDistance = AttackRange * 0.8f;
 		AttackHitbox = GetNode<Hitbox>("AttackHitbox");
+		_spriteRestY = Sprite?.Position.Y ?? 0f;
 		Stats.HitTaken += _ => Whiff.NotifyHitTaken();
 	}
 
@@ -209,7 +214,7 @@ public partial class MeleeEnemy : Enemy
 		Attacking = false;
 		CanAttack = false;
 		AttackHitbox.Suppress(FlinchDuration + InterruptedAttackLockout);
-		Sprite.Position = new Vector2(Sprite.Position.X, 0f);
+		Sprite.Position = new Vector2(Sprite.Position.X, _spriteRestY);
 		if (HoldingAttackSlot)
 		{
 			EnemyCombatCoordinator.ReleaseAttackSlot();
@@ -296,7 +301,7 @@ public partial class MeleeEnemy : Enemy
 	// TelegraphFrame away and always froze on 0 instead.
 	protected void HoldTelegraphFrame(string animationName)
 	{
-		Sprite.Position = new Vector2(Sprite.Position.X, AttackSpriteYOffset);
+		Sprite.Position = new Vector2(Sprite.Position.X, _spriteRestY + AttackSpriteYOffset);
 		Sprite.Play(animationName);
 		Sprite.Stop();
 		Sprite.Frame = TelegraphFrame;
@@ -312,7 +317,7 @@ public partial class MeleeEnemy : Enemy
 		int epoch = _attackEpoch;
 		Attacking = true;
 		CanAttack = false;
-		Sprite.Position = new Vector2(Sprite.Position.X, AttackSpriteYOffset);
+		Sprite.Position = new Vector2(Sprite.Position.X, _spriteRestY + AttackSpriteYOffset);
 		AttackHitbox.Position = new Vector2(FacingRight ? AttackHitboxReach : -AttackHitboxReach, 0);
 		AttackHitbox.Activate(Stats);
 
@@ -330,7 +335,7 @@ public partial class MeleeEnemy : Enemy
 			if (epoch == _attackEpoch)
 			{
 				Attacking = false;
-				Sprite.Position = new Vector2(Sprite.Position.X, 0f);
+				Sprite.Position = new Vector2(Sprite.Position.X, _spriteRestY);
 			}
 		}
 		finally

@@ -17,7 +17,7 @@ shape = SubResource("RectangleShape2D_small")
 shape = SubResource("RectangleShape2D_small")
 
 [node name="CharacterSprite" parent="Visual" index="0"]
-scale = Vector2(0.55, 0.55)
+scale = Vector2(1, 1)
 
 [node name="HealthBar" parent="." index="4"]
 position = Vector2(0, 20)

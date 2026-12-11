@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/world/BatEnemy.cs" id="1_script"]
 [ext_resource type="Script" path="res://scripts/shared/Stats.cs" id="2_stats"]
 [ext_resource type="PackedScene" path="res://scenes/ui/StatBar.tscn" id="3_statbar"]
-[ext_resource type="SpriteFrames" uid="uid://lb7auurl6hgi" path="res://resources/sprites/MonsterBatSpriteFrames.tres" id="4_frames"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/MurcielagoMinaEnemigoSpriteFrames.tres" id="4_frames"]
 [ext_resource type="PackedScene" uid="uid://dq3mb122eef3v" path="res://scenes/world/Explosion.tscn" id="5_explosion"]
 [ext_resource type="Resource" path="res://resources/balance/enemies/bat.tres" id="6_profile"]
 
@@ -31,6 +31,7 @@ shape = SubResource("RectangleShape2D_collision")
 [node name="Visual" type="Node2D" parent="."]
 
 [node name="CharacterSprite" type="AnimatedSprite2D" parent="Visual"]
+scale = Vector2(1.5, 1.5)
 sprite_frames = ExtResource("4_frames")
 animation = &"fly"
 autoplay = "fly"

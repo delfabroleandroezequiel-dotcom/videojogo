@@ -1,0 +1,256 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/attack_0.png" id="1_w7x82"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/attack_1.png" id="2_jmxr1"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/attack_2.png" id="3_v3dkx"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/attack_3.png" id="4_nyjoj"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/attack_4.png" id="5_wk6dw"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/attack_5.png" id="6_00rlr"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/attack_6.png" id="7_g627o"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/attack_7.png" id="8_wlkdn"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/attack_8.png" id="9_rexip"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/death_0.png" id="10_x3h7h"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/death_1.png" id="11_5qf72"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/death_2.png" id="12_ikq0q"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/death_3.png" id="13_o1huk"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/death_4.png" id="14_bu0j5"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/death_5.png" id="15_hi2nr"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/death_6.png" id="16_6p3nc"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/death_7.png" id="17_bppsk"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/death_8.png" id="18_r4hyb"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/hurt_0.png" id="19_o2flk"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/hurt_1.png" id="20_6e0wt"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/hurt_2.png" id="21_a2xvj"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/hurt_3.png" id="22_ym00o"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/hurt_4.png" id="23_d2ar3"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/idle_0.png" id="24_6816m"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/idle_1.png" id="25_r24l6"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/idle_2.png" id="26_sadwt"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/idle_3.png" id="27_8328a"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/idle_4.png" id="28_87857"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/puno_0.png" id="29_mw4rw"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/puno_1.png" id="30_u1gld"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/puno_2.png" id="31_qmvsw"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/puno_3.png" id="32_0f54m"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/puno_4.png" id="33_g1cmm"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/puno_5.png" id="34_8kos5"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/puno_6.png" id="35_s0g3o"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/puno_7.png" id="36_5rxx3"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/puno_8.png" id="37_k8rqb"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/salto_0.png" id="38_toldv"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/salto_1.png" id="39_71nc3"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/salto_2.png" id="40_1tvnm"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/salto_3.png" id="41_xrgmd"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/salto_4.png" id="42_kw1cx"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/salto_5.png" id="43_q0xbv"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/salto_6.png" id="44_7urwj"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/salto_7.png" id="45_4kcks"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/salto_8.png" id="46_kw5fw"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/walk_1.png" id="47_f6kgu"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/walk_2.png" id="48_q8bkj"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/walk_3.png" id="49_3ll0x"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/walk_4.png" id="50_xnm12"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/walk_5.png" id="51_e1kv7"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/walk_6.png" id="52_ph5ym"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/walk_7.png" id="53_ytrrp"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/ArqueroPataPalo/walk_8.png" id="54_8yxs3"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_w7x82")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_jmxr1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_v3dkx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_nyjoj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_wk6dw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_00rlr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_g627o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_wlkdn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_rexip")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_x3h7h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_5qf72")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ikq0q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_o1huk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_bu0j5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_hi2nr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_6p3nc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_bppsk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_r4hyb")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_o2flk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_6e0wt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_a2xvj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_ym00o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_d2ar3")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_6816m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_r24l6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_sadwt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_8328a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_87857")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29_mw4rw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_u1gld")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_qmvsw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_0f54m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_g1cmm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_8kos5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_s0g3o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_5rxx3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_k8rqb")
+}],
+"loop": 0,
+"name": &"puno",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("38_toldv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_71nc3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_1tvnm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_xrgmd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_kw1cx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_q0xbv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_7urwj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_4kcks")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_kw5fw")
+}],
+"loop": 0,
+"name": &"salto",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("47_f6kgu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_q8bkj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_3ll0x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_xnm12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_e1kv7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_ph5ym")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_ytrrp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_8yxs3")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]

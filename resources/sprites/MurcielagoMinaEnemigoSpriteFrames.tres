@@ -1,0 +1,183 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bmwf5u8v3a0sr"]
+
+[ext_resource type="Texture2D" uid="uid://b7lnhg1uy12ii" path="res://assets/external/Chars/PixelLab/MurcielagoMina/attack_0.png" id="1_dt04k"]
+[ext_resource type="Texture2D" uid="uid://dvadvmued53ou" path="res://assets/external/Chars/PixelLab/MurcielagoMina/attack_1.png" id="2_wn8hv"]
+[ext_resource type="Texture2D" uid="uid://do73pg4rpxxh0" path="res://assets/external/Chars/PixelLab/MurcielagoMina/attack_2.png" id="3_8o5n1"]
+[ext_resource type="Texture2D" uid="uid://hbkttl2jcv06" path="res://assets/external/Chars/PixelLab/MurcielagoMina/attack_3.png" id="4_frtth"]
+[ext_resource type="Texture2D" uid="uid://yiwebtj5n0bi" path="res://assets/external/Chars/PixelLab/MurcielagoMina/attack_4.png" id="5_ggqnf"]
+[ext_resource type="Texture2D" uid="uid://dppa3wftx5pun" path="res://assets/external/Chars/PixelLab/MurcielagoMina/attack_5.png" id="6_gm6ge"]
+[ext_resource type="Texture2D" uid="uid://bgx40ss8stmcy" path="res://assets/external/Chars/PixelLab/MurcielagoMina/attack_6.png" id="7_v02mj"]
+[ext_resource type="Texture2D" uid="uid://oasommcb6h86" path="res://assets/external/Chars/PixelLab/MurcielagoMina/attack_7.png" id="8_r5d2l"]
+[ext_resource type="Texture2D" uid="uid://b1s0qtdigihes" path="res://assets/external/Chars/PixelLab/MurcielagoMina/attack_8.png" id="9_mfnjw"]
+[ext_resource type="Texture2D" uid="uid://dmjuylqjtjsn1" path="res://assets/external/Chars/PixelLab/MurcielagoMina/death_0.png" id="10_4n65b"]
+[ext_resource type="Texture2D" uid="uid://dw2fenk7dppwl" path="res://assets/external/Chars/PixelLab/MurcielagoMina/death_1.png" id="11_j0225"]
+[ext_resource type="Texture2D" uid="uid://df36g3he7css0" path="res://assets/external/Chars/PixelLab/MurcielagoMina/death_2.png" id="12_gyxkr"]
+[ext_resource type="Texture2D" uid="uid://bewu1d1cu0ta" path="res://assets/external/Chars/PixelLab/MurcielagoMina/death_3.png" id="13_fxncq"]
+[ext_resource type="Texture2D" uid="uid://c6epn47vy4f58" path="res://assets/external/Chars/PixelLab/MurcielagoMina/death_4.png" id="14_kjk7s"]
+[ext_resource type="Texture2D" uid="uid://ouh8u8ohnmoj" path="res://assets/external/Chars/PixelLab/MurcielagoMina/death_5.png" id="15_krstw"]
+[ext_resource type="Texture2D" uid="uid://b136u5grjtrwk" path="res://assets/external/Chars/PixelLab/MurcielagoMina/death_6.png" id="16_24ryt"]
+[ext_resource type="Texture2D" uid="uid://xsy1d0om6wdw" path="res://assets/external/Chars/PixelLab/MurcielagoMina/death_7.png" id="17_uh5jh"]
+[ext_resource type="Texture2D" uid="uid://b4wts7d3k72sa" path="res://assets/external/Chars/PixelLab/MurcielagoMina/death_8.png" id="18_cjjvd"]
+[ext_resource type="Texture2D" uid="uid://cjcbx40r6kksa" path="res://assets/sprites/deco/MinaVida/MurcielagoColgado.png" id="19_fjbtv"]
+[ext_resource type="Texture2D" uid="uid://bq222qomfcj0w" path="res://assets/sprites/deco/MinaVida/MurcielagoVuela.png" id="20_d1nsl"]
+[ext_resource type="Texture2D" uid="uid://cfir0l2oc4khy" path="res://assets/external/Chars/PixelLab/MurcielagoMina/hurt_0.png" id="21_h43h6"]
+[ext_resource type="Texture2D" uid="uid://blic17xk16xvl" path="res://assets/external/Chars/PixelLab/MurcielagoMina/hurt_1.png" id="22_6epl1"]
+[ext_resource type="Texture2D" uid="uid://bg5vqf5rcvvw2" path="res://assets/external/Chars/PixelLab/MurcielagoMina/hurt_2.png" id="23_s0ryy"]
+[ext_resource type="Texture2D" uid="uid://cxa4nykrufjh" path="res://assets/external/Chars/PixelLab/MurcielagoMina/hurt_3.png" id="24_fpf1r"]
+[ext_resource type="Texture2D" uid="uid://dro6wvc8ewgk4" path="res://assets/external/Chars/PixelLab/MurcielagoMina/hurt_4.png" id="25_fn3dc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7gfm6"]
+atlas = ExtResource("20_d1nsl")
+region = Rect2(0, 0, 46, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wmphg"]
+atlas = ExtResource("20_d1nsl")
+region = Rect2(46, 0, 46, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bseff"]
+atlas = ExtResource("20_d1nsl")
+region = Rect2(92, 0, 46, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n135n"]
+atlas = ExtResource("20_d1nsl")
+region = Rect2(138, 0, 46, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5sv1"]
+atlas = ExtResource("20_d1nsl")
+region = Rect2(184, 0, 46, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0he3p"]
+atlas = ExtResource("20_d1nsl")
+region = Rect2(138, 0, 46, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogtof"]
+atlas = ExtResource("20_d1nsl")
+region = Rect2(92, 0, 46, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c7rit"]
+atlas = ExtResource("20_d1nsl")
+region = Rect2(46, 0, 46, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dt04k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_wn8hv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8o5n1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_frtth")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ggqnf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gm6ge")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_v02mj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_r5d2l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_mfnjw")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_4n65b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_j0225")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_gyxkr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_fxncq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_kjk7s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_krstw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_24ryt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_uh5jh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_cjjvd")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_fjbtv")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7gfm6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wmphg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bseff")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n135n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5sv1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0he3p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ogtof")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c7rit")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_h43h6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_6epl1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_s0ryy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_fpf1r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_fn3dc")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 12.0
+}]

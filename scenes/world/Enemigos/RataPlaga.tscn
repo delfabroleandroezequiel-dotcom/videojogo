@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/world/PlagueRat.cs" id="1_script"]
 [ext_resource type="Script" uid="uid://b47a4kpptnpqi" path="res://scripts/shared/Stats.cs" id="2_stats"]
 [ext_resource type="PackedScene" uid="uid://ba6e10sx6t2c8" path="res://scenes/ui/StatBar.tscn" id="3_statbar"]
-[ext_resource type="SpriteFrames" path="res://resources/sprites/MonsterRatSpriteFrames.tres" id="4_frames"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/RataMinaSpriteFrames.tres" id="4_frames"]
 [ext_resource type="PackedScene" uid="uid://dq3mb122eef3v" path="res://scenes/world/Explosion.tscn" id="5_explosion"]
 [ext_resource type="Resource" path="res://resources/balance/enemies/rataplaga.tres" id="6_profile"]
 
@@ -35,7 +35,7 @@ target_position = Vector2(0, 24)
 [node name="Visual" type="Node2D" parent="."]
 
 [node name="CharacterSprite" type="AnimatedSprite2D" parent="Visual"]
-position = Vector2(0.75, -3)
+position = Vector2(3, -6)
 scale = Vector2(1.5, 1.5)
 sprite_frames = ExtResource("4_frames")
 animation = &"idle"

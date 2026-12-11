@@ -43,7 +43,7 @@ shape = SubResource("RectangleShape2D_collision")
 [node name="Visual" type="Node2D" parent="."]
 
 [node name="CharacterSprite" type="AnimatedSprite2D" parent="Visual"]
-position = Vector2(0, 0)
+position = Vector2(0, 2)
 scale = Vector2(1.5556, 1.5556)
 sprite_frames = ExtResource("5_spriteframes")
 animation = &"idle"
