@@ -754,6 +754,9 @@ public partial class Player : CharacterBody2D
 	private float _shakeStrength;
 	private AnimatedSprite2D _sprite;
 	private BossHealthBar _bossHealthBar;
+	// Second bar under the boss's, for a boss fought with a companion (IJefeConCompanero: the
+	// Capataz's dog). Built on first use from the same BarraVidaJefe scene, so Player.tscn is untouched.
+	private BossHealthBar _companionHealthBar;
 	private Node2D _trackedBoss;
 	private Enemy _trackedBossEnemy;
 	private bool _bossEncounterActive;
@@ -1141,6 +1144,10 @@ public partial class Player : CharacterBody2D
 		// cut to its first bite. A grunt on every hit of a combo turned into a chain of moans.
 		_stats.HitTaken += (isProjectile) =>
 		{
+			// Poison ticks are silent: the green tint already says it, and a thud per tick was a
+			// string of hits (user, 2026-12-10).
+			if (_poisonTick)
+				return;
 			ulong now = Time.GetTicksMsec();
 			if (now - _lastImpactMsec >= ImpactMinIntervalMsec)
 			{
@@ -1573,9 +1580,11 @@ public partial class Player : CharacterBody2D
 	private float _thoughtCooldownTimer;
 	private int _thoughtIndex;
 
-	public void SayThought(string[] keys)
+	// ignoreCooldown: a scripted line (a boss fight's reaction) that must not be swallowed by an
+	// earlier thought's cooldown; it still never talks over a voice already playing.
+	public void SayThought(string[] keys, bool ignoreCooldown = false)
 	{
-		if (keys == null || keys.Length == 0 || _thoughtCooldownTimer > 0f || Sfx.IsVoicePlaying)
+		if (keys == null || keys.Length == 0 || (_thoughtCooldownTimer > 0f && !ignoreCooldown) || Sfx.IsVoicePlaying)
 			return;
 		string key = keys[_thoughtIndex++ % keys.Length];
 		AudioStream stream = Sfx.LoadVoice(key);
@@ -1585,6 +1594,8 @@ public partial class Player : CharacterBody2D
 		_thoughtCooldownTimer = ThoughtCooldown + length;
 	}
 	private bool _poisonTinted;
+	// True only while a poison tick is being applied, so the hurt sounds can skip it.
+	private bool _poisonTick;
 
 	// Mini-cinematic lock (e.g. a boss waking up and roaring): no input, idle pose, gravity still
 	// applies and the camera keeps updating (shake, boss zoom). CutscenePush slides the player
@@ -1775,7 +1786,9 @@ public partial class Player : CharacterBody2D
 
 			// Ticks don't grant i-frames: with the 1s post-hit invulnerability, every tick used to
 			// make a poisoned player immune to real hits for as long as the poison lasted.
+			_poisonTick = true;
 			_stats.TakeDamage(tickDamage, ignoreInvulnerability: true, armInvulnerability: false);
+			_poisonTick = false;
 			elapsed += tickInterval;
 		}
 
@@ -3598,11 +3611,13 @@ public partial class Player : CharacterBody2D
 		if (bossStats is null)
 		{
 			_bossHealthBar.Close();
+			_companionHealthBar?.Close();
 			return;
 		}
 
 		var bossEnemy = boss as Enemy;
 		_bossHealthBar.Open(bossEnemy?.BossBarStyle, bossEnemy?.BossNameKey, (float)bossStats.CurrentHealth / bossStats.MaxHealth);
+		TrackCompanion(boss, (boss as IJefeConCompanero)?.Companero);
 		bossStats.HealthChanged += (current, max) =>
 		{
 			if (_trackedBoss != boss)
@@ -3610,6 +3625,38 @@ public partial class Player : CharacterBody2D
 			_bossHealthBar.SetRatio((float)current / max);
 			if (current <= 0)
 				_bossHealthBar.Close(BossBarCloseDelay);
+		};
+	}
+
+	// The companion's bar: hangs just under the boss's, same style, closes when the companion dies
+	// (or when the boss's fight ends, through TrackBoss above).
+	private void TrackCompanion(Node2D boss, Enemy companion)
+	{
+		Stats companionStats = companion is not null && IsInstanceValid(companion) ? companion.Stats : null;
+		if (companionStats is null || companionStats.CurrentHealth <= 0)
+		{
+			_companionHealthBar?.Close();
+			return;
+		}
+		if (_companionHealthBar is null)
+		{
+			var scene = GD.Load<PackedScene>("res://scenes/ui/BarraVidaJefe.tscn");
+			_companionHealthBar = scene.Instantiate<BossHealthBar>();
+			_companionHealthBar.Name = "BossHealthBarCompanero";
+			float frameHeight = _bossHealthBar.DefaultStyle?.Frame?.GetSize().Y ?? 40f;
+			_companionHealthBar.TopMargin = _bossHealthBar.TopMargin + frameHeight * _bossHealthBar.BarScale + 2f;
+			_companionHealthBar.BarScale = _bossHealthBar.BarScale * 0.8f;
+			_companionHealthBar.Visible = false;
+			_bossHealthBar.GetParent().AddChild(_companionHealthBar);
+		}
+		_companionHealthBar.Open(companion.BossBarStyle, companion.BossNameKey, (float)companionStats.CurrentHealth / companionStats.MaxHealth);
+		companionStats.HealthChanged += (current, max) =>
+		{
+			if (_trackedBoss != boss || !IsInstanceValid(_companionHealthBar))
+				return;
+			_companionHealthBar.SetRatio((float)current / max);
+			if (current <= 0)
+				_companionHealthBar.Close(BossBarCloseDelay);
 		};
 	}
 

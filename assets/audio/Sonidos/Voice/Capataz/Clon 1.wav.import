@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b7cqqas2ia8ng"
+path="res://.godot/imported/Clon 1.wav-972edb9679757e7b7f8bb98840a6ebee.sample"
+
+[deps]
+
+source_file="res://assets/audio/Sonidos/Voice/Capataz/Clon 1.wav"
+dest_files=["res://.godot/imported/Clon 1.wav-972edb9679757e7b7f8bb98840a6ebee.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,6 +1,6 @@
 # Cinemáticas — guía de dirección
 
-Documento vivo. **Leerlo antes de armar o tocar cualquier cinemática** y sumarle lo que se aprenda en cada una. Última actualización: 2026-11-13.
+Documento vivo. **Leerlo antes de armar o tocar cualquier cinemática** y sumarle lo que se aprenda en cada una. Última actualización: 2026-12-11.
 
 ---
 
@@ -136,6 +136,20 @@ En 2D no hay lentes ni ángulos: los planos se arman con **zoom + punto de foco 
     - **Muerte:** "Tu fuerza... me recuerda a la suya." (1.4 s) "Perdóname... ya no puedo seguir esperándote." Al caer dejan de caer los pétalos y su halo se apaga en 2.5 s.
     - **Las líneas** imitan la cadencia de Malenia (espera, cadáveres, nunca derrotada, florecer, el ser amado), pero no son traducciones.
     - **Voces:** van en `assets/audio/Voces/en/CIN_ARTEMISA_*.mp3` y suenan solas por clave. Pendientes: ElevenLabs dio error el 2026-11-13.
+- `EntradaCapataz` (armada por código en `CapatazJefe`, 2026-12-11): **Delfrad entra al comedor de un bruto que ni lo registra, hasta que despierta al perro.**
+    - **Puesta:** el Capataz está sentado en su cajón comiendo una manzana, con Roberto dormido a sus pies.
+      1. Plano general (zoom 0.85, 1.4 s). Delfrad entra (80) y se frena a 430 px.
+      2. CRAC: el mordisco. El Capataz no levanta la vista.
+      3. Primer plano (zoom 1.6). Otro mordisco y 1.5 s de silencio: el desprecio es toda la escena, como el Roberto de Sekiro.
+      4. Una sola línea, seca: "...Roberto." (`CIN_CAPATAZ_1`).
+      5. Plano de reacción sobre el perro (zoom 1.45). Se despierta y gruñe, y **entran los tambores bajitos** (la música entra antes del momento).
+      6. Plano medio. Tira el carozo, se para y grita con el espadón en alto (temblor y polvo).
+      7. Nombre, dos barras y pelea.
+    - **Duración:** unos 15 s en headless.
+    - **Si ya se vio:** se levanta al doble de velocidad sin quitar el control.
+    - **Música:** `Musica/Capataz/PozoDelAmo.mp3` (Suno, del autor). La intro tranquila acompaña la escena y el loop de la pelea arranca en 0:44 (`MusicLoopOffset`).
+    - **Sonidos que faltan:** mordisco y masticar (`Sonidos/Voice/Capataz/Mordisco`), ronquido de Roberto. Los ganchos ya están y quedan mudos hasta que existan los archivos.
+    - **El cajón** viene dibujado dentro de los cuadros de la escena. Para que no desaparezca al pasar al idle, hay una copia suelta (`assets/sprites/capataz/cajon.png`) que queda en la sala en el mismo lugar.
 - **Pasos nuevos:** `StepAnimate.Backwards` (una caída al revés se lee como levantarse), `StepMeteor` (un meteoro inofensivo con tiempo propio) y `StepActorOffset` (corre el dibujo de un actor sin mover su cuerpo, para acostarlo en una cama o bajarlo de un salto; puede esconder la capa).
 - **`CinematicaApertura` en Casa1:** Delfrad arranca acostado en la cama (dibujo corrido 55, -46, sin capa) y se levanta después de la última línea de Arthur.
 
@@ -153,6 +167,15 @@ En 2D no hay lentes ni ángulos: los planos se arman con **zoom + punto de foco 
   3. **Se transforma** (jugador libre, es el aviso): el capullo se hincha y tiembla cada vez más, la luz crece y el temblor de cámara va en aumento, ~2.5 s.
   4. **Florece:** el capullo se rompe, explota, arranca la música de la fase 2 y ella queda suspendida ~1 s con alas antes de bajar.
   - **Regla:** retener al jugador solo mientras se habla; el aviso se juega con control. Nada de formas geométricas: bordes que se rehacen cada pocos cuadros, temblor y luz.
+
+- **Mirar la cinemática antes de entregarla** (Capataz, 2026-12-11; el autor la vio con los personajes flotando y cortados, y dijo "mandás fruta"):
+  - Simularla en headless no alcanza, porque prueba la lógica pero no el encuadre.
+  - Hay que grabarla con `tools/arte/render_cinematica.gd`, que corre la sala con la cámara real del juego y guarda un PNG cada N cuadros (sin `--headless`). Después se revisa cada plano con el checklist del §5.
+- **La cámara nunca apunta al origen de un personaje grande.** Los enemigos tienen el origen en los pies, así que un primer plano centrado ahí deja la cabeza afuera.
+  - Usar marcadores de foco: `Marker2D` hijos de `Visual`, que se dan vuelta con el personaje y dejan aire hacia donde mira. Por ejemplo, `FocoCara` y `FocoCuerpo` en el Capataz y `Foco` en Roberto.
+  - Las franjas negras se comen el borde de arriba: con un personaje de más de 200 px, abrir el zoom (0.95 en el plano medio).
+- **Pies en el piso:** los sprites se apoyan hundidos en la franja de tierra del borde, como los NPC, no sobre el límite exacto de la colisión. Medirlo en un cuadro grabado.
+- **Partículas:** siempre con textura suave (`SoftDotGradient.tres`). Sin textura salen cuadrados perfectos, que el autor no quiere.
 
 ## 7. Lo que falta en las herramientas (sumar cuando una escena lo pida)
 

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dp45e6tnl3okk"
+path="res://.godot/imported/Mordisco 1.wav-f66f6a3ee096d5d70f53aedac4a877da.sample"
+
+[deps]
+
+source_file="res://assets/audio/Sonidos/Voice/Capataz/Mordisco 1.wav"
+dest_files=["res://.godot/imported/Mordisco 1.wav-f66f6a3ee096d5d70f53aedac4a877da.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

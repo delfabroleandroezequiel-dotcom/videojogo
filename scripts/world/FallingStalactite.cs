@@ -52,6 +52,12 @@ public partial class FallingStalactite : Node2D
 	public Color ShadowColor { get => _shadowColor; set { _shadowColor = value; RebuildVisual(); } }
 	[Export]
 	public Color HighlightColor { get => _highlightColor; set { _highlightColor = value; RebuildVisual(); } }
+	// Optional painted rock (top of the image = where it hangs from). When set it replaces the
+	// drawn body; Length and Width should match the art (they still drive the hit area and the
+	// shards), and the three colors should be sampled from it so the shards match.
+	private Texture2D _rockTexture;
+	[Export]
+	public Texture2D RockTexture { get => _rockTexture; set { _rockTexture = value; RebuildVisual(); } }
 
 	[ExportGroup("Trigger")]
 	[Export] public StalactiteTrigger Trigger = StalactiteTrigger.PlayerBelow;
@@ -378,6 +384,12 @@ public partial class FallingStalactite : Node2D
 
 		// Ceiling clump the spike grows out of.
 		BuildRoot(rng);
+		if (_rockTexture is not null)
+		{
+			_visual.AddChild(new Sprite2D { Texture = _rockTexture, Centered = false, Position = new Vector2(-_rockTexture.GetWidth() * 0.5f, 0f) });
+			QueueRedraw();
+			return;
+		}
 		// Body, then the shadowed right side over it, then a lit sliver down the left edge.
 		_visual.AddChild(new Polygon2D { Polygon = _outline, Color = _rockColor });
 		_visual.AddChild(new Polygon2D { Polygon = BuildShadowSide(), Color = _shadowColor });
