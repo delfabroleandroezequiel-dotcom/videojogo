@@ -348,7 +348,7 @@ for n, (fx, fy, flip) in enumerate(faroles, 1):
     L.append(f'[node name="Farol{n}" type="Sprite2D" parent="Luces"]\n'
              f'position = Vector2({fx:g}, {fy:g})\ntexture = ExtResource("tx_farol")\nflip_h = {"true" if flip else "false"}\n\n'
              f'[node name="Luz" type="PointLight2D" parent="Luces/Farol{n}"]\n'
-             f'position = Vector2({-6 if flip else 6}, 6)\ncolor = Color(1, 0.68, 0.36, 1)\nenergy = 1.3\n'
+             f'position = Vector2({-6 if flip else 6}, 6)\ncolor = Color(1, 0.68, 0.36, 1)\nenergy = 0.78\n'
              f'texture = ExtResource("tx_luz")\ntexture_scale = 4.0\n\n')
 
 # ---------- Primer plano: siluetas casi negras en pocas esquinas ----------
@@ -388,7 +388,9 @@ EXT_VIDA = ""
 if os.environ.get("VIDA", "1") != "0":  # utileria + vida (tools/arte/vida_mina.py)
     exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vida_mina.py"), encoding="utf-8").read())
 
-open(out, "w", encoding="utf-8", newline="\n").write("".join(L).replace(
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from faroles_mina import variar_faroles  # variantes de farol por par (2026-12-14)
+open(out, "w", encoding="utf-8", newline="\n").write(variar_faroles("".join(L).replace(
     '\n[node name="Arte"',
     '[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/PuntalMadera.png" id="tx_puntal"]\n'
     '[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/VigaMadera.png" id="tx_viga"]\n'
@@ -396,6 +398,6 @@ open(out, "w", encoding="utf-8", newline="\n").write("".join(L).replace(
     '[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/SiluetaTecho.png" id="tx_silueta"]\n'
     '[ext_resource type="Texture2D" path="res://resources/lighting/PointLightGradient.tres" id="tx_luz"]\n'
     + EXT_VIDA +
-    '\n[node name="Arte"', 1))
+    '\n[node name="Arte"', 1), nombre))
 print("marcos", len(marcos), "faroles", len(faroles), "siluetas", len(elegidos))
 print("rects", len(rects), "rampas", len(polys), "tablones", len(tablones), "lazos", len(lazos), "cadenas", len(cadenas), "corridas", len(corridas))

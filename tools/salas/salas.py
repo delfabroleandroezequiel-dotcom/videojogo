@@ -24,7 +24,7 @@ def bocamina():
     s.aire(46, 7, 51, 14); s.rampa(46, 15, 3, False)    # ramp down 12 → 15
     s.piso(52, 57, 15, 9)
     s.aire(58, 9, 63, 25)
-    s.tablon(58, 59, 15); s.tablon(62, 63, 15)          # bridge 2, middle plank is rotten (crumble)
+    # bridge 2 (58-63, row 15): the whole bridge is one rotten plank (crumble), see cosa "podrido"
     s.piso(64, 82, 15, 9)
     s.roca(68, 14, 71, 14)                   # mound
     s.tablon(72, 76, 12)                     # plank 2 up from the mound
@@ -46,9 +46,22 @@ def bocamina():
     s.cosa("pendiente", 0, 8, nombre="ConexionPendiente_Superficie")
     s.cosa("cofre", 25, 21, oro=40, nombre="CofreMiga")             # seen from bridge 1
     s.cosa("rata", 33, 21)
+    s.cosa("rata", 30, 21); s.cosa("rata", 37, 21)        # the rat nest: 3 rats in the low gallery
+    # ...and a colony of 10 bats asleep on its low ceiling (row 17); they wake as you walk under them
+    s.cosa("murcielago", 24, 21, dormido=True, techo=17, dx=10, dy=0)
+    s.cosa("murcielago", 25, 21, dormido=True, techo=17, dx=-6, dy=4)
+    s.cosa("murcielago", 26, 21, dormido=True, techo=17, dx=6, dy=-2)
+    s.cosa("murcielago", 34, 21, dormido=True, techo=17, dx=8, dy=2)
+    s.cosa("murcielago", 35, 21, dormido=True, techo=17, dx=-4, dy=0)
+    s.cosa("murcielago", 36, 21, dormido=True, techo=17, dx=10, dy=5)
+    s.cosa("murcielago", 37, 21, dormido=True, techo=17, dx=-2, dy=-1)
+    s.cosa("murcielago", 38, 21, dormido=True, techo=17, dx=6, dy=3)
+    s.cosa("murcielago", 39, 21, dormido=True, techo=17, dx=-8, dy=0)
+    s.cosa("murcielago", 40, 21, dormido=True, techo=17, dx=4, dy=2)
     s.cosa("dagas", 42, 7)
     s.cosa("murcielago", 56, 11)
-    s.cosa("podrido", 60, 15, ancho=2)
+    s.cosa("podrido", 58, 15, ancho=6)
+    s.cosa("pinchos", 59, 25, cantidad=1)   # under the rotten bridge: the fall costs something
     s.cosa("garrote", 64, 25)
     s.cosa("cofre", 80, 9, oro=120, nombre="CofreAlto")
     s.cosa("murcielago", 90, 11)

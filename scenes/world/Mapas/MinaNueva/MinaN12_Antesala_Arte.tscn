@@ -24,6 +24,10 @@
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/MurcielagoDormido.tscn" id="sc_Murcielago"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Gota.tscn" id="sc_Gota"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/CobwebDecoration.tscn" id="sc_Telarana"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/FarolCadena.png" id="tx_FarolCadena"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/FarolPared.png" id="tx_FarolPared"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/VelaViga.png" id="tx_VelaViga"]
+[ext_resource type="Script" path="res://scripts/world/FlickerLight.cs" id="sc_titila"]
 
 [node name="Arte" type="Node2D"]
 
@@ -491,124 +495,174 @@ region_rect = Rect2(0, 10, 192, 50)
 z_index = -1
 
 [node name="Farol1" type="Sprite2D" parent="Luces"]
-position = Vector2(262, -232)
-texture = ExtResource("tx_farol")
+position = Vector2(262, -233)
+texture = ExtResource("tx_VelaViga")
 flip_h = false
+metadata/centro_y = -232
 
 [node name="Luz" type="PointLight2D" parent="Luces/Farol1"]
-position = Vector2(6, 6)
-color = Color(1, 0.68, 0.36, 1)
-energy = 1.3
+position = Vector2(-1, -15)
+color = Color(1, 0.84, 0.58, 1)
+energy = 0.5
 texture = ExtResource("tx_luz")
-texture_scale = 4.0
+texture_scale = 2.8
+script = ExtResource("sc_titila")
+BaseEnergy = 0.5
+EnergyFlickerAmount = 0.25
+BaseTextureScale = 2.8
+StartOffset = 0.37
 
 [node name="Farol2" type="Sprite2D" parent="Luces"]
-position = Vector2(378, -232)
-texture = ExtResource("tx_farol")
+position = Vector2(378, -233)
+texture = ExtResource("tx_VelaViga")
 flip_h = true
+metadata/centro_y = -232
 
 [node name="Luz" type="PointLight2D" parent="Luces/Farol2"]
-position = Vector2(-6, 6)
-color = Color(1, 0.68, 0.36, 1)
-energy = 1.3
+position = Vector2(1, -15)
+color = Color(1, 0.84, 0.58, 1)
+energy = 0.5
 texture = ExtResource("tx_luz")
-texture_scale = 4.0
+texture_scale = 2.8
+script = ExtResource("sc_titila")
+BaseEnergy = 0.5
+EnergyFlickerAmount = 0.25
+BaseTextureScale = 2.8
+StartOffset = 0.74
 
 [node name="Farol3" type="Sprite2D" parent="Luces"]
-position = Vector2(166, 88)
-texture = ExtResource("tx_farol")
+position = Vector2(166, 90)
+texture = ExtResource("tx_FarolCadena")
 flip_h = false
+metadata/centro_y = 88
 
 [node name="Luz" type="PointLight2D" parent="Luces/Farol3"]
-position = Vector2(6, 6)
-color = Color(1, 0.68, 0.36, 1)
-energy = 1.3
+position = Vector2(5, 9)
+color = Color(1, 0.74, 0.45, 1)
+energy = 0.65
 texture = ExtResource("tx_luz")
-texture_scale = 4.0
+texture_scale = 3.6
+script = ExtResource("sc_titila")
+BaseEnergy = 0.65
+EnergyFlickerAmount = 0.15
+BaseTextureScale = 3.6
+StartOffset = 0.11
 
 [node name="Farol4" type="Sprite2D" parent="Luces"]
-position = Vector2(282, 88)
-texture = ExtResource("tx_farol")
+position = Vector2(282, 90)
+texture = ExtResource("tx_FarolCadena")
 flip_h = true
+metadata/centro_y = 88
 
 [node name="Luz" type="PointLight2D" parent="Luces/Farol4"]
-position = Vector2(-6, 6)
-color = Color(1, 0.68, 0.36, 1)
-energy = 1.3
+position = Vector2(-5, 9)
+color = Color(1, 0.74, 0.45, 1)
+energy = 0.65
 texture = ExtResource("tx_luz")
-texture_scale = 4.0
+texture_scale = 3.6
+script = ExtResource("sc_titila")
+BaseEnergy = 0.65
+EnergyFlickerAmount = 0.15
+BaseTextureScale = 3.6
+StartOffset = 0.48
 
 [node name="Farol5" type="Sprite2D" parent="Luces"]
-position = Vector2(518, -712)
-texture = ExtResource("tx_farol")
+position = Vector2(518, -713)
+texture = ExtResource("tx_VelaViga")
 flip_h = false
+metadata/centro_y = -712
 
 [node name="Luz" type="PointLight2D" parent="Luces/Farol5"]
-position = Vector2(6, 6)
-color = Color(1, 0.68, 0.36, 1)
-energy = 1.3
+position = Vector2(-1, -15)
+color = Color(1, 0.84, 0.58, 1)
+energy = 0.5
 texture = ExtResource("tx_luz")
-texture_scale = 4.0
+texture_scale = 2.8
+script = ExtResource("sc_titila")
+BaseEnergy = 0.5
+EnergyFlickerAmount = 0.25
+BaseTextureScale = 2.8
+StartOffset = 0.85
 
 [node name="Farol6" type="Sprite2D" parent="Luces"]
-position = Vector2(634, -712)
-texture = ExtResource("tx_farol")
+position = Vector2(634, -713)
+texture = ExtResource("tx_VelaViga")
 flip_h = true
+metadata/centro_y = -712
 
 [node name="Luz" type="PointLight2D" parent="Luces/Farol6"]
-position = Vector2(-6, 6)
-color = Color(1, 0.68, 0.36, 1)
-energy = 1.3
+position = Vector2(1, -15)
+color = Color(1, 0.84, 0.58, 1)
+energy = 0.5
 texture = ExtResource("tx_luz")
-texture_scale = 4.0
+texture_scale = 2.8
+script = ExtResource("sc_titila")
+BaseEnergy = 0.5
+EnergyFlickerAmount = 0.25
+BaseTextureScale = 2.8
+StartOffset = 0.22
 
 [node name="Farol7" type="Sprite2D" parent="Luces"]
-position = Vector2(1302, -232)
-texture = ExtResource("tx_farol")
+position = Vector2(1302, -230)
+texture = ExtResource("tx_FarolCadena")
 flip_h = false
+metadata/centro_y = -232
 
 [node name="Luz" type="PointLight2D" parent="Luces/Farol7"]
-position = Vector2(6, 6)
-color = Color(1, 0.68, 0.36, 1)
-energy = 1.3
+position = Vector2(5, 9)
+color = Color(1, 0.74, 0.45, 1)
+energy = 0.65
 texture = ExtResource("tx_luz")
-texture_scale = 4.0
+texture_scale = 3.6
+script = ExtResource("sc_titila")
+BaseEnergy = 0.65
+EnergyFlickerAmount = 0.15
+BaseTextureScale = 3.6
+StartOffset = 0.59
 
 [node name="Farol8" type="Sprite2D" parent="Luces"]
-position = Vector2(1418, -232)
-texture = ExtResource("tx_farol")
+position = Vector2(1418, -230)
+texture = ExtResource("tx_FarolCadena")
 flip_h = true
+metadata/centro_y = -232
 
 [node name="Luz" type="PointLight2D" parent="Luces/Farol8"]
-position = Vector2(-6, 6)
-color = Color(1, 0.68, 0.36, 1)
-energy = 1.3
+position = Vector2(-5, 9)
+color = Color(1, 0.74, 0.45, 1)
+energy = 0.65
 texture = ExtResource("tx_luz")
-texture_scale = 4.0
+texture_scale = 3.6
+script = ExtResource("sc_titila")
+BaseEnergy = 0.65
+EnergyFlickerAmount = 0.15
+BaseTextureScale = 3.6
+StartOffset = 0.96
 
 [node name="Farol9" type="Sprite2D" parent="Luces"]
 position = Vector2(1926, -232)
-texture = ExtResource("tx_farol")
+texture = ExtResource("tx_FarolPared")
 flip_h = false
+metadata/centro_y = -232
 
 [node name="Luz" type="PointLight2D" parent="Luces/Farol9"]
 position = Vector2(6, 6)
 color = Color(1, 0.68, 0.36, 1)
-energy = 1.3
+energy = 0.78
 texture = ExtResource("tx_luz")
-texture_scale = 4.0
+texture_scale = 4
 
 [node name="Farol10" type="Sprite2D" parent="Luces"]
 position = Vector2(2042, -232)
-texture = ExtResource("tx_farol")
+texture = ExtResource("tx_FarolPared")
 flip_h = true
+metadata/centro_y = -232
 
 [node name="Luz" type="PointLight2D" parent="Luces/Farol10"]
 position = Vector2(-6, 6)
 color = Color(1, 0.68, 0.36, 1)
-energy = 1.3
+energy = 0.78
 texture = ExtResource("tx_luz")
-texture_scale = 4.0
+texture_scale = 4
 
 [node name="PrimerPlano" type="Node2D" parent="."]
 z_index = 20
@@ -853,4 +907,3 @@ tangential_accel_max = 40.0
 scale_amount_min = 1.0
 scale_amount_max = 2.0
 color = Color(1, 0.88, 0.66, 0.9)
-

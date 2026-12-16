@@ -14,6 +14,20 @@ public partial class SpikeAccordion : Node2D
 {
 	private const string SpikeTrapScenePath = "res://scenes/world/Rehusables/SpikeTrap.tscn";
 
+	private PackedScene _pieza;
+
+	// Optional piece scene (a SpikeTrap variant, e.g. PinchosMina.tscn). Empty = the default SpikeTrap.tscn.
+	[Export]
+	public PackedScene Pieza
+	{
+		get => _pieza;
+		set
+		{
+			_pieza = value;
+			Rebuild();
+		}
+	}
+
 	private int _count = 5;
 
 	[Export(PropertyHint.Range, "1,40,1")]
@@ -94,17 +108,19 @@ public partial class SpikeAccordion : Node2D
 		foreach (Node child in GetChildren())
 			child.Free();
 
-		PackedScene spikeTrapScene = GD.Load<PackedScene>(SpikeTrapScenePath);
+		PackedScene spikeTrapScene = _pieza ?? GD.Load<PackedScene>(SpikeTrapScenePath);
 		for (int i = 0; i < _count; i++)
 		{
-			SpikeTrap spike = spikeTrapScene.Instantiate<SpikeTrap>();
+			// Node2D + Set, not Instantiate<SpikeTrap>: SpikeTrap isn't [Tool], so in the editor its
+			// root is a bare StaticBody2D and the typed cast threw on every editor load.
+			Node2D spike = spikeTrapScene.Instantiate<Node2D>();
 			spike.Name = $"SpikeTrap{i + 1}";
 			spike.Position = new Vector2(i * _spacing, 0f);
-			spike.StartOffset = i * _staggerStep;
-			spike.HasFloorCollision = _hasFloorCollision;
-			spike.InstantKill = InstantKill;
-			spike.Damage = Damage;
-			spike.KnockbackForce = KnockbackForce;
+			spike.Set(SpikeTrap.PropertyName.StartOffset, i * _staggerStep);
+			spike.Set(SpikeTrap.PropertyName.HasFloorCollision, _hasFloorCollision);
+			spike.Set(SpikeTrap.PropertyName.InstantKill, InstantKill);
+			spike.Set(SpikeTrap.PropertyName.Damage, Damage);
+			spike.Set(SpikeTrap.PropertyName.KnockbackForce, KnockbackForce);
 			AddChild(spike);
 			spike.Owner = this;
 		}

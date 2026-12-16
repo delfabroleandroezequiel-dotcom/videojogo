@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prueba de capas Mina</title>
+<meta name="claude:search" content="Prueba de fondo en tres capas de parallax en pixel art para una mina subterránea de un videojuego. Muestra la composición final con la cámara desplazada y cada capa por separado, sobre fondo oscuro.">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0c12;--ink:#dfe4ee;--mut:#8f9ab0;--acc:#f0c070}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:24px 16px 48px}
+h1{font-weight:300;font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px}
+h2{font-weight:500;font-size:20px;margin:36px 0 6px}
+p{color:var(--mut);max-width:70ch;margin:0 0 14px}
+img{display:block;width:100%;image-rendering:pixelated;background:repeating-conic-gradient(#1a1e28 0 25%,#12151c 0 50%) 0 0/16px 16px;border-radius:4px}
+b{color:var(--acc);font-weight:500}
+</style></head><body><main>
+<h1>Mina: el fondo pintado con siluetas encima es lo que mejor funciona</h1>
+<h2>Variantes para otras salas</h2>
+<p>Siluetas: B, más baja y de superficie (castilletes, cinta de baldes, galpón). Vertical, para pozos y salas altas.</p>
+<img src="v_CapaSiluetasB.png" alt="Siluetas variante B">
+<img src="v_CapaSiluetasVertical.png" alt="Siluetas verticales" style="max-width:384px;margin-top:12px">
+<p style="margin-top:14px">Rocas frontales con los tonos del tileset: la de techo que ya está en la sala, techo B con vigas y cadena, y suelo B con escombros, vagoneta y pico.</p>
+<img src="v_RocasFrenteTileset.png" alt="Rocas de techo actuales" style="max-width:552px">
+<img src="v_RocasTechoB.png" alt="Rocas de techo B" style="margin-top:12px">
+<img src="v_RocasSueloB.png" alt="Rocas de suelo B" style="max-width:640px;margin-top:12px">
+<h2>Prueba 2: fondo pintado + siluetas (derecha) contra N01 actual (izquierda)</h2>
+<p>El fondo pintado actual queda igual y se agrega una sola capa de siluetas oscuras en parallax. Escena: PruebaFondoSiluetasMina.tscn.</p>
+<img src="comparacion_siluetas.png" alt="Comparación en el juego entre N01 actual y N01 con capa de siluetas">
+<img src="capa_siluetas_recortada.png" alt="Capa de siluetas" style="max-width:1088px;margin-top:12px">
+<h2>Prueba 1, en el juego: N01 actual (izquierda) contra las 3 capas (derecha)</h2>
+<p>Dos posiciones de cámara en la sala. Escena para probarla con F6: PruebaFondoCapasMina.tscn.</p>
+<img src="comparacion_ingame.png" alt="Comparación en el juego entre el fondo actual de N01 y las tres capas">
+<h2>Vista previa armada a mano</h2>
+<p>Tres vistas con la cámara corrida 0, 160 y 320 px. Lejana a 0.15, media a 0.4, cercana a 0.7. Paleta compartida de 16 colores.</p>
+<img src="vista_parallax.png" alt="Composición de las tres capas en tres posiciones de cámara">
+<h2>Capa lejana</h2>
+<p>Plana, manchas de pocos tonos. <b>La más floja.</b></p>
+<img src="capa_lejana.png" alt="Capa lejana">
+<h2>Capa media</h2>
+<p>Salió como un islote de 248×90 en vez de ocupar todo el ancho; en la vista está agrandada ×2.</p>
+<img src="capa_media_recortada.png" alt="Capa media" style="max-width:496px">
+<h2>Capa cercana</h2>
+<p>Pared con marcos, farol y tablones. <b>La mejor</b>: se repite casi sin costura.</p>
+<img src="capa_cercana_recortada.png" alt="Capa cercana" style="max-width:960px">
+</main></body></html>

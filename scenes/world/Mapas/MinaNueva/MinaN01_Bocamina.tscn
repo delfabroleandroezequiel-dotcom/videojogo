@@ -4,15 +4,31 @@
 [ext_resource type="Script" uid="uid://cf0cw8l5t4n47" path="res://scripts/save/LevelBootstrap.cs" id="bootstrap"]
 [ext_resource type="Resource" path="res://resources/camera/OpenZoneCamera.tres" id="camara"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Chest.tscn" id="cofre"]
-[ext_resource type="PackedScene" path="res://scenes/world/Enemigos/BandidoPunk.tscn" id="punk"]
 [ext_resource type="PackedScene" path="res://scenes/world/Enemigos/Bandido5Garrote.tscn" id="garrote"]
 [ext_resource type="PackedScene" uid="uid://b3xqj8m0p7v2k" path="res://scenes/player/Player.tscn" id="jugador"]
 [ext_resource type="PackedScene" uid="uid://524kpvop7d8i" path="res://scenes/world/Enemigos/MurcielagoChico.tscn" id="murcielago"]
 [ext_resource type="Script" uid="uid://krksx73xr6n7" path="res://scripts/world/ParallaxFollow.cs" id="parallax"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/SpikeAccordion.tscn" id="pinchos"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/PinchosMina.tscn" id="pinchos_mina"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/CrumbleFloor.tscn" id="podrido"]
+[ext_resource type="PackedScene" path="res://scenes/world/Enemigos/BandidoPunk.tscn" id="punk"]
 [ext_resource type="PackedScene" path="res://scenes/world/Enemigos/RataPlaga.tscn" id="rata"]
+[ext_resource type="Script" uid="uid://bf25dhjk1oiqr" path="res://scripts/world/FlickerLight.cs" id="sc_titila_olla"]
+[ext_resource type="AudioStream" uid="uid://dy5cyp6nr7nhv" path="res://assets/audio/Sonidos/World/Armonica/Armonica 1.mp3" id="sn_armonica"]
+[ext_resource type="AudioStream" uid="uid://drqmloalggpwv" path="res://assets/audio/Sonidos/World/Murcielagos/Colonia 1.mp3" id="sn_colonia"]
 [ext_resource type="PackedScene" uid="uid://dwgsommb60mbk" path="res://scenes/world/LevelTransition.tscn" id="transicion"]
-[ext_resource type="Texture2D" uid="uid://bg7nrn53bsa7t" path="res://assets/backgrounds/Mina/FondoLejanoBase.png" id="tx_fondo"]
+[ext_resource type="Texture2D" uid="uid://d24xms8u32udn" path="res://resources/lighting/PointLightGradient.tres" id="tx_luz_olla"]
+[ext_resource type="Texture2D" uid="uid://c8e3a8tow8coo" path="res://assets/sprites/deco/MinaKit/OllaFogon_0.png" id="tx_olla0"]
+[ext_resource type="Texture2D" uid="uid://bw3ah8vxyf8m8" path="res://assets/sprites/deco/MinaKit/OllaFogon_1.png" id="tx_olla1"]
+[ext_resource type="Texture2D" uid="uid://cunogsg3pe63w" path="res://assets/sprites/deco/MinaKit/OllaFogon_2.png" id="tx_olla2"]
+[ext_resource type="Texture2D" uid="uid://c4badmagngcsp" path="res://assets/sprites/deco/MinaKit/OllaFogon_3.png" id="tx_olla3"]
+[ext_resource type="Texture2D" uid="uid://gjng7geencyp" path="res://assets/sprites/deco/MinaKit/OllaFogon_4.png" id="tx_olla4"]
+[ext_resource type="Texture2D" uid="uid://buk3mq1i71rur" path="res://assets/sprites/deco/MinaKit/OllaFogon_5.png" id="tx_olla5"]
+[ext_resource type="Texture2D" uid="uid://c810agjv5hk5u" path="res://assets/sprites/tiles/MinaBordes/Tablon.png" id="tx_tablon"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/MinaCapas/CapaSiluetas.png" id="tx_siluetas"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/MinaCapas/RocasFrenteTileset.png" id="tx_rocas_frente"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/MinaCapas/RocasSueloB.png" id="tx_rocas_suelo"]
+[ext_resource type="Texture2D" uid="uid://dnqkem80pk854" path="res://assets/sprites/deco/Caverna minera con vetas doradas.png" id="tx_fondo_vetas"]
 
 [sub_resource type="RectangleShape2D" id="R_3072x96"]
 size = Vector2(3072, 96)
@@ -128,11 +144,34 @@ size = Vector2(160, 12)
 [sub_resource type="RectangleShape2D" id="R_192x12"]
 size = Vector2(192, 12)
 
-[sub_resource type="RectangleShape2D" id="R_64x12"]
-size = Vector2(64, 12)
-
 [sub_resource type="RectangleShape2D" id="R_128x12"]
 size = Vector2(128, 12)
+
+[sub_resource type="SpriteFrames" id="sf_olla"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("tx_olla0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tx_olla1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tx_olla2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tx_olla3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tx_olla4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("tx_olla5")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}]
 
 [node name="MinaN01_Bocamina" type="Node2D" unique_id=843153909]
 script = ExtResource("bootstrap")
@@ -162,7 +201,50 @@ FitViewHeightSource = 384.0
 FitOverscan = 1.35
 
 [node name="Sprite" type="Sprite2D" parent="FondoMina" unique_id=379663283]
-texture = ExtResource("tx_fondo")
+texture = ExtResource("tx_fondo_vetas")
+
+[node name="CapaSiluetas" type="Node2D" parent="."]
+z_index = -19
+script = ExtResource("parallax")
+ParallaxFactor = Vector2(0.75, 1)
+FollowCamera = true
+FitViewHeightSource = 384.0
+
+[node name="Sprite" type="Sprite2D" parent="CapaSiluetas"]
+texture_repeat = 2
+position = Vector2(-8000, -132)
+scale = Vector2(2, 2)
+texture = ExtResource("tx_siluetas")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 8000, 166)
+
+[node name="RocasFrente" type="Node2D" parent="."]
+z_index = 10
+script = ExtResource("parallax")
+ParallaxFactor = Vector2(-0.15, 0)
+FollowCamera = true
+
+[node name="Techo" type="Sprite2D" parent="RocasFrente"]
+texture_repeat = 2
+position = Vector2(-1000, -650)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("tx_rocas_frente")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4416, 190)
+
+[node name="Suelo" type="Sprite2D" parent="RocasFrente"]
+texture_repeat = 2
+position = Vector2(-1000, 232)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("tx_rocas_suelo")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4480, 135)
+
+[node name="Oscuridad" type="CanvasModulate" parent="." unique_id=1769266667]
+color = Color(0.05, 0.05, 0.08, 1)
 
 [node name="Colisiones" type="StaticBody2D" parent="." unique_id=1648344917]
 
@@ -357,16 +439,6 @@ position = Vector2(2384, -218)
 shape = SubResource("R_160x12")
 one_way_collision = true
 
-[node name="Tablon4" type="CollisionShape2D" parent="PlataformasOneWay" unique_id=541320960]
-position = Vector2(1888, -122)
-shape = SubResource("R_64x12")
-one_way_collision = true
-
-[node name="Tablon5" type="CollisionShape2D" parent="PlataformasOneWay" unique_id=1899143314]
-position = Vector2(2016, -122)
-shape = SubResource("R_64x12")
-one_way_collision = true
-
 [node name="Tablon6" type="CollisionShape2D" parent="PlataformasOneWay" unique_id=772331843]
 position = Vector2(2752, -58)
 shape = SubResource("R_128x12")
@@ -374,7 +446,7 @@ one_way_collision = true
 
 [node name="TablonPodrido" type="CollisionShape2D" parent="PlataformasOneWay" unique_id=1595296661]
 position = Vector2(1952, -122)
-shape = SubResource("R_64x12")
+shape = SubResource("R_192x12")
 one_way_collision = true
 
 [node name="Visible" type="Node2D" parent="." unique_id=554218725]
@@ -837,20 +909,6 @@ offset_right = 2464.0
 offset_bottom = -216.0
 color = Color(0.62, 0.46, 0.27, 1)
 
-[node name="Tablon4" type="ColorRect" parent="Visible" unique_id=953609715]
-offset_left = 1856.0
-offset_top = -128.0
-offset_right = 1920.0
-offset_bottom = -120.0
-color = Color(0.62, 0.46, 0.27, 1)
-
-[node name="Tablon5" type="ColorRect" parent="Visible" unique_id=1113553073]
-offset_left = 1984.0
-offset_top = -128.0
-offset_right = 2048.0
-offset_bottom = -120.0
-color = Color(0.62, 0.46, 0.27, 1)
-
 [node name="Tablon6" type="ColorRect" parent="Visible" unique_id=605135840]
 offset_left = 2688.0
 offset_top = -64.0
@@ -882,25 +940,167 @@ VisualScale = 1.5
 
 [node name="Trampas" type="Node2D" parent="." unique_id=960180042]
 
-[node name="TablonPodridoTrampa" parent="Trampas" unique_id=1578924218 instance=ExtResource("podrido")]
+[node name="TablonPodridoTrampa" parent="Trampas" unique_id=1578924218 node_paths=PackedStringArray("AttachedCollision") instance=ExtResource("podrido")]
 position = Vector2(1952, -136)
-Width = 64.0
+Width = 192.0
+AttachedCollision = NodePath("../../PlataformasOneWay/TablonPodrido")
 RespawnDelay = 4.0
 Persistent = false
+
+[node name="Arte" type="Node2D" parent="Trampas/TablonPodridoTrampa" unique_id=139013341]
+modulate = Color(0.72, 0.66, 0.55, 1)
+z_index = -1
+
+[node name="Tablon" type="NinePatchRect" parent="Trampas/TablonPodridoTrampa/Arte" unique_id=1683851354]
+texture_repeat = 2
+offset_left = -100.0
+offset_top = 4.0
+offset_right = 100.0
+offset_bottom = 34.0
+texture = ExtResource("tx_tablon")
+patch_margin_left = 24
+patch_margin_right = 24
+axis_stretch_horizontal = 1
+
+[node name="PinchosMina" parent="Trampas" unique_id=1823524494 instance=ExtResource("pinchos")]
+position = Vector2(1952, 224)
+Pieza = ExtResource("pinchos_mina")
+Count = 1
+Spacing = 128.0
 
 [node name="Enemigos" type="Node2D" parent="." unique_id=10461658]
 
 [node name="Rata1" parent="Enemigos" unique_id=1122188367 instance=ExtResource("rata")]
 position = Vector2(1072, 56)
 
+[node name="Rata2" parent="Enemigos" unique_id=616979042 instance=ExtResource("rata")]
+position = Vector2(976, 56)
+
+[node name="Rata4" parent="Enemigos" unique_id=1860677061 instance=ExtResource("rata")]
+position = Vector2(498.70172, -281.72406)
+
+[node name="Rata3" parent="Enemigos" unique_id=1726345567 instance=ExtResource("rata")]
+position = Vector2(1200, 56)
+
+[node name="MurcielagoColgado1" parent="Enemigos" unique_id=995477594 instance=ExtResource("murcielago")]
+position = Vector2(794, -52)
+StartsAsleep = true
+
+[node name="MurcielagoColgado2" parent="Enemigos" unique_id=441136295 instance=ExtResource("murcielago")]
+position = Vector2(810, -48)
+StartsAsleep = true
+
+[node name="MurcielagoColgado3" parent="Enemigos" unique_id=665705787 instance=ExtResource("murcielago")]
+position = Vector2(854, -54)
+StartsAsleep = true
+
+[node name="MurcielagoColgado4" parent="Enemigos" unique_id=374947488 instance=ExtResource("murcielago")]
+position = Vector2(1112, -50)
+StartsAsleep = true
+
+[node name="MurcielagoColgado5" parent="Enemigos" unique_id=1904205182 instance=ExtResource("murcielago")]
+position = Vector2(1132, -52)
+StartsAsleep = true
+
+[node name="MurcielagoColgado6" parent="Enemigos" unique_id=732243204 instance=ExtResource("murcielago")]
+position = Vector2(1178, -47)
+StartsAsleep = true
+
+[node name="MurcielagoColgado7" parent="Enemigos" unique_id=1075836090 instance=ExtResource("murcielago")]
+position = Vector2(1198, -53)
+StartsAsleep = true
+
+[node name="MurcielagoColgado8" parent="Enemigos" unique_id=667511468 instance=ExtResource("murcielago")]
+position = Vector2(1238, -49)
+StartsAsleep = true
+
+[node name="MurcielagoColgado9" parent="Enemigos" unique_id=910785640 instance=ExtResource("murcielago")]
+position = Vector2(1256, -52)
+rotation = -3.8792386e-05
+StartsAsleep = true
+
+[node name="MurcielagoColgado10" parent="Enemigos" unique_id=1854672527 instance=ExtResource("murcielago")]
+position = Vector2(1300, -50)
+StartsAsleep = true
+
+[node name="MurcielagoColgado11" parent="Enemigos" unique_id=685681292 instance=ExtResource("murcielago")]
+position = Vector2(1722, -24)
+StartsAsleep = true
+
+[node name="MurcielagoColgado12" parent="Enemigos" unique_id=583264853 instance=ExtResource("murcielago")]
+position = Vector2(2223, 44)
+StartsAsleep = true
+
+[node name="MurcielagoColgado13" parent="Enemigos" unique_id=1822956973 instance=ExtResource("murcielago")]
+position = Vector2(2454, 38)
+StartsAsleep = true
+
+[node name="MurcielagoColgado14" parent="Enemigos" unique_id=424250636 instance=ExtResource("murcielago")]
+position = Vector2(2486, -53)
+StartsAsleep = true
+
+[node name="MurcielagoColgado18" parent="Enemigos" unique_id=2057013547 instance=ExtResource("murcielago")]
+position = Vector2(1345.2246, -496.86273)
+StartsAsleep = true
+
+[node name="MurcielagoColgado19" parent="Enemigos" unique_id=788827743 instance=ExtResource("murcielago")]
+position = Vector2(2034.5745, -313.61243)
+StartsAsleep = true
+
+[node name="MurcielagoColgado15" parent="Enemigos" unique_id=2075651443 instance=ExtResource("murcielago")]
+position = Vector2(2568, -56)
+StartsAsleep = true
+
+[node name="MurcielagoColgado16" parent="Enemigos" unique_id=530304625 instance=ExtResource("murcielago")]
+position = Vector2(2112, 73)
+rotation = -3.8792386e-05
+StartsAsleep = true
+
+[node name="MurcielagoColgado17" parent="Enemigos" unique_id=122689709 instance=ExtResource("murcielago")]
+position = Vector2(2647, -56)
+StartsAsleep = true
+
 [node name="BandidoPunk1" parent="Enemigos" unique_id=526272837 instance=ExtResource("punk")]
 position = Vector2(1360, -392)
+AnimPasatiempo = &"armonica"
+AnimSusto = &"susto"
+SonidoPasatiempo = ExtResource("sn_armonica")
+OrientacionInicial = 2
+
+[node name="FogonPunk" type="Node2D" parent="Enemigos" unique_id=2123067288]
+z_index = -1
+position = Vector2(1408, -352)
+
+[node name="Olla" type="AnimatedSprite2D" parent="Enemigos/FogonPunk" unique_id=1759179062]
+position = Vector2(0, -44.8)
+scale = Vector2(1.4, 1.4)
+sprite_frames = SubResource("sf_olla")
+autoplay = "default"
+
+[node name="Luz" type="PointLight2D" parent="Enemigos/FogonPunk" unique_id=1416351926]
+position = Vector2(-6, -8)
+color = Color(1, 0.5, 0.2, 1)
+energy = 0.45
+texture = ExtResource("tx_luz_olla")
+texture_scale = 1.8
+script = ExtResource("sc_titila_olla")
+BaseEnergy = 0.45
+EnergyFlickerAmount = 0.3
+StartOffset = 0.6
+BaseTextureScale = 1.8
+
+[node name="ColoniaMurcielagos" type="AudioStreamPlayer2D" parent="Enemigos" unique_id=1716485655]
+position = Vector2(1040, -40)
+stream = ExtResource("sn_colonia")
+volume_db = -10.0
+autoplay = true
+max_distance = 650.0
 
 [node name="Murcielago1" parent="Enemigos" unique_id=1818511315 instance=ExtResource("murcielago")]
 position = Vector2(1808, -240)
 
 [node name="BandidoGarrote1" parent="Enemigos" unique_id=503711357 instance=ExtResource("garrote")]
-position = Vector2(2064, 184)
+position = Vector2(1536, 70)
 
 [node name="Murcielago2" parent="Enemigos" unique_id=2070242654 instance=ExtResource("murcielago")]
 position = Vector2(2896, -240)

@@ -22,16 +22,20 @@ RES = {
     "ascensor": ("PackedScene", "res://scenes/world/Elevator.tscn"),
     "palanca": ("PackedScene", "res://scenes/world/Lever.tscn"),
     "reja": ("PackedScene", "res://scenes/world/Door.tscn"),
+    "tx_reja": ("Texture2D", "res://assets/sprites/deco/MinaKit/RejaMina.png"),
     "podrido": ("PackedScene", "res://scenes/world/Rehusables/CrumbleFloor.tscn"),
+    "tx_tablon": ("Texture2D", "res://assets/sprites/tiles/MinaBordes/Tablon.png"),
     "derrumbe": ("PackedScene", "res://scenes/world/Rehusables/DerrumbeTecho.tscn"),
     "grisu": ("PackedScene", "res://scenes/world/Rehusables/BolsaGrisu.tscn"),
     "muro": ("PackedScene", "res://scenes/world/Rehusables/MuroCargado.tscn"),
     "rata": ("PackedScene", "res://scenes/world/Enemigos/RataPlaga.tscn"),
+    "pinchos": ("PackedScene", "res://scenes/world/Rehusables/SpikeAccordion.tscn"),
+    "pinchos_mina": ("PackedScene", "res://scenes/world/Rehusables/PinchosMina.tscn"),
     "murcielago": ("PackedScene", "res://scenes/world/Enemigos/MurcielagoChico.tscn"),
     "garrote": ("PackedScene", "res://scenes/world/Enemigos/Bandido5Garrote.tscn"),
     "dagas": ("PackedScene", "res://scenes/world/Enemigos/BandidoDagas.tscn"),
     "bombas": ("PackedScene", "res://scenes/world/Enemigos/Bandido4Bombas.tscn"),
-    "tx_fondo": ("Texture2D", "res://assets/backgrounds/Mina/FondoLejanoBase.png"),
+    "tx_fondo": ("Texture2D", "res://assets/backgrounds/fondoMIna.png"),
     "parallax": ("Script", "res://scripts/world/ParallaxFollow.cs"),
     "llave": ("PackedScene", "res://scenes/world/ItemPickup.tscn"),
     "cubo": ("PackedScene", "res://scenes/world/Rehusables/BloqueFurioso.tscn"),
@@ -176,7 +180,17 @@ def exportar(s):
             n_en[t] = n_en.get(t, 0) + 1
             nombre = NOMBRE_ENEMIGO[t] + str(n_en[t])
             dy = 0 if t == "murcielago" else 40
-            nodo(f'[node name="{nombre}" parent="Enemigos" instance=ExtResource("{t}")]', [f"position = Vector2({f(x)}, {f(piso - dy - (16 if t == 'murcielago' else 0))})"])
+            if c.get("dormido"):  # murcielago colgado del techo cuya fila de aire mas alta es `techo`
+                nodo(f'[node name="{nombre}" parent="Enemigos" instance=ExtResource("{t}")]',
+                     [f"position = Vector2({f(x + c.get('dx', 0))}, {f(Y(c['techo']) + 12 + c.get('dy', 0))})", "StartsAsleep = true"])
+            else:
+                nodo(f'[node name="{nombre}" parent="Enemigos" instance=ExtResource("{t}")]', [f"position = Vector2({f(x)}, {f(piso - dy - (16 if t == 'murcielago' else 0))})"])
+        elif t == "pinchos":
+            # accordion of mine spikes (128 px each) whose left edge is cell cx, on the floor of cell cy
+            n = c.get("cantidad", 1); usados.add("pinchos_mina")
+            nodo(f'[node name="{c.get("nombre", "PinchosMina")}" parent="Trampas" instance=ExtResource("pinchos")]',
+                 [f"position = Vector2({f(c['cx'] * T + 64)}, {f(piso)})", 'Pieza = ExtResource("pinchos_mina")',
+                  f"Count = {n}", "Spacing = 128.0"])
         elif t == "hoguera":
             nodo('[node name="Hoguera" parent="." instance=ExtResource("hoguera")]', [f"position = Vector2({f(x)}, {f(piso - 6)})"])
         elif t == "cofre":
@@ -186,32 +200,64 @@ def exportar(s):
             alto = c["alto"] * T
             nodo(f'[node name="{c.get("nombre", "RejaAtajo")}" parent="." instance=ExtResource("reja")]',
                  [f"position = Vector2({f(x)}, {f(piso - alto / 2)})", "RequiresLever = true", "Horizontal = false",
-                  f"SlideDistance = {f(alto)}", f"Width = {f(alto)}", f'PersistenceId = "{c["id"]}"'])
+                  f"SlideDistance = {f(alto)}", f"Width = {f(alto)}", f'PersistenceId = "{c["id"]}"']
+                 # mine gates get the iron portcullis (drawn for a 6-tile gate: shorter ones show its top)
+                 + (['Arte = ExtResource("tx_reja")'] if s.nombre.startswith("MinaN") else []))
+            if s.nombre.startswith("MinaN"):
+                usados.add("tx_reja")
         elif t == "palanca":
             nodo(f'[node name="{c["nombre"]}" parent="." instance=ExtResource("palanca")]',
                  [f"position = Vector2({f(x)}, {f(piso - 16)})", "SingleUse = true"])
             conexiones.append(f'[connection signal="Activated" from="{c["nombre"]}" to="{c.get("objetivo", c.get("reja", "RejaAtajo"))}" method="{c.get("metodo", "Open")}"]')
         elif t == "ascensor":
+            # Elevator.tscn draws the car's floor 39 px below its origin (collision at y 47, 16 tall)
+            # and the chain art from 30 px above it: place the origin so the car is flush with the
+            # floor, and stretch the chain up to the shaft's ceiling instead of the top stop.
+            AUTO_TOPE, CADENA_ARRIBA = 39, 30
+            base = piso - AUTO_TOPE
             dist = (c["cy"] + 1 - c["hasta"]) * T
+            r = c["hasta"] - 1
+            while r > 0 and s.g[r][c["cx"]] != '#':
+                r -= 1
+            techo = (r + 1 - s.R0) * T
             nodo('[node name="Malacate" parent="Objetos" instance=ExtResource("ascensor")]',
-                 [f"position = Vector2({f(s.wx(c['cx']) + T / 2)}, {f(piso)})", f"TravelDistance = {f(dist)}",
-                  "PointStart = 0.0", "Speed = 90.0"])
+                 [f"position = Vector2({f(s.wx(c['cx']) + T / 2)}, {f(base)})", f"TravelDistance = {f(dist)}",
+                  f"DrawnDistance = {f(base - techo - CADENA_ARRIBA)}", "PointStart = 0.0", "Speed = 90.0"])
+
+            def palanca_en_piso(cx, fila_piso, dx):
+                # walks away from the shaft until the lever stands on rock with air above, one cell in from the lip
+                paso = -1 if dx < 0 else 1
+                col = cx + dx
+                while 0 < col < len(s.g[0]) - 1 and not (s.g[fila_piso][col] == '#' and s.g[fila_piso - 1][col] != '#'):
+                    col += paso
+                if 0 < col + paso < len(s.g[0]) and s.g[fila_piso][col + paso] == '#' and s.g[fila_piso - 1][col + paso] != '#':
+                    col += paso
+                return s.wx(col)
             arriba = s.wy_piso(c["hasta"] - 1)
             nodo('[node name="LlamarAbajo" parent="Objetos" instance=ExtResource("palanca")]',
-                 [f"position = Vector2({f(x + c.get('abajo_dx', 3) * T)}, {f(piso - 16)})", 'ElevatorPath = NodePath("../Malacate")'])
+                 [f"position = Vector2({f(palanca_en_piso(c['cx'], c['cy'] + 1, c.get('abajo_dx', 3)))}, {f(piso - 16)})",
+                  'ElevatorPath = NodePath("../Malacate")'])
             nodo('[node name="LlamarArriba" parent="Objetos" instance=ExtResource("palanca")]',
-                 [f"position = Vector2({f(x + c.get('arriba_dx', -3) * T)}, {f(arriba - 16)})", 'ElevatorPath = NodePath("../Malacate")',
-                  "CallsToTop = true"])
+                 [f"position = Vector2({f(palanca_en_piso(c['cx'], c['hasta'], c.get('arriba_dx', -3)))}, {f(arriba - 16)})",
+                  'ElevatorPath = NodePath("../Malacate")', "CallsToTop = true"])
             usados.add("palanca")
         elif t == "podrido":
             w = c["ancho"] * T; x0 = c["cx"] * T; top = Y(c["cy"])
             nodo('[node name="TablonPodrido" type="CollisionShape2D" parent="PlataformasOneWay"]',
                  [f"position = Vector2({f(x0 + w / 2)}, {f(top + 6)})", f'shape = SubResource("{shape(w, 12)}")',
                   "one_way_collision = true"])
-            nodo('[node name="TablonPodridoTrampa" parent="Trampas" instance=ExtResource("podrido")]',
+            nodo('[node name="TablonPodridoTrampa" parent="Trampas" node_paths=PackedStringArray("AttachedCollision") instance=ExtResource("podrido")]',
                  [f"position = Vector2({f(x0 + w / 2)}, {f(top - 8)})", f"Width = {f(w)}", "Height = 16.0",
                   'AttachedCollision = NodePath("../../PlataformasOneWay/TablonPodrido")', "Persistent = false",
                   "RespawnDelay = 4.0"])
+            # Arte propio del tablón: CrumbleFloor sacude/oculta el hijo "Arte" junto con la colisión.
+            nodo('[node name="Arte" type="Node2D" parent="Trampas/TablonPodridoTrampa"]',
+                 ["z_index = -1", "modulate = Color(0.72, 0.66, 0.55, 1)"])
+            nodo('[node name="Tablon" type="NinePatchRect" parent="Trampas/TablonPodridoTrampa/Arte"]',
+                 ["texture_repeat = 2", f"offset_left = {f(-w / 2)}", "offset_top = 4.0", f"offset_right = {f(w / 2)}",
+                  "offset_bottom = 34.0", "mouse_filter = 2", 'texture = ExtResource("tx_tablon")',
+                  "patch_margin_left = 24", "patch_margin_right = 24", "axis_stretch_horizontal = 1"])
+            usados.add("tx_tablon")
         elif t == "derrumbe":
             techo = Y(c["techo"]); drop = piso - techo
             nodo('[node name="DerrumbeEscalon" parent="Trampas" instance=ExtResource("derrumbe")]',
@@ -409,7 +455,9 @@ def exportar(s):
           "FitViewHeightSource = 384.0", "FitOverscan = 1.35", "",
           '[node name="Sprite" type="Sprite2D" parent="FondoMina"]', 'texture = ExtResource("tx_fondo")', ""]
     L += L2
-    L += ['[node name="Colisiones" type="StaticBody2D" parent="."]', "",
+    # Oscuridad de cueva: casi negro, los faroles del _Arte la atraviesan.
+    L += ['[node name="Oscuridad" type="CanvasModulate" parent="."]', "color = Color(0.05, 0.05, 0.08, 1)", ""]
+    L += ['[node name="Colisiones"type="StaticBody2D" parent="."]', "",
           '[node name="PlataformasOneWay" type="StaticBody2D" parent="."]', "collision_layer = 49", "",
           '[node name="Visible" type="Node2D" parent="."]', "z_index = -1", "",
           '[node name="Objetos" type="Node2D" parent="."]', "", '[node name="Trampas" type="Node2D" parent="."]', "",

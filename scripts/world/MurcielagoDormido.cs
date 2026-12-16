@@ -1,4 +1,5 @@
 using Godot;
+using Metroidvania.Shared;
 
 namespace Metroidvania.World;
 
@@ -62,6 +63,9 @@ public partial class MurcielagoDormido : AnimatedSprite2D
 		ZAsRelative = false;
 		ZIndex = -1;
 		Play("vuela");
+		// Not every bat of a cluster screeches, or a colony taking off is a wall of noise.
+		if (_rng.Randf() < 0.4f)
+			Sfx.PlayAt(this, "Voice/Murcielago", "Ataque", volumeDb: -10f);
 		SpeedScale = _rng.RandfRange(0.9f, 1.15f);
 	}
 }

@@ -86,6 +86,22 @@ public partial class PinchosFila : Node2D
 	[Export]
 	public NodePath HazardShape { get => _hazardShape; set { _hazardShape = value; Refresh(); } }
 
+	private Texture2D _arte;
+	// Optional pixel-art strip (spikes on top, base plank below) drawn instead of the procedural
+	// spikes. Tiled along Width at ArteEscala; tiles are cut at whole-tile steps, so make Width a
+	// multiple of the tile width. Extension reveals the spike rows from the tips down, out of the base.
+	[Export]
+	public Texture2D Arte { get => _arte; set { _arte = value; Refresh(); } }
+
+	private int _arteFilaBase = 25;
+	// First texture row of the base plank (rows above it are the spikes).
+	[Export(PropertyHint.Range, "1,256,1")]
+	public int ArteFilaBase { get => _arteFilaBase; set { _arteFilaBase = Mathf.Max(1, value); Refresh(); } }
+
+	private int _arteEscala = 2;
+	[Export(PropertyHint.Range, "1,4,1")]
+	public int ArteEscala { get => _arteEscala; set { _arteEscala = Mathf.Max(1, value); Refresh(); } }
+
 	private const float BaseHeight = 8f;
 	private const float SocketDepth = 2f;
 
@@ -110,6 +126,12 @@ public partial class PinchosFila : Node2D
 
 	public override void _Draw()
 	{
+		if (_arte is not null)
+		{
+			DrawArte();
+			return;
+		}
+
 		// Taller spikes get proportionally thicker so a 60px stake isn't a needle.
 		float thick = Mathf.Max(1f, _height / 26f);
 		float span = Mathf.Max(4f, _width - _spikeInset * 2f);
@@ -142,6 +164,30 @@ public partial class PinchosFila : Node2D
 			float h = _height * (i % 2 == 0 ? rng.RandfRange(0.82f, 1f) : rng.RandfRange(0.6f, 0.82f));
 			float w = Mathf.Min(step * 0.95f, rng.RandfRange(5f, 7.5f) * thick);
 			DrawSpike(rng, x, w, h, 1f, back: false);
+		}
+	}
+
+	// Art variant: base plank (BaseHeight tall, from ArteFilaBase) sits on the origin like the stone
+	// plate; the spike rows rise out of it, showing only the top Extension of them.
+	private void DrawArte()
+	{
+		int k = _arteEscala;
+		int tw = _arte.GetWidth();
+		int spikeRows = Mathf.Min(_arteFilaBase, _arte.GetHeight());
+		int baseRows = Mathf.Min(Mathf.CeilToInt(BaseHeight / k), _arte.GetHeight() - spikeRows);
+		int shown = Mathf.RoundToInt(spikeRows * _extension);
+		int tiles = Mathf.Max(1, Mathf.FloorToInt(_width / (tw * k)));
+		float left = -tiles * tw * k / 2f;
+		float baseTop = _hasBase ? -baseRows * k : 0f;
+		for (int i = 0; i < tiles; i++)
+		{
+			float x = left + i * tw * k;
+			if (shown > 0)
+				DrawTextureRectRegion(_arte, new Rect2(x, baseTop - shown * k, tw * k, shown * k),
+					new Rect2(0, 0, tw, shown));
+			if (_hasBase)
+				DrawTextureRectRegion(_arte, new Rect2(x, baseTop, tw * k, baseRows * k),
+					new Rect2(0, spikeRows, tw, baseRows));
 		}
 	}
 

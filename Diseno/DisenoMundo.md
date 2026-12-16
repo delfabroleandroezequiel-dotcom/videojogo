@@ -1,6 +1,6 @@
 # Diseño del mundo — Las Reliquias del Reino
 
-Última actualización: 2026-10-25. Documento vivo: lo decidido está marcado **DECIDIDO**, lo abierto **PENDIENTE**.
+Última actualización: 2026-12-15. Documento vivo: lo decidido está marcado **DECIDIDO**, lo abierto **PENDIENTE**.
 
 ---
 
@@ -125,7 +125,7 @@ Nix ─ BL1 ─ BL2 ✖ BL3 ─ BL4 ─ BL5 ─ BL6 ─ Ullatorp ─ BL7 ─ BL8
 | Nix + cueva | Kit base | Atajo por la cueva | Camino a Ullatorp cortado por bandidos | DECIDIDO |
 | La Cueva (cuevas 1-11) | Derrotar al jefe | Subida a la Mina | ? | DECIDIDO (falta el jefe) |
 | Rescate de Capulino (tras la araña) | Guantes de minero (cuerdas) | La Mina; vuelta a la Cueva por el botín de Capulino | Cuerdas a la vista en la Cueva y sobre ácido en Mina03 | DECIDIDO |
-| La Mina | — | Salida a BosqueLobos6 por el montacargas mayor | Cornisa de doble salto en Mina01, muro cargado en Mina04 | GREYBOX |
+| La Mina | **Pulsera de plata** (primera Sombra) y Coraza de sombra | Salida a BosqueLobos6 por el montacargas mayor | Cornisa de doble salto en Mina01, muro cargado en Mina04 | GREYBOX |
 | Ullatorp | Doble salto (entrenamiento) | — | Camino a Enterbill (BosqueLobos 7-9) cortado por una gran roca | DECIDIDO |
 | Vuelta por el bosque → BosqueLobos3 | — | Bifurcación al desierto | La bifurcación ya se vio al principio, desde el otro lado | DECIDIDO |
 | Choza de Ovre + Pirámide | Ataque cargado (espada encantada) | Volvés a BosqueLobos 7-9 y rompés la gran roca → Enterbill | La gran roca, más paredes agrietadas en la Cueva, la Mina y el bosque | DECIDIDO |
@@ -143,7 +143,8 @@ Nix ─ BL1 ─ BL2 ✖ BL3 ─ BL4 ─ BL5 ─ BL6 ─ Ullatorp ─ BL7 ─ BL8
 | 1 | **Ullatorp** | **Doble salto** | Te lo enseñan, con lore: Gransin (o su padre Granthin) como guía de montaña, o un patio de entrenamiento de guías o escoltas. Una sala corta tipo pista de obstáculos | La vuelta por el bosque hacia la bifurcación de BosqueLobos3 | Cornisas altas a la vista en la Cueva y la Mina | **DECIDIDO** (falta quién enseña) |
 | 2 | Choza de Ovre (tras la Pirámide) | Ataque cargado | Encargo: buscar el núcleo en la Pirámide; Ovre encanta la espada con él | Romper la gran roca de BosqueLobos 7-9 → Enterbill | La gran roca; paredes agrietadas en la Cueva, la Mina y el bosque | **DECIDIDO** |
 | 3 | Enterbill (u otro lugar) | Dash en el aire | ¿Objeto, soldado, Arkal? (evitar repetir "escuela") | Fosos anchos | Huecos imposibles en el desierto y el bosque | Propuesta |
-| 4 | Arkal (mazmorra) | Bastón + despierta la Sombra | Reliquia | Puzles de sombra | Mecanismos vistos sin entender | Propuesta |
+| 0 | **La Mina (N10 + N13)** | **Sombra: Coraza de sombra** | El Capataz la suelta (bloqueada); la **pulsera de plata** del líder samurái la habilita | Sobrevivir golpes con la coraza | — | **DECIDIDO** (falta implementar) |
+| 4 | Arkal (mazmorra) | Bastón (¿profundiza la Sombra?) | Reliquia | Puzles de sombra | Mecanismos vistos sin entender | Propuesta |
 | 5 | Puerto / Veril | Nado o buceo | ? | Mazmorras inundadas | Agua en las cuevas y en Nix | Propuesta |
 | 6 | Acto 2 (árboles y elfos) | Trepar enredaderas o raíces | Ayuda de los elfos | Descenso a las criptas | Paredes con raíces por todo el mundo | Propuesta |
 
@@ -160,7 +161,7 @@ Nix ─ BL1 ─ BL2 ✖ BL3 ─ BL4 ─ BL5 ─ BL6 ─ Ullatorp ─ BL7 ─ BL8
 - [ ] Qué habilidad entrega cada tramo.
 - [ ] Por qué está cerrado el camino directo Ullatorp → Enterbill (¿puente caído, malvivientes, tormenta de arena?). Que el obstáculo se vea.
 - [ ] Qué te da Ovre (que el desvío no sea relleno: herramienta, llave o pista sobre Arkal).
-- [ ] Cuándo aparece la Sombra. La propuesta es que despierte en Arkal junto con el Bastón, porque el kit de sombra es fantasía desde el minuto uno.
+- [x] Cuándo aparece la Sombra. **DECIDIDO (autor, 2026-12-15): en la Mina.** El Capataz suelta la **Coraza de sombra**, que no se puede usar: hace falta una reliquia. El líder samurái de los bandidos lleva una **pulsera de plata**, una **reliquia menor** (no es una de las cinco), que da "algo de sombra". Al ganarle, la pulsera habilita las sombras. **Pendiente:** si Arkal profundiza la Sombra (más hechizos o el clon manipulable) o queda sólo para el Bastón.
 - [ ] Cómo se ve que Nix está inaccesible en el Acto 2 (Jekyrianos ocupando el camino, una barrera).
 
 **Técnico (estado de los mapas al 2026-10-25):**

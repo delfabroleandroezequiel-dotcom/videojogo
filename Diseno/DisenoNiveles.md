@@ -562,6 +562,15 @@ Seis salas que siguen a la N07 y terminan en la entrada de mina de **BosqueLobos
     - **Golpes provisionales:** martillazo con los dos puños al piso, y gancho bajo a la altura de las rodillas. El directo al pecho le pasaba por arriba a Delfrad, así que se descartó. Con combo, el martillazo encadena el gancho.
     - **Movilidad (pedido del autor, 2026-12-11):** salta tras el jugador si sube a un tablón (cae con el martillazo) y atraviesa el tablón para bajar. Corre en cargas largas: arranca a más de 200 px, acelera hasta 340 y frena deslizando; la zancada acompaña la velocidad.
     - **Arena aplanada:** se sacaron los dos escalones de roca (Roca6 y Roca7) y el piso va de x 320 a 1536. El autor descartó prenderlos fuego para encerrar al jugador: prefirió sacarlos. Se regeneró solo la capa Roca del arte, sin tocar la utilería ni la vida.
+  - **Fase final (pedido del autor, 2026-12-15):**
+    - **Cuándo arranca:** al 10 % de vida (`FaseFinalUmbral`). El daño no lo baja de ese umbral hasta que la fase empieza (`Stats.MinHealth`), así que un golpe fuerte no se la saltea. Si está a mitad de un ataque, lo termina antes.
+    - **Grito:** mira al cuerpo de Roberto y vuelve a gritar "¡ROBERTOOOO!" durante 2,2 s. Es invulnerable mientras grita.
+    - **Trance:** queda plantado para siempre en `invocar`, con el aura ×2,8. Suelta su clon de sombra, ahora sin límite de tiempo ni de ataques, y una sombra de Roberto (`SombraRoberto.cs`) que sale del cuerpo del perro. Esa sombra tiene el mismo aspecto que el clon, persigue, hace dash, avisa con el gruñido agachado y muerde saltando (daño ×0,7).
+    - **Cómo se gana:** ninguna de las dos sombras se puede lastimar. Los golpes al Capataz ya no cortan el trance y le sacan vida normal hasta matarlo. Al morir se cortan el trance y las dos sombras.
+  - **Golpes pesados (pedido del autor, 2026-12-15; `GolpePesado.cs`):** sus piñas y las de su clon empujan a 520 (el espadón sigue en 250) y sacuden la cámara.
+    - **Golpe en el aire:** si te pega en el aire, salís volando en línea recta a 1050 px/s, alejándote de él, hasta chocar con la pared (hasta 2 s). Ahí hay golpe seco, polvo, una sacudida fuerte y un rebotecito.
+    - **Parry:** un golpe parado no te manda a volar.
+    - **Prueba headless:** cruzando media sala tardás alrededor de 1,2 s en llegar a la pared, sin control.
   - Reemplazan a los de relleno (`Boss.tscn` en N10, `LargeSkullBoss` en N13). Cada uno lleva su propio script (regla de jefes únicos).
 - **Trampas reutilizadas (2026-12-10):** se sumaron trampas que ya existían y casi no se usaban, solo en salas sin enseñanza propia ni jefe (N09, N10 y N13 quedan como estaban). Todas hacen 40 de daño, sin muerte instantánea.
   - **N11, galería de salida:** roca rodante (radio 40) que cae del escalón alto, rueda al hueco del cofre y se rompe contra el escalón oeste. El garrote pasó a la columna 88 porque la roca lo aplastaba.

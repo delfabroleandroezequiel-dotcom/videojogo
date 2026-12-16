@@ -198,5 +198,26 @@ for n_f in range(1, len(faroles) + 1, 3):
              f'tangential_accel_min = -40.0\ntangential_accel_max = 40.0\nscale_amount_min = 1.0\nscale_amount_max = 2.0\n'
              f'color = Color(1, 0.88, 0.66, 0.9)\n\n')
 
+# ---- utileria 2 (2026-12-14): carro volcado y dinamita ----
+# La veta de oro y las vigas en X se sacaron el mismo dia: al autor no lo convencieron (la X
+# parecia flotar en el aire).
+# Va al final y con su propio rng, asi no cambia nada de lo que ya estaba puesto en las salas.
+rng2 = random.Random(zlib.crc32((nombre + "|utileria2").encode()))
+PROPS2 = ["CarroVolcado", "CajaDinamita"]
+TAM.update({p: _Img.open(KIT + p + ".png").size for p in PROPS2})
+slots2 = slots[:]; rng2.shuffle(slots2)
+orden2 = PROPS2[:]; rng2.shuffle(orden2)
+cupo2 = max(1, int(largo_piso / 900)); puestos2 = 0
+for x, y in slots2:
+    if puestos2 >= cupo2: break
+    prop = orden2[puestos2 % len(orden2)]
+    w, h = TAM[prop]
+    if not (libre(x, y, 70 + w / 2) and lejos_postes(x, 28 + w / 2) and separado(x, y, 110 + w / 2)): continue
+    puestos2 += 1; usados.append((x, y))
+    ext("tx_" + prop, "Texture2D", f"res://{KIT}{prop}.png")
+    L.append(f'[node name="Extra{prop}{puestos2}" type="Sprite2D" parent="Utileria"]\nposition = Vector2({x:g}, {y + 4 - h / 2:g})\n'
+             f'texture = ExtResource("tx_{prop}")\nflip_h = {"true" if rng2.random() < 0.5 else "false"}\n\n')
+print("utileria2:", puestos2)
+
 EXT_VIDA = "".join(EXT.values())
 print("vida: props", puestos, "cautivos", cautivos, "bichos", len(bichos), "murcielagos", murcis, "gotas", gotas, "telaranas", webs, "polillas", polillas)

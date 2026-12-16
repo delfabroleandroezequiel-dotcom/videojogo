@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/SpikeTrap.tscn" id="base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/Trampas/PinchosMina.png" id="arte"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_piso"]
+size = Vector2(128, 11.2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pinchos"]
+size = Vector2(104, 44)
+
+[node name="PinchosMina" instance=ExtResource("base")]
+
+[node name="CollisionShape2D" parent="." index="0"]
+shape = SubResource("RectangleShape2D_piso")
+
+[node name="Visual" parent="." index="1"]
+Width = 128.0
+Height = 50.0
+Arte = ExtResource("arte")
+ArteFilaBase = 25
+ArteEscala = 2
+
+[node name="CollisionShape2D" parent="HazardArea" index="0"]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_pinchos")

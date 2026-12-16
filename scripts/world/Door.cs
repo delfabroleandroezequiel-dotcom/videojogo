@@ -108,7 +108,8 @@ public partial class Door : Node2D
 		_detectorCollision.Shape = new RectangleShape2D { Size = detectorSize };
 
 		float halfWidth = _width / 2f;
-		const float halfThickness = BodyThickness / 2f;
+		// With art, the visual is as thick as the art (a portcullis can be wider than the 32 px body).
+		float halfThickness = (Arte == null ? BodyThickness : Horizontal ? Arte.GetHeight() : Arte.GetWidth()) / 2f;
 		_visual.Polygon = Horizontal
 			? new[]
 			{

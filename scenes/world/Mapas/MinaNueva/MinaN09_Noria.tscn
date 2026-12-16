@@ -12,9 +12,12 @@
 [ext_resource type="PackedScene" path="res://scenes/world/Enemigos/RataPlaga.tscn" id="rata"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/SecretWall.tscn" id="secreto"]
 [ext_resource type="PackedScene" path="res://scenes/world/LevelTransition.tscn" id="transicion"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/Mina/FondoLejanoBase.png" id="tx_fondo"]
 [ext_resource type="Texture2D" path="res://assets/sprites/tiles/MinaBordes/BordePared.png" id="tx_pared"]
 [ext_resource type="PackedScene" path="res://scenes/world/Mapas/MinaNueva/MinaN09_Noria_Arte.tscn" id="arte"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/MinaCapas/CapaSiluetas.png" id="tx_siluetas"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/MinaCapas/RocasFrenteTileset.png" id="tx_rocas_frente"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/MinaCapas/RocasSueloB.png" id="tx_rocas_suelo"]
+[ext_resource type="Texture2D" uid="uid://dnqkem80pk854" path="res://assets/sprites/deco/Caverna minera con vetas doradas.png" id="tx_fondo_vetas"]
 
 [sub_resource type="RectangleShape2D" id="R_128x288"]
 size = Vector2(128, 288)
@@ -101,7 +104,50 @@ FitViewHeightSource = 384.0
 FitOverscan = 1.35
 
 [node name="Sprite" type="Sprite2D" parent="FondoMina"]
-texture = ExtResource("tx_fondo")
+texture = ExtResource("tx_fondo_vetas")
+
+[node name="CapaSiluetas" type="Node2D" parent="."]
+z_index = -19
+script = ExtResource("parallax")
+ParallaxFactor = Vector2(0.75, 1)
+FollowCamera = true
+FitViewHeightSource = 384.0
+
+[node name="Sprite" type="Sprite2D" parent="CapaSiluetas"]
+texture_repeat = 2
+position = Vector2(-8000, -132)
+scale = Vector2(2, 2)
+texture = ExtResource("tx_siluetas")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 8000, 166)
+
+[node name="RocasFrente" type="Node2D" parent="."]
+z_index = 10
+script = ExtResource("parallax")
+ParallaxFactor = Vector2(-0.15, 0)
+FollowCamera = true
+
+[node name="Techo" type="Sprite2D" parent="RocasFrente"]
+texture_repeat = 2
+position = Vector2(-1000, -714)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("tx_rocas_frente")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4416, 190)
+
+[node name="Suelo" type="Sprite2D" parent="RocasFrente"]
+texture_repeat = 2
+position = Vector2(-1000, 328)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("tx_rocas_suelo")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4480, 135)
+
+[node name="Oscuridad" type="CanvasModulate" parent="."]
+color = Color(0.05, 0.05, 0.08, 1)
 
 [node name="Colisiones" type="StaticBody2D" parent="."]
 
