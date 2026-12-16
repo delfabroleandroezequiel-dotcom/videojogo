@@ -150,6 +150,21 @@ En 2D no hay lentes ni ángulos: los planos se arman con **zoom + punto de foco 
     - **Música:** `Musica/Capataz/PozoDelAmo.mp3` (Suno, del autor). La intro tranquila acompaña la escena y el loop de la pelea arranca en 0:44 (`MusicLoopOffset`).
     - **Sonidos que faltan:** mordisco y masticar (`Sonidos/Voice/Capataz/Mordisco`), ronquido de Roberto. Los ganchos ya están y quedan mudos hasta que existan los archivos.
     - **El cajón** viene dibujado dentro de los cuadros de la escena. Para que no desaparezca al pasar al idle, hay una copia suelta (`assets/sprites/capataz/cajon.png`) que queda en la sala en el mismo lugar.
+- `EntradaLiderSamurai` (**líneas APROBADAS por el autor**, 2026-12-15, sacando la de la pierna y la de los soldados del rey; escena ARMADA y grabada 2026-12-15 por código en `LiderSamurai.Entrada` — ~28 s; el minero (PixelLab, estilo de la protagonista) muere DECAPITADO: la cabeza vuela girando y rueda, el cuerpo cae; la arena tiene pilas de cadáveres y picas con cabezas y se tiñe de rojo al empezar la pelea, todo pedido del autor; el autor pidió "hay que odiarlo"): **Delfrad entiende que todo lo que sufrió Nix fue a propósito, y que este hombre lo disfruta.**
+    - **Recetas para odiarlo:** mata a un inocente delante tuyo sin mirarlo; se burla de los tuyos; lleva la cuenta de los muertos y **te suma a la cuenta cada vez que morís**; al perder **finge arrepentirse** y se ríe. Nunca le damos una muerte triste.
+    - **Puesta:** N13. Un minero de Ullatorp encadenado, de rodillas. El samurái de espaldas limpia la katana con un trozo de red de pesca de Nix (inserto).
+      1. Plano general. Minero: "Por favor... tengo una hija en Ullatorp."
+      2. Samurái, sin darse vuelta: "Lo sé. Me lo dijiste cada mañana. Era lo que más me gustaba."
+      3. Corte seco: sonido de hoja, parpadea la luz, el minero cae fuera de cuadro. 1.5 s de silencio.
+      4. "Cuarenta y uno."
+      5. Se da vuelta, primer plano: "Tú eres de Nix. Los tuyos se ven bien sin sus miembros." (línea del autor)
+      6. Desenvaina; la voz se dobla en un susurro: "Ella quiere saber cómo gritas." Pelea.
+    - **En la pelea (barks sin pausa):** burlas "Otra vez el mismo paso. Ya te leí." / "Respiras como el minero. Él también creía que volvía." Herido: "Ah... eso sí lo sentí." / "¿Eso es Nix? Qué poco."
+    - **Tramos:** al 66 %: "Basta de cortesía." y la segunda voz: "Déjame comer." Al 33 %, al desaparecer: "Ya no me ves. Así me veían ellos."
+    - **Si Delfrad muere:** "Cuarenta y dos." y el número sube con cada muerte (voces grabadas por número hasta un tope, después "Otro más.").
+    - **Derrota → fase bestial:** de rodillas: "Espera... fue ella. Yo no quería, ¿me oyes?" 1.5 s. La voz doble se ríe: "Mentira. Sí quería." y se transforma.
+    - **Muerte:** "Llévatela... Igual llegaste tarde." (siembra lo que le espera a Nix; confirmar con el autor).
+    - **Repetida:** si ya se vio, sólo las líneas 5 y 6.
 - **Pasos nuevos:** `StepAnimate.Backwards` (una caída al revés se lee como levantarse), `StepMeteor` (un meteoro inofensivo con tiempo propio) y `StepActorOffset` (corre el dibujo de un actor sin mover su cuerpo, para acostarlo en una cama o bajarlo de un salto; puede esconder la capa).
 - **`CinematicaApertura` en Casa1:** Delfrad arranca acostado en la cama (dibujo corrido 55, -46, sin capa) y se levanta después de la última línea de Arthur.
 
@@ -198,3 +213,7 @@ En 2D no hay lentes ni ángulos: los planos se arman con **zoom + punto de foco 
 - [GDC: Ubisoft's Adam Thiery Talks Camera Theory — Game Developer](https://www.gamedeveloper.com/game-platforms/gdc-ubisoft-s-adam-thiery-talks-camera-theory): la cámara de juego es primero funcional.
 - [Netflix — cómo se mide la velocidad de lectura](https://backlothelp.netflix.com/hc/en-us/articles/115001352212-How-is-reading-speed-measured-Do-punctuation-and-spaces-count) y [Reading Speed (CPS) — TitleVision](https://titlevision.dk/sm/reading_speed.htm): 15–20 caracteres por segundo.
 - [Subtitling in game localisation (UAB)](https://ddd.uab.cat/pub/artpub/2013/292333/Subtitling_in_game_localisation_a_descri.pdf): los juegos suelen ignorar la velocidad de lectura, y es un error.
+
+- `TrancePulsera` (hecho y grabado 2026-12-16, idea del autor): al tocar la pulsera, como el flash de Matheo pero sin cambiar de sala. Dos destellos blancos, negro, **dos ojos gigantes** se abren lento (PixelLab, `TrancePulsera/ojo_dios.png`, uno espejado), voz de Delfrad adulto en susurro "Necesito ser libre." (`CIN_PULSERA_VOZ`), humo violeta que tapa todo y **PUM**: destello, temblor, la barra de sombra aparece con un fogonazo y tres carteles (`TUTO_SOMBRA_1-3`). Sonidos de ElevenLabs en `Sonidos/World/Trance/`.
+
+- `FaseoLiderSamurai` (hecho 2026-12-16, idea del autor): cuando se le acaba la vida la primera vez cae de rodilla apoyado en la katana (PixelLab `cansado`), la cámara se acerca y el jugador queda quieto. **Su propia sombra sale caminando de la oscuridad** desde atrás de él y se le posa encima; al tocarlo **se ríe como un psicópata** (`BARK_SAMURAI_RISA_FASE`, risa 1 elegida por el autor). Se levanta, recupera la mitad de la vida con el aura violeta prendida y entra la música de la fase 2 ("Rite of the Black Altar (2)", Suno, `RitoAltarNegroFase2.mp3`).

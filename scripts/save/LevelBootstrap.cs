@@ -100,6 +100,7 @@ public partial class LevelBootstrap : Node
 			foreach (string id in new[]
 			{
 				PlayerAbilities.DoubleJump, PlayerAbilities.Dash, PlayerAbilities.Roll, PlayerAbilities.Spell,
+				PlayerAbilities.SombraCoraza, PlayerAbilities.SombraBerserker, PlayerAbilities.SombraMarioneta,
 				PlayerAbilities.Spell2, PlayerAbilities.Sprint, PlayerAbilities.WallClimb, PlayerAbilities.RunThrust,
 				PlayerAbilities.Block, PlayerAbilities.ChargedAttack, PlayerAbilities.PoundAttack, PlayerAbilities.UpAttack,
 				PlayerAbilities.LedgeGrab, PlayerAbilities.ComboFinisher, PlayerAbilities.ComboFourth,

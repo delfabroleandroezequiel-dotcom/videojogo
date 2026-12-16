@@ -51,6 +51,14 @@ public partial class HealFlask : Node
 		EmitSignal(SignalName.ChargesChanged, CurrentCharges, MaxCharges);
 	}
 
+	// Dev menu (F2): a new maximum, refilled.
+	public void SetMaxCharges(int value)
+	{
+		MaxCharges = Mathf.Max(1, value);
+		CurrentCharges = MaxCharges;
+		EmitSignal(SignalName.ChargesChanged, CurrentCharges, MaxCharges);
+	}
+
 	public void UnlockCharge()
 	{
 		if (!SaveManager.Instance.UnlockHealCharge())

@@ -465,6 +465,7 @@ NPC_CAPULINO_L1,¿Sela? ¿Está bien? ¿Qué dijo?,Sela? Is she all right? What 
 NPC_CAPULINO_L2,Nos ponían a cavar. Buscaban salir por debajo de las lomas.,They had us digging. They wanted a way out under the hills.,Nos faziam cavar. Queriam sair por baixo das colinas.
 NPC_CAPULINO_L3,Toma mis guantes. Por ahí no se sale sin agarrarse de algo.,Take my gloves. You won't get out that way without holding on to something.,Fique com minhas luvas. Por ali não se sai sem se agarrar em algo.
 NPC_CAPULINO_L4,"Se llevaron el anillo. Si lo encuentras... lo demás no me importa.","They took my ring. If you find it... I don't care about the rest.","Levaram meu anel. Se você achar... o resto não me importa."
+NPC_CAPULINO_L5,"Y otra cosa: si ves un perro enorme con nombre de persona, sal corriendo.","One more thing: if you see a huge dog with a person's name, run.","E outra coisa: se vir um cachorro enorme com nome de gente, saia correndo."
 NPC_CAPULINO_SPIDER_ALIVE_L1,¡No te acerques al pozo! Eso no se muere.,Stay away from the pit! That thing doesn't die.,Não chegue perto do poço! Aquilo não morre.
 NPC_CAPULINO_SPIDER_ALIVE_L2,"Dile a Sela... no, no le digas nada.","Tell Sela... no, don't tell her anything.","Diga à Sela... não, não diga nada."
 NPC_CAPULINO_NIX_L1,Todavía sueño con la pala.,I still dream about the shovel.,Ainda sonho com a pá.
@@ -830,3 +831,44 @@ CIN_CAPATAZ_ROBERTO,¡ROBERTOOOOOO!,ROBERTOOOOOO!,ROBERTOOOOOO!
 PENSAR_CAPATAZ_ENORME,Es... enorme.,It's... huge.,É... enorme.
 PENSAR_CAPATAZ_PERRITO,"Tranquilo, perrito... tranquilo.","Easy, doggy... easy.","Calma, cachorrinho... calma."
 PENSAR_CAPATAZ_AURA,¿Qué carajo es esa aura?,What the hell is that aura?,Que diabos é essa aura?
+BOSS_LIDER_SAMURAI_NOMBRE,El Líder de los Bandidos,The Bandit Leader,O Líder dos Bandidos
+NPC_LIDER_SAMURAI_NAME,Líder de los bandidos,Bandit leader,Líder dos bandidos
+NPC_MINERO_CAUTIVO_NAME,Minero,Miner,Mineiro
+CIN_SAMURAI_MINERO,Por favor... tengo una hija en Ullatorp.,Please... I have a daughter in Ullatorp.,Por favor... tenho uma filha em Ullatorp.
+CIN_SAMURAI_1,Lo sé. Me lo dijiste cada mañana. Era lo que más me gustaba.,I know. You told me every morning. It was my favourite part.,Eu sei. Você me disse toda manhã. Era o que eu mais gostava.
+CIN_SAMURAI_2,Cuarenta y uno.,Forty-one.,Quarenta e um.
+CIN_SAMURAI_3,Tú eres de Nix. Los tuyos se ven bien sin sus miembros.,You're from Nix. Your people look good without their limbs.,Você é de Nix. Os seus ficam bem sem os membros.
+CIN_SAMURAI_4,Mi sombra quiere saber cómo gritas.,My shadow wants to know how you scream.,Minha sombra quer saber como você grita.
+BARK_SAMURAI_BURLA_1,Otra vez el mismo paso. Ya te leí.,The same step again. I've read you.,O mesmo passo de novo. Já te li.
+BARK_SAMURAI_BURLA_2,Respiras como el minero. Él también creía que volvía.,You breathe like the miner. He also thought he'd go home.,Você respira como o mineiro. Ele também achava que voltaria.
+BARK_SAMURAI_HERIDO_1,Ah... eso sí lo sentí.,Ah... that one I felt.,Ah... essa eu senti.
+BARK_SAMURAI_HERIDO_2,¿Eso es Nix? Qué poco.,Is that Nix? How little.,Isso é Nix? Que pouco.
+BARK_SAMURAI_TRAMO2,Basta de cortesía.,Enough courtesy.,Chega de cortesia.
+BARK_SAMURAI_TRAMO2_B,Ya me cansé de jugar.,I'm done playing.,Cansei de brincar.
+BARK_SAMURAI_TRAMO3,Ya no me ves. Así me veían ellos.,You can't see me now. That's how they saw me.,Agora você não me vê. Era assim que eles me viam.
+BARK_SAMURAI_OTRO,Otro más.,One more.,Mais um.
+ITEM_PULSERA_PLATA_NAME,Pulsera de plata,Silver Bracelet,Pulseira de prata
+ITEM_PULSERA_PLATA_DESC,Fría aunque la lleves puesta. Despierta tu sombra: un poder que vive pegado a ti y se alimenta de los golpes que desvías. Cada parry llena tu esencia de sombra; cada sombra que usas la gasta. La primera que tienes es la Coraza de sombra.,Cold even when worn. It wakes your shadow: a power that clings to you and feeds on the blows you turn aside. Every parry fills your shadow essence; every shadow you use spends it. The first one you have is the Shadow Carapace.,Fria mesmo quando usada. Desperta sua sombra: um poder colado a você que se alimenta dos golpes que você desvia. Cada parry enche sua essência de sombra; cada sombra que você usa a gasta. A primeira que você tem é a Couraça de sombra.
+ITEM_CORAZA_SOMBRA_NAME,Coraza de sombra,Shadow Carapace,Carapaça de sombra
+ITEM_CORAZA_SOMBRA_DESC,"Tu sombra te envuelve y recibe los golpes. Sin una reliquia, no responde.","Your shadow wraps around you and takes the blows. Without a relic, it won't answer.","Sua sombra te envolve e recebe os golpes. Sem uma relíquia, ela não responde."
+PENSAR_SOMBRA_SIN_RELIQUIA,Mi sombra no me responde.,My shadow won't answer me.,Minha sombra não me responde.
+BARK_SAMURAI_CUENTA_42,Cuarenta y dos.,Forty-two.,Quarenta e dois.
+BARK_SAMURAI_CUENTA_43,Cuarenta y tres.,Forty-three.,Quarenta e três.
+BARK_SAMURAI_CUENTA_44,Cuarenta y cuatro.,Forty-four.,Quarenta e quatro.
+BARK_SAMURAI_CUENTA_45,Cuarenta y cinco.,Forty-five.,Quarenta e cinco.
+BARK_SAMURAI_CUENTA_46,Cuarenta y seis.,Forty-six.,Quarenta e seis.
+BARK_SAMURAI_CUENTA_47,Cuarenta y siete.,Forty-seven.,Quarenta e sete.
+BARK_SAMURAI_CUENTA_48,Cuarenta y ocho.,Forty-eight.,Quarenta e oito.
+BARK_SAMURAI_CUENTA_49,Cuarenta y nueve.,Forty-nine.,Quarenta e nove.
+BARK_SAMURAI_CUENTA_50,Cincuenta.,Fifty.,Cinquenta.
+CIN_PULSERA_VOZ,Necesito ser libre.,I need to be free.,Preciso ser livre.
+TUTO_SOMBRA_1,Tu sombra despertó. Pulsa {0} para usar la sombra que tengas elegida.,Your shadow has woken. Press {0} to use your chosen shadow.,Sua sombra despertou. Aperte {0} para usar a sombra escolhida.
+TUTO_SOMBRA_2,"La barra violeta es tu esencia de sombra. Solo se llena con parrys, y cada sombra la gasta.","The violet bar is your shadow essence. Only parries fill it, and every shadow spends it.","A barra violeta é sua essência de sombra. Só os parrys a enchem, e cada sombra a gasta."
+TUTO_SOMBRA_3,"Cuando tengas más de una sombra, pulsa {0} para cambiar de sombra.","Once you have more than one shadow, press {0} to switch between them.","Quando tiver mais de uma sombra, aperte {0} para trocar de sombra."
+BARK_SAMURAI_RISA_FASE,Jejeje... ¡JAJAJAJAJA!,Heh heh heh... HAHAHAHAHA!,Hehehe... HAHAHAHAHA!
+BARK_SAMURAI_F2_BURLA_1,"¡CORRE! ¡CORRE, QUE ASÍ SABE MEJOR!","RUN! RUN, IT TASTES BETTER THAT WAY!","CORRE! CORRE, QUE ASSIM É MAIS GOSTOSO!"
+BARK_SAMURAI_F2_BURLA_2,¡TE VOY A ABRIR COMO AL MINERO!,I'LL OPEN YOU UP LIKE THE MINER!,VOU TE ABRIR COMO O MINEIRO!
+BARK_SAMURAI_F2_HERIDO_1,¡NO! ¡ESTO ES MÍO!,NO! THIS IS MINE!,NÃO! ISSO É MEU!
+BARK_SAMURAI_F2_HERIDO_2,"¡¿ESO ES TODO, NIX?!","IS THAT ALL, NIX?!","ISSO É TUDO, NIX?!"
+BARK_SAMURAI_F2_TRANCE,¡YA NO SOY CARNE! ¡NO ME PUEDES TOCAR!,I'M NOT FLESH ANYMORE! YOU CAN'T TOUCH ME!,NÃO SOU MAIS CARNE! VOCÊ NÃO PODE ME TOCAR!
+BARK_SAMURAI_F2_ULTIMO,¡MÁS! ¡DAME MÁS! ¡CÓMETELO TODO!,MORE! GIVE ME MORE! DEVOUR IT ALL!,MAIS! ME DÁ MAIS! DEVORA TUDO!

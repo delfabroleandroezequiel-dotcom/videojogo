@@ -424,6 +424,9 @@ public partial class SaveManager : Node
 
 	public int GetMaxHealCharges() => _maxHealCharges;
 
+	// Dev menu (F2): set the progression count directly, within the same bounds a load allows.
+	public void SetMaxHealCharges(int value) => _maxHealCharges = Mathf.Clamp(value, 1, MaxHealChargeCap);
+
 	public bool UnlockHealCharge()
 	{
 		if (_maxHealCharges >= MaxHealChargeCap)

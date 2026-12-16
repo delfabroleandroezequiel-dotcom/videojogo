@@ -1,10 +1,12 @@
 using Godot;
 using Metroidvania.Player;
+using Metroidvania.Save;
 
 namespace Metroidvania.Debug;
 
 // Dev-only abilities menu: F2 opens a list of checkboxes to give or take any ability on the spot
-// (and in the save), so zones can be tested with the kit the player would really have.
+// (and in the save), so zones can be tested with the kit the player would really have. Also sets
+// how many estus (heal flask charges) the player has, saved like the real upgrades and refilled.
 // Built in code and added by LevelBootstrap only in debug builds — not an autoload, and it never
 // exists in an exported release. Pauses the game while open.
 public partial class MenuHabilidadesDebug : CanvasLayer
@@ -35,6 +37,8 @@ public partial class MenuHabilidadesDebug : CanvasLayer
 	private Control _panel;
 	private VBoxContainer _lista;
 	private PlayerAbilities _abilities;
+	private HealFlask _frasco;
+	private SpinBox _estus;
 	private bool _wasPaused;
 
 	public override void _Ready()
@@ -49,6 +53,16 @@ public partial class MenuHabilidadesDebug : CanvasLayer
 		};
 		var box = new VBoxContainer();
 		box.AddChild(new Label { Text = "Habilidades (F2 para cerrar)" });
+		var filaEstus = new HBoxContainer();
+		filaEstus.AddChild(new Label { Text = "Estus", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill });
+		_estus = new SpinBox { MinValue = 1, MaxValue = SaveManager.MaxHealChargeCap, Step = 1, Rounded = true };
+		_estus.ValueChanged += v =>
+		{
+			SaveManager.Instance.SetMaxHealCharges((int)v);
+			_frasco?.SetMaxCharges(SaveManager.Instance.GetMaxHealCharges());
+		};
+		filaEstus.AddChild(_estus);
+		box.AddChild(filaEstus);
 		var scroll = new ScrollContainer { CustomMinimumSize = new Vector2(280f, 420f) };
 		_lista = new VBoxContainer();
 		scroll.AddChild(_lista);
@@ -70,9 +84,12 @@ public partial class MenuHabilidadesDebug : CanvasLayer
 
 	private void Abrir()
 	{
-		_abilities = (GetTree().GetFirstNodeInGroup("player") as Node)?.GetNodeOrNull<PlayerAbilities>("Abilities");
+		var player = GetTree().GetFirstNodeInGroup("player") as Node;
+		_abilities = player?.GetNodeOrNull<PlayerAbilities>("Abilities");
 		if (_abilities is null)
 			return;
+		_frasco = player.GetNodeOrNull<HealFlask>("HealFlask");
+		_estus.SetValueNoSignal(_frasco?.MaxCharges ?? SaveManager.Instance.GetMaxHealCharges());
 		foreach (Node child in _lista.GetChildren())
 			child.QueueFree();
 		foreach ((string id, string nombre) in Habilidades)

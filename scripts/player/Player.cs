@@ -238,6 +238,9 @@ public partial class Player : CharacterBody2D
 	[Export] public float MaxShadowEssence = 100f;
 	// Testing aid: the essence bar stays full and shadow spells cost nothing. Turn off for real play.
 	[Export] public bool InfiniteShadowEssence = true;
+	// The shadow essence bar under the status bars. Hidden for now (user, 2026-12-11): the essence is
+	// infinite and the bar was noise; the logic keeps running underneath.
+	[Export] public bool ShowShadowEssenceBar = false;
 	[Export] public float ParryEssenceGain = 12f;
 	[Export] public float PerfectParryEssenceGain = 30f;
 	// Stamina given back by a landed parry (melee or projectile).
@@ -865,6 +868,20 @@ public partial class Player : CharacterBody2D
 	// The clones the picker offers (C cycles through these, in this order); the rest stay in code
 	// but are hidden from the player.
 	private static readonly ShadowSpell[] OfferedShadowSpells = { ShadowSpell.Berserker, ShadowSpell.Carapace, ShadowSpell.Puppet };
+	// The unlock each offered spell needs, besides the bracelet (PlayerAbilities.Spell).
+	private static string ShadowSpellAbility(ShadowSpell spell) => spell switch
+	{
+		ShadowSpell.Carapace => PlayerAbilities.SombraCoraza,
+		ShadowSpell.Berserker => PlayerAbilities.SombraBerserker,
+		ShadowSpell.Puppet => PlayerAbilities.SombraMarioneta,
+		_ => "",
+	};
+
+	// The offered spells this player has actually found.
+	private ShadowSpell[] AvailableShadowSpells() =>
+		System.Array.FindAll(OfferedShadowSpells, spell => _abilities.Has(ShadowSpellAbility(spell)));
+
+	private bool HasAnyShadowSpell() => AvailableShadowSpells().Length > 0;
 	private ShadowSpell _shadowSpell = OfferedShadowSpells[0];
 	private Metroidvania.UI.TornadoVariantsHud _shadowSpellHud;
 	// Clon eco's source: the player's recent frames, one per physics frame, long enough for the
@@ -1133,7 +1150,8 @@ public partial class Player : CharacterBody2D
 		_stats.StaminaChanged += (current, max) => statusBars.SetStaminaRatio((float)current / max);
 		statusBars.SetHealthRatio((float)_stats.CurrentHealth / _stats.MaxHealth);
 		statusBars.SetStaminaRatio((float)_stats.CurrentStamina / _stats.MaxStamina);
-		_essenceBar = new ShadowEssenceBar { Name = "ShadowEssenceBar" };
+		// Shown once a relic wakes the shadow (the silver bracelet, MinaN13), or forced for testing.
+		_essenceBar = new ShadowEssenceBar { Name = "ShadowEssenceBar", Visible = ShowShadowEssenceBar || _abilities.Has(PlayerAbilities.Spell) };
 		hudBox.AddChild(_essenceBar);
 		hudBox.MoveChild(_essenceBar, 1);
 		_essenceBar.SetRatio(_shadowEssence / MaxShadowEssence);
@@ -1232,9 +1250,10 @@ public partial class Player : CharacterBody2D
 		// sits, which only shows while the (parked) tornado spell is unlocked.
 		_shadowSpellHud = new Metroidvania.UI.TornadoVariantsHud { Name = "ShadowSpellHud" };
 		GetNode("HUD").AddChild(_shadowSpellHud);
-		_shadowSpellHud.Build(System.Array.ConvertAll(OfferedShadowSpells, spell => ShadowSpellNameKeys[(int)spell]));
-		_shadowSpellHud.Refresh(OfferedShadowSpellIndex());
-		_shadowSpellHud.Visible = _abilities.Has(PlayerAbilities.Spell);
+		RebuildShadowSpellHud();
+		_abilities.AbilityUnlocked += _ => { RebuildShadowSpellHud(); SyncShadowEssenceBar(); };
+		// The level's bootstrap grants its abilities after this _Ready (parents ready last).
+		Callable.From(SyncShadowEssenceBar).CallDeferred();
 
 		// Tornado variant picker, just above the Bastón row.
 		if (SaveManager.Instance.SessionTornadoVariant is int savedVariant
@@ -2833,7 +2852,7 @@ public partial class Player : CharacterBody2D
 		// An air parry keeps the jump's momentum; only a ground parry plants the feet.
 		if (_landingLagTimer > 0f)
 			_landingLagTimer -= (float)delta;
-		float direction = (_attacking || _healing || _crouching || (_isBlocking && IsOnFloor()) || _isTransforming || _isShooting
+		float direction = (_attacking || _healing || (_isBlocking && IsOnFloor()) || _isTransforming || _isShooting
 			|| _isCastingSpell || _isCastingSpell2 || IsSnared || _landingLagTimer > 0f) ? 0f : rawDirection;
 		bool sprinting = !_attacking && !_healing && _abilities.Has(PlayerAbilities.Sprint) && Input.IsActionPressed("sprint")
 			&& !_crouching && direction != 0;
@@ -2899,7 +2918,11 @@ public partial class Player : CharacterBody2D
 			ThrowFlyingSword();
 		}
 
-		if (Input.IsActionJustPressed("spell") && _abilities.Has(PlayerAbilities.Spell) && !_isCastingSpell
+		// A shadow spell found but no relic to wake it: Delfrad notices, nothing happens.
+		if (Input.IsActionJustPressed("spell") && !_abilities.Has(PlayerAbilities.Spell) && HasAnyShadowSpell())
+			SayThought(new[] { "PENSAR_SOMBRA_SIN_RELIQUIA" });
+
+		if (Input.IsActionJustPressed("spell") && _abilities.Has(PlayerAbilities.Spell) && HasAnyShadowSpell() && !_isCastingSpell
 			&& !_isCastingSpell2 && !_attacking && !_healing && !_isBlocking && !_isTransforming && !_crouching
 			&& !_isDashing && !_isRolling && !_isRunThrusting && !_isCharging && !_isShooting)
 		{
@@ -3526,6 +3549,22 @@ public partial class Player : CharacterBody2D
 	}
 
 	// strength is in pixels; the shake decays linearly to 0 over duration.
+	private void SyncShadowEssenceBar()
+	{
+		if (_essenceBar is not null && !_essenceBar.Visible)
+			_essenceBar.Visible = ShowShadowEssenceBar || _abilities.Has(PlayerAbilities.Spell);
+	}
+
+	// The relic trance's "bang": the shadow essence bar appears with a violet flash.
+	public void RevealShadowEssenceBar()
+	{
+		if (_essenceBar is null)
+			return;
+		_essenceBar.Visible = true;
+		_essenceBar.Modulate = new Color(3f, 2f, 4f, 1f);
+		_essenceBar.CreateTween().TweenProperty(_essenceBar, "modulate", Colors.White, 1.2f);
+	}
+
 	public void ShakeCamera(float strength, float duration)
 	{
 		_shakeStrength = strength;
@@ -4528,11 +4567,27 @@ public partial class Player : CharacterBody2D
 
 	private void CycleShadowSpell()
 	{
-		_shadowSpell = OfferedShadowSpells[(OfferedShadowSpellIndex() + 1) % OfferedShadowSpells.Length];
+		ShadowSpell[] available = AvailableShadowSpells();
+		if (available.Length == 0)
+			return;
+		_shadowSpell = available[(OfferedShadowSpellIndex() + 1) % available.Length];
 		_shadowSpellHud?.Refresh(OfferedShadowSpellIndex());
 	}
 
-	private int OfferedShadowSpellIndex() => Mathf.Max(0, System.Array.IndexOf(OfferedShadowSpells, _shadowSpell));
+	private int OfferedShadowSpellIndex() => Mathf.Max(0, System.Array.IndexOf(AvailableShadowSpells(), _shadowSpell));
+
+	// The picker lists only the spells found so far, and only once the bracelet wakes the shadow.
+	private void RebuildShadowSpellHud()
+	{
+		if (!IsInstanceValid(_shadowSpellHud))
+			return;
+		ShadowSpell[] available = AvailableShadowSpells();
+		if (available.Length > 0 && System.Array.IndexOf(available, _shadowSpell) < 0)
+			_shadowSpell = available[0];
+		_shadowSpellHud.Build(System.Array.ConvertAll(available, spell => ShadowSpellNameKeys[(int)spell]));
+		_shadowSpellHud.Refresh(OfferedShadowSpellIndex());
+		_shadowSpellHud.Visible = _abilities.Has(PlayerAbilities.Spell) && available.Length > 0;
+	}
 
 	// One entry per physics frame, kept just long enough for the +3 echo's doubled delay.
 	private void RecordEchoFrame()

@@ -11,6 +11,11 @@ public partial class PlayerAbilities : Node
 	public const string Roll = "roll";
 	public const string Spell = "spell";
 	public const string Spell2 = "spell2";
+	// Each shadow spell is its own unlock (Capataz drops the Coraza, 2026-12-15); none of them
+	// answers until Spell, the silver bracelet (the minor relic the bandit leader wears).
+	public const string SombraCoraza = "sombra_coraza";
+	public const string SombraBerserker = "sombra_berserker";
+	public const string SombraMarioneta = "sombra_marioneta";
 	public const string Sprint = "sprint";
 	public const string WallClimb = "wall_climb";
 	public const string RunThrust = "run_thrust";
