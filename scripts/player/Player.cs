@@ -3378,7 +3378,9 @@ public partial class Player : CharacterBody2D
 	{
 		_parryLanded = true;
 		VoiceBark("Parry", ParryVoiceChance);
-		Sfx.Play(this, "Combat/Sword", "Sword Parry");
+		// Dry, sharp "ting + crack" (ElevenLabs takes picked by ear, 2026-12-15). Artemisa keeps the
+		// old "Sword Parry" for her own deflects, so the player's parry stays the one that stands out.
+		Sfx.Play(this, "Combat/Parry", "Parry");
 		_parryWindowTimer = Mathf.Max(_parryWindowTimer, ParryChainExtension);
 		AddShadowEssence(perfect ? PerfectParryEssenceGain : ParryEssenceGain);
 		// A parry pays for itself: stamina back, more for a perfect one.
