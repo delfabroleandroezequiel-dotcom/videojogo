@@ -46,7 +46,11 @@ def render(spec_path):
             w, h = c.get("w", 608), c.get("h", 1080)
             frames = int(round(c["d"] * 60))
             z = c.get("zoom", 0.12)
-            vf = (f"crop={w}:{h}:{c.get('x', 656)}:{c.get('y', 0)},scale=2160:3840,"
+            # pad=True: keep the crop's aspect (letterboxed on black) instead of stretching it to 9:16;
+            # padoff moves the strip up (negative) or down, in final 1080x1920 pixels
+            fitv = (f"scale=2160:-2,pad=2160:3840:0:(oh-ih)/2{2 * c.get('padoff', 0):+d}:black," if c.get("pad")
+                    else "scale=2160:3840,")
+            vf = (f"crop={w}:{h}:{c.get('x', 656)}:{c.get('y', 0)},{fitv}"
                   f"zoompan=z='1+{z}*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=60,setsar=1")
             run(["-loop", "1", "-framerate", "60", "-t", str(c["d"]), "-i", png, "-vf", vf, "-an", "-t", str(c["d"])] + ENC + [p])
         else:

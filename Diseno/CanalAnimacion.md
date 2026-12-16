@@ -176,6 +176,27 @@ El autor notó que los shorts con la música de Undertale gustan, sobre todo **F
 - En los de Patricio queda visible el logo chico de Nickelodeon arriba a la derecha (está dentro del 4:3 central de la fuente HD).
 - Publicar los de Patricio antes del largo del 29 nov; los del Chavo, la semana de su largo.
 
+### 4.5 Lote 4 de shorts A: "verdades" (2026-12-15)
+
+Pedido del autor para levantar el canal: shorts de Calamardo, Patricio y Plankton de **8 a 10 s**, con frases-"verdad" propias (no copiadas del largo) y **Fallen Down** debajo. Son 9, de 8.3 a 9.9 s, en `Marketing/DonBozz/Shorts/Verdades/`:
+
+| Short | Frase |
+|---|---|
+| `Short_A_Calamardo_IbaIgual` | De chico, Calamardo era el amargado. De grande entiendes que iba a trabajar todos los días a una vida que no soñó… y aun así, iba. |
+| `Short_A_Calamardo_LeMolestaba` | A Calamardo no le molestaba Bob Esponja. Le molestaba ver a alguien feliz, todos los días, con la misma vida que él odiaba. |
+| `Short_A_Calamardo_CasaVacia` | Nadie te avisa de chico que puedes tener talento y no tener público. Calamardo pasó toda la serie tocando para una casa vacía. |
+| `Short_A_Patricio_QueSeQueda` | De chico todos queríamos un amigo inteligente. De grande entiendes que lo que necesitas es un Patricio: alguien que no entiende nada… y que igual se queda. |
+| `Short_A_Patricio_NuncaPidio` | Patricio nunca le pidió a Bob Esponja que cambiara. Ni una sola vez. Y de grande te das cuenta de lo difícil que es encontrar a alguien así. |
+| `Short_A_Patricio_LaPaz` | Patricio vive debajo de una piedra y no le debe nada a nadie. De chico era el tonto del grupo. De grande, es al que le envidias la paz. |
+| `Short_A_Plankton_TuEnemigo` | Hay gente que prefiere ser tu enemigo antes que no ser nadie para ti. Plankton lleva más de veinte años cruzando la calle por eso. |
+| `Short_A_Plankton_UnaPelea` | Don Cangrejo y Plankton eran mejores amigos. Inventaron la Cangreburger juntos. Y una sola pelea que nadie arregló los dejó veinte años de cada lado de la calle. |
+| `Short_A_Plankton_NoPuedeGanar` | Plankton no puede ganar. Si un día robara la fórmula, se acabaría la única excusa que tiene para tocarle la puerta a su viejo amigo. |
+
+- Script `Shorts/build4/mk4.py` (reusa estilo y constantes de `build2/mk2.py`). Admite **varias fuentes por short**: las 4:3 se escalan a 1440×1080 y las 16:9 se recortan al centro. Voz del canal, eleven_v3, flow "Don Bozz - Shorts"; tomas en `build4/voz/` (Whisper las verificó todas).
+- **Para llegar a 8 s:** después de la última palabra queda un respiro de Fallen Down sola (`tail`, 0.6–1.0 s). La toma de Plankton_UnaPelea duraba 10.6 s y se aceleró a ×1.07 (`tempo`).
+- **Fuentes limpias:** Squilliam Returns, Squidville, Band Geeks, `Patricio/LtVNn6kIDBA` y `uRLmcO5ffVk` (este tiene el logo de Nick), Single Cell Anniversary y Plankton's Army. Para el flashback de "¿Amigo o enemigo?" se usaron planos del largo del Plankton, porque no hay fuente limpia; se eligieron planos sin textos quemados. El del Balde de Carnada en 1:12 trae el contador "Intentos fallidos": **no usarlo**.
+- **Lección de herramienta:** las hojas de contacto con `fps=1/N` antes de `drawtext` dan tiempos corridos (hasta varios segundos). Ahora se estampa el tiempo real **antes** de muestrear, y la lista de cortes sale de `select='gt(scene,0.25)',showinfo`. Ningún plano cruza un corte de la fuente; se revisó cada short a 4 cuadros/s.
+
 ## 7. Diagnóstico del 8 dic y límite de decisión
 
 ### 7.1 Números al 8 dic 2026
