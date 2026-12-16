@@ -42,6 +42,20 @@
 [ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/Bandidos/BandidoPunk/death_6.png" id="t40"]
 [ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/Bandidos/BandidoPunk/death_7.png" id="t41"]
 
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/Bandidos/BandidoPunk/armonica_0.png" id="armonica_0"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/Bandidos/BandidoPunk/armonica_1.png" id="armonica_1"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/Bandidos/BandidoPunk/armonica_2.png" id="armonica_2"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/Bandidos/BandidoPunk/armonica_3.png" id="armonica_3"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/Bandidos/BandidoPunk/armonica_4.png" id="armonica_4"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/Bandidos/BandidoPunk/armonica_5.png" id="armonica_5"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/Bandidos/BandidoPunk/armonica_6.png" id="armonica_6"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/Bandidos/BandidoPunk/armonica_7.png" id="armonica_7"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/Bandidos/BandidoPunk/susto_0.png" id="susto_0"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/Bandidos/BandidoPunk/susto_1.png" id="susto_1"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/Bandidos/BandidoPunk/susto_2.png" id="susto_2"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/Bandidos/BandidoPunk/susto_3.png" id="susto_3"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/Bandidos/BandidoPunk/susto_4.png" id="susto_4"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/Bandidos/BandidoPunk/susto_5.png" id="susto_5"]
 [resource]
 animations = [{
 "frames": [
@@ -242,5 +256,73 @@ animations = [{
 ],
 "loop": false,
 "name": &"death",
+"speed": 10.0
+}, {
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("armonica_0")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("armonica_1")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("armonica_2")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("armonica_3")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("armonica_4")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("armonica_5")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("armonica_6")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("armonica_7")
+}
+],
+"loop": true,
+"name": &"armonica",
+"speed": 7.0
+}, {
+"frames": [
+{
+"duration": 1.0,
+"texture": ExtResource("susto_0")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("susto_1")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("susto_2")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("susto_3")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("susto_4")
+},
+{
+"duration": 1.0,
+"texture": ExtResource("susto_5")
+}
+],
+"loop": false,
+"name": &"susto",
 "speed": 10.0
 }]

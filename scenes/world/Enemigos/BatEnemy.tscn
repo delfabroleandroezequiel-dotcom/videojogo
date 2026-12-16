@@ -14,6 +14,7 @@ size = Vector2(36, 24)
 collision_layer = 4
 collision_mask = 1
 script = ExtResource("1_script")
+VoiceCategory = "Voice/Murcielago"
 Profile = ExtResource("6_profile")
 ExplosionScene = ExtResource("5_explosion")
 ExplosionScale = 0.55

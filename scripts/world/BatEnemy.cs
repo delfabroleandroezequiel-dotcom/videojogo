@@ -1,4 +1,5 @@
 using Godot;
+using Metroidvania.Shared;
 
 namespace Metroidvania.World;
 
@@ -115,6 +116,7 @@ public partial class BatEnemy : FlyingEnemy
 			return;
 		_asleep = false;
 		_wakeTimer = WakeDuration();
+		Sfx.PlayIfExistsAt(this, VoiceCategory, "Ataque", maxSeconds: 0.7f);
 		if (Sprite?.SpriteFrames?.HasAnimation("fly_to_fall") == true)
 			Sprite.PlayBackwards("fly_to_fall");
 	}
@@ -131,6 +133,8 @@ public partial class BatEnemy : FlyingEnemy
 		_attacking = true;
 		_canAttack = false;
 		Sprite?.Play("attack");
+		if (GD.Randf() < 0.5f)
+			Sfx.PlayIfExistsAt(this, VoiceCategory, "Ataque", maxSeconds: 0.7f);
 
 		_diveDirection = (Player.GlobalPosition - GlobalPosition).Normalized();
 		_phase = AttackPhase.Dive;

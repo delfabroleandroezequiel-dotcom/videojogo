@@ -25,6 +25,12 @@ public partial class TornadoVariantsHud : Control
 	// nameKeys: translation keys of the variants, in cycle order.
 	public void Build(string[] nameKeys)
 	{
+		// Rebuildable (the shadow picker grows as spells are found): drop the old slots first.
+		foreach (Node old in GetChildren())
+		{
+			RemoveChild(old);
+			old.QueueFree();
+		}
 		MouseFilter = MouseFilterEnum.Ignore;
 		Image sheet = GD.Load<Texture2D>(SheetPath).GetImage();
 		if (sheet.IsCompressed())

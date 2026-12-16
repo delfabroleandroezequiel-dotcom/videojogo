@@ -376,6 +376,57 @@ public partial class Enemy : CharacterBody2D
 		return playerOnRight != FacingRight;
 	}
 
+	// Pasatiempo: while it hasn't noticed anyone, it loops AnimPasatiempo (a bandit playing the
+	// harmonica, rolling dice...) with an optional looping sound, and only notices the player at
+	// DetectionRange * PasatiempoDetectionFactor. The first time it notices (or is hit/alerted) it
+	// plays AnimSusto once, standing still, and then fights as usual. Empty AnimPasatiempo = off.
+	[ExportGroup("Pasatiempo")]
+	[Export] public StringName AnimPasatiempo = "";
+	[Export] public StringName AnimSusto = "";
+	[Export(PropertyHint.Range, "0,1")] public float PasatiempoDetectionFactor = 0.5f;
+	[Export] public AudioStream SonidoPasatiempo;
+	[Export] public float SonidoPasatiempoVolumenDb = -4f;
+	[ExportGroup("")]
+	private bool _distraido;
+	private float _sustoTimer;
+	private AudioStreamPlayer2D _pasatiempoPlayer;
+	protected bool Sobresaltado => _sustoTimer > 0f;
+	protected bool Distraido => _distraido;
+
+	private void EmpezarPasatiempo()
+	{
+		if (AnimPasatiempo == null || AnimPasatiempo.IsEmpty || Sprite?.SpriteFrames?.HasAnimation(AnimPasatiempo) != true)
+			return;
+		_distraido = true;
+		Sprite.Play(AnimPasatiempo);
+		Stats.HitTaken += _ => Despabilar();
+		if (SonidoPasatiempo is null)
+			return;
+		_pasatiempoPlayer = new AudioStreamPlayer2D { Stream = SonidoPasatiempo, VolumeDb = SonidoPasatiempoVolumenDb, MaxDistance = 700f, Bus = "SFX" };
+		if (AudioServer.GetBusIndex("SFX") < 0)
+			_pasatiempoPlayer.Bus = "Master";
+		_pasatiempoPlayer.Finished += () => { if (_distraido) _pasatiempoPlayer.Play(); };
+		AddChild(_pasatiempoPlayer);
+		_pasatiempoPlayer.Play();
+	}
+
+	// Leaves the pastime for good: the sound cuts off and, if it has one, the startle plays.
+	private void Despabilar()
+	{
+		if (!_distraido)
+			return;
+		_distraido = false;
+		_engaged = true;
+		_pasatiempoPlayer?.Stop();
+		if (AnimSusto != null && !AnimSusto.IsEmpty && Sprite?.SpriteFrames?.HasAnimation(AnimSusto) == true)
+		{
+			var frames = Sprite.SpriteFrames;
+			float fps = (float)frames.GetAnimationSpeed(AnimSusto);
+			_sustoTimer = fps > 0f ? frames.GetFrameCount(AnimSusto) / fps : 0.4f;
+			Sprite.Play(AnimSusto);
+		}
+	}
+
 	// Which way it faces when the level starts. Default = whatever the scene/script already does.
 	public enum StartFacing { PorDefecto, Izquierda, Derecha }
 	[Export] public StartFacing OrientacionInicial = StartFacing.PorDefecto;
@@ -448,6 +499,7 @@ public partial class Enemy : CharacterBody2D
 		// A backstab from the shadows still wakes it up.
 		Stats.HitTaken += _ => _engaged = true;
 		ApplyStartFacing();
+		EmpezarPasatiempo();
 		if (!string.IsNullOrEmpty(VoiceCategory))
 		{
 			Stats.HitTaken += _ => HurtVoice();
@@ -792,6 +844,16 @@ public partial class Enemy : CharacterBody2D
 			return;
 		}
 
+		if (_sustoTimer > 0f)
+		{
+			_sustoTimer -= (float)delta;
+			velocity.X = 0f;
+			velocity.Y = IsOnFloor() && velocity.Y >= 0f ? 0f : velocity.Y + Gravity * (float)delta;
+			Velocity = velocity;
+			MoveAndSlide();
+			return;
+		}
+
 		if (!IsOnFloor())
 			velocity.Y += Gravity * (float)delta;
 
@@ -823,13 +885,34 @@ public partial class Enemy : CharacterBody2D
 			float distanceX = player.GlobalPosition.X - GlobalPosition.X;
 			float absDistance = Mathf.Abs(distanceX);
 			bool alerted = Time.GetTicksMsec() < _alertUntilMsec;
-			PlayerDetected = absDistance <= DetectionRange || (alerted && absDistance <= AlertRange);
+			// Distracted, it only notices at a fraction of its range (half again if the player
+			// sneaks). With its back turned it barely notices at all: standing, only right on top of
+			// it (so landing a jump next to it doesn't give you away); sneaking, never.
+			float rango = DetectionRange;
+			if (_distraido)
+			{
+				bool sneaking = player is Metroidvania.Player.Player { IsSneaking: true };
+				bool behind = (distanceX >= 0f) != FacingRight;
+				rango *= PasatiempoDetectionFactor * (behind ? (sneaking ? 0f : 0.25f) : (sneaking ? 0.5f : 1f));
+			}
+			PlayerDetected = absDistance <= rango || (alerted && absDistance <= AlertRange);
 			if (PlayerDetected && !_engaged && !alerted && SneakingBehindUnseen(player, distanceX))
 				PlayerDetected = false;
 			// Once it has seen him it keeps him: crouching mid-fight doesn't make him vanish. It
 			// forgets only when he gets well out of range.
 			if (PlayerDetected)
+			{
 				_engaged = true;
+				if (_distraido)
+				{
+					FacingRight = distanceX >= 0f;
+					Visual.Scale = new Vector2(FacingRight ? 1 : -1, 1);
+					Despabilar();
+					Velocity = new Vector2(0f, velocity.Y);
+					MoveAndSlide();
+					return;
+				}
+			}
 			else if (absDistance > DetectionRange * EngageForgetRangeFactor)
 				_engaged = false;
 			if (PlayerDetected)
@@ -867,7 +950,8 @@ public partial class Enemy : CharacterBody2D
 		// into a wall zeroes this out via collision response while the AI's commanded velocity
 		// above stays at full MoveSpeed, so animating off the commanded value kept playing "run"
 		// against a wall the enemy wasn't actually moving through.
-		UpdateAnimation(Velocity);
+		if (!_distraido)
+			UpdateAnimation(Velocity);
 		UpdateFootsteps(Velocity, delta);
 		if (ContactDamageEnabled)
 			ApplyContactDamage();

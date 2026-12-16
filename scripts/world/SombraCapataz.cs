@@ -107,6 +107,7 @@ public partial class SombraCapataz : CharacterBody2D
 		_golpe = new Hitbox { Name = "Golpe", CollisionLayer = 0, CollisionMask = 2, AppliesShadowMark = false };
 		_golpe.AddChild(new CollisionShape2D { Name = "CollisionShape2D", Shape = _forma, Disabled = true });
 		AddChild(_golpe);
+		GolpePesado.Conectar(_golpe, null);
 
 		ShadowInk.Attach(this);
 		// Torn out of him: comes in tall and thin and settles.

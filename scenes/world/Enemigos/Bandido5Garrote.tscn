@@ -8,25 +8,25 @@
 [ext_resource type="Resource" path="res://resources/balance/enemies/bandido5garrote.tres" id="6_profile"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_collision"]
-size = Vector2(56, 132)
+size = Vector2(48, 112)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
-size = Vector2(96, 128)
+size = Vector2(82, 109)
 
 [node name="Bandido5Garrote" type="CharacterBody2D"]
 collision_layer = 4
 script = ExtResource("1_script")
 VoiceCategory = "Voice/Giganton"
-AttackRange = 116.0
+AttackRange = 99.0
 AttackCooldown = 1.8
 AttackDuration = 0.15
 AttackAnimDuration = 0.45
 TelegraphFrame = 3
 AttackSpriteYOffset = 0.0
-AttackHitboxReach = 64.0
-TrailCenter = Vector2(8, -4)
-TrailRadius = 104.0
-TrailRadiusY = 92.0
+AttackHitboxReach = 54.0
+TrailCenter = Vector2(7, -3)
+TrailRadius = 88.0
+TrailRadiusY = 78.0
 HyperArmorWhileAttacking = true
 Profile = ExtResource("6_profile")
 ExplodeOnDeath = false
@@ -45,8 +45,8 @@ shape = SubResource("RectangleShape2D_collision")
 [node name="Visual" type="Node2D" parent="."]
 
 [node name="CharacterSprite" type="AnimatedSprite2D" parent="Visual"]
-position = Vector2(0, 21.2)
-scale = Vector2(2.8, 2.8)
+position = Vector2(0, 18)
+scale = Vector2(2.38, 2.38)
 sprite_frames = ExtResource("5_spriteframes")
 animation = &"idle"
 autoplay = "idle"
@@ -64,8 +64,8 @@ disabled = true
 script = ExtResource("3_stats")
 
 [node name="HealthBar" parent="." instance=ExtResource("4_statbar")]
-position = Vector2(0, 74)
+position = Vector2(0, 63)
 
 [node name="StaminaBar" parent="." instance=ExtResource("4_statbar")]
-position = Vector2(0, 80)
+position = Vector2(0, 69)
 FillColor = Color(0.2, 0.6, 1, 1)

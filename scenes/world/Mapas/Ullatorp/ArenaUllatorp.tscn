@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/ItemPickup.tscn" id="au_pickup"]
 [ext_resource type="Script" uid="uid://ca3by7a2nprbd" path="res://scripts/world/LootEntry.cs" id="au_lootscript"]
 [ext_resource type="Resource" path="res://resources/items/botas_guia.tres" id="au_botas"]
-[ext_resource type="Resource" path="res://resources/ui/BarrasJefe/BarraJefe3.tres" id="au_barra"]
+[ext_resource type="Resource" path="res://resources/ui/BarrasJefe/BarraJefeSimple.tres" id="au_barra"]
 [ext_resource type="Script" uid="uid://cf0cw8l5t4n47" path="res://scripts/save/LevelBootstrap.cs" id="1_bootstrap"]
 [ext_resource type="Texture2D" uid="uid://dacxvqhmjtif3" path="res://assets/backgrounds/ArenaEntrenamiento.png" id="2_fondo"]
 [ext_resource type="PackedScene" uid="uid://b3xqj8m0p7v2k" path="res://scenes/player/Player.tscn" id="3_player"]

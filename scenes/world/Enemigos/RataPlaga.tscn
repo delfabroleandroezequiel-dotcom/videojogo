@@ -8,15 +8,19 @@
 [ext_resource type="Resource" path="res://resources/balance/enemies/rataplaga.tres" id="6_profile"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_collision"]
-size = Vector2(40, 24)
+size = Vector2(24, 14)
 
 [node name="RataPlaga" type="CharacterBody2D"]
 collision_layer = 4
 script = ExtResource("1_script")
+VoiceCategory = "Voice/Rata"
 Profile = ExtResource("6_profile")
 ExplosionScene = ExtResource("5_explosion")
 ExplodeOnDeath = false
-LedgeCheckDownY = 24.0
+LedgeCheckDownY = 14.0
+BiteRange = 42.0
+BiteHitboxCenter = Vector2(16, 0)
+BiteHitboxSize = Vector2(18, 14)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_collision")
@@ -29,14 +33,14 @@ collision_mask = 2
 shape = SubResource("RectangleShape2D_collision")
 
 [node name="LedgeCheck" type="RayCast2D" parent="."]
-position = Vector2(14, 0)
-target_position = Vector2(0, 24)
+position = Vector2(8, 0)
+target_position = Vector2(0, 14)
 
 [node name="Visual" type="Node2D" parent="."]
 
 [node name="CharacterSprite" type="AnimatedSprite2D" parent="Visual"]
-position = Vector2(3, -6)
-scale = Vector2(1.5, 1.5)
+position = Vector2(1.8, -3.6)
+scale = Vector2(0.9, 0.9)
 sprite_frames = ExtResource("4_frames")
 animation = &"idle"
 autoplay = "idle"
@@ -45,8 +49,8 @@ autoplay = "idle"
 script = ExtResource("2_stats")
 
 [node name="HealthBar" parent="." instance=ExtResource("3_statbar")]
-position = Vector2(0, 18)
+position = Vector2(0, 11)
 
 [node name="StaminaBar" parent="." instance=ExtResource("3_statbar")]
-position = Vector2(0, 24)
+position = Vector2(0, 17)
 FillColor = Color(0.2, 0.6, 1, 1)

@@ -117,7 +117,7 @@ public partial class MeleeEnemy : Enemy
 		if (Hopping && IsOnFloor() && Velocity.Y >= 0f)
 			Hopping = false;
 
-		if (Attacking || !CanAttack || _yieldTimer > 0f || Hopping || IsFlinching)
+		if (Attacking || !CanAttack || _yieldTimer > 0f || Hopping || IsFlinching || Sobresaltado || Distraido)
 			return;
 
 		Node2D playerNode = CurrentTarget();
@@ -169,7 +169,7 @@ public partial class MeleeEnemy : Enemy
 	// checks but still respecting the cooldown and the shared attack slot.
 	protected bool TryAttackNow(float windupScale = 1f)
 	{
-		if (Attacking || !CanAttack || Hopping || !IsOnFloor() || IsFlinching)
+		if (Attacking || !CanAttack || Hopping || !IsOnFloor() || IsFlinching || Sobresaltado || Distraido)
 			return false;
 		if (!EnemyCombatCoordinator.TryAcquireAttackSlot())
 			return false;

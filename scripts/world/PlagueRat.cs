@@ -145,6 +145,7 @@ public partial class PlagueRat : Enemy
 		try
 		{
 			FacePlayer();
+			Sfx.PlayIfExistsAt(this, VoiceCategory, "Ataque", maxSeconds: 0.7f);
 			Sprite.Play("attack_bite");
 			Sprite.Pause();
 			FlashBody(RearTime);
