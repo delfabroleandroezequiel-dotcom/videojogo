@@ -266,7 +266,13 @@ public partial class LiderSamurai
 		if (tema is AudioStreamMP3 mp3 && tema == BossMusicFase2)
 			mp3.Loop = true;
 		if (tema is not null && _music is not null)
+		{
+			// The phase-2 track is mastered ~1.6 dB hotter than the first one and was burying
+			// his screams (author, 2026-12-16: "la voz de 2da y del faseo está bajita").
+			if (tema == BossMusicFase2)
+				_music.VolumeDb = MusicVolumeDb - 2.5f;
 			_music.Play(tema, 1.5f);
+		}
 		_sombraCd = 0.5f;
 		Volver(0.3f);
 	}
@@ -614,9 +620,23 @@ public partial class LiderSamurai
 		int cantidad = Mathf.RoundToInt(Stats.AttackPower * danio);
 		if (blanca)
 		{
-			bool parry = player.IsBlocking;
+			// Any parry counts, perfect or not (author, 2026-12-16): the imperfect one lets a chip
+			// of damage through, so "health unchanged" missed it. Watch the player's own parry
+			// interceptor instead — it returns true whenever the block stopped the hit.
+			// (Only with the guard up: the carapace and shadow guard also stop hits, not parries.)
+			bool parada = false;
+			bool enGuardia = player.IsBlocking;
+			System.Func<bool> propio = stats.IncomingHitInterceptor;
+			if (propio is not null)
+				stats.IncomingHitInterceptor = () =>
+				{
+					bool frenado = propio();
+					parada = frenado && enGuardia;
+					return frenado;
+				};
 			stats.TakeDamage(cantidad);
-			if (parry && stats.CurrentHealth >= antes)
+			stats.IncomingHitInterceptor = propio;
+			if (parada)
 				return 2;
 		}
 		else

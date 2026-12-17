@@ -33,6 +33,8 @@ public partial class LiderSamurai : Enemy
 	[Export] public AudioStream BossMusic;
 	// Phase 2's own track (Suno, pending): when empty, the phase-1 theme comes back after the laugh.
 	[Export] public AudioStream BossMusicFase2;
+	// Testing aid (debug builds): a Mov name ("Rafaga", "Iai"...) makes him use only that move.
+	[Export] public string MovimientoForzado = "";
 	[Export] public float MusicVolumeDb = -6f;
 	// "Rite of the Black Altar" (Suno, by the author): organ-and-choir intro, the full theme comes in
 	// around 0:38.6, so a loop goes back there instead of replaying the intro.
@@ -56,8 +58,8 @@ public partial class LiderSamurai : Enemy
 	[Export] public Texture2D PicaCabeza = GD.Load<Texture2D>("res://assets/external/Chars/PixelLab/JefesMina/ArenaSamurai/pica_cabeza.png");
 	[Export] public Color TinteRojo = new(1f, 0.7f, 0.68f, 1f);
 	[Export] public Color LuzArenaColor = new(1f, 0.55f, 0.42f, 1f);
-	[Export] public float LuzArenaEnergia = 1.1f;
-	[Export] public float LuzArenaEscala = 6f;
+	[Export] public float LuzArenaEnergia = 0.7f;
+	[Export] public float LuzArenaEscala = 4f;
 	// What he drops: the silver bracelet, the minor relic that wakes the player's shadow.
 	[Export] public Item ReliquiaDrop = GD.Load<Item>("res://resources/items/pulsera_plata.tres");
 	[Export] public PackedScene PickupScene = GD.Load<PackedScene>("res://scenes/world/ItemPickup.tscn");
@@ -220,7 +222,9 @@ public partial class LiderSamurai : Enemy
 		Poner(PicaCabeza, -460f, false, SpriteScale * 0.95f);
 
 		// His own light: dark mine rooms (CanvasModulate near black) would hide him and his trophies.
-		// A wide dim ember glow over the arena, and a small one low on each pike.
+		// A dim ember glow around him and a small one low on each pike. Toned down 2026-12-16 (author:
+		// the arena looked far brighter than the other mine rooms): it only picks out him and the
+		// pikes, the rest of the arena stays in the mine's half-dark.
 		var textura = GD.Load<Texture2D>("res://resources/lighting/PointLightGradient.tres");
 		deco.AddChild(new PointLight2D
 		{
@@ -230,8 +234,8 @@ public partial class LiderSamurai : Enemy
 		foreach (float x in new[] { 150f, 400f, -200f, -460f })
 			deco.AddChild(new PointLight2D
 			{
-				Texture = textura, Color = LuzArenaColor, Energy = LuzArenaEnergia * 0.7f,
-				TextureScale = 1.1f, Position = new Vector2(x, -95f),
+				Texture = textura, Color = LuzArenaColor, Energy = LuzArenaEnergia * 0.9f,
+				TextureScale = 0.75f, Position = new Vector2(x, -95f),
 			});
 	}
 
@@ -612,6 +616,9 @@ public partial class LiderSamurai : Enemy
 			return;
 		ActualizarTramo();
 		Mov elegido = Decidir(player);
+		// Testing aid: one move on repeat, to look at it alone (debug builds only).
+		if (!string.IsNullOrEmpty(MovimientoForzado) && OS.IsDebugBuild() && System.Enum.TryParse(MovimientoForzado, out Mov forzado))
+			elegido = forzado;
 		_ = Ejecutar(elegido, player);
 	}
 
@@ -811,25 +818,65 @@ public partial class LiderSamurai : Enemy
 	// Blade to the floor, then three quick cuts ~0.3 s apart: all parry, no opening (seals, though).
 	private async Task RafagaBaja()
 	{
+		// Three different cuts (frames redone with PixelLab 2026-12-16; the old ones and the same
+		// thin arc for every hit didn't convince the author): a flat cut across the waist, a
+		// whipping rising cut that ends with the katana over his head, and a heavy cut straight
+		// down that leaves him crouched. Each one sweeps its own crescent (MedialunaSamurai).
 		FaceTowardsPlayer();
-		Destello(PuntoHoja(new Vector2(30f, -8f)), Blanco, 0.3f, 0.8f);
+		Destello(PuntoHoja(new Vector2(30f, -40f)), Blanco, 0.3f, 0.8f);
 		Brillo(Blanco, 0.45f);
-		if (!await PlayFrames("rafaga_baja", 0, 8, 15f))
+		if (!await PlayFrames("rafaga_baja", 0, 3, 13f))
 			return;
 		float dir = FacingRight ? 1f : -1f;
-		for (int i = 0; i < 3; i++)
+
+		// 1. Across the waist, back to front.
+		Sfx.PlayAt(this, "Combat/Sword", "Sword Attack", 2000f);
+		_ = Embestida(dir * 280f, 0.1f);
+		Medialuna(new Vector2(-6f, -46f), 112f, 30f, 200f, 15f, 18f, 0.07f, 1f);
+		if (!await Golpe("rafaga_baja", 4, 5, 16f, new Vector2(120f, 46f), new Vector2(46f, -44f), RafagaDanio))
+			return;
+		if (!await Esperar(0.12f))
+			return;
+
+		// 2. Whipped upward, from low in front to over his head.
+		Sfx.PlayAt(this, "Combat/Sword", "Sword Attack", 2000f);
+		_ = Embestida(dir * 220f, 0.09f);
+		Medialuna(new Vector2(4f, -54f), 76f, 84f, 55f, -100f, 20f, 0.08f, 1f);
+		if (!await Golpe("rafaga_baja", 7, 9, 18f, new Vector2(90f, 120f), new Vector2(34f, -70f), RafagaDanio))
+			return;
+		// Holds it up there a beat: the read for the last one.
+		Destello(PuntoHoja(new Vector2(-10f, -138f)), Blanco, 0.2f, 0.6f);
+		if (!await PlayFrames("rafaga_baja", 10, 12, 14f))
+			return;
+
+		// 3. Straight down, heavy, ends crouched.
+		Sfx.PlayAt(this, "Combat/Sword", "Sword Attack", 2000f, 2f);
+		_ = Embestida(dir * 200f, 0.08f);
+		Medialuna(new Vector2(10f, -52f), 90f, 92f, -100f, 78f, 28f, 0.06f, 1.4f);
+		if (!await Golpe("rafaga_baja", 13, 13, 14f, new Vector2(110f, 120f), new Vector2(54f, -56f), RafagaDanio * 1.2f))
+			return;
+		PlayerReads.Find(this)?.ShakeCamera(5f, 0.18f);
+		Humo(GlobalPosition + new Vector2(dir * 70f, -6f));
+		await PlayFrames("rafaga_baja", 14, 19, 11f);
+	}
+
+	// A crescent behind the blade, mirrored with his facing (MedialunaSamurai).
+	private void Medialuna(Vector2 centroLocal, float radioX, float radioY, float desde, float hasta, float grosor, float barrido, float furia)
+	{
+		float dir = FacingRight ? 1f : -1f;
+		var corte = new MedialunaSamurai
 		{
-			Sfx.PlayAt(this, "Combat/Sword", "Sword Attack", 2000f);
-			_ = Embestida(dir * 260f, 0.1f);
-			Estela(Blanco, new Vector2(0f, -40f), 72f, 160f, 20f, 0.1f);
-			int desde = i == 1 ? 12 : 9;
-			int hasta = i == 1 ? 13 : 11;
-			if (!await Golpe("rafaga_baja", desde, hasta, 16f, new Vector2(78f, 60f), new Vector2(44f, -36f), RafagaDanio))
-				return;
-			if (!await Esperar(0.1f))
-				return;
-		}
-		await PlayFrames("rafaga_baja", 14, 16, 12f);
+			ColorCorte = Blanco,
+			RadioX = radioX * SpriteScale / 1.2f,
+			RadioY = radioY * SpriteScale / 1.2f,
+			Desde = dir > 0f ? desde : 180f - desde,
+			Hasta = dir > 0f ? hasta : 180f - hasta,
+			Grosor = grosor,
+			Barrido = barrido,
+			Furia = furia,
+		};
+		GetParent()?.AddChild(corte);
+		corte.GlobalPosition = GlobalPosition + new Vector2(centroLocal.X * dir, centroLocal.Y);
 	}
 
 	// ── 3. The sliding iai, with the late red cuts ──────────────────────────────────────────
