@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using Godot;
 using Metroidvania.Items;
@@ -125,6 +125,9 @@ public partial class Player : CharacterBody2D
 	[Export] public int AttackStaminaCost = 15;
 	[Export] public float CrouchWeaponTrailYOffset = 30f;
 	[Export] public float HealAnimDuration = 0.8f;
+	// Frame of the "heal" clip where the health lands (8 = the red flash right after the swallow in
+	// MainChar_DrinkHealthPotion). A hit before it wastes the drink; after it, the heal already counted.
+	[Export] public int HealApplyFrame = 8;
 	[Export] public float DashSpeed = 560f;
 	[Export] public float DashDuration = 0.26f;
 	[Export] public float DashIframeDuration = 0.28f;
@@ -803,6 +806,12 @@ public partial class Player : CharacterBody2D
 	private float _jumpSquatTimer;
 	private bool _isLadderAttacking;
 	private float _comboResetTimer;
+	// Tail of a normal swing (Attack / RunSingleAttack), after the hitbox closes: a roll or dash may
+	// cut it short (CancelAttackRecovery). Windup and active frames stay committed.
+	private bool _attackRecovering;
+	private bool _inNormalSwing;
+	// Bumped on every such swing and on a cancel, so a cut-short swing's tail doesn't end the next one.
+	private int _attackRunId;
 	private string _currentAttackAnimation = "attack1";
 	private int _jumpCount;
 	private bool _isDoubleJumping;
@@ -2298,8 +2307,14 @@ public partial class Player : CharacterBody2D
 			_airComboStep = 0;
 
 		_attackBufferTimer = Mathf.Max(0f, _attackBufferTimer - (float)delta);
-		_dashBufferTimer = Mathf.Max(0f, _dashBufferTimer - (float)delta);
-		_rollBufferTimer = Mathf.Max(0f, _rollBufferTimer - (float)delta);
+		// A roll/dash pressed in a normal swing's committed part waits for its recovery instead of
+		// expiring (only normal swings: a long charge hold shouldn't queue a stale dodge).
+		bool swingCommitted = _inNormalSwing && !_attackRecovering;
+		if (!swingCommitted)
+		{
+			_dashBufferTimer = Mathf.Max(0f, _dashBufferTimer - (float)delta);
+			_rollBufferTimer = Mathf.Max(0f, _rollBufferTimer - (float)delta);
+		}
 		_jumpBufferTimer = Mathf.Max(0f, _jumpBufferTimer - (float)delta);
 		_snareTimer = Mathf.Max(0f, _snareTimer - (float)delta);
 		if (Input.IsActionJustPressed("attack") && !Atrapado)
@@ -2449,6 +2464,7 @@ public partial class Player : CharacterBody2D
 		{
 			_isClimbing = false;
 		}
+		UpdateLadderBodyWidth();
 
 		if (_isClimbing)
 		{
@@ -2486,6 +2502,28 @@ public partial class Player : CharacterBody2D
 				velocity.X = climbDirection * Speed * ClimbHorizontalSpeedMultiplier;
 				if (climbDirection != 0)
 					_facingRight = climbDirection > 0;
+
+				// The ladder's top: he stops with his head at the last rung, still on the drawn ladder.
+				// Without this he climbed until the whole body left the area (feet above the top) and
+				// hovered in the air over it. Up there, pushing up or sideways climbs him onto a floor
+				// flush with the ladder's top edge, if there is one; otherwise he just holds on.
+				if (_ladder is { } escalera)
+				{
+					float tope = escalera.GlobalPosition.Y - escalera.Length * 0.5f;
+					float alto = 2f * BodyHalfHeight();
+					float pies = GlobalPosition.Y + _standCollision.Position.Y + BodyHalfHeight();
+					float piesArriba = tope + alto;
+					if (velocity.Y < 0f)
+						velocity.Y = Mathf.Max(velocity.Y, (piesArriba - pies) / (float)delta);
+					if (pies <= piesArriba + 2f && !_isLadderAttacking)
+					{
+						float lado = climbDirection != 0 ? Mathf.Sign(climbDirection) : (_facingRight ? 1f : -1f);
+						bool quiere = climbDirection != 0 || Input.IsActionPressed("move_up");
+						if (quiere && (TryStepOffLadderTop(lado, tope - 1f - pies, escalera)
+							|| (climbDirection == 0 && TryStepOffLadderTop(-lado, tope - 1f - pies, escalera))))
+							velocity = Vector2.Zero;
+					}
+				}
 
 				if (_attackBufferTimer > 0f && !_attacking && _sprite.SpriteFrames.HasAnimation("ladder_attack"))
 				{
@@ -2869,20 +2907,25 @@ public partial class Player : CharacterBody2D
 
 		UpdateCameraLook(delta);
 
-		if (_dashBufferTimer > 0f && _abilities.Has(PlayerAbilities.Dash) && _canDash && !_healing && !_isRolling && !_isBackstabbing && !IsSnared)
+		// Dodges only start outside a swing or in its recovery (which they cancel): never over the
+		// windup/active frames, where the attack clip would hide the roll and it'd slide.
+		bool canDodgeOutOfSwing = !_attacking || _attackRecovering;
+
+		if (_dashBufferTimer > 0f && _abilities.Has(PlayerAbilities.Dash) && _canDash && !_healing && !_isRolling && !_isBackstabbing && !IsSnared
+			&& canDodgeOutOfSwing)
 		{
 			_dashBufferTimer = 0f;
 			StartDash();
 		}
 
 		if (_rollBufferTimer > 0f && _abilities.Has(PlayerAbilities.Roll) && _canRoll && !_healing && !_isDashing && !IsSnared
-			&& !_isBackstabbing && IsOnFloor())
+			&& !_isBackstabbing && IsOnFloor() && canDodgeOutOfSwing)
 		{
 			_rollBufferTimer = 0f;
 			StartRoll();
 		}
 
-		if (_attackBufferTimer > 0f && !_attacking && !_healing && !_isBlocking && !_isTransforming && !_windShieldActive)
+		if (_attackBufferTimer > 0f && !_attacking && !_isRolling && !_healing && !_isBlocking && !_isTransforming && !_windShieldActive)
 		{
 			_attackBufferTimer = 0f;
 			bool wantsRunThrust = Input.IsActionPressed("run_thrust") && _abilities.Has(PlayerAbilities.RunThrust)
@@ -3706,6 +3749,7 @@ public partial class Player : CharacterBody2D
 		if (!_stats.TrySpendStamina(DashStaminaCost))
 			return;
 
+		CancelAttackRecovery();
 		_isDashing = true;
 		_canDash = false;
 		_dashDirection = _facingRight ? 1f : -1f;
@@ -3835,6 +3879,7 @@ public partial class Player : CharacterBody2D
 			return;
 
 		VoiceBark("Rodar", RollVoiceChance);
+		CancelAttackRecovery();
 		_isRolling = true;
 		_canRoll = false;
 		_rollDirection = _facingRight ? 1f : -1f;
@@ -5352,6 +5397,46 @@ public partial class Player : CharacterBody2D
 			_isCastingSpell = false;
 	}
 
+	// Px shaved off each side of the body while on a vertical ladder. The body is exactly one
+	// 32 px cell wide, so in a one-cell ladder shaft the head snagged on the underside corner of
+	// any ledge touching the shaft (even the floor the ladder leads to) and he stopped mid-climb.
+	[Export] public float LadderBodyInset = 3f;
+	private RectangleShape2D _standShapeNormal, _standShapeLadder;
+
+	private void UpdateLadderBodyWidth()
+	{
+		if (_standShapeNormal is null)
+		{
+			if (_standCollision.Shape is not RectangleShape2D normal)
+				return;
+			_standShapeNormal = normal;
+			_standShapeLadder = (RectangleShape2D)normal.Duplicate();
+			_standShapeLadder.Size = new Vector2(normal.Size.X - 2f * LadderBodyInset, normal.Size.Y);
+		}
+		Shape2D want = _isClimbing && _ladder is { Horizontal: false } ? _standShapeLadder : _standShapeNormal;
+		if (_standCollision.Shape != want)
+			_standCollision.Shape = want;
+	}
+
+	// From the top of a ladder onto the floor beside it: lift the feet onto the floor's surface and
+	// shift over it, only if the way is clear and there really is floor under the new spot.
+	private bool TryStepOffLadderTop(float dir, float subir, Ladder escalera)
+	{
+		float dx = dir * ((_standShapeNormal?.Size.X ?? 32f) * 0.5f + escalera.Width * 0.5f);
+		Transform2D t = GlobalTransform;
+		if (TestMove(t, new Vector2(0f, subir)))
+			return false;
+		Transform2D arriba = t.Translated(new Vector2(0f, subir));
+		if (TestMove(arriba, new Vector2(dx, 0f)))
+			return false;
+		if (!TestMove(arriba.Translated(new Vector2(dx, 0f)), new Vector2(0f, 4f)))
+			return false;
+		GlobalPosition += new Vector2(dx, subir);
+		_isClimbing = false;
+		_ladderGrabLockout = LadderJumpLockoutDuration;
+		return true;
+	}
+
 	private float BodyHalfHeight() =>
 		GetNodeOrNull<CollisionShape2D>("CollisionShape2D")?.Shape is RectangleShape2D rect ? rect.Size.Y / 2f
 		: GetNodeOrNull<CollisionShape2D>("CollisionShape2D")?.Shape is CapsuleShape2D capsule ? capsule.Height / 2f
@@ -5445,6 +5530,9 @@ public partial class Player : CharacterBody2D
 			return;
 
 		_attacking = true;
+		_attackRecovering = false;
+		_inNormalSwing = true;
+		int runId = ++_attackRunId;
 		// In the air, sheets with their own air combo (air_attack1..3) swing that instead; it
 		// reuses the matching ground hit's trail/pulses below via comboKey.
 		if (!IsOnFloor() && _sprite.SpriteFrames.HasAnimation("air_attack1"))
@@ -5558,10 +5646,30 @@ public partial class Player : CharacterBody2D
 		Tween returnTween = GetTree().CreateTween();
 		returnTween.TweenProperty(_weaponPivot, "rotation_degrees", WeaponRestAngle, 0.1f);
 
+		_attackRecovering = true;
 		float remainingAnimTime = Mathf.Max(0f, AttackAnimDuration - AttackHitboxDelay - AttackDuration);
 		await ToSignal(GetTree().CreateTimer(remainingAnimTime), SceneTreeTimer.SignalName.Timeout);
+		if (runId != _attackRunId)
+			return;
+		_attackRecovering = false;
+		_inNormalSwing = false;
 		_attacking = false;
 		_comboResetTimer = ComboResetWindow;
+	}
+
+	// A roll or dash started in a swing's recovery ends it on the spot. Rolling out also drops the
+	// combo, so the next swing opens with attack1.
+	private void CancelAttackRecovery()
+	{
+		if (!_attackRecovering)
+			return;
+		_attackRunId++;
+		_attackRecovering = false;
+		_inNormalSwing = false;
+		_attacking = false;
+		_comboStep = 0;
+		_airComboStep = 0;
+		_comboResetTimer = 0f;
 	}
 
 	// Jitters only the sprite along X (alternating forward/back from its rest spot) and always puts
@@ -5634,6 +5742,9 @@ public partial class Player : CharacterBody2D
 			return false;
 
 		_attacking = true;
+		_attackRecovering = false;
+		_inNormalSwing = true;
+		int runId = ++_attackRunId;
 		_currentAttackAnimation = animationName;
 
 		bool hitLanded = false;
@@ -5668,9 +5779,15 @@ public partial class Player : CharacterBody2D
 		if (!hitLanded)
 			Sfx.Play(this, "Combat/Sword", "Sword Attack");
 
+		_attackRecovering = true;
 		float remainingAnimTime = Mathf.Max(0f, AttackAnimDuration - AttackHitboxDelay - AttackDuration);
 		await ToSignal(GetTree().CreateTimer(remainingAnimTime), SceneTreeTimer.SignalName.Timeout);
-		_attacking = false;
+		if (runId == _attackRunId)
+		{
+			_attackRecovering = false;
+			_inNormalSwing = false;
+			_attacking = false;
+		}
 		return true;
 	}
 
@@ -6138,15 +6255,25 @@ public partial class Player : CharacterBody2D
 		Sfx.Play(this, "Magic", "Firebuff"); // TODO: swap for a real potion/heal sound once we have one
 		int runId = ++_healRunId;
 		_healing = true;
-		await ToSignal(GetTree().CreateTimer(HealAnimDuration), SceneTreeTimer.SignalName.Timeout);
+		// The health lands on the clip's red flash (HealApplyFrame), not at its very end: a hit after
+		// the swallow still cuts the animation, but the drink already counted.
+		float fps = _sprite.SpriteFrames.HasAnimation("heal") ? (float)_sprite.SpriteFrames.GetAnimationSpeed("heal") : 12f;
+		float applyAt = Mathf.Clamp(HealApplyFrame / Mathf.Max(fps, 1f), 0f, HealAnimDuration);
+		await ToSignal(GetTree().CreateTimer(applyAt), SceneTreeTimer.SignalName.Timeout);
+		if (!IsInstanceValid(this) || runId != _healRunId)
+			return;
+		if (!_isDead)
+			_healFlask.ApplyHeal(_stats);
+		float rest = HealAnimDuration - applyAt;
+		if (rest > 0f)
+			await ToSignal(GetTree().CreateTimer(rest), SceneTreeTimer.SignalName.Timeout);
 		if (!IsInstanceValid(this) || runId != _healRunId)
 			return;
 		_healing = false;
-		if (!_isDead)
-			_healFlask.ApplyHeal(_stats);
 	}
 
-	// A real hit interrupts the drink: no health, and the animation doesn't resume after the knockback.
+	// A real hit interrupts the drink: no health if it lands before the swallow (HealApplyFrame), and
+	// the animation doesn't resume after the knockback.
 	private void CancelHeal()
 	{
 		_healRunId++;
