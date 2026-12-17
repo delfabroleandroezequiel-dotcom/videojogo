@@ -1,0 +1,105 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Mario.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Mario.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\voces2\\k4_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\Short08_LetraF.mp4",
+ "body": 6.85,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 12.0,
+   "d": 1.1,
+   "mode": "fit",
+   "x": 0,
+   "w": 512,
+   "y": 40,
+   "h": 440
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 567.2,
+   "d": 1.4,
+   "mode": "fit",
+   "x": 385,
+   "w": 1155,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 1125.6,
+   "d": 1.1,
+   "mode": "fit",
+   "x": 0,
+   "w": 512,
+   "y": 40,
+   "h": 440
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 1129.3,
+   "d": 1.0,
+   "mode": "still",
+   "x": 0,
+   "y": 140,
+   "w": 512,
+   "h": 290,
+   "zoom": 0.08,
+   "pad": true,
+   "padoff": -300
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 1131.5,
+   "d": 2.25,
+   "mode": "still",
+   "x": 0,
+   "y": 140,
+   "w": 512,
+   "h": 290,
+   "zoom": 0.12,
+   "pad": true,
+   "padoff": -300
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.56
+  ],
+  [
+   "MARIO BROS",
+   "white",
+   0.56,
+   1.14
+  ],
+  [
+   "TIENE GUARDADA|LA LETRA F",
+   "white,yellow",
+   1.14,
+   2.5
+  ],
+  [
+   "PERO NUNCA|LA USA",
+   "white,yellow",
+   2.5,
+   3.6
+  ],
+  [
+   "EN TODO|EL JUEGO",
+   "white",
+   3.6,
+   4.32
+  ],
+  [
+   "NO HAY NI UNA|PALABRA CON F",
+   "white,yellow",
+   4.32,
+   6.75
+  ]
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Mario.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Mario.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\voces2\\k1_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\Short05_CajaLava.mp4",
+ "body": 7.0,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 41.0,
+   "d": 2.0,
+   "mode": "still",
+   "x": 385,
+   "y": 0,
+   "w": 1155,
+   "h": 1080,
+   "zoom": 0.15,
+   "pad": true,
+   "padoff": -250
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 34.0,
+   "d": 1.5,
+   "mode": "fit",
+   "x": 385,
+   "w": 1155,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 43.0,
+   "d": 1.1,
+   "mode": "still",
+   "x": 420,
+   "y": 0,
+   "w": 608,
+   "h": 1080,
+   "zoom": 0.2
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 1116.3,
+   "d": 1.5,
+   "mode": "fit",
+   "x": 0,
+   "w": 512,
+   "y": 40,
+   "h": 440
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 44.5,
+   "d": 0.9,
+   "mode": "still",
+   "x": 560,
+   "y": 0,
+   "w": 608,
+   "h": 1080,
+   "zoom": 0.2
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.52
+  ],
+  [
+   "EN LA CAJA DE|SUPER MARIO BROS",
+   "white,yellow",
+   0.52,
+   2.0
+  ],
+  [
+   "MARIO ESTA A|SEGUNDOS DE MORIR",
+   "white,yellow",
+   2.0,
+   3.7
+  ],
+  [
+   "FIJATE BIEN",
+   "white",
+   3.7,
+   4.6
+  ],
+  [
+   "ESTA CAYENDO|A LA LAVA",
+   "white,yellow",
+   4.6,
+   6.1
+  ],
+  [
+   "POBRE MARIO",
+   "yellow",
+   6.1,
+   6.9
+  ]
+ ]
+}

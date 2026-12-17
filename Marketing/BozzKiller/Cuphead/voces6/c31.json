@@ -1,0 +1,113 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Cuphead.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Cuphead.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\voces6\\c31_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\Short31_WallopCerveza.mp4",
+ "body": 7.3,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 793.4,
+   "d": 1.3,
+   "mode": "fit",
+   "x": 240,
+   "w": 1680,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\8PFg7zrFz34\\fuente1080.mp4",
+   "t": 386.4,
+   "d": 1.1,
+   "mode": "fit",
+   "x": 160,
+   "w": 1600,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 802.2,
+   "d": 1.5,
+   "mode": "fit",
+   "x": 240,
+   "w": 1680,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 808.0,
+   "d": 1.7,
+   "mode": "still",
+   "x": 1000,
+   "y": 0,
+   "w": 608,
+   "h": 1080,
+   "zoom": 0.15
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 811.5,
+   "d": 1.7,
+   "mode": "still",
+   "x": 300,
+   "y": 0,
+   "w": 608,
+   "h": 1080,
+   "zoom": 0.15
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.68
+  ],
+  [
+   "WALLOP",
+   "yellow",
+   0.68,
+   1.44
+  ],
+  [
+   "LA PALABRA|QUE APARECE",
+   "white",
+   1.44,
+   2.34
+  ],
+  [
+   "AL EMPEZAR|CADA PELEA",
+   "white,yellow",
+   2.34,
+   3.42
+  ],
+  [
+   "DE CUPHEAD",
+   "white",
+   3.42,
+   4.18
+  ],
+  [
+   "EN LOS AÑOS 30",
+   "white",
+   4.18,
+   4.94
+  ],
+  [
+   "SIGNIFICABA|CERVEZA",
+   "white,yellow",
+   4.94,
+   6.3
+  ],
+  [
+   "SALUD",
+   "yellow",
+   6.3,
+   7.2
+  ]
+ ]
+}

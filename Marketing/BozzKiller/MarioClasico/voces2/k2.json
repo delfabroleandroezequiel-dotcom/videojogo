@@ -1,0 +1,105 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Mario.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Mario.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\voces2\\k2_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\Short06_GoombasAlFinal.mp4",
+ "body": 7.2,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 57.4,
+   "d": 1.2,
+   "mode": "fit",
+   "x": 385,
+   "w": 1155,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 60.3,
+   "d": 1.2,
+   "mode": "fit",
+   "x": 385,
+   "w": 1155,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 547.6,
+   "d": 2.0,
+   "mode": "fit",
+   "x": 0,
+   "w": 512,
+   "y": 40,
+   "h": 440
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 8.2,
+   "d": 1.4,
+   "mode": "fit",
+   "x": 0,
+   "w": 512,
+   "y": 40,
+   "h": 440
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 38.0,
+   "d": 1.4,
+   "mode": "fit",
+   "x": 0,
+   "w": 512,
+   "y": 40,
+   "h": 440
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.5
+  ],
+  [
+   "LOS GOOMBAS",
+   "yellow",
+   0.5,
+   1.1
+  ],
+  [
+   "SE INVENTARON|AL FINAL",
+   "white,yellow",
+   1.1,
+   2.4
+  ],
+  [
+   "LOS KOOPAS",
+   "yellow",
+   2.4,
+   3.2
+  ],
+  [
+   "ERAN MUY|DIFICILES",
+   "white,yellow",
+   3.2,
+   4.38
+  ],
+  [
+   "ASI QUE CREARON|UN ENEMIGO",
+   "white",
+   4.38,
+   5.74
+  ],
+  [
+   "QUE MUERE DE UN|SOLO PISOTON",
+   "white,yellow",
+   5.74,
+   7.1
+  ]
+ ]
+}

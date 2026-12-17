@@ -1,0 +1,75 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Kin,Georgia,96,&H00D0E8F6,&H00D0E8F6,&H00101010,&H96000000,1,0,0,0,100,100,0,0,1,5,3,2,140,140,120,1
+Style: Cnt,Georgia,62,&H00D0E8F6,&H00D0E8F6,&H00101010,&H96000000,1,0,0,0,100,100,0,0,1,4,2,7,60,60,48,1
+Style: Sub,Georgia,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,4,1,2,160,160,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:39.95,0:00:40.06,Kin,,0,0,0,,Estaba{\alpha&HFF&} haciendo otra cosa.
+Dialogue: 0,0:00:40.06,0:00:40.17,Kin,,0,0,0,,Estaba haciendo{\alpha&HFF&} otra cosa.
+Dialogue: 0,0:00:40.17,0:00:40.28,Kin,,0,0,0,,Estaba haciendo otra{\alpha&HFF&} cosa.
+Dialogue: 0,0:00:40.28,0:00:42.55,Kin,,0,0,0,,{\fad(0,250)}Estaba haciendo otra cosa.
+Dialogue: 0,0:01:46.20,0:01:46.31,Kin,,0,0,0,,Mata{\alpha&HFF&} de a tres.
+Dialogue: 0,0:01:46.31,0:01:46.42,Kin,,0,0,0,,Mata de{\alpha&HFF&} a tres.
+Dialogue: 0,0:01:46.42,0:01:46.53,Kin,,0,0,0,,Mata de a{\alpha&HFF&} tres.
+Dialogue: 0,0:01:46.53,0:01:48.80,Kin,,0,0,0,,{\fad(0,250)}Mata de a tres.
+Dialogue: 0,0:02:04.16,0:02:04.27,Kin,,0,0,0,,Un{\alpha&HFF&} solitario.
+Dialogue: 0,0:02:04.27,0:02:06.76,Kin,,0,0,0,,{\fad(0,250)}Un solitario.
+Dialogue: 0,0:02:52.65,0:02:52.76,Kin,,0,0,0,,El{\alpha&HFF&} vecino ejemplar.
+Dialogue: 0,0:02:52.76,0:02:52.87,Kin,,0,0,0,,El vecino{\alpha&HFF&} ejemplar.
+Dialogue: 0,0:02:52.87,0:02:55.25,Kin,,0,0,0,,{\fad(0,250)}El vecino ejemplar.
+Dialogue: 0,0:02:59.82,0:02:59.93,Kin,,0,0,0,,"Kyle{\alpha&HFF&} Butler"
+Dialogue: 0,0:02:59.93,0:03:02.42,Kin,,0,0,0,,{\fad(0,250)}"Kyle Butler"
+Dialogue: 0,0:05:04.34,0:05:04.45,Kin,,0,0,0,,¿Se{\alpha&HFF&} puede ser un monstruo y tener una familia?
+Dialogue: 0,0:05:04.45,0:05:04.56,Kin,,0,0,0,,¿Se puede{\alpha&HFF&} ser un monstruo y tener una familia?
+Dialogue: 0,0:05:04.56,0:05:04.67,Kin,,0,0,0,,¿Se puede ser{\alpha&HFF&} un monstruo y tener una familia?
+Dialogue: 0,0:05:04.67,0:05:04.78,Kin,,0,0,0,,¿Se puede ser un{\alpha&HFF&} monstruo y tener una familia?
+Dialogue: 0,0:05:04.78,0:05:04.89,Kin,,0,0,0,,¿Se puede ser un monstruo{\alpha&HFF&} y tener una familia?
+Dialogue: 0,0:05:04.89,0:05:05.00,Kin,,0,0,0,,¿Se puede ser un monstruo y{\alpha&HFF&} tener una familia?
+Dialogue: 0,0:05:05.00,0:05:05.11,Kin,,0,0,0,,¿Se puede ser un monstruo y tener{\alpha&HFF&} una familia?
+Dialogue: 0,0:05:05.11,0:05:05.22,Kin,,0,0,0,,¿Se puede ser un monstruo y tener una{\alpha&HFF&} familia?
+Dialogue: 0,0:05:05.22,0:05:07.74,Kin,,0,0,0,,{\fad(0,250)}¿Se puede ser un monstruo y tener una familia?
+Dialogue: 0,0:05:35.62,0:05:39.12,Sub,,0,0,0,,Nadie dijo que estaba agradecido por mí.
+Dialogue: 0,0:05:41.82,0:05:45.22,Sub,,0,0,0,,¿Lo dijiste tú, Jonah?
+Dialogue: 0,0:05:45.32,0:05:48.62,Sub,,0,0,0,,¿Dijiste que estabas agradecido por mí, Jonah?
+Dialogue: 0,0:06:01.14,0:06:02.54,Sub,,0,0,0,,Se terminó.
+Dialogue: 0,0:06:02.64,0:06:04.54,Sub,,0,0,0,,Al carajo contigo, y con Vera.
+Dialogue: 0,0:06:04.55,0:06:05.75,Sub,,0,0,0,,¡No!
+Dialogue: 0,0:07:04.29,0:07:06.79,Sub,,0,0,0,,Le mostraste a Trinity el monstruo que llevas dentro.
+Dialogue: 0,0:07:06.89,0:07:08.59,Sub,,0,0,0,,Ahora te va a ver venir.
+Dialogue: 0,0:07:08.59,0:07:12.79,Sub,,0,0,0,,No sé… verlos así. Destruyó a todos en esa familia.
+Dialogue: 0,0:07:12.89,0:07:14.99,Sub,,0,0,0,,Eso es lo que les pasa a los que viven con el monstruo.
+Dialogue: 0,0:07:14.99,0:07:18.88,Sub,,0,0,0,,Yo no me parezco en nada a él. Mi familia no es así.
+Dialogue: 0,0:07:19.19,0:07:22.38,Sub,,0,0,0,,¿Qué les van a hacer dieciocho años más contigo?
+Dialogue: 0,0:07:22.49,0:07:23.79,Sub,,0,0,0,,Arthur los aterrorizó.
+Dialogue: 0,0:07:23.89,0:07:26.89,Sub,,0,0,0,,Para mantener su fachada, no son más que escudos humanos.
+Dialogue: 0,0:08:42.99,0:08:43.10,Kin,,0,0,0,,El{\alpha&HFF&} futuro.
+Dialogue: 0,0:08:43.10,0:08:45.59,Kin,,0,0,0,,{\fad(0,250)}El futuro.
+Dialogue: 0,0:09:58.02,0:09:58.13,Kin,,0,0,0,,"Un{\alpha&HFF&} espejo de Dexter."
+Dialogue: 0,0:09:58.13,0:09:58.24,Kin,,0,0,0,,"Un espejo{\alpha&HFF&} de Dexter."
+Dialogue: 0,0:09:58.24,0:09:58.35,Kin,,0,0,0,,"Un espejo de{\alpha&HFF&} Dexter."
+Dialogue: 0,0:09:58.35,0:10:00.62,Kin,,0,0,0,,{\fad(0,250)}"Un espejo de Dexter."
+Dialogue: 0,0:10:19.92,0:10:23.92,Sub,,0,0,0,,No puedo creer que hubo un momento en que pensé que podía aprender algo de ti.
+Dialogue: 0,0:10:23.92,0:10:25.92,Sub,,0,0,0,,¿Crees que eres mejor que yo?
+Dialogue: 0,0:10:25.92,0:10:26.82,Sub,,0,0,0,,No.
+Dialogue: 0,0:10:26.92,0:10:29.02,Sub,,0,0,0,,Pero quiero serlo.
+Dialogue: 0,0:10:29.82,0:10:31.82,Sub,,0,0,0,,Es inevitable.
+Dialogue: 0,0:10:31.82,0:10:34.32,Sub,,0,0,0,,Ya terminó.
+Dialogue: 0,0:10:37.12,0:10:38.92,Sub,,0,0,0,,Ya terminó.
+Dialogue: 0,0:11:02.16,0:11:04.56,Sub,,0,0,0,,Nacidos en sangre.
+Dialogue: 0,0:11:06.56,0:11:09.06,Sub,,0,0,0,,Los dos.
+Dialogue: 0,0:11:09.56,0:11:11.46,Sub,,0,0,0,,Harry tenía razón.
+Dialogue: 0,0:11:11.56,0:11:14.96,Sub,,0,0,0,,Creí que podía cambiar lo que soy, mantener a salvo a mi familia,
+Dialogue: 0,0:11:15.76,0:11:16.96,Sub,,0,0,0,,pero…
+Dialogue: 0,0:11:25.16,0:11:27.16,Sub,,0,0,0,,no importa lo que haga.
+Dialogue: 0,0:11:28.46,0:11:30.46,Sub,,0,0,0,,Lo que elija…
+Dialogue: 0,0:11:30.56,0:11:32.96,Sub,,0,0,0,,yo soy lo que está mal.
+Dialogue: 0,0:11:36.06,0:11:37.66,Sub,,0,0,0,,Es el destino.

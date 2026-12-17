@@ -1,0 +1,1 @@
+SHOT|SP|577.5|153|960|crop=trunc(iw*0.88/2)*2:trunc(ih*0.88/2)*2:trunc(iw*0.03):trunc(ih*0.09),

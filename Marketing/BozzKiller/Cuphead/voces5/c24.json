@@ -1,0 +1,99 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\ZLFwhGHA-tI\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Cuphead.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Cuphead.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\voces5\\c24_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\Short24_DiabloBison.mp4",
+ "body": 7.65,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 776.95,
+   "d": 1.75,
+   "mode": "crop",
+   "x": 716
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\8PFg7zrFz34\\fuente1080.mp4",
+   "t": 440.2,
+   "d": 1.85,
+   "mode": "fit",
+   "x": 500,
+   "w": 920,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\8PFg7zrFz34\\fuente1080.mp4",
+   "t": 444.6,
+   "d": 1.6,
+   "mode": "still",
+   "x": 140,
+   "y": 40,
+   "w": 560,
+   "h": 996,
+   "zoom": 0.15
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\8PFg7zrFz34\\fuente1080.mp4",
+   "t": 446.2,
+   "d": 2.45,
+   "mode": "fit",
+   "x": 160,
+   "w": 1600,
+   "y": 0,
+   "h": 1080
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.38
+  ],
+  [
+   "CUANDO EL DIABLO|DE CUPHEAD",
+   "white,yellow",
+   0.38,
+   1.56
+  ],
+  [
+   "TE MATA",
+   "yellow",
+   1.56,
+   2.28
+  ],
+  [
+   "TE DICE LA|MISMA FRASE",
+   "white,yellow",
+   2.28,
+   3.28
+  ],
+  [
+   "QUE M. BISON",
+   "yellow",
+   3.28,
+   4.02
+  ],
+  [
+   "EN STREET|FIGHTER 2",
+   "white,yellow",
+   4.02,
+   5.25
+  ],
+  [
+   "CUALQUIERA QUE|SE ME OPONGA",
+   "white,yellow",
+   5.25,
+   6.4
+  ],
+  [
+   "SERA|DESTRUIDO",
+   "white,yellow",
+   6.4,
+   7.5
+  ]
+ ]
+}

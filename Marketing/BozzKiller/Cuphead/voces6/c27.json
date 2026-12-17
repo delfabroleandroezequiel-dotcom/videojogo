@@ -1,0 +1,96 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Cuphead.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Cuphead.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\voces6\\c27_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\Short27_CasasHipotecadas.mp4",
+ "body": 7.5,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 326.45,
+   "d": 1.0,
+   "mode": "fit",
+   "x": 240,
+   "w": 1680,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 336.0,
+   "d": 2.9,
+   "mode": "still",
+   "x": 980,
+   "y": 0,
+   "w": 608,
+   "h": 1080,
+   "zoom": 0.15
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 1078.0,
+   "d": 1.9,
+   "mode": "fit",
+   "x": 0,
+   "w": 1500,
+   "y": 260,
+   "h": 820
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 1083.0,
+   "d": 1.7,
+   "mode": "fit",
+   "x": 0,
+   "w": 1500,
+   "y": 260,
+   "h": 820
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.5
+  ],
+  [
+   "LOS CREADORES|DE CUPHEAD",
+   "white,yellow",
+   0.5,
+   1.56
+  ],
+  [
+   "HIPOTECARON|SUS CASAS",
+   "yellow",
+   1.56,
+   2.82
+  ],
+  [
+   "PARA TERMINAR|EL JUEGO",
+   "white",
+   2.82,
+   3.82
+  ],
+  [
+   "Y VENDIERON|UN MILLON",
+   "white,yellow",
+   3.82,
+   5.2
+  ],
+  [
+   "DE COPIAS",
+   "white",
+   5.2,
+   5.76
+  ],
+  [
+   "EN SOLO|DOS SEMANAS",
+   "white,yellow",
+   5.76,
+   7.2
+  ]
+ ]
+}

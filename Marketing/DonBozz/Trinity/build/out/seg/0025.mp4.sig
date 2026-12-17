@@ -1,0 +1,1 @@
+SHOT|R4|117.917|123|123|1920|crop=trunc(iw*0.86/2)*2:trunc(ih*0.86/2)*2:trunc(iw*0.02):trunc(ih*0.02),

@@ -1,0 +1,74 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\ZLFwhGHA-tI\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Cuphead.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Cuphead.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\voces5\\c22_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\Short22_RabanoSecreto.mp4",
+ "body": 7.0,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\ZLFwhGHA-tI\\fuente.mp4",
+   "t": 5.0,
+   "d": 1.95,
+   "mode": "crop",
+   "x": 1290
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\ZLFwhGHA-tI\\fuente.mp4",
+   "t": 23.2,
+   "d": 1.45,
+   "mode": "crop",
+   "x": 656
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\ZLFwhGHA-tI\\fuente.mp4",
+   "t": 30.0,
+   "d": 1.7,
+   "mode": "crop",
+   "x": 656
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\ZLFwhGHA-tI\\fuente.mp4",
+   "t": 32.4,
+   "d": 1.9,
+   "mode": "box",
+   "x": 380,
+   "y": 220,
+   "w": 480,
+   "h": 853
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.47
+  ],
+  [
+   "EL PRIMER JEFE|DE CUPHEAD",
+   "white,yellow",
+   0.47,
+   1.93
+  ],
+  [
+   "TIENE UN ENEMIGO|SECRETO",
+   "white,yellow",
+   1.93,
+   3.42
+  ],
+  [
+   "SI NO LE DISPARAS|A LA CEBOLLA",
+   "white,yellow",
+   3.42,
+   5.04
+  ],
+  [
+   "APARECE UN|RABANO FURIOSO",
+   "white,yellow",
+   5.04,
+   6.75
+  ]
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\GS-7FANuSa0\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Silksong.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Silksong.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Silksong\\voces\\k2_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Silksong\\Short02_Ladrona.mp4",
+ "body": 7.45,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\GS-7FANuSa0\\fuente.mp4",
+   "t": 69.0,
+   "d": 1.6,
+   "mode": "box",
+   "x": 750,
+   "y": 250,
+   "w": 405,
+   "h": 720
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\GS-7FANuSa0\\fuente.mp4",
+   "t": 70.6,
+   "d": 1.7,
+   "mode": "box",
+   "x": 700,
+   "y": 150,
+   "w": 506,
+   "h": 900
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\GS-7FANuSa0\\fuente.mp4",
+   "t": 106.0,
+   "d": 1.0,
+   "mode": "crop",
+   "x": 600
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\GS-7FANuSa0\\fuente.mp4",
+   "t": 72.0,
+   "d": 1.1,
+   "mode": "crop",
+   "x": 650
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\GS-7FANuSa0\\fuente.mp4",
+   "t": 75.0,
+   "d": 0.9,
+   "mode": "crop",
+   "x": 700
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\GS-7FANuSa0\\fuente.mp4",
+   "t": 90.0,
+   "d": 1.15,
+   "mode": "crop",
+   "x": 640
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.52
+  ],
+  [
+   "SI ENTRAS|AL DLC",
+   "white",
+   0.52,
+   1.58
+  ],
+  [
+   "DE SILKSONG",
+   "yellow",
+   1.58,
+   2.36
+  ],
+  [
+   "CON EL|PARASITO",
+   "white,yellow",
+   2.36,
+   3.3
+  ],
+  [
+   "TE TRATAN|DE LADRONA",
+   "white,yellow",
+   3.3,
+   4.18
+  ],
+  [
+   "Y TE BAJAN|A LANZAZOS",
+   "white,yellow",
+   4.18,
+   5.32
+  ],
+  [
+   "AL PRIMER|INTENTO",
+   "white,yellow",
+   5.32,
+   6.3
+  ],
+  [
+   "QUE|INJUSTICIA",
+   "yellow",
+   6.3,
+   7.35
+  ]
+ ]
+}

@@ -1,0 +1,1 @@
+SHOT|KR|150.0|96|960|crop=trunc(iw*0.88/2)*2:trunc(ih*0.88/2)*2:trunc(iw*0.03):trunc(ih*0.09),

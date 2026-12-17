@@ -1,0 +1,72 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Kin,Georgia,96,&H00D0E8F6,&H00D0E8F6,&H00101010,&H96000000,1,0,0,0,100,100,0,0,1,5,3,2,140,140,120,1
+Style: Cnt,Georgia,62,&H00D0E8F6,&H00D0E8F6,&H00101010,&H96000000,1,0,0,0,100,100,0,0,1,4,2,7,60,60,48,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:11.30,0:00:11.41,Kin,,0,0,0,,Prefiero{\alpha&HFF&} ser un tonto.
+Dialogue: 0,0:00:11.41,0:00:11.52,Kin,,0,0,0,,Prefiero ser{\alpha&HFF&} un tonto.
+Dialogue: 0,0:00:11.52,0:00:11.63,Kin,,0,0,0,,Prefiero ser un{\alpha&HFF&} tonto.
+Dialogue: 0,0:00:11.63,0:00:13.50,Kin,,0,0,0,,{\fad(0,250)}Prefiero ser un tonto.
+Dialogue: 0,0:00:44.65,0:00:44.76,Kin,,0,0,0,,Una{\alpha&HFF&} decisión.
+Dialogue: 0,0:00:44.76,0:00:47.25,Kin,,0,0,0,,{\fad(0,250)}Una decisión.
+Dialogue: 0,0:01:21.89,0:01:24.49,Kin,,0,0,0,,{\fad(0,250)}Siempre.
+Dialogue: 0,0:01:52.36,0:01:52.47,Kin,,0,0,0,,Es{\alpha&HFF&} solo un chiste.
+Dialogue: 0,0:01:52.47,0:01:52.58,Kin,,0,0,0,,Es solo{\alpha&HFF&} un chiste.
+Dialogue: 0,0:01:52.58,0:01:52.69,Kin,,0,0,0,,Es solo un{\alpha&HFF&} chiste.
+Dialogue: 0,0:01:52.69,0:01:54.96,Kin,,0,0,0,,{\fad(0,250)}Es solo un chiste.
+Dialogue: 0,0:02:18.23,0:02:18.34,Kin,,0,0,0,,Un{\alpha&HFF&} coral cerebro.
+Dialogue: 0,0:02:18.34,0:02:18.45,Kin,,0,0,0,,Un coral{\alpha&HFF&} cerebro.
+Dialogue: 0,0:02:18.45,0:02:20.83,Kin,,0,0,0,,{\fad(0,250)}Un coral cerebro.
+Dialogue: 0,0:03:18.68,0:03:18.79,Kin,,0,0,0,,Eso{\alpha&HFF&} es porque raramente piensas.
+Dialogue: 0,0:03:18.79,0:03:18.90,Kin,,0,0,0,,Eso es{\alpha&HFF&} porque raramente piensas.
+Dialogue: 0,0:03:18.90,0:03:19.01,Kin,,0,0,0,,Eso es porque{\alpha&HFF&} raramente piensas.
+Dialogue: 0,0:03:19.01,0:03:19.12,Kin,,0,0,0,,Eso es porque raramente{\alpha&HFF&} piensas.
+Dialogue: 0,0:03:19.12,0:03:20.88,Kin,,0,0,0,,{\fad(0,250)}Eso es porque raramente piensas.
+Dialogue: 0,0:03:50.17,0:03:50.28,Kin,,0,0,0,,Habla{\alpha&HFF&} como Calamardo.
+Dialogue: 0,0:03:50.28,0:03:50.39,Kin,,0,0,0,,Habla como{\alpha&HFF&} Calamardo.
+Dialogue: 0,0:03:50.39,0:03:52.67,Kin,,0,0,0,,{\fad(0,250)}Habla como Calamardo.
+Dialogue: 0,0:05:33.74,0:05:33.85,Kin,,0,0,0,,¡Prefiero{\alpha&HFF&} ser un tonto!
+Dialogue: 0,0:05:33.85,0:05:33.96,Kin,,0,0,0,,¡Prefiero ser{\alpha&HFF&} un tonto!
+Dialogue: 0,0:05:33.96,0:05:34.07,Kin,,0,0,0,,¡Prefiero ser un{\alpha&HFF&} tonto!
+Dialogue: 0,0:05:34.07,0:05:36.34,Kin,,0,0,0,,{\fad(0,250)}¡Prefiero ser un tonto!
+Dialogue: 0,0:06:01.94,0:06:02.05,Kin,,0,0,0,,No{\alpha&HFF&} la perdió. La devolvió.
+Dialogue: 0,0:06:02.05,0:06:02.16,Kin,,0,0,0,,No la{\alpha&HFF&} perdió. La devolvió.
+Dialogue: 0,0:06:02.16,0:06:02.27,Kin,,0,0,0,,No la perdió.{\alpha&HFF&} La devolvió.
+Dialogue: 0,0:06:02.27,0:06:02.38,Kin,,0,0,0,,No la perdió. La{\alpha&HFF&} devolvió.
+Dialogue: 0,0:06:02.38,0:06:04.94,Kin,,0,0,0,,{\fad(0,250)}No la perdió. La devolvió.
+Dialogue: 0,0:07:17.19,0:07:17.30,Kin,,0,0,0,,Los{\alpha&HFF&} que más saben…
+Dialogue: 0,0:07:17.30,0:07:17.41,Kin,,0,0,0,,Los que{\alpha&HFF&} más saben…
+Dialogue: 0,0:07:17.41,0:07:17.52,Kin,,0,0,0,,Los que más{\alpha&HFF&} saben…
+Dialogue: 0,0:07:17.52,0:07:19.39,Kin,,0,0,0,,{\fad(0,250)}Los que más saben…
+Dialogue: 0,0:07:20.45,0:07:20.56,Kin,,0,0,0,,…el{\alpha&HFF&} que menos sabe.
+Dialogue: 0,0:07:20.56,0:07:20.67,Kin,,0,0,0,,…el que{\alpha&HFF&} menos sabe.
+Dialogue: 0,0:07:20.67,0:07:20.78,Kin,,0,0,0,,…el que menos{\alpha&HFF&} sabe.
+Dialogue: 0,0:07:20.78,0:07:22.85,Kin,,0,0,0,,{\fad(0,250)}…el que menos sabe.
+Dialogue: 0,0:08:06.36,0:08:06.47,Kin,,0,0,0,,No{\alpha&HFF&} solo un tonto. También eres mi amigo.
+Dialogue: 0,0:08:06.47,0:08:06.58,Kin,,0,0,0,,No solo{\alpha&HFF&} un tonto. También eres mi amigo.
+Dialogue: 0,0:08:06.58,0:08:06.69,Kin,,0,0,0,,No solo un{\alpha&HFF&} tonto. También eres mi amigo.
+Dialogue: 0,0:08:06.69,0:08:06.80,Kin,,0,0,0,,No solo un tonto.{\alpha&HFF&} También eres mi amigo.
+Dialogue: 0,0:08:06.80,0:08:06.91,Kin,,0,0,0,,No solo un tonto. También{\alpha&HFF&} eres mi amigo.
+Dialogue: 0,0:08:06.91,0:08:07.02,Kin,,0,0,0,,No solo un tonto. También eres{\alpha&HFF&} mi amigo.
+Dialogue: 0,0:08:07.02,0:08:07.13,Kin,,0,0,0,,No solo un tonto. También eres mi{\alpha&HFF&} amigo.
+Dialogue: 0,0:08:07.13,0:08:08.96,Kin,,0,0,0,,{\fad(0,250)}No solo un tonto. También eres mi amigo.
+Dialogue: 0,0:08:14.32,0:08:14.43,Kin,,0,0,0,,Para{\alpha&HFF&} Bob Esponja, es otra cosa.
+Dialogue: 0,0:08:14.43,0:08:14.54,Kin,,0,0,0,,Para Bob{\alpha&HFF&} Esponja, es otra cosa.
+Dialogue: 0,0:08:14.54,0:08:14.65,Kin,,0,0,0,,Para Bob Esponja,{\alpha&HFF&} es otra cosa.
+Dialogue: 0,0:08:14.65,0:08:14.76,Kin,,0,0,0,,Para Bob Esponja, es{\alpha&HFF&} otra cosa.
+Dialogue: 0,0:08:14.76,0:08:14.87,Kin,,0,0,0,,Para Bob Esponja, es otra{\alpha&HFF&} cosa.
+Dialogue: 0,0:08:14.87,0:08:16.92,Kin,,0,0,0,,{\fad(0,250)}Para Bob Esponja, es otra cosa.
+Dialogue: 0,0:08:34.56,0:08:34.67,Kin,,0,0,0,,Ya{\alpha&HFF&} de grande lo entendí.
+Dialogue: 0,0:08:34.67,0:08:34.78,Kin,,0,0,0,,Ya de{\alpha&HFF&} grande lo entendí.
+Dialogue: 0,0:08:34.78,0:08:34.89,Kin,,0,0,0,,Ya de grande{\alpha&HFF&} lo entendí.
+Dialogue: 0,0:08:34.89,0:08:35.00,Kin,,0,0,0,,Ya de grande lo{\alpha&HFF&} entendí.
+Dialogue: 0,0:08:35.00,0:08:37.56,Kin,,0,0,0,,{\fad(0,250)}Ya de grande lo entendí.

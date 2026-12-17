@@ -1,0 +1,112 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\HqRjQ4yDVew\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Mario.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Mario.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Mario2D\\voces\\b3_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Mario2D\\Short03_ChompPerro.mp4",
+ "body": 7.4,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\tfimzqcDBVY\\fuente.mp4",
+   "t": 17.2,
+   "d": 1.4,
+   "mode": "box",
+   "x": 185,
+   "y": 0,
+   "w": 225,
+   "h": 400
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\_55s6H_49Rk\\fuente.mp4",
+   "t": 42.2,
+   "d": 1.3,
+   "mode": "box",
+   "x": 460,
+   "y": 0,
+   "w": 327,
+   "h": 580
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\_55s6H_49Rk\\fuente.mp4",
+   "t": 50.0,
+   "d": 1.4,
+   "mode": "still",
+   "x": 175,
+   "y": 0,
+   "w": 405,
+   "h": 720,
+   "zoom": 0.12
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\tfimzqcDBVY\\fuente.mp4",
+   "t": 29.8,
+   "d": 1.6,
+   "mode": "box",
+   "x": 270,
+   "y": 0,
+   "w": 225,
+   "h": 400
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\tfimzqcDBVY\\fuente.mp4",
+   "t": 35.5,
+   "d": 1.7,
+   "mode": "box",
+   "x": 200,
+   "y": 0,
+   "w": 225,
+   "h": 400
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.6
+  ],
+  [
+   "EL CHOMP|CADENAS",
+   "white,yellow",
+   0.6,
+   1.42
+  ],
+  [
+   "EXISTE|POR UN PERRO",
+   "white,yellow",
+   1.42,
+   2.75
+  ],
+  [
+   "DE CHICO",
+   "white",
+   2.75,
+   3.46
+  ],
+  [
+   "A MIYAMOTO",
+   "yellow",
+   3.46,
+   4.1
+  ],
+  [
+   "LO CORRIO|EL PERRO",
+   "white,yellow",
+   4.1,
+   4.92
+  ],
+  [
+   "DEL VECINO",
+   "white",
+   4.92,
+   5.52
+  ],
+  [
+   "Y LA CADENA|LO SALVO",
+   "white,yellow",
+   5.52,
+   7.3
+  ]
+ ]
+}

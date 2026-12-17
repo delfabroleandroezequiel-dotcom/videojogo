@@ -1,0 +1,1299 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'out_preview/Trinity_preview.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:16:22.41, start: 0.000000, bitrate: 1367 kb/s
+  Stream #0:0[0x1](und): Video: h264 (Constrained Baseline) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 960x540 [SAR 1:1 DAR 16:9], 1166 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 194 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
+Press [q] to stop, [?] for help
+[Parsed_showinfo_1 @ 000001c4a5782800] config in time_base: 1/15360, frame_rate: 30/1
+[Parsed_showinfo_1 @ 000001c4a5782800] config out time_base: 0/0, frame_rate: 0/0
+[Parsed_showinfo_1 @ 000001c4a5782800] n:   0 pts:  44032 pts_time:2.866667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:E3F74F8E plane_checksum:[9E776054 615A61BE 068E8D6D] mean:[131 111 140] stdev:[45.9 5.9 6.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Stream #0:0(und): Video: wrapped_avframe, yuv420p(tv, bt709, progressive), 960x540 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)
+    Metadata:
+      encoder         : Lavc63.1.102 wrapped_avframe
+      handler_name    : VideoHandler
+[Parsed_showinfo_1 @ 000001c4a5782800] n:   1 pts:  93696 pts_time:6.1     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:7C842A29 plane_checksum:[44625431 DB66686A 53D46D7F] mean:[90 123 134] stdev:[38.4 6.2 6.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 2.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.233333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 6.1
+[Parsed_showinfo_1 @ 000001c4a5782800] n:   2 pts: 135168 pts_time:8.8     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:6DB15B26 plane_checksum:[3116CA2E 28EC6D0E B43723DB] mean:[149 124 136] stdev:[68.3 9.7 13.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 6.1
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.7
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 8.8
+[Parsed_showinfo_1 @ 000001c4a5782800] n:   3 pts: 179200 pts_time:11.666667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:F2C3804C plane_checksum:[9F86488E 9D3FB8D4 9CBC7EDB] mean:[103 115 140] stdev:[51.5 5.6 6.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 8.8
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 11.666667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:   4 pts: 215040 pts_time:14      duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:61AEB6B8 plane_checksum:[767E4167 776B2B5A AA8149F7] mean:[106 122 137] stdev:[67.1 5.4 8.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 11.666667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 14
+[Parsed_showinfo_1 @ 000001c4a5782800] n:   5 pts: 248320 pts_time:16.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:C55E04FF plane_checksum:[46AA3AC3 1B39E950 08BEE0CE] mean:[64 118 140] stdev:[42.3 4.4 5.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 14
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 16.166667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:   6 pts: 303616 pts_time:19.766667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:E1AC0723 plane_checksum:[86932ECF 99AA9EBF 988C3986] mean:[116 122 132] stdev:[69.6 6.2 5.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 16.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.6
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 19.766667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:   7 pts: 335360 pts_time:21.833333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:A1D6A9D2 plane_checksum:[4DA28719 67389DEF 0C3284BB] mean:[80 123 135] stdev:[42.7 7.2 7.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 19.766667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.066667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 21.833333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:   8 pts: 397312 pts_time:25.866667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:1EE5BCD1 plane_checksum:[F23C329E D98D86F6 129F033D] mean:[124 123 135] stdev:[76.9 8.6 11.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 21.833333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4.033333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 25.866667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:   9 pts: 429568 pts_time:27.966667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:4B6E7BCC plane_checksum:[B215023B CF83122F 5EA26762] mean:[82 122 138] stdev:[40.0 5.0 9.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 25.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.1
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 27.966667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  10 pts: 568832 pts_time:37.033333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:F69CADE9 plane_checksum:[D2AC98FB B8A873B7 2EEBA128] mean:[114 121 134] stdev:[59.2 8.1 7.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 27.966667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 9.066667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 37.033333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  11 pts: 599552 pts_time:39.033333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:35C1D52B plane_checksum:[558C0E04 0F512756 5E959FD1] mean:[81 122 137] stdev:[39.6 5.0 8.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 37.033333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 39.033333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  12 pts: 633856 pts_time:41.266667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:B6B7D070 plane_checksum:[B93E2BBE 8FD4CE58 E2B7D64B] mean:[132 123 136] stdev:[66.9 10.9 10.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 39.033333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.233333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 41.266667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  13 pts: 656384 pts_time:42.733333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:A6EC0723 plane_checksum:[2D38FC55 AA3735A6 6664D50A] mean:[28 122 133] stdev:[8.7 3.4 3.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 41.266667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.466667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 42.733333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  14 pts: 717824 pts_time:46.733333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:47533A92 plane_checksum:[23F197DD 36F4D654 B244CC43] mean:[83 116 143] stdev:[47.0 12.4 10.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 42.733333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 46.733333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  15 pts: 775680 pts_time:50.5    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:99CF89C2 plane_checksum:[75FB3824 D7808FD0 2802C1BF] mean:[114 107 156] stdev:[29.5 11.5 7.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 46.733333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.766667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 50.5
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  16 pts: 807936 pts_time:52.6    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:7F6FE455 plane_checksum:[5F7FE5B0 0E4C0B36 65E5F360] mean:[77 120 140] stdev:[52.0 8.9 8.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 50.5
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.1
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 52.6
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  17 pts: 844800 pts_time:55      duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:1F7478B8 plane_checksum:[3DCB45B1 F27176F8 835EBC00] mean:[70 120 141] stdev:[42.7 17.1 12.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 52.6
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.4
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 55
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  18 pts: 853504 pts_time:55.566667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:BE2DFC43 plane_checksum:[B745FCE1 8E301CA5 5944E2AE] mean:[28 122 133] stdev:[8.7 3.4 3.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  19 pts:1094144 pts_time:71.233333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:A9A7F13A plane_checksum:[742806E7 FF3E3660 57CEB3F3] mean:[60 124 135] stdev:[42.9 5.2 7.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 55.566667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 15.666667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 71.233333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  20 pts:1134592 pts_time:73.866667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:1594D515 plane_checksum:[EB22E781 769B3BB6 C0B8B1CF] mean:[80 120 141] stdev:[42.4 9.9 15.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 71.233333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.633333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 73.866667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  21 pts:1214976 pts_time:79.1    duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:8061E611 plane_checksum:[2C7A10DC 3E22E7B8 963EED6E] mean:[54 125 135] stdev:[38.8 4.9 6.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 73.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 5.233333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 79.1
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  22 pts:1264640 pts_time:82.333333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:056A1BD1 plane_checksum:[AB5B6424 278271B3 31FB45EB] mean:[29 123 122] stdev:[18.8 6.5 8.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 79.1
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.233333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 82.333333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  23 pts:1378304 pts_time:89.733333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:587E2E8E plane_checksum:[7705D7BF BBF5620D A534F4A4] mean:[44 125 133] stdev:[15.4 4.1 4.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 82.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 7.4
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 89.733333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  24 pts:1461248 pts_time:95.133333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:720EF790 plane_checksum:[D28A448B 497C3883 15B87A82] mean:[82 129 132] stdev:[47.5 4.5 5.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 89.733333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 5.4
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 95.133333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  25 pts:1505280 pts_time:98      duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:A81AEF58 plane_checksum:[F71F7750 22312572 F73C5296] mean:[64 136 130] stdev:[41.6 12.9 6.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 95.133333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 98
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  26 pts:1568256 pts_time:102.1   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:A0E13336 plane_checksum:[CFFB86C7 DE8D0A5B FD14A205] mean:[84 128 133] stdev:[50.1 5.0 6.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 98
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4.1
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 102.1
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  27 pts:1608704 pts_time:104.733333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:B355112A plane_checksum:[EA6E6914 AC093A17 70366DF0] mean:[65 136 130] stdev:[42.0 12.9 7.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 102.1
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.633333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 104.733333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  28 pts:1645056 pts_time:107.1   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:1D572A80 plane_checksum:[2E22AD39 38BE4D39 B37B2FFF] mean:[75 128 132] stdev:[46.7 4.5 6.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 104.733333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.366667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 107.1
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  29 pts:1667072 pts_time:108.533333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:FE2A99F2 plane_checksum:[A83B614B 97B501E9 D26636BE] mean:[35 125 137] stdev:[22.8 5.0 8.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 107.1
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.433333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 108.533333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  30 pts:1804800 pts_time:117.5   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:00E02902 plane_checksum:[2720E218 CA2A0A29 F96D3CB2] mean:[32 132 129] stdev:[29.9 7.8 4.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 108.533333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 8.966667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 117.5
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  31 pts:1868800 pts_time:121.666667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:BF20B3F2 plane_checksum:[DFDE7EE4 FD4A1267 647A22A7] mean:[51 122 135] stdev:[47.1 8.0 5.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 117.5
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 121.666667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  32 pts:1928704 pts_time:125.566667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:4653F25E plane_checksum:[2BF1FB3C 03E31570 D438E1A3] mean:[81 119 137] stdev:[63.7 11.2 6.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 121.666667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.9
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 125.566667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  33 pts:1999360 pts_time:130.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:2BDFE2FC plane_checksum:[21A34491 76F8E9F4 4FA6B468] mean:[39 124 134] stdev:[35.3 6.9 8.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 125.566667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4.6
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 130.166667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  34 pts:2091008 pts_time:136.133333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:4AD64341 plane_checksum:[34DF63D4 E745CBA1 54F513BD] mean:[43 127 130] stdev:[25.8 3.9 2.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 130.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 5.966667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 136.133333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  35 pts:2102272 pts_time:136.866667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:B4B0D9C8 plane_checksum:[91976DAC B244A5E4 E3E4C629] mean:[88 122 133] stdev:[45.1 14.2 8.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  36 pts:2142720 pts_time:139.5   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:367924E5 plane_checksum:[DE10FB8E 3358CFF1 46F65948] mean:[100 125 140] stdev:[69.4 6.0 9.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 136.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.633333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 139.5
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  37 pts:2181120 pts_time:142     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:4F3527A6 plane_checksum:[BD73DF43 6C70F723 4C315122] mean:[67 123 138] stdev:[41.8 5.8 9.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 139.5
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.5
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 142
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  38 pts:2246144 pts_time:146.233333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:220E1009 plane_checksum:[45B3A90B 6458A4C9 B211C217] mean:[62 123 142] stdev:[44.2 4.4 10.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 142
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4.233333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 146.233333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  39 pts:2316288 pts_time:150.8   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:87683B6A plane_checksum:[2484387A 9A0C222A A858E0B7] mean:[28 122 133] stdev:[9.1 4.2 4.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 146.233333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4.566667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 150.8
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  40 pts:2345472 pts_time:152.7   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:DBF5208A plane_checksum:[F3C5180A 0FE227B5 6F72E0BC] mean:[78 125 137] stdev:[47.1 3.9 8.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 150.8
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.9
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 152.7
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  41 pts:2388992 pts_time:155.533333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:353A8199 plane_checksum:[92044AEB 7D8BBBB6 EB977AE9] mean:[33 127 131] stdev:[17.9 2.0 3.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 152.7
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.833333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 155.533333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  42 pts:2690048 pts_time:175.133333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:DB750A15 plane_checksum:[247E8E49 8B220332 78D8788B] mean:[83 116 143] stdev:[47.2 12.4 10.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 155.533333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 19.6
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 175.133333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  43 pts:2747904 pts_time:178.9   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:9B138292 plane_checksum:[C99534F5 150B8C1A D022C174] mean:[114 107 156] stdev:[29.5 11.5 7.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 175.133333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.766667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 178.9
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  44 pts:2780160 pts_time:181     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:79B0960C plane_checksum:[7552BD0C E50B1028 5DE7C8C9] mean:[77 120 139] stdev:[52.9 9.0 8.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 178.9
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.1
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 181
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  45 pts:2816000 pts_time:183.333333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:1 type:I checksum:EF1C9562 plane_checksum:[AAA182E8 B4797297 40689FD4] mean:[70 120 141] stdev:[42.8 17.1 12.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 181
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 183.333333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  46 pts:2848768 pts_time:185.466667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:2189F185 plane_checksum:[5D0CB0D5 211CA024 774FA07D] mean:[67 120 136] stdev:[25.8 6.7 8.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 183.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.133333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 185.466667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  47 pts:2974208 pts_time:193.633333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:3F8523B9 plane_checksum:[D61EC9A1 7F64AF9D 5525AA5D] mean:[67 127 131] stdev:[32.9 8.5 9.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 185.466667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 8.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 193.633333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  48 pts:3005952 pts_time:195.7   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:92090C0E plane_checksum:[71985DA3 EB2C3E91 D4B56FCB] mean:[60 131 127] stdev:[33.3 6.7 7.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 193.633333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.066667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 195.7
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  49 pts:3034624 pts_time:197.566667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:23C193F2 plane_checksum:[EA1F912B 4BBAE872 54F81A46] mean:[82 125 138] stdev:[28.4 3.1 10.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 195.7
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 197.566667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  50 pts:3049472 pts_time:198.533333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:A8440387 plane_checksum:[72D0A589 C842537C 11DF0A73] mean:[71 130 128] stdev:[40.6 7.8 8.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  51 pts:3099648 pts_time:201.8   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:B60AA2BA plane_checksum:[A28490AB C2DA942D 4CF27DD3] mean:[46 128 130] stdev:[45.6 4.8 4.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 198.533333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.266667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 201.8
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  52 pts:3336192 pts_time:217.2   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:C1484CB4 plane_checksum:[72F78509 CC296FC6 518857D6] mean:[65 121 142] stdev:[18.3 3.4 7.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 201.8
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 15.4
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 217.2
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  53 pts:3407872 pts_time:221.866667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:90E61E1E plane_checksum:[B0E5A92E DC627E3E A05BF694] mean:[78 129 135] stdev:[43.1 7.2 8.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 217.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4.666667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 221.866667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  54 pts:3438592 pts_time:223.866667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:7AA13DB5 plane_checksum:[3021FB46 58AF1EB3 4EB323AD] mean:[64 121 143] stdev:[26.2 5.4 12.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 221.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 223.866667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  55 pts:3531776 pts_time:229.933333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:38D7C476 plane_checksum:[714E19E9 BBE109FF 533FA08E] mean:[77 128 134] stdev:[42.3 7.1 7.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 223.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 6.066667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 229.933333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  56 pts:3536896 pts_time:230.266667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:3525FBCA plane_checksum:[AF23B608 3BC2F955 379B4C5E] mean:[75 126 134] stdev:[39.2 6.4 10.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  57 pts:3545600 pts_time:230.833333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:76E3B744 plane_checksum:[43462EA2 04CD3E85 E4654A1D] mean:[89 134 132] stdev:[36.8 14.7 13.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  58 pts:3636736 pts_time:236.766667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:67AA2898 plane_checksum:[B2C28000 9FE8E79C 529EC0DE] mean:[110 124 140] stdev:[58.3 9.4 10.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 230.833333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 5.933333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 236.766667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  59 pts:3673600 pts_time:239.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:7EE96F20 plane_checksum:[87C1243A 529F9C2D C2D4AEAA] mean:[62 121 140] stdev:[29.5 3.9 7.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 236.766667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.4
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 239.166667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  60 pts:3709952 pts_time:241.533333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:0F299A06 plane_checksum:[EF77D80A 6D35FA59 8DA4C785] mean:[97 119 139] stdev:[43.8 4.2 4.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 239.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.366667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 241.533333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  61 pts:3714048 pts_time:241.8   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:0E2EDCF4 plane_checksum:[263DBE81 54F6BEC4 01025FA0] mean:[102 119 140] stdev:[44.3 4.6 5.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  62 pts:3745280 pts_time:243.833333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:E71C6668 plane_checksum:[39B3393C 250AB5AE 1036776F] mean:[82 124 136] stdev:[53.6 7.7 11.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 241.8
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.033333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 243.833333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  63 pts:3775488 pts_time:245.8   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:CED2BDEA plane_checksum:[10941208 C1DC5864 2ADD537E] mean:[67 125 135] stdev:[48.0 7.2 10.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 243.833333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.966667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 245.8
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  64 pts:3835904 pts_time:249.733333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:52578ACA plane_checksum:[2F085AF3 F173D3DC AA875BEC] mean:[68 130 131] stdev:[38.5 6.9 6.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 245.8
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.933333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 249.733333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  65 pts:3895808 pts_time:253.633333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:E63A7A2E plane_checksum:[3DEF0480 739B2E59 0A4A4755] mean:[73 124 133] stdev:[32.3 3.7 5.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 249.733333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.9
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 253.633333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  66 pts:3934720 pts_time:256.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:B6413EA2 plane_checksum:[1041B47C 20CAB153 5163D8B5] mean:[64 121 142] stdev:[44.0 13.2 9.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 253.633333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.533333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 256.166667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  67 pts:4014080 pts_time:261.333333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:C65030B2 plane_checksum:[C118465B 6540EBA3 0182FE96] mean:[44 127 136] stdev:[32.7 8.2 6.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 256.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 5.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 261.333333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  68 pts:4045824 pts_time:263.4   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:37F695F6 plane_checksum:[274F6359 4C1A2404 272F0E99] mean:[87 120 142] stdev:[26.2 3.9 8.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 261.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.066667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 263.4
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  69 pts:4105728 pts_time:267.3   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:72FA52E5 plane_checksum:[399E786F B195F290 38F0E7C8] mean:[64 120 157] stdev:[20.9 3.1 14.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 263.4
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.9
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 267.3
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  70 pts:4214272 pts_time:274.366667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:9A9022BF plane_checksum:[4E03E4CF 3692CF0D E4916EC5] mean:[75 127 137] stdev:[38.7 11.3 7.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 267.3
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 7.066667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 274.366667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  71 pts:4215296 pts_time:274.433333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:5A834887 plane_checksum:[CC607304 5A807999 50895BDB] mean:[49 141 123] stdev:[35.8 4.0 2.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  72 pts:4443136 pts_time:289.266667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:EA199A3A plane_checksum:[8A060185 C7E42B2C F3886D89] mean:[42 125 133] stdev:[29.2 7.7 7.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 274.433333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 14.833333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 289.266667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  73 pts:4618752 pts_time:300.7   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:ECABD40C plane_checksum:[E1AF1DA8 AEBDAE86 D0C707DE] mean:[233 128 128] stdev:[4.4 2.0 2.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 289.266667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 11.433333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 300.7
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  74 pts:4621312 pts_time:300.866667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:B4246A82 plane_checksum:[47F2FDBB DB3D31BF ED5D3AF9] mean:[200 137 123] stdev:[32.3 7.2 4.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  75 pts:4649472 pts_time:302.7   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:AB0F34A9 plane_checksum:[6F4BE13D 4F5E11DD 99064180] mean:[122 123 135] stdev:[75.2 8.6 10.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 300.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.833333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 302.7
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  76 pts:4678144 pts_time:304.566667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:85DDAB45 plane_checksum:[E7A24619 E9600608 8FB95F24] mean:[83 122 138] stdev:[42.1 5.0 9.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 302.7
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 304.566667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  77 pts:4702720 pts_time:306.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:4B500AE3 plane_checksum:[841767A9 F089D23B 5CABD0E1] mean:[64 117 143] stdev:[42.9 13.2 11.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 304.566667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.6
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 306.166667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  78 pts:4753920 pts_time:309.5   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:8866B499 plane_checksum:[9A5F4694 C731AD43 9D42C0B3] mean:[49 129 130] stdev:[23.6 4.9 3.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 306.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 309.5
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  79 pts:4811264 pts_time:313.233333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:19DA5C3F plane_checksum:[9A548D84 93F76153 E1986D59] mean:[106 134 128] stdev:[64.3 14.3 8.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 309.5
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.733333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 313.233333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  80 pts:4871168 pts_time:317.133333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:A9F533F0 plane_checksum:[6AF2FBAA 713E87D7 F0EBB051] mean:[116 126 133] stdev:[52.9 16.2 10.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 313.233333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.9
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 317.133333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  81 pts:4907008 pts_time:319.466667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:EC68BE2C plane_checksum:[0A321310 5BC643F1 1D3C672B] mean:[135 135 131] stdev:[44.6 10.3 8.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 317.133333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 319.466667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  82 pts:4912128 pts_time:319.8   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:38B74650 plane_checksum:[E241DB68 93796846 90170293] mean:[103 126 133] stdev:[55.0 14.9 10.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  83 pts:4928512 pts_time:320.866667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:6054E7BF plane_checksum:[6D80DAF5 E13B4AE1 3247C1DA] mean:[115 120 134] stdev:[58.9 8.1 7.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 319.8
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.066667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 320.866667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  84 pts:5001216 pts_time:325.6   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:F7F4C4B4 plane_checksum:[8BCCE11A 96425B95 4EEC87F6] mean:[99 117 143] stdev:[56.2 8.1 12.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 320.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4.733333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 325.6
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  85 pts:5052928 pts_time:328.966667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:9F4A9B9F plane_checksum:[39338114 F611B701 FA84637B] mean:[114 119 135] stdev:[61.5 5.4 7.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 325.6
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.366667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 328.966667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  86 pts:5088768 pts_time:331.3   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:0C23B7C4 plane_checksum:[D9050F42 43CAF1B1 93A2B6C2] mean:[114 122 134] stdev:[73.0 6.0 7.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 328.966667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 331.3
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  87 pts:5122560 pts_time:333.5   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:744AE76E plane_checksum:[E33A41FB 19D2DE14 2868C750] mean:[117 118 137] stdev:[55.1 6.6 7.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 331.3
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 333.5
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  88 pts:5189632 pts_time:337.866667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:054C1F42 plane_checksum:[8DB3D959 D3620329 903C42B1] mean:[116 113 141] stdev:[44.6 4.4 7.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 333.5
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4.366667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 337.866667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  89 pts:5238272 pts_time:341.033333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:843DC914 plane_checksum:[3C816058 2B0BA805 5F4BC0A8] mean:[123 124 134] stdev:[76.0 8.5 11.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 337.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 341.033333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  90 pts:5289984 pts_time:344.4   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:E8E0B95F plane_checksum:[98E3C76A D500628E C9208F58] mean:[130 122 137] stdev:[62.8 12.9 9.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 341.033333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.366667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 344.4
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  91 pts:5324288 pts_time:346.633333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:551D7DA9 plane_checksum:[5F9E0872 5ABAED80 DDF587A8] mean:[102 115 143] stdev:[47.5 5.2 8.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 344.4
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.233333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 346.633333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  92 pts:5327360 pts_time:346.833333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:C30F95C5 plane_checksum:[04CB776C 8B8DF674 690127D6] mean:[121 117 138] stdev:[56.1 6.7 7.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  93 pts:5345280 pts_time:348     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:C35F0EB9 plane_checksum:[69BA3DEB E921DAE7 7634F5C9] mean:[121 123 137] stdev:[62.9 12.0 10.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 346.833333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 348
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  94 pts:5381632 pts_time:350.366667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:C1A6F0F1 plane_checksum:[24797BF4 7B6C0CF4 D70C6809] mean:[155 124 132] stdev:[67.8 7.3 10.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 348
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.366667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 350.366667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  95 pts:5401600 pts_time:351.666667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:C676C97D plane_checksum:[627A8428 735A24E5 F88C2070] mean:[98 119 138] stdev:[56.6 4.1 8.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 350.366667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.3
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 351.666667
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  96 pts:5425152 pts_time:353.2   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:D14BC6AC plane_checksum:[1EDDEBA5 F0406FEB 9B336B0D] mean:[124 123 138] stdev:[64.5 13.0 8.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 351.666667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.533333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 353.2
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  97 pts:5447168 pts_time:354.633333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:85F8EAC8 plane_checksum:[4F556790 B59CC06C 9775C2BD] mean:[110 112 144] stdev:[48.9 6.1 7.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 353.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.433333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 354.633333
+[Parsed_showinfo_1 @ 000001c4a5782800] n:  98 pts:5471232 pts_time:356.2   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:0BB41DBF plane_checksum:[8FA901CB CEDB30CE D9A3EB17] mean:[90 122 139] stdev:[40.9 5.7 9.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 354.633333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.566667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 356.2
+frame=   99 fps=0.0 q=-0.0 size=N/A time=00:05:56.23 bitrate=N/A speed= 685x elapsed=0:00:00.52    [Parsed_showinfo_1 @ 000001c4a5782800] n:  99 pts:5491200 pts_time:357.5   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:E0DE8328 plane_checksum:[ADDB43EE B15A0E6D 3A6D30CD] mean:[99 118 141] stdev:[58.3 6.3 12.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 356.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.3
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 357.5
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 100 pts:5511168 pts_time:358.8   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:AC6D759E plane_checksum:[4E5725B9 BB152217 C4CB2DCE] mean:[126 111 144] stdev:[50.1 6.7 8.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 357.5
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.3
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 358.8
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 101 pts:5532160 pts_time:360.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:DE203621 plane_checksum:[71E0D507 1465A8CF DD0EB82D] mean:[134 123 136] stdev:[59.9 12.1 11.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 358.8
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.366667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 360.166667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 102 pts:5550592 pts_time:361.366667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:799F975A plane_checksum:[43AB86E1 5213DA9F 777435CB] mean:[108 118 142] stdev:[44.6 5.8 8.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 360.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 361.366667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 103 pts:5588480 pts_time:363.833333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:87104B04 plane_checksum:[9AA8C9E4 51CAA65C D58BDAA6] mean:[154 124 133] stdev:[68.2 7.1 9.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 361.366667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.466667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 363.833333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 104 pts:5615616 pts_time:365.6   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:1D379CF0 plane_checksum:[C7D06D65 D731DEAC BA7D50D0] mean:[92 117 140] stdev:[45.0 5.6 7.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 363.833333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.766667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 365.6
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 105 pts:5633024 pts_time:366.733333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:5507BA33 plane_checksum:[27A859EB ABF6FEF1 15D66148] mean:[123 122 137] stdev:[61.5 13.0 10.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 365.6
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.133333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 366.733333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 106 pts:5648896 pts_time:367.766667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:845B427D plane_checksum:[9914C094 CBD831B7 3B0C5023] mean:[100 118 140] stdev:[58.5 5.3 11.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 366.733333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.033333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 367.766667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 107 pts:5664768 pts_time:368.8   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:DE1EC9FF plane_checksum:[429E70CC 27DBDDD4 45B47B50] mean:[95 122 135] stdev:[39.7 5.9 6.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 367.766667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.033333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 368.8
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 108 pts:5713408 pts_time:371.966667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:E39C5F6D plane_checksum:[18050D76 B7670D30 0F2644C7] mean:[126 120 138] stdev:[66.5 14.4 9.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 368.8
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 371.966667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 109 pts:5721088 pts_time:372.466667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:8B168371 plane_checksum:[9D16CC88 33C8A288 25141452] mean:[87 122 136] stdev:[39.9 5.1 7.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 110 pts:5731328 pts_time:373.133333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:9394C94F plane_checksum:[EA0A093C 53ECD452 9F8FEBB2] mean:[142 124 133] stdev:[72.8 6.6 8.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 111 pts:5759488 pts_time:374.966667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:07ABBE5D plane_checksum:[DFE2803A 375A8164 D263BCB0] mean:[121 124 134] stdev:[70.3 5.4 7.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 373.133333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.833333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 374.966667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 112 pts:5794816 pts_time:377.266667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:DB768859 plane_checksum:[AAF5B9C1 93F2A664 2FA52825] mean:[157 124 132] stdev:[70.8 7.0 9.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 374.966667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.3
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 377.266667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 113 pts:5829120 pts_time:379.5   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:4A7AF835 plane_checksum:[09231B43 67AC25A5 224AB74D] mean:[140 112 141] stdev:[48.9 6.1 8.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 377.266667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.233333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 379.5
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 114 pts:5870080 pts_time:382.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:6CD15CE9 plane_checksum:[6D9CDFDB 74FDB182 1606CB6E] mean:[106 116 144] stdev:[60.1 9.9 15.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 379.5
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.666667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 382.166667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 115 pts:5890560 pts_time:383.5   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:9ADC95F6 plane_checksum:[B8C12F3D EA7373C0 67ADF2EA] mean:[133 121 138] stdev:[67.8 14.7 11.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 382.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 383.5
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 116 pts:5902336 pts_time:384.266667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:C6CF4F7A plane_checksum:[A2ADE338 64738CEB 0ACBDF39] mean:[85 121 135] stdev:[58.9 3.6 6.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 117 pts:5913600 pts_time:385     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:17F33D6B plane_checksum:[6927307A 657E16AF 54E3F633] mean:[92 118 142] stdev:[52.8 7.1 12.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 118 pts:5934080 pts_time:386.333333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:D39820D7 plane_checksum:[30F3FCD1 A7A994AF 77388F39] mean:[140 122 136] stdev:[67.3 15.6 9.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 385
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 386.333333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 119 pts:5952512 pts_time:387.533333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:688D8EA9 plane_checksum:[9A0EE578 F24965C3 E577435F] mean:[114 114 141] stdev:[40.4 4.4 7.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 386.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 387.533333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 120 pts:5983744 pts_time:389.566667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:E7AE6AF1 plane_checksum:[201333F1 4B953340 84C003C0] mean:[98 118 140] stdev:[62.6 8.0 11.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 387.533333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.033333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 389.566667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 121 pts:6001152 pts_time:390.7   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:52293F8A plane_checksum:[8697C493 E9FAC3DF 7A1DB6FA] mean:[93 120 136] stdev:[47.1 3.8 6.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 389.566667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.133333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 390.7
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 122 pts:6030848 pts_time:392.633333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:12001684 plane_checksum:[5F88898E CF77CF34 48C5BDA4] mean:[117 117 135] stdev:[53.9 7.9 7.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 390.7
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.933333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 392.633333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 123 pts:6043648 pts_time:393.466667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:34DE7A7B plane_checksum:[CE4B072A 039D10AE 166C62A3] mean:[154 123 136] stdev:[59.1 15.8 11.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 124 pts:6065152 pts_time:394.866667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:A9D48378 plane_checksum:[2E7B040C 05C8E16B 16939DF2] mean:[94 114 138] stdev:[58.7 9.4 8.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 393.466667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.4
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 394.866667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 125 pts:6087168 pts_time:396.3   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:4BFF06A4 plane_checksum:[54E9AF75 8A58E989 45686D88] mean:[128 118 136] stdev:[64.8 8.4 5.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 394.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.433333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 396.3
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 126 pts:6105600 pts_time:397.5   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:11B949EB plane_checksum:[BE970BBA 6EA87E84 D4CFBF9E] mean:[78 121 136] stdev:[39.6 5.7 5.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 396.3
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 397.5
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 127 pts:6117376 pts_time:398.266667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:3897A8F5 plane_checksum:[10A6EB74 CE0E6DB9 AC5F4FB9] mean:[91 119 140] stdev:[43.6 7.2 7.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 128 pts:6119936 pts_time:398.433333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:911B8B84 plane_checksum:[E14A83C2 AAFBD5BE F00B31F5] mean:[108 118 141] stdev:[54.5 8.7 8.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 129 pts:6122496 pts_time:398.6   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:F0769E0D plane_checksum:[14A87994 E269FBB3 0A5728B7] mean:[105 117 139] stdev:[58.7 6.6 6.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 130 pts:6125568 pts_time:398.8   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:F040CB30 plane_checksum:[3F948B79 4B8D5E97 EE19E111] mean:[138 118 139] stdev:[60.7 6.6 6.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 131 pts:6134272 pts_time:399.366667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:9BC854CB plane_checksum:[50E7458A 0D6B3330 374EDC02] mean:[113 119 139] stdev:[55.1 10.8 7.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 132 pts:6145536 pts_time:400.1   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:B3693624 plane_checksum:[789C9B78 B23BB068 4719EA26] mean:[98 121 135] stdev:[63.3 4.3 4.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 133 pts:6154752 pts_time:400.7   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:C1470D91 plane_checksum:[18C360E0 71E3B80A B725F489] mean:[107 118 139] stdev:[45.7 6.9 4.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 134 pts:6161920 pts_time:401.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:511DEC3D plane_checksum:[16C12930 131B8203 C2FB410A] mean:[95 120 138] stdev:[42.7 5.9 6.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 135 pts:6172672 pts_time:401.866667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:E7998BB7 plane_checksum:[801E638B 4332EB95 1AFE3C88] mean:[69 117 140] stdev:[27.3 4.7 4.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 136 pts:6181888 pts_time:402.466667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:62BDD2F7 plane_checksum:[FD675EB5 01424908 08D22B3A] mean:[94 122 134] stdev:[66.9 5.4 5.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 137 pts:6196736 pts_time:403.433333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:353A8C00 plane_checksum:[1A01D36F 9C4AF9BD 0608BEB6] mean:[89 117 139] stdev:[37.6 7.1 7.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 138 pts:6204416 pts_time:403.933333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:396F4EE8 plane_checksum:[CEEE9B47 057B71FB 44D14197] mean:[129 121 139] stdev:[48.2 13.9 8.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 139 pts:6217216 pts_time:404.766667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:3E4F4847 plane_checksum:[E4D84A9A 4B16564F F3EAA74F] mean:[81 118 138] stdev:[38.6 5.0 4.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 140 pts:6232576 pts_time:405.766667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:BCC51697 plane_checksum:[BA053657 12890C96 2944D39B] mean:[148 119 140] stdev:[58.2 9.0 8.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 404.766667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 405.766667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 141 pts:6252544 pts_time:407.066667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:D5D44803 plane_checksum:[A5338619 071E6F9D 0AE5523E] mean:[134 123 139] stdev:[56.2 12.2 8.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 405.766667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.3
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 407.066667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 142 pts:6282240 pts_time:409     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:57527746 plane_checksum:[0F3A0747 AD5A7E7D 413AF173] mean:[87 118 139] stdev:[35.8 4.2 5.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 407.066667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.933333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 409
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 143 pts:6300160 pts_time:410.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:CCDEDC81 plane_checksum:[7DECA81F 05F770EA E089C369] mean:[77 119 138] stdev:[51.6 8.1 7.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 409
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 410.166667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 144 pts:6325760 pts_time:411.833333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:83FB52CC plane_checksum:[29CDAEB6 AD33C07B CEFDE37D] mean:[107 121 135] stdev:[57.8 7.8 7.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 410.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.666667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 411.833333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 145 pts:6340096 pts_time:412.766667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:C5FA9C9C plane_checksum:[06A7CCDA CBCF1EFE DF96B0B5] mean:[106 115 139] stdev:[58.9 5.4 5.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 146 pts:6380032 pts_time:415.366667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:05EAB2D3 plane_checksum:[CEA2D4BA 173A6089 0F6C7D81] mean:[86 118 139] stdev:[35.6 4.3 5.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 412.766667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.6
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 415.366667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 147 pts:6400512 pts_time:416.7   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:A7CB418B plane_checksum:[D5733596 A7A6F0C6 869F1B20] mean:[71 118 140] stdev:[47.5 9.7 5.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 415.366667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 416.7
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 148 pts:6412288 pts_time:417.466667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:DC34EBE3 plane_checksum:[1412A604 83B6E7CA E3685E06] mean:[67 121 137] stdev:[50.5 5.1 6.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 149 pts:6422528 pts_time:418.133333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:270DBD34 plane_checksum:[4F97D96C FD131CDC 6748C6DD] mean:[75 120 138] stdev:[50.5 7.0 8.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 150 pts:6432256 pts_time:418.766667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:781E76D3 plane_checksum:[A0C4BC8C 58F6BADC DCE4FF4D] mean:[110 120 138] stdev:[51.0 8.0 9.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 151 pts:6438912 pts_time:419.2   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:91CACCDE plane_checksum:[AE81C4E8 FD1A4703 C40CC0E4] mean:[147 123 133] stdev:[58.7 7.8 6.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 152 pts:6441472 pts_time:419.366667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:06914C86 plane_checksum:[7FDBBDEC 6EE02DB6 B61660D5] mean:[120 119 138] stdev:[59.9 9.4 7.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 153 pts:6468096 pts_time:421.1   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:E3D25CFA plane_checksum:[1A77711B 3EDC9B98 AAE45038] mean:[126 120 138] stdev:[73.5 5.6 5.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 419.366667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.733333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 421.1
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 154 pts:6497792 pts_time:423.033333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:B37A6E1E plane_checksum:[EABDC05E 0DD6960E C93717A3] mean:[85 119 140] stdev:[45.2 4.0 10.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 421.1
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.933333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 423.033333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 155 pts:6533120 pts_time:425.333333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:3AC0C233 plane_checksum:[9101DEC0 DA0989BA C4D659AA] mean:[58 120 137] stdev:[35.9 3.8 4.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 423.033333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.3
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 425.333333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 156 pts:6557184 pts_time:426.9   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:FE54C558 plane_checksum:[5C7CDD72 320DE5ED 272E01EA] mean:[99 119 144] stdev:[45.4 9.7 9.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 425.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.566667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 426.9
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 157 pts:6566400 pts_time:427.5   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:DC9A51C4 plane_checksum:[ADDFDC29 85AFCB04 47D0AA79] mean:[126 118 140] stdev:[63.0 6.6 7.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 158 pts:6576640 pts_time:428.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:13BB6503 plane_checksum:[3D3E8FD5 3E7E4065 20AE94BA] mean:[94 117 137] stdev:[65.0 8.2 8.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 159 pts:6584832 pts_time:428.7   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:B97ECFCE plane_checksum:[3E2BBFE9 42414460 EFF3CB76] mean:[148 130 137] stdev:[22.3 3.2 2.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 160 pts:6589440 pts_time:429     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:119816AB plane_checksum:[E7B633C1 2A023625 3A87ACB6] mean:[115 121 141] stdev:[37.9 9.2 5.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 161 pts:6600192 pts_time:429.7   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:B2B380E6 plane_checksum:[9DD97796 63EEB721 F9FC5220] mean:[48 120 137] stdev:[12.2 3.3 3.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 162 pts:6612480 pts_time:430.5   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:731579CB plane_checksum:[AD140865 C40337CD FC653999] mean:[86 121 138] stdev:[47.9 5.5 6.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 163 pts:6629888 pts_time:431.633333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:A886EAA6 plane_checksum:[A3C3D0B9 B5EB8CEC 349B8CF2] mean:[52 121 138] stdev:[18.0 3.0 4.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 430.5
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.133333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 431.633333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 164 pts:6641664 pts_time:432.4   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:576C2F2E plane_checksum:[8A2629CD 83CBA413 B7A3613F] mean:[70 119 141] stdev:[36.1 6.4 7.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 165 pts:6666240 pts_time:434     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:DC3D974B plane_checksum:[8B8BD058 3F123208 9C1B94DC] mean:[93 122 139] stdev:[48.5 5.2 6.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 432.4
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.6
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 434
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 166 pts:6676480 pts_time:434.666667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:67FAA6FE plane_checksum:[0D3E94B7 D910634F C52CAEE9] mean:[53 122 138] stdev:[17.1 3.2 4.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 167 pts:6686720 pts_time:435.333333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:374D1BE4 plane_checksum:[A3503918 ECDF775F 8B9A6B5E] mean:[86 119 138] stdev:[40.4 7.3 6.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 168 pts:6722048 pts_time:437.633333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:DA9864D7 plane_checksum:[DADB097F C0E1CC0F EF9F8F3A] mean:[99 126 137] stdev:[42.2 8.4 6.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 435.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.3
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 437.633333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 169 pts:6746112 pts_time:439.2   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:5C71E3E2 plane_checksum:[6066FF55 2C70EB48 8AF5F927] mean:[107 125 137] stdev:[54.5 9.4 6.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 437.633333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.566667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 439.2
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 170 pts:6766080 pts_time:440.5   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:51BB14B2 plane_checksum:[6D7A0369 CAFCE465 52A72CD5] mean:[111 133 133] stdev:[54.7 11.7 7.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 439.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.3
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 440.5
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 171 pts:6771200 pts_time:440.833333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:5DC6AC2E plane_checksum:[57AC7FC8 B40183F6 AABFA861] mean:[83 123 144] stdev:[50.7 3.5 7.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 172 pts:6773760 pts_time:441     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:FC33781F plane_checksum:[89E5618A 3F2CFF07 23D0177F] mean:[70 122 143] stdev:[47.8 3.8 7.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 173 pts:6792192 pts_time:442.2   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:71879083 plane_checksum:[23669A4B 6CCA6805 8A998E24] mean:[103 119 142] stdev:[45.7 13.1 12.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 441
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 442.2
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 174 pts:6913024 pts_time:450.066667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:0A139B96 plane_checksum:[F4B5C83B 803A6467 7F3A6EE5] mean:[90 119 141] stdev:[48.4 5.0 6.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 442.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 7.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 450.066667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 175 pts:6959616 pts_time:453.1   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:3025E2D8 plane_checksum:[D0E46494 52B566C7 710B177D] mean:[97 124 135] stdev:[58.8 6.1 5.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 450.066667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.033333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 453.1
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 176 pts:6995456 pts_time:455.433333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:AA38BE42 plane_checksum:[1A84F2A5 28805924 CC6C726A] mean:[82 119 141] stdev:[58.8 5.1 7.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 453.1
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 455.433333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 177 pts:7030272 pts_time:457.7   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:138BFC0E plane_checksum:[ADD548E1 381F796C 7ED339C1] mean:[96 128 133] stdev:[71.5 6.7 7.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 455.433333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.266667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 457.7
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 178 pts:7031296 pts_time:457.766667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:46AD6457 plane_checksum:[68F8E11D AFB38B7B A623F7A1] mean:[103 128 133] stdev:[72.8 6.2 7.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 179 pts:7145472 pts_time:465.2   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:8C76B472 plane_checksum:[F7869D14 838C5E81 8029B8CE] mean:[116 123 136] stdev:[64.6 10.0 16.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 457.766667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 7.433333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 465.2
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 180 pts:7176192 pts_time:467.2   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:43A2EC0C plane_checksum:[2DE4F456 F9598F52 D1AA6855] mean:[99 128 135] stdev:[74.8 6.8 7.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 465.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 467.2
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 181 pts:7206400 pts_time:469.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:BBE117E5 plane_checksum:[A3B672BB 37993286 56717295] mean:[87 128 136] stdev:[63.3 7.1 8.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 467.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.966667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 469.166667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 182 pts:7236096 pts_time:471.1   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:34BFA937 plane_checksum:[0CA7F031 1642433D 6C3775BA] mean:[122 124 139] stdev:[60.6 10.2 16.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 469.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.933333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 471.1
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 183 pts:7274496 pts_time:473.6   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:C4C34D96 plane_checksum:[DE7B3D71 D58D4C84 7F05C392] mean:[106 124 136] stdev:[67.6 8.7 8.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 471.1
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.5
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 473.6
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 184 pts:7364608 pts_time:479.466667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:94D2722C plane_checksum:[936BE5DB AB6456F0 35783552] mean:[81 118 140] stdev:[37.6 8.1 8.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 473.6
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 5.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 479.466667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 185 pts:7414272 pts_time:482.7   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:E4298DBF plane_checksum:[934A69F5 B09EA3ED 255A7FCE] mean:[46 125 138] stdev:[17.6 5.1 3.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 479.466667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.233333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 482.7
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 186 pts:7424512 pts_time:483.366667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:895F2C5D plane_checksum:[9E894C03 8C0391B0 B4334E9B] mean:[80 123 140] stdev:[35.6 4.9 5.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 187 pts:7457280 pts_time:485.5   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:B56A68B1 plane_checksum:[5BC5398E 3DC866E1 46EBC833] mean:[93 123 139] stdev:[46.5 5.8 6.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 483.366667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.133333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 485.5
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 188 pts:7488000 pts_time:487.5   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:A6C908CC plane_checksum:[74BC70BA 46296BCD 82012C36] mean:[122 127 134] stdev:[75.3 5.5 7.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 485.5
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 487.5
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 189 pts:7545856 pts_time:491.266667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:221F7F92 plane_checksum:[F3BC4211 3858D573 015B67FF] mean:[117 123 136] stdev:[65.1 9.9 16.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 487.5
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.766667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 491.266667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 190 pts:7610368 pts_time:495.466667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:004774CA plane_checksum:[249D91A0 ED44930E 625E500D] mean:[84 123 137] stdev:[60.6 11.0 13.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 491.266667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 495.466667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 191 pts:7648768 pts_time:497.966667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:26F3F719 plane_checksum:[495A2A5F 89B589DE 880742DC] mean:[142 123 135] stdev:[61.3 8.6 14.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 495.466667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.5
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 497.966667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 192 pts:7721984 pts_time:502.733333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:F1256F89 plane_checksum:[359EF579 3C5C3FA2 0BEE3A5F] mean:[96 128 129] stdev:[69.8 10.4 10.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 497.966667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4.766667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 502.733333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 193 pts:7754752 pts_time:504.866667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:89FACB05 plane_checksum:[77EB300E 87AE8D98 C8AF0D5F] mean:[119 126 136] stdev:[57.3 10.3 16.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 502.733333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.133333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 504.866667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 194 pts:7836672 pts_time:510.2   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:5E138F12 plane_checksum:[93B7324C 6E112431 059B3895] mean:[112 128 130] stdev:[64.1 12.3 14.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 504.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 5.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 510.2
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 195 pts:7909888 pts_time:514.966667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:3CAD5B2A plane_checksum:[F7F20ADE F4860513 5AEE4B39] mean:[103 124 135] stdev:[37.0 5.0 7.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 510.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4.766667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 514.966667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 196 pts:7919104 pts_time:515.566667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:C16DC53D plane_checksum:[2D0A03D7 518C8474 C8963CF2] mean:[98 123 131] stdev:[45.4 9.2 8.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 197 pts:7949824 pts_time:517.566667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:148A447C plane_checksum:[E96F522D C6CABB2A DDBF3716] mean:[106 127 136] stdev:[44.2 9.2 11.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 515.566667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 517.566667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 198 pts:7963136 pts_time:518.433333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:0DB018EA plane_checksum:[5AF09F2B 917AB9E2 F30FBFBF] mean:[113 123 135] stdev:[41.4 6.5 8.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 199 pts:8145408 pts_time:530.3   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:273F5CED plane_checksum:[D816D9C0 051EB652 26D7CCBD] mean:[45 124 135] stdev:[29.1 5.1 5.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 518.433333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 11.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 530.3
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 200 pts:8181760 pts_time:532.666667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:2E4E0C51 plane_checksum:[7C973541 C6306E57 A95568AA] mean:[59 116 142] stdev:[25.8 12.8 11.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 530.3
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.366667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 532.666667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 201 pts:8197632 pts_time:533.7   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:7BE4AD98 plane_checksum:[EBCC5F27 393966BC 59E1E7A6] mean:[94 120 132] stdev:[43.4 9.8 9.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 532.666667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.033333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 533.7
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 202 pts:8202752 pts_time:534.033333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:B8955599 plane_checksum:[F47D9CBA 7531BA4C F349FE75] mean:[85 116 145] stdev:[37.8 5.9 6.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 203 pts:8233472 pts_time:536.033333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:1A3BFC00 plane_checksum:[D130B900 BC4EE3D0 AF975F21] mean:[122 115 142] stdev:[43.8 4.7 4.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 534.033333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 536.033333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 204 pts:8239616 pts_time:536.433333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:766432CC plane_checksum:[9ADF3FB3 3B925E61 241094A9] mean:[63 122 137] stdev:[36.4 7.8 6.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 205 pts:8250368 pts_time:537.133333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:2A070F90 plane_checksum:[F0201439 C5F7042C D483F71C] mean:[97 142 130] stdev:[47.0 14.5 5.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 206 pts:8254464 pts_time:537.4   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:EDF1E97A plane_checksum:[E982EBFC 458264C6 A22F98A9] mean:[77 134 132] stdev:[40.3 13.9 9.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 207 pts:8269312 pts_time:538.366667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:140C0F1C plane_checksum:[386698A4 6840CE48 A555A812] mean:[71 120 142] stdev:[31.8 7.2 14.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 208 pts:8282112 pts_time:539.2   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:F5F02FC3 plane_checksum:[3DDDFF78 3F04F8F1 B548373C] mean:[96 134 134] stdev:[28.8 13.4 12.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 209 pts:8302592 pts_time:540.533333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:00B7575B plane_checksum:[9866D52B 19E388A8 42F7F96A] mean:[86 117 146] stdev:[37.4 5.9 8.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 539.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 540.533333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 210 pts:8371200 pts_time:545     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:EB4C1EFC plane_checksum:[F774FA92 9A1C41C8 722BE284] mean:[106 115 143] stdev:[48.5 6.1 5.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 540.533333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4.466667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 545
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 211 pts:8421888 pts_time:548.3   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:7C8B3C61 plane_checksum:[59A31DE2 CE0E4067 E7F6DE09] mean:[60 121 138] stdev:[31.7 5.4 6.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 545
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.3
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 548.3
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 212 pts:8458752 pts_time:550.7   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:CB575793 plane_checksum:[6EFB0FA7 96D1C2C9 95B08514] mean:[99 128 135] stdev:[74.8 6.8 7.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 548.3
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.4
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 550.7
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 213 pts:8488960 pts_time:552.666667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:3098686C plane_checksum:[AE47BAB5 D4472D6D 7742803B] mean:[87 127 136] stdev:[63.3 7.0 8.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 550.7
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.966667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 552.666667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 214 pts:8518656 pts_time:554.6   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:D897983A plane_checksum:[B3E4E76B E6CE2CDF B6F483E1] mean:[122 124 139] stdev:[60.6 10.3 16.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 552.666667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.933333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 554.6
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 215 pts:8561152 pts_time:557.366667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:B5F04E36 plane_checksum:[10322A89 5B0A64F8 7470BEA6] mean:[106 124 136] stdev:[67.6 8.7 8.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 554.6
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.766667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 557.366667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 216 pts:8591872 pts_time:559.366667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:0ED84A83 plane_checksum:[AF98A658 E19F4DD8 771A5644] mean:[130 122 137] stdev:[62.8 12.8 9.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 557.366667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 559.366667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 217 pts:8625664 pts_time:561.566667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:39A541E4 plane_checksum:[189A77A7 B08925C5 80F0A469] mean:[126 125 135] stdev:[60.7 6.9 8.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 559.366667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 561.566667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 218 pts:8663040 pts_time:564     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:862D047F plane_checksum:[4333F9A7 8726355A 748BD560] mean:[28 122 133] stdev:[8.7 3.4 3.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 561.566667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.433333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 564
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 219 pts:8932352 pts_time:581.533333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:1837037A plane_checksum:[38FCF651 03876300 2D83AA0B] mean:[81 123 137] stdev:[39.6 5.0 8.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 564
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 17.533333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 581.533333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 220 pts:9075712 pts_time:590.866667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:B6928AEF plane_checksum:[016E6D19 7DDF7126 0A5AACA1] mean:[114 121 134] stdev:[59.2 8.1 7.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 581.533333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 9.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 590.866667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 221 pts:9124352 pts_time:594.033333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:AE5CCBEE plane_checksum:[26F7FFE0 BFAB6C6A D8F95F95] mean:[114 132 139] stdev:[56.2 6.1 7.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 590.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 594.033333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 222 pts:9245184 pts_time:601.9   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:B206705C plane_checksum:[15D93F6A B6D27983 1162B760] mean:[79 121 151] stdev:[40.6 5.3 17.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 594.033333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 7.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 601.9
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 223 pts:9367552 pts_time:609.866667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:801BF01B plane_checksum:[9DA7EDDC 1F3694FD 6CF96D33] mean:[50 123 141] stdev:[23.6 5.1 11.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 601.9
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 7.966667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 609.866667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 224 pts:9449472 pts_time:615.2   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:E1212E03 plane_checksum:[70F2FC59 142956E9 8667DAA3] mean:[101 119 134] stdev:[27.6 5.5 11.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 609.866667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 5.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 615.2
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 225 pts:9536000 pts_time:620.833333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:0BE443C4 plane_checksum:[3038B3C5 3F5CBE4E 7C77D193] mean:[76 116 169] stdev:[25.9 5.9 24.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 615.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 5.633333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 620.833333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 226 pts:9540096 pts_time:621.1   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:717D5DC2 plane_checksum:[D6E049CB 81778730 45BA8CB8] mean:[96 119 139] stdev:[25.2 3.6 11.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 227 pts:9587200 pts_time:624.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:9EC04437 plane_checksum:[BCEE2716 221E6F06 B1BFAE0C] mean:[87 128 134] stdev:[52.5 6.6 12.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 621.1
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.066667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 624.166667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 228 pts:9650176 pts_time:628.266667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:8761F9A0 plane_checksum:[6D23ADDB 5D97D34A 332A786C] mean:[94 125 141] stdev:[63.1 7.9 13.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 624.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4.1
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 628.266667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 229 pts:9695232 pts_time:631.2   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:84C48562 plane_checksum:[842133AC 408CAA4B 7288A75C] mean:[58 127 132] stdev:[38.5 2.9 4.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 628.266667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.933333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 631.2
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 230 pts:10017792 pts_time:652.2   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:38E8CA8C plane_checksum:[5F2ACA28 F103B7B2 CE0048A3] mean:[84 125 134] stdev:[69.7 5.2 7.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 631.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 21
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 652.2
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 231 pts:10168832 pts_time:662.033333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:DDC18DC2 plane_checksum:[BFFC9CD5 27972D27 91DBC3B7] mean:[78 116 143] stdev:[44.6 8.9 7.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 652.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 9.833333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 662.033333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 232 pts:10228736 pts_time:665.933333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:39777CCE plane_checksum:[43F24EAB 7737E243 B8B04BD1] mean:[75 121 140] stdev:[49.4 4.2 8.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 662.033333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.9
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 665.933333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 233 pts:10235392 pts_time:666.366667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:B5F192F3 plane_checksum:[7A7879F2 04DC3A3F 7B7DDEB3] mean:[103 127 132] stdev:[84.1 4.7 8.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 234 pts:10260992 pts_time:668.033333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:6850E39C plane_checksum:[3A785277 02F2D377 D008BD9F] mean:[38 127 131] stdev:[15.9 1.8 2.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 666.366667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.666667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 668.033333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 235 pts:10488320 pts_time:682.833333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:DF6D74AC plane_checksum:[32CAB2CC 2E0AB7A6 E87C0A2B] mean:[69 120 141] stdev:[20.5 2.9 7.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 668.033333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 14.8
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 682.833333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 236 pts:10500608 pts_time:683.633333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:A727069F plane_checksum:[698F042F 6D3ACBE3 AC85367E] mean:[42 123 135] stdev:[26.9 4.1 4.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+frame=  237 fps=229 q=-0.0 size=N/A time=00:11:23.66 bitrate=N/A speed= 661x elapsed=0:00:01.03    [Parsed_showinfo_1 @ 000001c4a5782800] n: 237 pts:10571264 pts_time:688.233333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:4CAB195D plane_checksum:[4155008F 6D53E390 0597352F] mean:[84 119 142] stdev:[29.4 4.1 7.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 683.633333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4.6
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 688.233333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 238 pts:10593792 pts_time:689.7   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:4CA786AC plane_checksum:[E2BAA771 75377E95 E53E6097] mean:[23 129 131] stdev:[10.1 2.6 1.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 688.233333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.466667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 689.7
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 239 pts:10628096 pts_time:691.933333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:D0E3EB41 plane_checksum:[D84BD368 7FF51F6F BD63F85B] mean:[68 120 141] stdev:[22.1 3.1 7.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 689.7
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.233333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 691.933333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 240 pts:10752000 pts_time:700     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:1 type:I checksum:5EDAB907 plane_checksum:[305E727B 2B1106C5 24913FC7] mean:[60 120 139] stdev:[23.8 2.9 6.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 691.933333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 8.066667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 700
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 241 pts:10839040 pts_time:705.666667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:C941F336 plane_checksum:[B0675EAF 1AD2379C 37185CEB] mean:[63 123 136] stdev:[46.9 4.4 6.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 700
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 5.666667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 705.666667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 242 pts:10976256 pts_time:714.6   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:6DEDFC69 plane_checksum:[5290B621 632AA0C6 CC86A573] mean:[68 121 138] stdev:[27.8 2.4 4.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 705.666667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 8.933333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 714.6
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 243 pts:11044864 pts_time:719.066667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:0CF4C76F plane_checksum:[5BE72A88 198073C3 0E582924] mean:[41 126 136] stdev:[24.9 5.3 7.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 714.6
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4.466667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 719.066667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 244 pts:11080192 pts_time:721.366667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:3AD3B577 plane_checksum:[C5A8AF42 2765106E B5F8F5B8] mean:[79 119 142] stdev:[32.2 3.5 6.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 719.066667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.3
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 721.366667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 245 pts:11125760 pts_time:724.333333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:F064C420 plane_checksum:[F8765FB5 BAD1AC47 501FB815] mean:[40 126 135] stdev:[26.4 5.2 7.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 721.366667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.966667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 724.333333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 246 pts:11221504 pts_time:730.566667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:254AF6E6 plane_checksum:[61EBF0CD FB31E870 C01D1D9A] mean:[83 119 142] stdev:[30.6 3.8 6.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 724.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 6.233333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 730.566667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 247 pts:11266560 pts_time:733.5   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:FB3F5354 plane_checksum:[C95D6965 35F87118 C5CE78C8] mean:[68 123 135] stdev:[46.5 4.9 6.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 730.566667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.933333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 733.5
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 248 pts:11307008 pts_time:736.133333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:323C71F5 plane_checksum:[E0968995 5D23FEDF 3A1CE963] mean:[74 121 137] stdev:[24.0 3.1 5.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 733.5
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.633333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 736.133333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 249 pts:11390976 pts_time:741.6   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:46BB44AD plane_checksum:[737C03CC D07D9460 C115AC72] mean:[42 128 129] stdev:[25.3 2.0 2.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 736.133333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 5.466667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 741.6
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 250 pts:11424256 pts_time:743.766667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:7FDDE98E plane_checksum:[123CBFA8 812386C6 DF64A311] mean:[75 121 139] stdev:[41.2 3.8 5.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 741.6
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 743.766667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 251 pts:11448320 pts_time:745.333333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:05DBC66A plane_checksum:[A6519A36 A735D43B 20CF57EA] mean:[62 123 134] stdev:[44.3 4.9 6.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 743.766667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.566667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 745.333333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 252 pts:11478016 pts_time:747.266667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:BA2F3094 plane_checksum:[B9C02DDE 965689E7 360278C0] mean:[81 124 133] stdev:[59.3 4.4 4.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 745.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.933333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 747.266667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 253 pts:11572224 pts_time:753.4   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:BD845221 plane_checksum:[9500930C 5DAD4C47 802F72BF] mean:[77 121 139] stdev:[43.0 3.9 5.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 747.266667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 6.133333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 753.4
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 254 pts:11613184 pts_time:756.066667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:B3452B2A plane_checksum:[20E032D9 81FC2C80 BE46CBC2] mean:[34 127 134] stdev:[19.8 4.3 4.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 753.4
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.666667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 756.066667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 255 pts:11667968 pts_time:759.633333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:59AF4070 plane_checksum:[5D01C1A3 90B8543E FD0F2A80] mean:[41 127 131] stdev:[36.0 4.1 4.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 756.066667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.566667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 759.633333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 256 pts:11723264 pts_time:763.233333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:DD74E18E plane_checksum:[DF49A4E6 C932671C 3EA3D57D] mean:[57 120 139] stdev:[55.8 8.1 11.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 759.633333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.6
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 763.233333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 257 pts:11747328 pts_time:764.8   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:09CC0E53 plane_checksum:[02BE37B9 50C3F587 EEA3E0F5] mean:[33 126 132] stdev:[17.9 2.9 3.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 763.233333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.566667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 764.8
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 258 pts:12086784 pts_time:786.9   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:902C3A8F plane_checksum:[003A354E 1464B9D6 26424B5C] mean:[91 128 136] stdev:[44.9 7.3 9.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 764.8
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 22.1
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 786.9
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 259 pts:12103680 pts_time:788     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:D93E6B07 plane_checksum:[6CB183CD 00CD9489 70F452A2] mean:[96 120 141] stdev:[56.8 5.3 8.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 786.9
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.1
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 788
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 260 pts:12134400 pts_time:790     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:BDF08BC0 plane_checksum:[E0E6138A 8EC90A93 0D486DA3] mean:[132 126 136] stdev:[69.5 5.4 6.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 788
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 790
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 261 pts:12160000 pts_time:791.666667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:1 type:I checksum:67929D0E plane_checksum:[1642A318 54C36C60 5B1D8D87] mean:[48 124 137] stdev:[30.7 6.1 10.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 790
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.666667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 791.666667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 262 pts:12275200 pts_time:799.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:BB230AE7 plane_checksum:[6154C412 E8D72C66 F2521A60] mean:[62 121 138] stdev:[51.5 3.8 6.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 791.666667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 7.5
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 799.166667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 263 pts:12334080 pts_time:803     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:C87CFEDC plane_checksum:[52D2DC49 57CEA835 07C47A4F] mean:[116 128 135] stdev:[68.8 6.2 4.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 799.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.833333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 803
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 264 pts:12365312 pts_time:805.033333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:D2CCFF5E plane_checksum:[BDE4D9CC 1B94286E F037FD15] mean:[71 120 140] stdev:[55.7 4.6 7.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 803
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.033333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 805.033333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 265 pts:12429312 pts_time:809.2   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:AD30BD29 plane_checksum:[31930EC2 7479B84F BC36F609] mean:[141 128 135] stdev:[66.0 6.5 5.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 805.033333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 809.2
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 266 pts:12523008 pts_time:815.3   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:AC00BC8D plane_checksum:[1504E07D 2184D23D 8AE409C4] mean:[39 123 135] stdev:[15.7 2.8 5.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 809.2
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 6.1
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 815.3
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 267 pts:12558848 pts_time:817.633333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:7027C693 plane_checksum:[BD6B1A8B C638FEC0 4D7BAD39] mean:[61 123 135] stdev:[60.8 5.1 6.9]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 815.3
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 817.633333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 268 pts:12610048 pts_time:820.966667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:0061318B plane_checksum:[9EDBE014 69656C58 58C3E501] mean:[58 122 137] stdev:[55.7 4.9 6.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 817.633333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 820.966667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 269 pts:12667904 pts_time:824.733333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:772CDD9C plane_checksum:[1E4AAFFA 2084F716 4473367D] mean:[43 125 137] stdev:[26.8 5.6 10.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 820.966667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.766667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 824.733333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 270 pts:12861952 pts_time:837.366667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:DE07ED64 plane_checksum:[3BDACA99 5C1E05E1 4EC91CEA] mean:[125 128 134] stdev:[70.7 4.7 4.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 824.733333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 12.633333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 837.366667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 271 pts:12898304 pts_time:839.733333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:7244948E plane_checksum:[8F7866C8 9F34671D 5FE8C69A] mean:[41 125 134] stdev:[35.6 4.0 7.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 837.366667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.366667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 839.733333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 272 pts:12935680 pts_time:842.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:4794E0B7 plane_checksum:[EEDC7B12 727F0791 4F6F5E14] mean:[56 122 138] stdev:[46.6 6.5 9.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 839.733333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.433333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 842.166667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 273 pts:12999168 pts_time:846.3   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:04CFE075 plane_checksum:[7A2D4B56 9B91C8E5 B1C8CC2B] mean:[85 127 133] stdev:[51.4 4.4 4.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 842.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4.133333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 846.3
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 274 pts:13026816 pts_time:848.1   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:23CA916B plane_checksum:[60AAA952 A8360113 17CFE6F7] mean:[45 126 132] stdev:[31.5 3.4 4.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 846.3
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 1.8
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 848.1
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 275 pts:13242880 pts_time:862.166667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:3928EB4E plane_checksum:[2AE2EBB4 E4B409B1 B71FF5DA] mean:[62 123 135] stdev:[60.7 5.0 7.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 848.1
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 14.066667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 862.166667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 276 pts:13277696 pts_time:864.433333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:3A75A4E4 plane_checksum:[E42C342D D4087B09 A0D8F59F] mean:[59 122 137] stdev:[55.7 4.9 6.4]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 862.166667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.266667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 864.433333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 277 pts:13505024 pts_time:879.233333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:9954A1E1 plane_checksum:[C6370691 D6CF1015 95A98B3B] mean:[173 147 90] stdev:[37.0 7.0 13.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 864.433333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 14.8
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 879.233333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 278 pts:14053888 pts_time:914.966667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:A07E0023 plane_checksum:[962A9102 585FE756 0B0087AD] mean:[185 132 128] stdev:[34.9 9.5 9.5]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 879.233333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 35.733333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 914.966667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 279 pts:14142464 pts_time:920.733333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:369A6745 plane_checksum:[3E131798 2F4A55E0 7940F9BE] mean:[175 111 141] stdev:[50.9 21.6 13.6]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 914.966667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 5.766667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 920.733333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 280 pts:14173696 pts_time:922.766667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:301069F5 plane_checksum:[ACA3CABB 2CD696B1 C1C9087A] mean:[200 100 136] stdev:[20.5 30.8 14.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 920.733333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.033333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 922.766667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 281 pts:14218240 pts_time:925.666667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:F0488DF8 plane_checksum:[C61FEBB3 1C31C0C4 05CEE163] mean:[186 101 141] stdev:[36.5 26.2 12.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 922.766667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.9
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 925.666667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 282 pts:14556160 pts_time:947.666667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:7B74635D plane_checksum:[36237121 83C6FE10 EDEEF40E] mean:[180 114 133] stdev:[42.6 25.9 15.0]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 925.666667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 22
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 947.666667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 283 pts:14708224 pts_time:957.566667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:2B121393 plane_checksum:[235A7741 47B8E92B 3829B309] mean:[81 122 137] stdev:[39.6 5.0 8.7]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 947.666667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 9.9
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 957.566667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 284 pts:14851584 pts_time:966.9   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:5F42A8AC plane_checksum:[86C09567 5BCB585A C3C3BADC] mean:[114 120 134] stdev:[59.2 8.1 7.1]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 957.566667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 9.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 966.9
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 285 pts:14899200 pts_time:970     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:67CD6133 plane_checksum:[D41F3902 72F8909F 502C9783] mean:[97 124 135] stdev:[58.8 6.1 5.2]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 966.9
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 3.1
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 970
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 286 pts:14935040 pts_time:972.333333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:8CA4AA7E plane_checksum:[1A64D863 F2A77E4C 5B8053C0] mean:[82 120 141] stdev:[58.8 5.2 7.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 970
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 972.333333
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 287 pts:14970880 pts_time:974.666667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:DFF6662A plane_checksum:[326606A8 061F70BC D0A3EEB7] mean:[80 119 141] stdev:[45.0 5.5 8.3]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 972.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 2.333333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 974.666667
+[Parsed_showinfo_1 @ 000001c4a5782800] n: 288 pts:15038976 pts_time:979.1   duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:960x540 i:P iskey:0 type:P checksum:79E83F2B plane_checksum:[E3776001 F769E4EB 28E0FA21] mean:[64 120 157] stdev:[20.9 3.1 14.8]
+[Parsed_showinfo_1 @ 000001c4a5782800] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_start: 974.666667
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_duration: 4.433333
+[Parsed_freezedetect_2 @ 000001c4a5782900] lavfi.freezedetect.freeze_end: 979.1
+[out#0/null @ 000001c4a3aa9680] video:120KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=  289 fps=203 q=-0.0 Lsize=N/A time=00:16:19.13 bitrate=N/A speed= 689x elapsed=0:00:01.42    

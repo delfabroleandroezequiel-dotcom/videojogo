@@ -1,0 +1,1 @@
+SHOT|MUERTE|182.0|84|84|1920|crop=trunc(iw*0.86/2)*2:trunc(ih*0.86/2)*2:trunc(iw*0.02):trunc(ih*0.02),

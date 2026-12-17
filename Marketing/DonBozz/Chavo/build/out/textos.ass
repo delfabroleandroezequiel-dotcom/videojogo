@@ -1,0 +1,68 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Kin,Georgia,96,&H00D0E8F6,&H00D0E8F6,&H00101010,&H96000000,1,0,0,0,100,100,0,0,1,5,3,2,140,140,120,1
+Style: Cnt,Georgia,62,&H00D0E8F6,&H00D0E8F6,&H00101010,&H96000000,1,0,0,0,100,100,0,0,1,4,2,7,60,60,48,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:08.42,0:00:08.53,Kin,,0,0,0,,Una{\alpha&HFF&} torta de jamón.
+Dialogue: 0,0:00:08.53,0:00:08.64,Kin,,0,0,0,,Una torta{\alpha&HFF&} de jamón.
+Dialogue: 0,0:00:08.64,0:00:08.75,Kin,,0,0,0,,Una torta de{\alpha&HFF&} jamón.
+Dialogue: 0,0:00:08.75,0:00:10.62,Kin,,0,0,0,,{\fad(0,250)}Una torta de jamón.
+Dialogue: 0,0:00:35.34,0:00:35.45,Kin,,0,0,0,,Su{\alpha&HFF&} único regalo.
+Dialogue: 0,0:00:35.45,0:00:35.56,Kin,,0,0,0,,Su único{\alpha&HFF&} regalo.
+Dialogue: 0,0:00:35.56,0:00:37.94,Kin,,0,0,0,,{\fad(0,250)}Su único regalo.
+Dialogue: 0,0:01:15.48,0:01:15.59,Kin,,0,0,0,,Sin{\alpha&HFF&} querer queriendo.
+Dialogue: 0,0:01:15.59,0:01:15.70,Kin,,0,0,0,,Sin querer{\alpha&HFF&} queriendo.
+Dialogue: 0,0:01:15.70,0:01:18.08,Kin,,0,0,0,,{\fad(0,250)}Sin querer queriendo.
+Dialogue: 0,0:02:59.07,0:02:59.18,Kin,,0,0,0,,Que{\alpha&HFF&} todos los días del año sea Navidad.
+Dialogue: 0,0:02:59.18,0:02:59.29,Kin,,0,0,0,,Que todos{\alpha&HFF&} los días del año sea Navidad.
+Dialogue: 0,0:02:59.29,0:02:59.40,Kin,,0,0,0,,Que todos los{\alpha&HFF&} días del año sea Navidad.
+Dialogue: 0,0:02:59.40,0:02:59.51,Kin,,0,0,0,,Que todos los días{\alpha&HFF&} del año sea Navidad.
+Dialogue: 0,0:02:59.51,0:02:59.62,Kin,,0,0,0,,Que todos los días del{\alpha&HFF&} año sea Navidad.
+Dialogue: 0,0:02:59.62,0:02:59.73,Kin,,0,0,0,,Que todos los días del año{\alpha&HFF&} sea Navidad.
+Dialogue: 0,0:02:59.73,0:02:59.84,Kin,,0,0,0,,Que todos los días del año sea{\alpha&HFF&} Navidad.
+Dialogue: 0,0:02:59.84,0:03:02.27,Kin,,0,0,0,,{\fad(0,250)}Que todos los días del año sea Navidad.
+Dialogue: 0,0:04:25.40,0:04:25.51,Kin,,0,0,0,,¿Qué{\alpha&HFF&} no ves que es un niño pobre?
+Dialogue: 0,0:04:25.51,0:04:25.62,Kin,,0,0,0,,¿Qué no{\alpha&HFF&} ves que es un niño pobre?
+Dialogue: 0,0:04:25.62,0:04:25.73,Kin,,0,0,0,,¿Qué no ves{\alpha&HFF&} que es un niño pobre?
+Dialogue: 0,0:04:25.73,0:04:25.84,Kin,,0,0,0,,¿Qué no ves que{\alpha&HFF&} es un niño pobre?
+Dialogue: 0,0:04:25.84,0:04:25.95,Kin,,0,0,0,,¿Qué no ves que es{\alpha&HFF&} un niño pobre?
+Dialogue: 0,0:04:25.95,0:04:26.06,Kin,,0,0,0,,¿Qué no ves que es un{\alpha&HFF&} niño pobre?
+Dialogue: 0,0:04:26.06,0:04:26.17,Kin,,0,0,0,,¿Qué no ves que es un niño{\alpha&HFF&} pobre?
+Dialogue: 0,0:04:26.17,0:04:28.90,Kin,,0,0,0,,{\fad(0,250)}¿Qué no ves que es un niño pobre?
+Dialogue: 0,0:04:57.76,0:04:57.87,Kin,,0,0,0,,No{\alpha&HFF&} era un chiste. Era hambre.
+Dialogue: 0,0:04:57.87,0:04:57.98,Kin,,0,0,0,,No era{\alpha&HFF&} un chiste. Era hambre.
+Dialogue: 0,0:04:57.98,0:04:58.09,Kin,,0,0,0,,No era un{\alpha&HFF&} chiste. Era hambre.
+Dialogue: 0,0:04:58.09,0:04:58.20,Kin,,0,0,0,,No era un chiste.{\alpha&HFF&} Era hambre.
+Dialogue: 0,0:04:58.20,0:04:58.31,Kin,,0,0,0,,No era un chiste. Era{\alpha&HFF&} hambre.
+Dialogue: 0,0:04:58.31,0:05:00.96,Kin,,0,0,0,,{\fad(0,250)}No era un chiste. Era hambre.
+Dialogue: 0,0:06:43.27,0:06:43.38,Kin,,0,0,0,,Los{\alpha&HFF&} que menos tienen…
+Dialogue: 0,0:06:43.38,0:06:43.49,Kin,,0,0,0,,Los que{\alpha&HFF&} menos tienen…
+Dialogue: 0,0:06:43.49,0:06:43.60,Kin,,0,0,0,,Los que menos{\alpha&HFF&} tienen…
+Dialogue: 0,0:06:43.60,0:06:45.47,Kin,,0,0,0,,{\fad(0,250)}Los que menos tienen…
+Dialogue: 0,0:06:44.41,0:06:44.52,Kin,,0,0,0,,…son{\alpha&HFF&} los que más dan.
+Dialogue: 0,0:06:44.52,0:06:44.63,Kin,,0,0,0,,…son los{\alpha&HFF&} que más dan.
+Dialogue: 0,0:06:44.63,0:06:44.74,Kin,,0,0,0,,…son los que{\alpha&HFF&} más dan.
+Dialogue: 0,0:06:44.74,0:06:44.85,Kin,,0,0,0,,…son los que más{\alpha&HFF&} dan.
+Dialogue: 0,0:06:44.85,0:06:47.01,Kin,,0,0,0,,{\fad(0,250)}…son los que más dan.
+Dialogue: 0,0:07:49.86,0:07:49.97,Kin,,0,0,0,,Su{\alpha&HFF&} única familia.
+Dialogue: 0,0:07:49.97,0:07:50.08,Kin,,0,0,0,,Su única{\alpha&HFF&} familia.
+Dialogue: 0,0:07:50.08,0:07:52.46,Kin,,0,0,0,,{\fad(0,250)}Su única familia.
+Dialogue: 0,0:08:18.86,0:08:18.97,Kin,,0,0,0,,Para{\alpha&HFF&} que se vuelva bueno.
+Dialogue: 0,0:08:18.97,0:08:19.08,Kin,,0,0,0,,Para que{\alpha&HFF&} se vuelva bueno.
+Dialogue: 0,0:08:19.08,0:08:19.19,Kin,,0,0,0,,Para que se{\alpha&HFF&} vuelva bueno.
+Dialogue: 0,0:08:19.19,0:08:19.30,Kin,,0,0,0,,Para que se vuelva{\alpha&HFF&} bueno.
+Dialogue: 0,0:08:19.30,0:08:21.86,Kin,,0,0,0,,{\fad(0,250)}Para que se vuelva bueno.
+Dialogue: 0,0:09:02.19,0:09:02.30,Kin,,0,0,0,,Ya{\alpha&HFF&} de grande lo entendí.
+Dialogue: 0,0:09:02.30,0:09:02.41,Kin,,0,0,0,,Ya de{\alpha&HFF&} grande lo entendí.
+Dialogue: 0,0:09:02.41,0:09:02.52,Kin,,0,0,0,,Ya de grande{\alpha&HFF&} lo entendí.
+Dialogue: 0,0:09:02.52,0:09:02.63,Kin,,0,0,0,,Ya de grande lo{\alpha&HFF&} entendí.
+Dialogue: 0,0:09:02.63,0:09:05.19,Kin,,0,0,0,,{\fad(0,250)}Ya de grande lo entendí.

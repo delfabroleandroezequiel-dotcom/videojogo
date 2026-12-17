@@ -1,0 +1,117 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\HqRjQ4yDVew\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Mario.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Mario.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Mario2D\\voces\\b2_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Mario2D\\Short02_DoomMario3.mp4",
+ "body": 7.2,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\T1Wvei2U2Gs\\fuente.mp4",
+   "t": 39.0,
+   "d": 1.4,
+   "mode": "crop",
+   "x": 656
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1YWD6Y9FUuw\\fuente.mp4",
+   "t": 14.5,
+   "d": 1.26,
+   "mode": "box",
+   "x": 410,
+   "y": 20,
+   "w": 380,
+   "h": 675
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1YWD6Y9FUuw\\fuente.mp4",
+   "t": 30.0,
+   "d": 0.9,
+   "mode": "box",
+   "x": 340,
+   "y": 20,
+   "w": 380,
+   "h": 675
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\_55s6H_49Rk\\fuente.mp4",
+   "t": 50.0,
+   "d": 1.4,
+   "mode": "still",
+   "x": 175,
+   "y": 0,
+   "w": 405,
+   "h": 720,
+   "zoom": 0.12
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\_55s6H_49Rk\\fuente.mp4",
+   "t": 198.5,
+   "d": 1.15,
+   "mode": "still",
+   "x": 860,
+   "y": 150,
+   "w": 230,
+   "h": 409,
+   "zoom": 0.12
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\T1Wvei2U2Gs\\fuente.mp4",
+   "t": 47.6,
+   "d": 1.09,
+   "mode": "crop",
+   "x": 656
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.52
+  ],
+  [
+   "LOS CREADORES|DE DOOM",
+   "white,yellow",
+   0.52,
+   1.4
+  ],
+  [
+   "HICIERON|MARIO BROS 3",
+   "white,yellow",
+   1.4,
+   2.66
+  ],
+  [
+   "PARA PC",
+   "yellow",
+   2.66,
+   3.46
+  ],
+  [
+   "SE LO MOSTRARON",
+   "white",
+   3.46,
+   4.38
+  ],
+  [
+   "A NINTENDO",
+   "yellow",
+   4.38,
+   5.02
+  ],
+  [
+   "LES DIJO|QUE NO",
+   "white,yellow",
+   5.02,
+   6.08
+  ],
+  [
+   "Y CREARON|DOOM",
+   "white,yellow",
+   6.08,
+   7.1
+  ]
+ ]
+}

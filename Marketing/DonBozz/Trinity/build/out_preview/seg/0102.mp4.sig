@@ -1,0 +1,1 @@
+SHOT|CENA|254.892|73|73|960|crop=trunc(iw*0.86/2)*2:trunc(ih*0.86/2)*2:trunc(iw*0.02):trunc(ih*0.02),

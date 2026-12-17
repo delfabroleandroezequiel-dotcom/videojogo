@@ -1,0 +1,1 @@
+SHOT|E06|289.406|128|128|1920|crop=trunc(iw*0.82/2)*2:trunc(ih*0.82/2)*2:trunc(iw*0.18):trunc(ih*0.18),

@@ -1,0 +1,99 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\GS-7FANuSa0\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Silksong.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Silksong.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Silksong\\voces\\k3_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Silksong\\Short03_NoVaAlFinal.mp4",
+ "body": 7.1,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\GS-7FANuSa0\\fuente.mp4",
+   "t": 231.6,
+   "d": 1.75,
+   "mode": "crop",
+   "x": 480
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\GS-7FANuSa0\\fuente.mp4",
+   "t": 210.0,
+   "d": 1.75,
+   "mode": "crop",
+   "x": 760
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\GS-7FANuSa0\\fuente.mp4",
+   "t": 382.0,
+   "d": 1.3,
+   "mode": "fit",
+   "x": 380,
+   "y": 80,
+   "w": 1500,
+   "h": 1000
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\GS-7FANuSa0\\fuente.mp4",
+   "t": 225.5,
+   "d": 1.1,
+   "mode": "crop",
+   "x": 700
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\GS-7FANuSa0\\fuente.mp4",
+   "t": 430.0,
+   "d": 1.2,
+   "mode": "crop",
+   "x": 600
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.48
+  ],
+  [
+   "CON EL|PARASITO",
+   "white,yellow",
+   0.48,
+   1.1
+  ],
+  [
+   "ENCIMA",
+   "yellow",
+   1.1,
+   1.74
+  ],
+  [
+   "HORNET|SE NIEGA",
+   "white,yellow",
+   1.74,
+   2.7
+  ],
+  [
+   "A IR A LA|PELEA FINAL",
+   "white,yellow",
+   2.7,
+   3.48
+  ],
+  [
+   "DEL DLC|DE SILKSONG",
+   "white,yellow",
+   3.48,
+   4.8
+  ],
+  [
+   "DICE QUE EN|ESE ESTADO",
+   "white",
+   4.8,
+   5.74
+  ],
+  [
+   "NO PUEDE|GANAR",
+   "yellow",
+   5.74,
+   7.0
+  ]
+ ]
+}
