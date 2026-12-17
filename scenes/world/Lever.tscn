@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://lever_main"]
 
 [ext_resource type="Script" path="res://scripts/world/Lever.cs" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://b4quybk4qhk7i" path="res://assets/sprites/deco/pixellab/mina/PalancaIzquierda.png" id="2_off"]
-[ext_resource type="Texture2D" uid="uid://e6jnxynx321k" path="res://assets/sprites/deco/pixellab/mina/PalancaDerecha.png" id="3_on"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/PalancaMaderaIzquierda.png" id="2_off"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/PalancaMaderaDerecha.png" id="3_on"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lever"]
 size = Vector2(20, 32)
@@ -19,7 +19,7 @@ shape = SubResource("RectangleShape2D_lever")
 
 [node name="Sprite" type="Sprite2D" parent="."]
 texture_filter = 1
-position = Vector2(0, -2.5)
+position = Vector2(0, 0)
 texture = ExtResource("2_off")
 
 [node name="InteractPrompt" type="Label" parent="."]

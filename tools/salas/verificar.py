@@ -176,7 +176,8 @@ for f in SALAS:
         if c["tipo"] == "escombro" and not DESPUES:
             sol |= {(c["cx"] + i, c["cy"] - k) for i in range(c.get("ancho", 2)) for k in range(c["alto"])}
     P = puestos(s, sol)
-    escal = list(s.escaleras)
+    # en el juego los pies suben hasta el borde de arriba de la escalera (Y(a)): o sea, parado en la fila a-1
+    escal = [(cx, a - 1, b) for (cx, a, b) in s.escaleras]
     for c in s.cosas:  # the lift behaves like a ladder you can step off at any height
         if c["tipo"] == "ascensor":
             escal.append((c["cx"], c["hasta"] - 1, c["cy"]))

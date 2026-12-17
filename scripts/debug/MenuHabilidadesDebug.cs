@@ -1,6 +1,7 @@
 using Godot;
 using Metroidvania.Player;
 using Metroidvania.Save;
+using Metroidvania.Shared;
 
 namespace Metroidvania.Debug;
 
@@ -63,6 +64,10 @@ public partial class MenuHabilidadesDebug : CanvasLayer
 		};
 		filaEstus.AddChild(_estus);
 		box.AddChild(filaEstus);
+		// Every hit on an enemy kills it (bosses with phases drop to the next one).
+		var instakill = new CheckBox { Text = "Instakill (matar de 1 golpe)", ButtonPressed = Stats.DebugInstakill };
+		instakill.Toggled += on => Stats.DebugInstakill = on;
+		box.AddChild(instakill);
 		var scroll = new ScrollContainer { CustomMinimumSize = new Vector2(280f, 420f) };
 		_lista = new VBoxContainer();
 		scroll.AddChild(_lista);

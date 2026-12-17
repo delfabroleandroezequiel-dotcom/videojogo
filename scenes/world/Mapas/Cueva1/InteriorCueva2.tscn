@@ -9281,8 +9281,8 @@ Height = 273.0
 
 [node name="ACueva1" parent="." unique_id=234455550 instance=ExtResource("15_v1v1b")]
 position = Vector2(-165, 158)
-TargetScenePath = "res://scenes/world/Mapas/Cueva1/InteriorCueva1.tscn"
-TargetSpawnPosition = Vector2(1420, 882)
+TargetScenePath = "res://scenes/world/Mapas/Cueva1/InteriorCueva1Esmeralda.tscn"
+TargetSpawnPosition = Vector2(1712, 628)
 Width = 354.0
 Height = 273.0
 

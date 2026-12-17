@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/CompuertaCandados.cs" id="1_compuerta"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/pixellab/CompuertaCadena.png" id="2_tapa"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/pixellab/CandadoRojo.png" id="3_rojo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/pixellab/CandadoVerde.png" id="4_verde"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/pixellab/CandadoVioleta.png" id="5_violeta"]
+
+[node name="GranSello" type="Node2D"]
+script = ExtResource("1_compuerta")
+KeyItemIds = PackedStringArray("item_key_seal_red", "item_key_seal_violet", "item_key_seal_green")
+PadlockTextures = [ExtResource("3_rojo"), ExtResource("5_violeta"), ExtResource("4_verde")]
+PadlockOffsets = PackedVector2Array(-52, 16, 0, 16, 57, 16)
+LidTexture = ExtResource("2_tapa")

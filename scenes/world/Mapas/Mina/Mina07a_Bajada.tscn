@@ -546,7 +546,7 @@ position = Vector2(300, -6)
 [node name="HaciaHabitacionGransin" parent="." instance=ExtResource("12_transicion")]
 position = Vector2(15, -59)
 TargetScenePath = "res://scenes/world/Mapas/HabitacionRecompensaSpider.tscn"
-TargetSpawnPosition = Vector2(620, 350)
+TargetSpawnPosition = Vector2(1456, -40)
 Width = 30.0
 Height = 200.0
 

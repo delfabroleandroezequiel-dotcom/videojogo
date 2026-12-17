@@ -22,6 +22,9 @@ public partial class EntradaArana : Node2D
 	[Export] public string BossNameKey = "BOSS_ARANA_NOMBRE";
 	[Export] public AudioStream BossMusic;
 	[Export] public float MusicVolumeDb = -6f;
+	// The room has a ZonaCinematica: the short version waits for it (VersionCorta) instead of
+	// starting on load.
+	[Export] public bool EsperarZona;
 
 	private Node2D _boss;
 	private MusicCrossfader _music;
@@ -38,7 +41,14 @@ public partial class EntradaArana : Node2D
 				SaveManager.Instance.MarkCutscenePlayed(CinematicId);
 			return;
 		}
-		if (!string.IsNullOrEmpty(CinematicId) && SaveManager.Instance.IsCutscenePlayed(CinematicId))
+		if (!EsperarZona && !string.IsNullOrEmpty(CinematicId) && SaveManager.Instance.IsCutscenePlayed(CinematicId))
+			_ = ShortVersion();
+	}
+
+	// Called by the room's ZonaCinematica when the long cinematic was already seen.
+	public void VersionCorta()
+	{
+		if (!_awake && _boss is not null && !_boss.IsQueuedForDeletion())
 			_ = ShortVersion();
 	}
 

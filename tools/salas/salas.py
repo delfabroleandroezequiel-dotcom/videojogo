@@ -43,7 +43,7 @@ def bocamina():
     s.roca(91, 13, 94, 13)                   # shelf 4 rows over the plank: double jump (lock)
     # things
     s.cosa("jugador", 4, 8)
-    s.cosa("pendiente", 0, 8, nombre="ConexionPendiente_Superficie")
+    s.cosa("pendiente", 0, 8, nombre="ConexionPendiente_Superficie")  # en la .tscn ya es HaciaCapulino (2026-12-16, a mano)
     s.cosa("cofre", 25, 21, oro=40, nombre="CofreMiga")             # seen from bridge 1
     s.cosa("rata", 33, 21)
     s.cosa("rata", 30, 21); s.cosa("rata", 37, 21)        # the rat nest: 3 rats in the low gallery

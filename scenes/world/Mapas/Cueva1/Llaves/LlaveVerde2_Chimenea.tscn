@@ -7,9 +7,16 @@
 [ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="jugador"]
 [ext_resource type="PackedScene" path="res://scenes/world/ItemPickup.tscn" id="llave"]
 [ext_resource type="Resource" path="res://resources/items/llave_sello_verde.tres" id="llave_llave_sello_verde"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/LuzCueva.tscn" id="luz"]
 [ext_resource type="PackedScene" path="res://scenes/world/Enemigos/MurcielagoChico.tscn" id="murcielago"]
-[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/MuroCargado.tscn" id="muro"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/MuroCargadoCueva.tscn" id="muro"]
+[ext_resource type="Script" path="res://scripts/world/ParallaxFollow.cs" id="parallax"]
 [ext_resource type="PackedScene" path="res://scenes/world/LevelTransition.tscn" id="transicion"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/CavernaEsmeraldaSuave.png" id="tx_fondo"]
+[ext_resource type="PackedScene" path="res://scenes/world/Mapas/Cueva1/Llaves/LlaveVerde2_Chimenea_Arte.tscn" id="arte"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/CuevaCapas/CapaSiluetasVerdeSinTecho.png" id="tx_cueva_siluetas"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/CuevaCapas/RocasTechoVerde.png" id="tx_cueva_techo"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/CuevaCapas/RocasSueloVerde.png" id="tx_cueva_suelo"]
 
 [sub_resource type="RectangleShape2D" id="R_1120x128"]
 size = Vector2(1120, 128)
@@ -68,13 +75,73 @@ offset_right = 1872
 offset_bottom = 528
 color = Color(0.17, 0.18, 0.22, 1)
 
+[node name="FondoMina" type="Node2D" parent="."]
+modulate = Color(0.82, 0.8, 0.86, 1)
+z_index = -20
+script = ExtResource("parallax")
+ParallaxFactor = Vector2(0.9, 1)
+FollowCamera = true
+FitViewHeightSource = 916.0
+FitOverscan = 1.35
+
+[node name="Sprite" type="Sprite2D" parent="FondoMina"]
+texture = ExtResource("tx_fondo")
+
+[node name="CapaSiluetasCueva" type="Node2D" parent="."]
+z_index = -9
+script = ExtResource("parallax")
+ParallaxFactor = Vector2(0.75, 1)
+FollowCamera = true
+FitViewHeightSource = 384.0
+
+[node name="Sprite" type="Sprite2D" parent="CapaSiluetasCueva"]
+texture_repeat = 3
+modulate = Color(0.52, 0.46, 0.5, 1)
+position = Vector2(-8000, -114)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("tx_cueva_siluetas")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 8448, 224)
+
+[node name="RocasFrenteCueva" type="Node2D" parent="."]
+z_index = 10
+script = ExtResource("parallax")
+ParallaxFactor = Vector2(-0.15, 0)
+FollowCamera = true
+
+[node name="Techo" type="Sprite2D" parent="RocasFrenteCueva"]
+texture_repeat = 3
+position = Vector2(-1000, -1420)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("tx_cueva_techo")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2640, 224)
+
+[node name="Suelo" type="Sprite2D" parent="RocasFrenteCueva"]
+texture_repeat = 3
+position = Vector2(-1000, -73)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("tx_cueva_suelo")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2640, 224)
+
+[node name="Oscuridad" type="CanvasModulate" parent="."]
+color = Color(0.05, 0.05, 0.08, 1)
+
 [node name="Colisiones" type="StaticBody2D" parent="."]
 
 [node name="PlataformasOneWay" type="StaticBody2D" parent="."]
 collision_layer = 49
 
 [node name="Visible" type="Node2D" parent="."]
+visible = false
 z_index = -1
+
+[node name="Arte" parent="." instance=ExtResource("arte")]
+modulate = Color(0.9, 0.8, 0.88, 1)
 
 [node name="Objetos" type="Node2D" parent="."]
 
@@ -439,12 +506,22 @@ Size = Vector2(60, 60)
 position = Vector2(432, -990)
 Item = ExtResource("llave_llave_sello_verde")
 
+[node name="Luz1" parent="Objetos" instance=ExtResource("luz")]
+position = Vector2(464, -1040)
+
+[node name="Luz2" parent="Objetos" instance=ExtResource("luz")]
+position = Vector2(784, -336)
+
+[node name="Luz3" parent="Objetos" instance=ExtResource("luz")]
+position = Vector2(720, -720)
+
 [node name="MuroChimenea" parent="Trampas" instance=ExtResource("muro")]
 position = Vector2(368, -532)
 
 [node name="CofreChimenea" parent="Objetos" instance=ExtResource("cofre")]
 position = Vector2(240, -472)
 GoldReward = 250
+SkinIndex = 2
 
 [node name="Murcielago1" parent="Enemigos" instance=ExtResource("murcielago")]
 position = Vector2(720, -304)

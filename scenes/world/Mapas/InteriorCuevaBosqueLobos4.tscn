@@ -2542,7 +2542,7 @@ tile_set = SubResource("TileSet_bn06r")
 [node name="LevelTransition2" parent="." unique_id=2116574566 instance=ExtResource("10_oleth")]
 position = Vector2(756, 382)
 TargetScenePath = "res://scenes/world/Mapas/SpiderBossArena.tscn"
-TargetSpawnPosition = Vector2(-693, -247)
+TargetSpawnPosition = Vector2(80, 56)
 Width = 321.0
 Height = 800.0
 

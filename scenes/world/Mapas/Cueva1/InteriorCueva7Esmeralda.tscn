@@ -1,0 +1,407 @@
+[gd_scene format=3 uid="uid://d3t8tot06aicf"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Mapas/Cueva1/InteriorCueva7Esmeralda_Arte.tscn" id="arte"]
+[ext_resource type="PackedScene" uid="uid://h2wn6f1r0jji" path="res://scenes/world/Enemigos/Bandido4.tscn" id="bandido4"]
+[ext_resource type="Script" uid="uid://cf0cw8l5t4n47" path="res://scripts/save/LevelBootstrap.cs" id="bootstrap"]
+[ext_resource type="Resource" path="res://resources/camera/OpenZoneCamera.tres" id="camara"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/CompuertaCandadosCueva.tscn" id="compuerta"]
+[ext_resource type="PackedScene" uid="uid://7qmgnmcio1w2" path="res://scenes/world/Enemigos/BandidoCorpulento.tscn" id="corpulento"]
+[ext_resource type="PackedScene" path="res://scenes/world/Ladder.tscn" id="escalera"]
+[ext_resource type="PackedScene" uid="uid://b3xqj8m0p7v2k" path="res://scenes/player/Player.tscn" id="jugador"]
+[ext_resource type="Script" uid="uid://krksx73xr6n7" path="res://scripts/world/ParallaxFollow.cs" id="parallax"]
+[ext_resource type="PackedScene" uid="uid://dwgsommb60mbk" path="res://scenes/world/LevelTransition.tscn" id="transicion"]
+[ext_resource type="Texture2D" uid="uid://cx8fjty8af2in" path="res://assets/backgrounds/CuevaCapas/CapaSiluetasVerdeSinTecho.png" id="tx_cueva_siluetas"]
+[ext_resource type="Texture2D" uid="uid://de1adtw63684a" path="res://assets/backgrounds/CuevaCapas/RocasSueloVerde.png" id="tx_cueva_suelo"]
+[ext_resource type="Texture2D" uid="uid://cmj2ld8oqwo7u" path="res://assets/backgrounds/CuevaCapas/RocasTechoVerde.png" id="tx_cueva_techo"]
+[ext_resource type="Texture2D" uid="uid://bt2ipbdkle6ti" path="res://assets/sprites/deco/CuevaKit/EscaleraRaices.png" id="tx_escalera_raices"]
+[ext_resource type="Texture2D" uid="uid://8t5n16x8ouff" path="res://assets/sprites/deco/CavernaEsmeraldaSuave.png" id="tx_fondo"]
+
+[sub_resource type="RectangleShape2D" id="R_1248x64"]
+size = Vector2(1248, 64)
+
+[sub_resource type="RectangleShape2D" id="R_320x64"]
+size = Vector2(320, 64)
+
+[sub_resource type="RectangleShape2D" id="R_32x32"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="R_32x384"]
+size = Vector2(32, 384)
+
+[sub_resource type="RectangleShape2D" id="R_288x32"]
+size = Vector2(288, 32)
+
+[sub_resource type="RectangleShape2D" id="R_32x160"]
+size = Vector2(32, 160)
+
+[sub_resource type="RectangleShape2D" id="R_128x224"]
+size = Vector2(128, 224)
+
+[sub_resource type="RectangleShape2D" id="R_64x192"]
+size = Vector2(64, 192)
+
+[sub_resource type="RectangleShape2D" id="R_416x160"]
+size = Vector2(416, 160)
+
+[sub_resource type="RectangleShape2D" id="R_96x160"]
+size = Vector2(96, 160)
+
+[sub_resource type="RectangleShape2D" id="R_736x160"]
+size = Vector2(736, 160)
+
+[node name="InteriorCueva7Esmeralda" type="Node2D" unique_id=727174223]
+script = ExtResource("bootstrap")
+ScenePath = "res://scenes/world/Mapas/Cueva1/InteriorCueva7Esmeralda.tscn"
+ZoneName = "CUEVA ESMERALDA"
+CameraProfile = ExtResource("camara")
+CameraLimitLeft = 0
+CameraLimitRight = 1664
+CameraLimitTop = 0
+CameraLimitBottom = 768
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=1224122693]
+z_index = -50
+offset_left = -400.0
+offset_top = -400.0
+offset_right = 2064.0
+offset_bottom = 1168.0
+color = Color(0.17, 0.18, 0.22, 1)
+
+[node name="FondoMina" type="Node2D" parent="." unique_id=568179769]
+modulate = Color(0.82, 0.8, 0.86, 1)
+z_index = -20
+script = ExtResource("parallax")
+ParallaxFactor = Vector2(0.9, 1)
+FollowCamera = true
+FitViewHeightSource = 916.0
+FitOverscan = 1.35
+
+[node name="Sprite" type="Sprite2D" parent="FondoMina" unique_id=1530471353]
+texture = ExtResource("tx_fondo")
+
+[node name="CapaSiluetasCueva" type="Node2D" parent="." unique_id=470928424]
+z_index = -9
+script = ExtResource("parallax")
+ParallaxFactor = Vector2(0.75, 1)
+FollowCamera = true
+FitViewHeightSource = 384.0
+
+[node name="Sprite" type="Sprite2D" parent="CapaSiluetasCueva" unique_id=1523855545]
+modulate = Color(0.52, 0.46, 0.5, 1)
+texture_repeat = 3
+position = Vector2(-8000, -114)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("tx_cueva_siluetas")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 8448, 224)
+
+[node name="RocasFrenteCueva" type="Node2D" parent="." unique_id=206256527]
+z_index = 10
+script = ExtResource("parallax")
+ParallaxFactor = Vector2(-0.15, 0)
+FollowCamera = true
+
+[node name="Techo" type="Sprite2D" parent="RocasFrenteCueva" unique_id=1235703481]
+texture_repeat = 3
+position = Vector2(-1000, -40)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("tx_cueva_techo")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2640, 224)
+
+[node name="Suelo" type="Sprite2D" parent="RocasFrenteCueva" unique_id=751748268]
+texture_repeat = 3
+position = Vector2(-1000, 535)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("tx_cueva_suelo")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 2640, 224)
+
+[node name="Oscuridad" type="CanvasModulate" parent="." unique_id=1356634155]
+color = Color(0.05, 0.05, 0.08, 1)
+
+[node name="Colisiones" type="StaticBody2D" parent="." unique_id=1102346837]
+
+[node name="Roca1" type="CollisionShape2D" parent="Colisiones" unique_id=188874307]
+position = Vector2(624, 32)
+shape = SubResource("R_1248x64")
+
+[node name="Roca2" type="CollisionShape2D" parent="Colisiones" unique_id=33892963]
+position = Vector2(1504, 32)
+shape = SubResource("R_320x64")
+
+[node name="Roca3" type="CollisionShape2D" parent="Colisiones" unique_id=177712101]
+position = Vector2(16, 80)
+shape = SubResource("R_32x32")
+
+[node name="Roca4" type="CollisionShape2D" parent="Colisiones" unique_id=2110241400]
+position = Vector2(1648, 256)
+shape = SubResource("R_32x384")
+
+[node name="Roca5" type="CollisionShape2D" parent="Colisiones" unique_id=275923635]
+position = Vector2(144, 272)
+shape = SubResource("R_288x32")
+
+[node name="Roca6" type="CollisionShape2D" parent="Colisiones" unique_id=1931723647]
+position = Vector2(16, 368)
+shape = SubResource("R_32x160")
+
+[node name="Roca7" type="CollisionShape2D" parent="Colisiones" unique_id=1825252192]
+position = Vector2(1296, 336)
+shape = SubResource("R_288x32")
+
+[node name="Roca8" type="CollisionShape2D" parent="Colisiones" unique_id=804228793]
+position = Vector2(544, 656)
+shape = SubResource("R_128x224")
+
+[node name="Roca9" type="CollisionShape2D" parent="Colisiones" unique_id=1612005760]
+position = Vector2(448, 672)
+shape = SubResource("R_64x192")
+
+[node name="Roca10" type="CollisionShape2D" parent="Colisiones" unique_id=1423377889]
+position = Vector2(640, 672)
+shape = SubResource("R_64x192")
+
+[node name="Roca11" type="CollisionShape2D" parent="Colisiones" unique_id=1880191528]
+position = Vector2(208, 688)
+shape = SubResource("R_416x160")
+
+[node name="Roca12" type="CollisionShape2D" parent="Colisiones" unique_id=1075565911]
+position = Vector2(720, 688)
+shape = SubResource("R_96x160")
+
+[node name="Roca13" type="CollisionShape2D" parent="Colisiones" unique_id=392040139]
+position = Vector2(1296, 688)
+shape = SubResource("R_736x160")
+
+[node name="Rampa1" type="CollisionPolygon2D" parent="Colisiones" unique_id=1706876762]
+polygon = PackedVector2Array(352, 608, 480, 544, 480, 608)
+
+[node name="Rampa2" type="CollisionPolygon2D" parent="Colisiones" unique_id=537612357]
+polygon = PackedVector2Array(608, 544, 736, 608, 608, 608)
+
+[node name="PlataformasOneWay" type="StaticBody2D" parent="." unique_id=259078176]
+collision_layer = 49
+
+[node name="Visible" type="Node2D" parent="." unique_id=910252992]
+visible = false
+z_index = -1
+
+[node name="Roca1" type="ColorRect" parent="Visible" unique_id=1390331385]
+offset_right = 1248.0
+offset_bottom = 64.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca2" type="ColorRect" parent="Visible" unique_id=1039258239]
+offset_left = 1344.0
+offset_right = 1664.0
+offset_bottom = 64.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca3" type="ColorRect" parent="Visible" unique_id=1784232014]
+offset_top = 64.0
+offset_right = 32.0
+offset_bottom = 96.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca4" type="ColorRect" parent="Visible" unique_id=1439006966]
+offset_left = 1632.0
+offset_top = 64.0
+offset_right = 1664.0
+offset_bottom = 448.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca5" type="ColorRect" parent="Visible" unique_id=144636110]
+offset_top = 256.0
+offset_right = 288.0
+offset_bottom = 288.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca6" type="ColorRect" parent="Visible" unique_id=1935090619]
+offset_top = 288.0
+offset_right = 32.0
+offset_bottom = 448.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca7" type="ColorRect" parent="Visible" unique_id=1111776620]
+offset_left = 1152.0
+offset_top = 320.0
+offset_right = 1440.0
+offset_bottom = 352.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca8" type="ColorRect" parent="Visible" unique_id=1701724562]
+offset_left = 480.0
+offset_top = 544.0
+offset_right = 608.0
+offset_bottom = 768.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca9" type="ColorRect" parent="Visible" unique_id=1545198668]
+offset_left = 416.0
+offset_top = 576.0
+offset_right = 480.0
+offset_bottom = 768.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca10" type="ColorRect" parent="Visible" unique_id=1027408944]
+offset_left = 608.0
+offset_top = 576.0
+offset_right = 672.0
+offset_bottom = 768.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca11" type="ColorRect" parent="Visible" unique_id=1680946080]
+offset_top = 608.0
+offset_right = 416.0
+offset_bottom = 768.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca12" type="ColorRect" parent="Visible" unique_id=85106757]
+offset_left = 672.0
+offset_top = 608.0
+offset_right = 768.0
+offset_bottom = 768.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca13" type="ColorRect" parent="Visible" unique_id=1556070135]
+offset_left = 928.0
+offset_top = 608.0
+offset_right = 1664.0
+offset_bottom = 768.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Borde1" type="ColorRect" parent="Visible" unique_id=30083355]
+offset_top = 256.0
+offset_right = 288.0
+offset_bottom = 260.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde2" type="ColorRect" parent="Visible" unique_id=1883130173]
+offset_left = 1152.0
+offset_top = 320.0
+offset_right = 1440.0
+offset_bottom = 324.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde3" type="ColorRect" parent="Visible" unique_id=1492902014]
+offset_left = 480.0
+offset_top = 544.0
+offset_right = 608.0
+offset_bottom = 548.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde4" type="ColorRect" parent="Visible" unique_id=1852055302]
+offset_top = 608.0
+offset_right = 352.0
+offset_bottom = 612.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde5" type="ColorRect" parent="Visible" unique_id=414308134]
+offset_left = 736.0
+offset_top = 608.0
+offset_right = 768.0
+offset_bottom = 612.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde6" type="ColorRect" parent="Visible" unique_id=44929519]
+offset_left = 928.0
+offset_top = 608.0
+offset_right = 1664.0
+offset_bottom = 612.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Rampa1" type="Polygon2D" parent="Visible" unique_id=1215132968]
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(352, 608, 480, 544, 480, 608)
+
+[node name="Rampa1Borde" type="Line2D" parent="Visible" unique_id=1400448704]
+points = PackedVector2Array(352, 608, 480, 544)
+width = 4.0
+default_color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Rampa2" type="Polygon2D" parent="Visible" unique_id=565802822]
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(608, 544, 736, 608, 608, 608)
+
+[node name="Rampa2Borde" type="Line2D" parent="Visible" unique_id=423065228]
+points = PackedVector2Array(608, 544, 736, 608)
+width = 4.0
+default_color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Arte" parent="." unique_id=1659059706 instance=ExtResource("arte")]
+modulate = Color(0.9, 0.8, 0.88, 1)
+
+[node name="Objetos" type="Node2D" parent="." unique_id=2056030895]
+
+[node name="Escalera1" parent="Objetos" unique_id=836764135 instance=ExtResource("escalera")]
+position = Vector2(304, 432)
+LadderTexture = ExtResource("tx_escalera_raices")
+VisualWidth = 44.0
+TileSourceRect = Rect2(0, 0, 32, 97)
+
+[node name="Escalera2" parent="Objetos" unique_id=202694466 instance=ExtResource("escalera")]
+position = Vector2(1456, 464)
+LadderTexture = ExtResource("tx_escalera_raices")
+VisualWidth = 44.0
+TileSourceRect = Rect2(0, 0, 32, 97)
+
+[node name="Escalera3" parent="Objetos" unique_id=430863259 instance=ExtResource("escalera")]
+position = Vector2(1296, 160)
+LadderTexture = ExtResource("tx_escalera_raices")
+VisualWidth = 44.0
+TileSourceRect = Rect2(0, 0, 32, 97)
+
+[node name="Trampas" type="Node2D" parent="." unique_id=604583462]
+
+[node name="Enemigos" type="Node2D" parent="." unique_id=8822414]
+
+[node name="BandidoCorpulento1" parent="Enemigos" unique_id=1201707430 instance=ExtResource("corpulento")]
+position = Vector2(1104, 565)
+
+[node name="Bandido4_1" parent="Enemigos" unique_id=510925542 instance=ExtResource("bandido4")]
+position = Vector2(1232, 568)
+
+[node name="GranSello1" parent="." unique_id=873123764 instance=ExtResource("compuerta")]
+position = Vector2(848, 616)
+
+[node name="HaciaCueva6" parent="." unique_id=232585400 instance=ExtResource("transicion")]
+position = Vector2(15, 256)
+TargetScenePath = "res://scenes/world/Mapas/Cueva1/InteriorCueva6Esmeralda.tscn"
+TargetSpawnPosition = Vector2(2864, 408)
+Width = 30.0
+Height = 200.0
+
+[node name="HaciaRoja" parent="." unique_id=1549437227 instance=ExtResource("transicion")]
+position = Vector2(15, 608)
+TargetScenePath = "res://scenes/world/Mapas/Cueva1/Llaves/LlaveRoja1_Galeria.tscn"
+TargetSpawnPosition = Vector2(2608, -104)
+Width = 30.0
+Height = 200.0
+
+[node name="HaciaVerde" parent="." unique_id=515935021 instance=ExtResource("transicion")]
+position = Vector2(1649, 608)
+TargetScenePath = "res://scenes/world/Mapas/Cueva1/Llaves/LlaveVerde1_Campamento.tscn"
+TargetSpawnPosition = Vector2(144, -40)
+Width = 30.0
+Height = 200.0
+
+[node name="HaciaVioleta" parent="." unique_id=1426820633 instance=ExtResource("transicion")]
+position = Vector2(1296, 47)
+TargetScenePath = "res://scenes/world/Mapas/Cueva1/Llaves/LlaveVioleta1_Cubos.tscn"
+TargetSpawnPosition = Vector2(272, -40)
+Width = 96.0
+Height = 40.0
+
+[node name="HaciaAbajo" parent="." unique_id=1401580254 instance=ExtResource("transicion")]
+position = Vector2(848, 795)
+TargetScenePath = "res://scenes/world/Mapas/AntesalaArana.tscn"
+TargetSpawnPosition = Vector2(208, -864)
+Width = 96.0
+Height = 40.0
+
+[node name="Player" parent="." unique_id=1118528341 instance=ExtResource("jugador")]
+position = Vector2(849, 709)

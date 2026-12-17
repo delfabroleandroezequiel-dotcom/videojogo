@@ -469,6 +469,7 @@ public partial class Enemy : CharacterBody2D
 		}
 
 		Stats = GetNode<Stats>("Stats");
+		Stats.InstakillTarget = true;
 		ApplyProfile();
 		_poise = MaxPoise;
 		Visual = GetNode<Node2D>("Visual");
@@ -1015,14 +1016,30 @@ public partial class Enemy : CharacterBody2D
 	{
 		float x = GlobalPosition.X + sign * (BodyHalfWidth + 2f);
 		float feetY = GlobalPosition.Y + BodyBottom;
+		// Bajando una rampa el cuerpo (rectángulo) queda apoyado en la esquina de arriba, así que el
+		// piso adelante ya bajó hasta media altura por píxel (rampa 2:1) a lo ancho del medio cuerpo.
+		maxStepDown += (BodyHalfWidth + 2f) * RampaPendiente;
 		var query = PhysicsRayQueryParameters2D.Create(new Vector2(x, feetY - 6f), new Vector2(x, feetY + maxStepDown),
 			CollisionMask, new Godot.Collections.Array<Rid> { GetRid() });
 		return GetWorld2D().DirectSpaceState.IntersectRay(query).Count > 0;
 	}
 
 	// Safe to walk this way: ground ahead and no wall right in front.
+	// Una rampa de subida no es pared: si el paso choca de frente pero entra levantado lo que sube la
+	// rampa en esos 12 px, se puede caminar (CharacterBody2D ya sube pendientes solo).
 	protected bool CanStepTo(float sign) =>
-		CanMoveInDirection(sign) && HasGroundAhead(sign) && !TestMove(GlobalTransform, new Vector2(sign * 12f, 0f));
+		CanMoveInDirection(sign) && HasGroundAhead(sign) && !ChocaDeFrente(sign);
+
+	// Pendiente más empinada que el terreno usa como rampa caminable (2:1 = 0.5), con margen.
+	protected const float RampaPendiente = 0.6f;
+
+	private bool ChocaDeFrente(float sign)
+	{
+		var paso = new Vector2(sign * 12f, 0f);
+		if (!TestMove(GlobalTransform, paso)) return false;
+		var levantado = GlobalTransform.Translated(new Vector2(0f, -(12f * RampaPendiente + 2f)));
+		return TestMove(levantado, paso);
+	}
 
 	// Steps a jump's ballistic arc with TestMove (stopping where the body would bump into something),
 	// then checks there's ground under that spot within maxDrop of the current feet level. Uses the

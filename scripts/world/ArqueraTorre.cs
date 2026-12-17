@@ -4,7 +4,7 @@ using Metroidvania.Shared;
 namespace Metroidvania.World;
 
 // Arquera en la torre: an ally that stands on a high spot (Alathea on BosqueLobos1's watchtower
-// during "El carro de Morlok") and shoots the nearest enemy in range with her bow. She never moves;
+// during "El carro de Morlok") and shoots the nearest enemy in range with her bow. Without Puestos she never moves;
 // her barks are a VozAmbiente child. With QuestId set she only exists while that quest is active
 // (started and not completed), so she's there for the fight and gone afterwards.
 //
@@ -36,12 +36,29 @@ public partial class ArqueraTorre : Node2D
 	[Export] public string DespedidaKey = "";
 	[Export] public float DespedidaSubtitleHeight = 50f;
 
+	// Dinámica (Alathea en la guarida de la araña, 2026-12-16): con 2+ puestos (posiciones globales
+	// del nodo, con el mismo alto sobre el piso que la de inicio) no se queda quieta. Cada
+	// TirosPorPuesto flechas se cambia de puesto (corre si está a la misma altura, salta si no), y
+	// si un enemigo se le acerca a menos de DistEsquiva en x esquiva con una voltereta al puesto más
+	// lejano. Sin puestos, se queda fija como siempre.
+	[ExportGroup("Dinamica")]
+	[Export] public Vector2[] Puestos = System.Array.Empty<Vector2>();
+	[Export] public int TirosPorPuesto = 2;
+	[Export] public float DistEsquiva = 230f;
+	[Export] public float VelocidadCorrer = 240f;
+	[Export] public string RunAnimation = "run";
+	[Export] public string DodgeAnimation = "flip";
+
 	private AnimatedSprite2D _sprite;
 	private int _shotsFired;
 	private bool _leaving;
 	private float _cooldown = 0.8f;
 	private bool _shooting;
 	private Node2D _target;
+	private bool _moving;
+	private int _puesto = -1;
+	private int _tirosAqui;
+	private readonly RandomNumberGenerator _rng = new();
 
 	public override void _Ready()
 	{
@@ -61,6 +78,8 @@ public partial class ArqueraTorre : Node2D
 		MoveChild(_sprite, 0);
 		_sprite.Play(IdleAnimation);
 		_sprite.FrameChanged += OnFrameChanged;
+		_rng.Randomize();
+		_puesto = PuestoMasCercano(GlobalPosition);
 		_sprite.AnimationFinished += () =>
 		{
 			if (_sprite.Animation == ShootAnimation)
@@ -81,9 +100,21 @@ public partial class ArqueraTorre : Node2D
 			Leave();
 			return;
 		}
+		if (_moving || Cinematic.Playing)
+			return;
+		if (Puestos.Length > 1 && Amenaza() is { } amenaza)
+		{
+			Mover(PuestoLejosDe(amenaza.GlobalPosition.X), esquiva: true);
+			return;
+		}
 		_cooldown -= (float)delta;
 		if (_cooldown > 0f)
 			return;
+		if (Puestos.Length > 1 && _tirosAqui >= TirosPorPuesto)
+		{
+			Mover(OtroPuesto(), esquiva: false);
+			return;
+		}
 		_target = NearestEnemy();
 		if (_target == null)
 			return;
@@ -100,6 +131,9 @@ public partial class ArqueraTorre : Node2D
 		foreach (Node n in GetTree().GetNodesInGroup("enemy"))
 		{
 			if (n is not Node2D e || !IsInstanceValid(e) || e.GetNodeOrNull<Stats>("Stats") is not { } st || st.CurrentHealth <= 0)
+				continue;
+			// la araña dormida bajo el derrumbe todavía no es pelea
+			if (e is SpiderBossArena { Dormant: true })
 				continue;
 			float d = e.GlobalPosition.DistanceTo(GlobalPosition);
 			if (d < bestDist)
@@ -122,6 +156,103 @@ public partial class ArqueraTorre : Node2D
 		arrow.GlobalPosition = origin;
 		Sfx.PlayAt(this, "Combat/Bow", "Bow Attack");
 		_shotsFired++;
+		_tirosAqui++;
+	}
+
+	// ── Dinámica ──
+	private Node2D Amenaza()
+	{
+		foreach (Node n in GetTree().GetNodesInGroup("enemy"))
+		{
+			if (n is not Node2D e || !IsInstanceValid(e) || e is SpiderBossArena { Dormant: true })
+				continue;
+			if (e.GetNodeOrNull<Stats>("Stats") is { } st && st.CurrentHealth <= 0)
+				continue;
+			Vector2 d = e.GlobalPosition - GlobalPosition;
+			if (Mathf.Abs(d.X) < DistEsquiva && Mathf.Abs(d.Y) < 160f)
+				return e;
+		}
+		return null;
+	}
+
+	private int PuestoMasCercano(Vector2 p)
+	{
+		int best = -1;
+		float bd = float.MaxValue;
+		for (int i = 0; i < Puestos.Length; i++)
+			if (Puestos[i].DistanceTo(p) < bd) { bd = Puestos[i].DistanceTo(p); best = i; }
+		return best;
+	}
+
+	private int PuestoLejosDe(float x)
+	{
+		int best = -1;
+		float bd = -1f;
+		for (int i = 0; i < Puestos.Length; i++)
+		{
+			if (i == _puesto) continue;
+			float d = Mathf.Abs(Puestos[i].X - x);
+			if (d > bd) { bd = d; best = i; }
+		}
+		return best;
+	}
+
+	// Otro puesto al azar, salteando los que tienen un enemigo encima.
+	private int OtroPuesto()
+	{
+		var ok = new System.Collections.Generic.List<int>();
+		for (int i = 0; i < Puestos.Length; i++)
+		{
+			if (i == _puesto) continue;
+			bool seguro = true;
+			foreach (Node n in GetTree().GetNodesInGroup("enemy"))
+				if (n is Node2D e && IsInstanceValid(e) && Mathf.Abs(e.GlobalPosition.X - Puestos[i].X) < DistEsquiva * 1.2f)
+					seguro = false;
+			if (seguro) ok.Add(i);
+		}
+		if (ok.Count == 0)
+		{
+			_tirosAqui = 0;
+			return -1;
+		}
+		return ok[_rng.RandiRange(0, ok.Count - 1)];
+	}
+
+	private void Mover(int i, bool esquiva)
+	{
+		if (i < 0 || i >= Puestos.Length)
+			return;
+		_moving = true;
+		_tirosAqui = 0;
+		_puesto = i;
+		Vector2 desde = GlobalPosition, hasta = Puestos[i];
+		_sprite.FlipH = hasta.X < desde.X;
+		Tween tw = CreateTween();
+		bool corre = !esquiva && Mathf.Abs(hasta.Y - desde.Y) < 8f;
+		if (corre)
+		{
+			_sprite.Play(RunAnimation);
+			tw.TweenProperty(this, "global_position", hasta, Mathf.Max(0.2f, desde.DistanceTo(hasta) / VelocidadCorrer));
+		}
+		else
+		{
+			// salto en arco: más alto si sube; la voltereta es rápida
+			_sprite.Play(esquiva ? DodgeAnimation : RunAnimation);
+			float dur = esquiva ? 0.55f : Mathf.Clamp(Mathf.Abs(hasta.X - desde.X) / 420f, 0.45f, 0.9f);
+			float alto = 50f + Mathf.Max(0f, desde.Y - hasta.Y);
+			tw.TweenMethod(Callable.From<float>(k =>
+			{
+				Vector2 p = desde.Lerp(hasta, k);
+				p.Y -= alto * 4f * k * (1f - k);
+				GlobalPosition = p;
+			}), 0f, 1f, dur);
+		}
+		tw.TweenCallback(Callable.From(() =>
+		{
+			_moving = false;
+			_cooldown = Mathf.Min(_cooldown, 0.35f);
+			if (!_shooting) _sprite.Play(IdleAnimation);
+		}));
 	}
 
 	// Fades out and frees: out of arrows, or the boss she came for is dead.

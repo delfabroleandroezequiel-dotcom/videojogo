@@ -7,6 +7,11 @@
 import re, sys, math
 
 src, out = sys.argv[1], sys.argv[2]
+# KIT=cueva (2026-12-16): bordes de musgo de CuevaBordes/, relleno verde casi negro, sin marcos ni faroles de mina
+# ni la vida de mina; la deco de cueva la pone tools/arte/deco_cueva.py.
+import os
+KIT = os.environ.get("KIT", "mina")
+DIR_BORDES = "CuevaBordes" if KIT == "cueva" else "MinaBordes"
 FLIP = len(sys.argv) > 3 and sys.argv[3] == "flip"
 txt = open(src, encoding="utf-8").read()
 C = 32
@@ -195,7 +200,7 @@ for lz in lazos:
     if len(cur) > 1: cadenas.append(cur)
 
 # Relleno: una sola imagen de color liso con la forma ya redondeada.
-FILL_RGB = (25, 28, 34)
+FILL_RGB = (7, 23, 20) if KIT == "cueva" else (25, 28, 34)
 dir_relleno = "assets/sprites/tiles/MinaBordes/Rellenos"
 os.makedirs(dir_relleno, exist_ok=True)
 ruta_relleno = f"{dir_relleno}/Relleno_{nombre}.png"
@@ -216,7 +221,8 @@ solido = Image.new("RGBA", (IW, IH), FILL_RGB + (255,))
 Image.composite(solido, out_img, relleno).save(ruta_relleno)
 
 # Bordes: cada cadena se parte en tramos de suelo / pared / techo segun hacia donde mira el aire.
-AIRE = {"suelo": 3, "pared": 2, "techo": 9}
+# Cueva: BordeSuelo tiene 3 filas transparentes arriba (el musgo macizo empieza en la fila 6), por eso 6 y no 3 (2026-12-16, "todos apenas elevados del suelo").
+AIRE = {"suelo": 6, "pared": 3, "techo": 7} if KIT == "cueva" else {"suelo": 3, "pared": 2, "techo": 9}
 W = 32
 TEX = {"suelo": "tx_suelo", "pared": "tx_pared", "techo": "tx_techo"}
 ORDEN = {"pared": 0, "techo": 1, "suelo": 2}
@@ -281,10 +287,10 @@ def linea(kind, pts, idx):
 
 L = []
 L.append('[gd_scene format=3]\n\n')
-for rid, path in (("tx_suelo", "res://assets/sprites/tiles/MinaBordes/BordeSuelo.png"),
-                  ("tx_pared", "res://assets/sprites/tiles/MinaBordes/BordePared.png"),
-                  ("tx_techo", "res://assets/sprites/tiles/MinaBordes/BordeTecho.png"),
-                  ("tx_tablon", "res://assets/sprites/tiles/MinaBordes/Tablon.png"),
+for rid, path in (("tx_suelo", f"res://assets/sprites/tiles/{DIR_BORDES}/BordeSuelo.png"),
+                  ("tx_pared", f"res://assets/sprites/tiles/{DIR_BORDES}/BordePared.png"),
+                  ("tx_techo", f"res://assets/sprites/tiles/{DIR_BORDES}/BordeTecho.png"),
+                  ("tx_tablon", "res://assets/sprites/tiles/CuevaBordes/RaizPlataforma.png" if KIT == "cueva" else "res://assets/sprites/tiles/MinaBordes/Tablon.png"),  # en cueva, raíz con musgo (2026-12-16)
                   ("tx_relleno", "res://" + ruta_relleno)):
     L.append(f'[ext_resource type="Texture2D" path="{path}" id="{rid}"]\n')
 L.append('\n[node name="Arte" type="Node2D"]\n\n')
@@ -322,7 +328,7 @@ for _, p, q in pisos:
         x0, x1 = cx - ANCHO / 2, cx + ANCHO / 2
         top = max(techo_sobre(x0 + 8, y), techo_sobre(x1 - 8, y))
         h = y - top
-        if h < 128 or h > 360: continue
+        if h < 128 or h > 360 or KIT == "cueva": continue
         # todo el marco tiene que estar en aire: si cruza roca queda un muñon de viga asomando
         if any(roca(xx, yy) for xx in range(int(x0) - 8, int(x1) + 9, 16) for yy in range(int(top) + 6, int(y) - 4, 16)): continue
         # ...ni detras de un tablon: la viga oscura se pega al tablon y queda una pieza rara
@@ -330,12 +336,17 @@ for _, p, q in pisos:
         marcos.append((x0, x1, top, y))
 
 L.append('[node name="Escenario" type="Node2D" parent="."]\nz_index = -15\nmodulate = Color(0.46, 0.49, 0.62, 1)\n\n')
+# puntales: el original mide 256 y los 3 altos de PixelLab (2026-12-16) 384; el recorte guarda la
+# parte de abajo para que siempre apoye en el piso (con 256 en una galería de 320 quedaba flotando)
+PUNTALES = [("tx_puntal", 256), ("tx_puntal_a1", 384), ("tx_puntal_a2", 384), ("tx_puntal_a3", 384)]
 for n, (x0, x1, top, y) in enumerate(marcos, 1):
     h = int(y - top)
+    aptos = [p for p in PUNTALES if p[1] >= h]
+    tex, alto = aptos[(n + len(nombre)) % len(aptos)]
     for lado, xx, flip in (("I", x0, False), ("D", x1 - 64, True)):
         L.append(f'[node name="Marco{n}Puntal{lado}" type="Sprite2D" parent="Escenario"]\n'
-                 f'position = Vector2({xx:g}, {top:g})\ntexture = ExtResource("tx_puntal")\ncentered = false\n'
-                 f'flip_h = {"true" if flip else "false"}\nregion_enabled = true\nregion_rect = Rect2(0, 0, 64, {min(h, 256)})\n\n')
+                 f'position = Vector2({xx:g}, {top:g})\ntexture = ExtResource("{tex}")\ncentered = false\n'
+                 f'flip_h = {"true" if flip else "false"}\nregion_enabled = true\nregion_rect = Rect2(0, {alto - h}, 64, {h})\n\n')
     L.append(f'[node name="Marco{n}Viga" type="Sprite2D" parent="Escenario"]\n'
              f'position = Vector2({x0 - 8:g}, {top - 4:g})\ntexture = ExtResource("tx_viga")\ncentered = false\n'
              f'region_enabled = true\nregion_rect = Rect2(0, 10, {int(x1 - x0 + 16)}, 50)\n\n')
@@ -385,7 +396,9 @@ for n, (x0, y, flip) in enumerate(elegidos, 1):
              f'flip_h = {"true" if flip else "false"}\n\n')
 
 EXT_VIDA = ""
-if os.environ.get("VIDA", "1") != "0":  # utileria + vida (tools/arte/vida_mina.py)
+if KIT == "cueva" and os.environ.get("VIDA", "1") != "0":  # deco de cueva verde (tools/arte/deco_cueva.py)
+    exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "deco_cueva.py"), encoding="utf-8").read())
+elif os.environ.get("VIDA", "1") != "0" and KIT != "cueva":  # utileria + vida (tools/arte/vida_mina.py)
     exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vida_mina.py"), encoding="utf-8").read())
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -393,6 +406,9 @@ from faroles_mina import variar_faroles  # variantes de farol por par (2026-12-1
 open(out, "w", encoding="utf-8", newline="\n").write(variar_faroles("".join(L).replace(
     '\n[node name="Arte"',
     '[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/PuntalMadera.png" id="tx_puntal"]\n'
+    '[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/PuntalMaderaAlto1.png" id="tx_puntal_a1"]\n'
+    '[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/PuntalMaderaAlto2.png" id="tx_puntal_a2"]\n'
+    '[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/PuntalMaderaAlto3.png" id="tx_puntal_a3"]\n'
     '[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/VigaMadera.png" id="tx_viga"]\n'
     '[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/FarolPared.png" id="tx_farol"]\n'
     '[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/SiluetaTecho.png" id="tx_silueta"]\n'

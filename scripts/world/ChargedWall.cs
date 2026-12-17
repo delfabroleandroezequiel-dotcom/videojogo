@@ -16,6 +16,9 @@ namespace Metroidvania.World;
 public partial class ChargedWall : SecretWall
 {
 	[Export] public Color CrackColor = new(1f, 0.25f, 0.25f, 1f);
+	// Off when the wall has its own art (cracks painted in): the outline and crack lines then only
+	// flash on a blocked hit, as feedback, instead of sitting on top of the painting all the time.
+	[Export] public bool AlwaysShowCracks = true;
 	[Export] public string BlockedSoundCategory = "Combat/Sword";
 	[Export] public string BlockedSoundKey = "Sword Blocked";
 
@@ -66,6 +69,8 @@ public partial class ChargedWall : SecretWall
 	public override void _Draw()
 	{
 		_drawnSize = new Vector2(Width, Height);
+		if (!AlwaysShowCracks && _flash <= 0f)
+			return;
 		Vector2 half = _drawnSize / 2f;
 		Vector2 offset = _shake > 0f ? new Vector2(Mathf.Sin(_shake * 140f) * 3f, 0f) : Vector2.Zero;
 

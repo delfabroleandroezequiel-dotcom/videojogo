@@ -35,7 +35,7 @@ RES = {
     "garrote": ("PackedScene", "res://scenes/world/Enemigos/Bandido5Garrote.tscn"),
     "dagas": ("PackedScene", "res://scenes/world/Enemigos/BandidoDagas.tscn"),
     "bombas": ("PackedScene", "res://scenes/world/Enemigos/Bandido4Bombas.tscn"),
-    "tx_fondo": ("Texture2D", "res://assets/backgrounds/fondoMIna.png"),
+    "tx_fondo": ("Texture2D", "res://assets/sprites/deco/Caverna minera con vetas doradas.png"),  # el de las 14 salas MinaN
     "parallax": ("Script", "res://scripts/world/ParallaxFollow.cs"),
     "llave": ("PackedScene", "res://scenes/world/ItemPickup.tscn"),
     "cubo": ("PackedScene", "res://scenes/world/Rehusables/BloqueFurioso.tscn"),
@@ -70,6 +70,13 @@ RES = {
 ROCA = "Color(0.1, 0.1, 0.12, 1)"
 BORDE = "Color(0.45, 0.4, 0.33, 1)"
 MADERA = "Color(0.62, 0.46, 0.27, 1)"
+# Piezas propias de un modulo de salas: tipo -> (tipo_res, ruta, nombre_nodo, dy, padre).
+# dy: cuanto sube desde el piso; con c["techo"] se cuelga del techo de esa fila (y baja dy).
+EXTRA = getattr(MOD, 'EXTRA', {})
+RES.update({k: (v[0], v[1]) for k, v in EXTRA.items()})
+RES.update(getattr(MOD, 'RES_EXTRA', {}))  # recursos sueltos que una cosa nombra en sus props ("usa")
+if "tx_reja_zona" in RES: RES["tx_reja"] = RES["tx_reja_zona"]  # a module's own gate art (RES_EXTRA["tx_reja_zona"])
+if getattr(MOD, 'FONDO_RUTA', None): RES["tx_fondo"] = ("Texture2D", MOD.FONDO_RUTA)
 AIRE = "Color(0.17, 0.18, 0.22, 1)"
 ENEMIGOS = ("rata", "murcielago", "garrote", "dagas", "bombas", "arana", "aranaoscura", "bandido4", "bandido5", "bandido6", "bandido7")
 NOMBRE_ENEMIGO = {"rata": "Rata", "murcielago": "Murcielago", "garrote": "BandidoGarrote", "dagas": "BandidoDagas", "bombas": "BandidoBombas", "arana": "Arana", "aranaoscura": "AranaOscura", "bandido4": "Bandido4_", "bandido5": "Bandido5_", "bandido6": "Bandido6_", "bandido7": "Bandido7_"}
@@ -176,7 +183,13 @@ def exportar(s):
             nodo(f'[node name="{c["nombre"]}" type="Marker2D" parent="."]', [f"position = Vector2({f(x)}, {f(piso - 40)})"])
             continue
         usados.add(t)
-        if t in ENEMIGOS:
+        if t in EXTRA:
+            _, _, nom, dy, padre = EXTRA[t]; n_en[t] = n_en.get(t, 0) + 1
+            usados.update(c.get("usa", []))
+            y = Y(c["techo"]) + dy if c.get("techo") is not None else piso - dy
+            props = [f"position = Vector2({f(x + c.get('dx', 0))}, {f(y)})"] + c.get("props", [])
+            nodo(f'[node name="{c.get("nombre", nom + str(n_en[t]))}" parent="{padre}" instance=ExtResource("{t}")]', props)
+        elif t in ENEMIGOS:
             n_en[t] = n_en.get(t, 0) + 1
             nombre = NOMBRE_ENEMIGO[t] + str(n_en[t])
             dy = 0 if t == "murcielago" else 40
@@ -195,15 +208,15 @@ def exportar(s):
             nodo('[node name="Hoguera" parent="." instance=ExtResource("hoguera")]', [f"position = Vector2({f(x)}, {f(piso - 6)})"])
         elif t == "cofre":
             nodo(f'[node name="{c["nombre"]}" parent="Objetos" instance=ExtResource("cofre")]',
-                 [f"position = Vector2({f(x)}, {f(piso - 24)})", f"GoldReward = {c['oro']}"])
+                 [f"position = Vector2({f(x)}, {f(piso - c.get('dy', 24))})", f"GoldReward = {c['oro']}"] + c.get("props", []))
         elif t == "reja":
             alto = c["alto"] * T
             nodo(f'[node name="{c.get("nombre", "RejaAtajo")}" parent="." instance=ExtResource("reja")]',
                  [f"position = Vector2({f(x)}, {f(piso - alto / 2)})", "RequiresLever = true", "Horizontal = false",
                   f"SlideDistance = {f(alto)}", f"Width = {f(alto)}", f'PersistenceId = "{c["id"]}"']
                  # mine gates get the iron portcullis (drawn for a 6-tile gate: shorter ones show its top)
-                 + (['Arte = ExtResource("tx_reja")'] if s.nombre.startswith("MinaN") else []))
-            if s.nombre.startswith("MinaN"):
+                 + (['Arte = ExtResource("tx_reja")'] if s.nombre.startswith("MinaN") or "tx_reja_zona" in RES else []))
+            if s.nombre.startswith("MinaN") or "tx_reja_zona" in RES:
                 usados.add("tx_reja")
         elif t == "palanca":
             nodo(f'[node name="{c["nombre"]}" parent="." instance=ExtResource("palanca")]',
@@ -318,7 +331,7 @@ def exportar(s):
                 pts = [(xa, Y(b) - T), (xb, Y(b) - T), (xb, Y(d + 1) + T), (xa, Y(d + 1) + T)]
                 arr = ", ".join(f"{f(px)}, {f(py)}" for px, py in pts)
                 nodo(f'[node name="Roca{j}" type="Polygon2D" parent="ArteSecreto{k}"]',
-                     ["color = Color(0.098, 0.11, 0.133, 1)", f"polygon = PackedVector2Array({arr})"])
+                     [f"color = {getattr(MOD, 'COLOR_TAPA', 'Color(0.098, 0.11, 0.133, 1)')}", f"polygon = PackedVector2Array({arr})"])
             # cara de pared con la misma tira que los bordes (el aire a la izquierda del sentido de la línea)
             xl = xf + 14 if cara < 0 else xf - 14
             ys = (bot + 8, top - T - 8) if cara < 0 else (top - T - 8, bot + 8)
@@ -338,7 +351,7 @@ def exportar(s):
             for q in range(4):
                 pw = rg.randint(3, 5); px = xf + cara * (6 + q * 8) + rg.randint(-2, 2)
                 nodo(f'[node name="Piedra{q + 1}" type="Polygon2D" parent="ArteSecreto{k}"]',
-                     ["color = Color(0.36, 0.3, 0.25, 1)",
+                     [f"color = {getattr(MOD, 'COLOR_PIEDRA_SECRETO', 'Color(0.36, 0.3, 0.25, 1)')}",
                       f"polygon = PackedVector2Array({f(px)}, {f(bot)}, {f(px + pw)}, {f(bot)}, {f(px + pw - 1)}, {f(bot - pw + 1)}, {f(px + 1)}, {f(bot - pw)})"])
         elif t == "cangilones":
             # vertical: cx = columna del lado de carga, cy = fila parada abajo, arriba = fila parada arriba
@@ -404,10 +417,11 @@ def exportar(s):
             nodo(f'[node name="{c.get("nombre", "MuroCargado")}" parent="Trampas" instance=ExtResource("muro")]', [f"position = Vector2({f(x)}, {f(piso - 84)})"])
     # ladders
     for i, (cx, a, b) in enumerate(s.escaleras, 1):
-        usados.add("escalera")
+        usados.add("escalera"); usados.update(getattr(MOD, "ESCALERA_USA", []))
         top, bot = Y(a), Y(b + 1)
         nodo(f'[node name="Escalera{i}" parent="Objetos" instance=ExtResource("escalera")]',
-             [f"position = Vector2({f(s.wx(cx))}, {f((top + bot) / 2)})", f"Length = {f(bot - top)}"])
+             [f"position = Vector2({f(s.wx(cx))}, {f((top + bot) / 2)})", f"Length = {f(bot - top)}"]
+             + list(getattr(MOD, "ESCALERA_PROPS", [])))  # p.ej. otra textura de escalera por zona
     # exits
     for e in s.salidas:
         x = s.wx(e["cx"]); piso = s.wy_piso(e["cy"])
@@ -452,12 +466,12 @@ def exportar(s):
           f"color = {AIRE}", ""]
     L2 = [] if FONDO == "cueva" else ['[node name="FondoMina" type="Node2D" parent="."]', "modulate = Color(0.55, 0.55, 0.62, 1)", "z_index = -20",
           'script = ExtResource("parallax")', "ParallaxFactor = Vector2(0.9, 1)", "FollowCamera = true",
-          "FitViewHeightSource = 384.0", "FitOverscan = 1.35", "",
+          f"FitViewHeightSource = {getattr(MOD, 'FONDO_ALTO', 384)}.0", "FitOverscan = 1.35", "",
           '[node name="Sprite" type="Sprite2D" parent="FondoMina"]', 'texture = ExtResource("tx_fondo")', ""]
     L += L2
     # Oscuridad de cueva: casi negro, los faroles del _Arte la atraviesan.
     L += ['[node name="Oscuridad" type="CanvasModulate" parent="."]', "color = Color(0.05, 0.05, 0.08, 1)", ""]
-    L += ['[node name="Colisiones"type="StaticBody2D" parent="."]', "",
+    L += ['[node name="Colisiones" type="StaticBody2D" parent="."]', "",
           '[node name="PlataformasOneWay" type="StaticBody2D" parent="."]', "collision_layer = 49", "",
           '[node name="Visible" type="Node2D" parent="."]', "z_index = -1", "",
           '[node name="Objetos" type="Node2D" parent="."]', "", '[node name="Trampas" type="Node2D" parent="."]', "",

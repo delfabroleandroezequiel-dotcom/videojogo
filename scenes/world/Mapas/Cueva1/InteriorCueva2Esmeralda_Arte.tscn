@@ -1,0 +1,639 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/CuevaBordes/BordeSuelo.png" id="tx_suelo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/CuevaBordes/BordePared.png" id="tx_pared"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/CuevaBordes/BordeTecho.png" id="tx_techo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/CuevaBordes/RaizPlataforma.png" id="tx_tablon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/MinaBordes/Rellenos/Relleno_InteriorCueva2Esmeralda.png" id="tx_relleno"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/PuntalMadera.png" id="tx_puntal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/PuntalMaderaAlto1.png" id="tx_puntal_a1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/PuntalMaderaAlto2.png" id="tx_puntal_a2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/PuntalMaderaAlto3.png" id="tx_puntal_a3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/VigaMadera.png" id="tx_viga"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/FarolPared.png" id="tx_farol"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/SiluetaTecho.png" id="tx_silueta"]
+[ext_resource type="Texture2D" path="res://resources/lighting/PointLightGradient.tres" id="tx_luz"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/HongosLuz1.png" id="tx_HongosLuz1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/HongosLuz2.png" id="tx_HongosLuz2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/HongosLuz3.png" id="tx_HongosLuz3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/HongosLuz4.png" id="tx_HongosLuz4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/RaicesMusgo1.png" id="tx_RaicesMusgo1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/RaicesMusgo2.png" id="tx_RaicesMusgo2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/RaicesMusgo3.png" id="tx_RaicesMusgo3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/RaicesMusgo4.png" id="tx_RaicesMusgo4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/CristalesVerdes1.png" id="tx_CristalesVerdes1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/CristalesVerdes2.png" id="tx_CristalesVerdes2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/CristalesVerdes3.png" id="tx_CristalesVerdes3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/Helechos1.png" id="tx_Helechos1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/Helechos2.png" id="tx_Helechos2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/Helechos3.png" id="tx_Helechos3"]
+
+[node name="Arte" type="Node2D"]
+
+[node name="Roca" type="Node2D" parent="."]
+z_index = -2
+
+[node name="Relleno" type="Sprite2D" parent="Roca"]
+position = Vector2(-64, -64)
+texture = ExtResource("tx_relleno")
+centered = false
+
+[node name="Bordes" type="Node2D" parent="Roca"]
+
+[node name="Pared1" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(1329.7, 619.7, 1331.0, 621.7, 1331.0, 623.0, 1331.0, 625.0, 1331.0, 626.3, 1329.7, 628.3)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared2" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(424.9, 352.1, 427.7, 346.3, 429.0, 339.0, 429.0, 303.0, 429.0, 301.7, 430.3, 299.7)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared3" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(465.7, 299.7, 467.0, 301.7, 467.0, 303.0, 467.0, 339.0, 468.3, 346.3, 471.1, 352.1)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared4" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(561.7, 363.7, 563.0, 365.7, 563.0, 367.0, 563.0, 403.0, 564.3, 410.3, 567.1, 416.1)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared5" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(744.9, 416.1, 747.7, 410.3, 749.0, 403.0, 749.0, 367.0, 749.0, 365.7, 750.3, 363.7)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared6" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(1169.7, 363.7, 1171.0, 365.7, 1171.0, 367.0, 1171.0, 369.0, 1171.0, 370.3, 1169.7, 372.3)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared7" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(983.1, 383.9, 980.3, 389.7, 979.0, 397.0, 979.0, 467.0, 980.3, 474.3, 983.1, 480.1)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared8" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(1105.7, 491.7, 1107.0, 493.7, 1107.0, 495.0, 1107.0, 497.0, 1107.0, 498.3, 1105.7, 500.3)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared9" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(983.1, 511.9, 980.3, 517.7, 979.0, 525.0, 979.0, 593.0, 979.0, 594.3, 977.7, 596.3)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared10" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(759.1, 607.9, 756.3, 613.7, 755.0, 621.0, 755.0, 691.0, 756.3, 698.3, 759.1, 704.1)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared11" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(1137.7, 715.7, 1139.0, 717.7, 1139.0, 719.0, 1139.0, 721.0, 1139.0, 722.3, 1137.7, 724.3)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared12" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(983.1, 735.9, 980.3, 741.7, 979.0, 749.0, 979.0, 883.0, 980.3, 890.3, 983.1, 896.1)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared13" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(1105.7, 907.7, 1107.0, 909.7, 1107.0, 911.0, 1107.0, 913.0, 1107.0, 914.3, 1105.7, 916.3)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared14" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(983.1, 927.9, 980.3, 933.7, 979.0, 941.0, 979.0, 945.0, 979.0, 946.3, 977.7, 948.3)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared15" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(631.1, 959.9, 628.3, 965.7, 627.0, 973.0, 627.0, 1139.0, 628.3, 1146.3, 631.1, 1152.1)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared16" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(1393.7, 1163.7, 1395.0, 1165.7, 1395.0, 1167.0, 1395.0, 1280.0)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared17" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(1517.0, 1280.0, 1517.0, 1167.0, 1517.0, 1165.7, 1518.3, 1163.7)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared18" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(1576.9, 1152.1, 1579.7, 1146.3, 1581.0, 1139.0, 1581.0, 973.0, 1579.7, 965.7, 1576.9, 959.9)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared19" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(1390.3, 948.3, 1389.0, 946.3, 1389.0, 945.0, 1389.0, 141.0, 1387.7, 133.7, 1384.9, 127.9)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared20" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(215.1, 127.9, 212.3, 133.7, 211.0, 141.0, 211.0, 209.0, 211.0, 210.3, 209.7, 212.3)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Techo21" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(1335.0, 627.9, 1332.9, 630.0, 1331.5, 630.8, 1329.3, 631.0, 1230.7, 631.0, 1228.5, 630.8, 1227.1, 630.0, 1226.0, 628.9, 1225.2, 627.5, 1225.0, 625.3, 1225.0, 622.0)
+width = 32.0
+texture = ExtResource("tx_techo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Techo22" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(1175.0, 371.9, 1172.9, 374.0, 1171.5, 374.8, 1169.3, 375.0, 1005.3, 375.0, 998.9, 376.1, 992.5, 379.4, 988.3, 383.4)
+width = 32.0
+texture = ExtResource("tx_techo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Techo23" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(1111.0, 499.9, 1108.9, 502.0, 1107.5, 502.8, 1105.3, 503.0, 1005.3, 503.0, 998.9, 504.1, 992.5, 507.4, 988.3, 511.4)
+width = 32.0
+texture = ExtResource("tx_techo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Techo24" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(983.0, 595.9, 980.9, 598.0, 979.5, 598.8, 977.3, 599.0, 781.3, 599.0, 774.9, 600.1, 768.5, 603.4, 764.3, 607.4)
+width = 32.0
+texture = ExtResource("tx_techo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Techo25" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(1143.0, 723.9, 1140.9, 726.0, 1139.5, 726.8, 1137.3, 727.0, 1005.3, 727.0, 998.9, 728.1, 992.5, 731.4, 988.3, 735.4)
+width = 32.0
+texture = ExtResource("tx_techo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Techo26" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(1111.0, 915.9, 1108.9, 918.0, 1107.5, 918.8, 1105.3, 919.0, 1005.3, 919.0, 998.9, 920.1, 992.5, 923.4, 988.3, 927.4)
+width = 32.0
+texture = ExtResource("tx_techo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Techo27" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(983.0, 947.9, 980.9, 950.0, 979.5, 950.8, 977.3, 951.0, 653.3, 951.0, 646.9, 952.1, 640.5, 955.4, 636.3, 959.4)
+width = 32.0
+texture = ExtResource("tx_techo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Techo28" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(1571.7, 959.4, 1567.5, 955.4, 1561.1, 952.1, 1554.7, 951.0, 1390.7, 951.0, 1388.5, 950.8, 1387.1, 950.0, 1385.0, 947.9)
+width = 32.0
+texture = ExtResource("tx_techo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Techo29" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(1379.7, 127.4, 1375.5, 123.4, 1369.1, 120.1, 1362.7, 119.0, 237.3, 119.0, 230.9, 120.1, 224.5, 123.4, 220.3, 127.4)
+width = 32.0
+texture = ExtResource("tx_techo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Techo30" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(215.0, 211.9, 212.9, 214.0, 211.5, 214.8, 209.3, 215.0, 0.0, 215.0)
+width = 32.0
+texture = ExtResource("tx_techo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Suelo31" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(1225.7, 625.6, 1226.2, 620.8, 1226.8, 619.6, 1227.6, 618.8, 1228.8, 618.2, 1230.8, 618.0, 1329.2, 618.0, 1331.2, 618.2, 1332.4, 618.8, 1335.6, 622.3)
+width = 32.0
+texture = ExtResource("tx_suelo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Suelo32" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(-2.0, 362.0, 402.8, 362.0, 409.4, 360.8, 416.1, 357.4, 421.8, 351.9)
+width = 32.0
+texture = ExtResource("tx_suelo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Suelo33" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(424.4, 302.3, 427.6, 298.8, 428.8, 298.2, 430.8, 298.0, 465.2, 298.0, 467.2, 298.2, 468.4, 298.8, 471.6, 302.3)
+width = 32.0
+texture = ExtResource("tx_suelo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Suelo34" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(474.2, 351.9, 479.9, 357.4, 486.6, 360.8, 493.2, 362.0, 561.2, 362.0, 563.2, 362.2, 564.4, 362.8, 567.6, 366.3)
+width = 32.0
+texture = ExtResource("tx_suelo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Suelo35" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(570.2, 415.9, 575.9, 421.4, 582.6, 424.8, 589.2, 426.0, 722.8, 426.0, 729.4, 424.8, 736.1, 421.4, 741.8, 415.9)
+width = 32.0
+texture = ExtResource("tx_suelo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Suelo36" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(744.4, 366.3, 747.6, 362.8, 748.8, 362.2, 750.8, 362.0, 1169.2, 362.0, 1171.2, 362.2, 1172.4, 362.8, 1175.6, 366.3)
+width = 32.0
+texture = ExtResource("tx_suelo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Suelo37" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(986.2, 479.9, 991.9, 485.4, 998.6, 488.8, 1005.2, 490.0, 1105.2, 490.0, 1107.2, 490.2, 1108.4, 490.8, 1111.6, 494.3)
+width = 32.0
+texture = ExtResource("tx_suelo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Suelo38" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(762.2, 703.9, 767.9, 709.4, 774.6, 712.8, 781.2, 714.0, 1137.2, 714.0, 1139.2, 714.2, 1140.4, 714.8, 1143.6, 718.3)
+width = 32.0
+texture = ExtResource("tx_suelo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Suelo39" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(986.2, 895.9, 991.9, 901.4, 998.6, 904.8, 1005.2, 906.0, 1105.2, 906.0, 1107.2, 906.2, 1108.4, 906.8, 1111.6, 910.3)
+width = 32.0
+texture = ExtResource("tx_suelo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Suelo40" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(634.2, 1151.9, 639.9, 1157.4, 646.6, 1160.8, 653.2, 1162.0, 1393.2, 1162.0, 1395.2, 1162.2, 1396.4, 1162.8, 1399.6, 1166.3)
+width = 32.0
+texture = ExtResource("tx_suelo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Suelo41" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(1512.4, 1166.3, 1515.6, 1162.8, 1516.8, 1162.2, 1518.8, 1162.0, 1554.8, 1162.0, 1561.4, 1160.8, 1568.1, 1157.4, 1573.8, 1151.9)
+width = 32.0
+texture = ExtResource("tx_suelo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Tablones" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Tablon1" type="NinePatchRect" parent="Tablones"]
+texture_repeat = 2
+offset_left = 1212
+offset_top = 828
+offset_right = 1348
+offset_bottom = 858
+mouse_filter = 2
+texture = ExtResource("tx_tablon")
+patch_margin_left = 24
+patch_margin_right = 24
+axis_stretch_horizontal = 1
+
+[node name="Escenario" type="Node2D" parent="."]
+z_index = -15
+modulate = Color(0.46, 0.49, 0.62, 1)
+
+[node name="Luces" type="Node2D" parent="."]
+z_index = -1
+
+[node name="PrimerPlano" type="Node2D" parent="."]
+z_index = 20
+
+[node name="DecoCueva" type="Node2D" parent="."]
+z_index = -1
+
+[node name="HongosLuz1" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(1073, 874)
+texture = ExtResource("tx_HongosLuz2")
+flip_h = true
+
+[node name="Luz" type="PointLight2D" parent="DecoCueva/HongosLuz1"]
+position = Vector2(0, -13.5)
+color = Color(0.78, 0.92, 0.72, 1)
+energy = 0.7
+texture = ExtResource("tx_luz")
+texture_scale = 3.0
+
+[node name="Helechos2" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(978, 1127.5)
+texture = ExtResource("tx_Helechos2")
+flip_h = false
+
+[node name="HongosLuz3" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(174, 329.5)
+texture = ExtResource("tx_HongosLuz3")
+flip_h = false
+
+[node name="Luz" type="PointLight2D" parent="DecoCueva/HongosLuz3"]
+position = Vector2(0, -13.75)
+color = Color(0.78, 0.92, 0.72, 1)
+energy = 0.7
+texture = ExtResource("tx_luz")
+texture_scale = 3.0
+
+[node name="HongosLuz4" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(1336, 1130)
+texture = ExtResource("tx_HongosLuz1")
+flip_h = false
+
+[node name="Luz" type="PointLight2D" parent="DecoCueva/HongosLuz4"]
+position = Vector2(0, -13.5)
+color = Color(0.78, 0.92, 0.72, 1)
+energy = 0.7
+texture = ExtResource("tx_luz")
+texture_scale = 3.0
+
+[node name="HongosLuz5" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(946, 330)
+texture = ExtResource("tx_HongosLuz2")
+flip_h = false
+
+[node name="Luz" type="PointLight2D" parent="DecoCueva/HongosLuz5"]
+position = Vector2(0, -13.5)
+color = Color(0.78, 0.92, 0.72, 1)
+energy = 0.7
+texture = ExtResource("tx_luz")
+texture_scale = 3.0
+
+[node name="CristalesVerdes6" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(1034, 680)
+texture = ExtResource("tx_CristalesVerdes2")
+flip_h = false
+
+[node name="Luz" type="PointLight2D" parent="DecoCueva/CristalesVerdes6"]
+position = Vector2(0, -14.5)
+color = Color(0.68, 0.9, 0.8, 1)
+energy = 0.7
+texture = ExtResource("tx_luz")
+texture_scale = 3.0
+
+[node name="CristalesVerdes7" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(1264, 584)
+texture = ExtResource("tx_CristalesVerdes2")
+flip_h = false
+
+[node name="Luz" type="PointLight2D" parent="DecoCueva/CristalesVerdes7"]
+position = Vector2(0, -14.5)
+color = Color(0.68, 0.9, 0.8, 1)
+energy = 0.7
+texture = ExtResource("tx_luz")
+texture_scale = 3.0
+
+[node name="Helechos8" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(1133, 1128)
+texture = ExtResource("tx_Helechos1")
+flip_h = true
+
+[node name="HongosLuz9" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(791, 329.5)
+texture = ExtResource("tx_HongosLuz3")
+flip_h = false
+
+[node name="Luz" type="PointLight2D" parent="DecoCueva/HongosLuz9"]
+position = Vector2(0, -13.75)
+color = Color(0.78, 0.92, 0.72, 1)
+energy = 0.7
+texture = ExtResource("tx_luz")
+texture_scale = 3.0
+
+[node name="HongosLuz10" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(1032, 458)
+texture = ExtResource("tx_HongosLuz1")
+flip_h = true
+
+[node name="Luz" type="PointLight2D" parent="DecoCueva/HongosLuz10"]
+position = Vector2(0, -13.5)
+color = Color(0.78, 0.92, 0.72, 1)
+energy = 0.7
+texture = ExtResource("tx_luz")
+texture_scale = 3.0
+
+[node name="CristalesVerdes11" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(880, 1129.5)
+texture = ExtResource("tx_CristalesVerdes1")
+flip_h = false
+
+[node name="Luz" type="PointLight2D" parent="DecoCueva/CristalesVerdes11"]
+position = Vector2(0, -13.75)
+color = Color(0.68, 0.9, 0.8, 1)
+energy = 0.7
+texture = ExtResource("tx_luz")
+texture_scale = 3.0
+
+[node name="Helechos12" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(1137, 327.5)
+texture = ExtResource("tx_Helechos2")
+flip_h = true
+
+[node name="CristalesVerdes13" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(688, 1132.5)
+texture = ExtResource("tx_CristalesVerdes3")
+flip_h = true
+
+[node name="Luz" type="PointLight2D" parent="DecoCueva/CristalesVerdes13"]
+position = Vector2(0, -12.25)
+color = Color(0.68, 0.9, 0.8, 1)
+energy = 0.7
+texture = ExtResource("tx_luz")
+texture_scale = 3.0
+
+[node name="Helechos14" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(522, 327)
+texture = ExtResource("tx_Helechos3")
+flip_h = true
+
+[node name="Helechos15" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(269, 327.5)
+texture = ExtResource("tx_Helechos2")
+flip_h = true
+
+[node name="Helechos16" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(364, 327.5)
+texture = ExtResource("tx_Helechos2")
+flip_h = true
+
+[node name="HongosLuz17" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(887, 682)
+texture = ExtResource("tx_HongosLuz2")
+flip_h = false
+
+[node name="Luz" type="PointLight2D" parent="DecoCueva/HongosLuz17"]
+position = Vector2(0, -13.5)
+color = Color(0.78, 0.92, 0.72, 1)
+energy = 0.7
+texture = ExtResource("tx_luz")
+texture_scale = 3.0
+
+[node name="CristalesVerdes18" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(686, 396.5)
+texture = ExtResource("tx_CristalesVerdes3")
+flip_h = false
+
+[node name="Luz" type="PointLight2D" parent="DecoCueva/CristalesVerdes18"]
+position = Vector2(0, -12.25)
+color = Color(0.68, 0.9, 0.8, 1)
+energy = 0.7
+texture = ExtResource("tx_luz")
+texture_scale = 3.0
+
+[node name="CristalesVerdes19" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(1235, 1128)
+texture = ExtResource("tx_CristalesVerdes2")
+flip_h = false
+
+[node name="Luz" type="PointLight2D" parent="DecoCueva/CristalesVerdes19"]
+position = Vector2(0, -14.5)
+color = Color(0.68, 0.9, 0.8, 1)
+energy = 0.7
+texture = ExtResource("tx_luz")
+texture_scale = 3.0
+
+[node name="RaicesMusgo20" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(624, 147.5)
+texture = ExtResource("tx_RaicesMusgo4")
+flip_h = false
+
+[node name="RaicesMusgo21" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(880, 982)
+texture = ExtResource("tx_RaicesMusgo3")
+flip_h = false
+
+[node name="RaicesMusgo22" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(336, 150)
+texture = ExtResource("tx_RaicesMusgo3")
+flip_h = false
+
+[node name="RaicesMusgo23" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(1072, 755)
+texture = ExtResource("tx_RaicesMusgo2")
+flip_h = true
+
+[node name="RaicesMusgo24" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(1200, 147.5)
+texture = ExtResource("tx_RaicesMusgo4")
+flip_h = false
+
+[node name="RaicesMusgo25" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(1520, 982)
+texture = ExtResource("tx_RaicesMusgo3")
+flip_h = false
+
+[node name="RaicesMusgo26" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(752, 150)
+texture = ExtResource("tx_RaicesMusgo3")
+flip_h = true
+
+[node name="RaicesMusgo27" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(1328, 147)
+texture = ExtResource("tx_RaicesMusgo2")
+flip_h = true
+
+[node name="RaicesMusgo28" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(496, 147.5)
+texture = ExtResource("tx_RaicesMusgo4")
+flip_h = false
+
+[node name="RaicesMusgo29" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(48, 243)
+texture = ExtResource("tx_RaicesMusgo2")
+flip_h = true
+
+[node name="RaicesMusgo30" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(176, 244.5)
+texture = ExtResource("tx_RaicesMusgo1")
+flip_h = false
+

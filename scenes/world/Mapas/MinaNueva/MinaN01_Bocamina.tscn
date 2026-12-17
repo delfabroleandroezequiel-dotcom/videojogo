@@ -1105,8 +1105,12 @@ position = Vector2(1536, 70)
 [node name="Murcielago2" parent="Enemigos" unique_id=2070242654 instance=ExtResource("murcielago")]
 position = Vector2(2896, -240)
 
-[node name="ConexionPendiente_Superficie" type="Marker2D" parent="." unique_id=1884814600]
-position = Vector2(16, -360)
+[node name="HaciaCapulino" parent="." unique_id=1884814600 instance=ExtResource("transicion")]
+position = Vector2(15, -320)
+TargetScenePath = "res://scenes/world/Mapas/HabitacionRecompensaSpider.tscn"
+TargetSpawnPosition = Vector2(1456, -40)
+Width = 30.0
+Height = 200.0
 
 [node name="HaciaMalacate" parent="." unique_id=1276508804 instance=ExtResource("transicion")]
 position = Vector2(3061, -56)

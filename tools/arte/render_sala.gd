@@ -42,6 +42,14 @@ func _process(_d: float) -> bool:
 			if fm and OS.get_environment("FONDO_MOD") != "":
 				var k := float(OS.get_environment("FONDO_MOD"))
 				fm.modulate = Color(k, k, k * 1.08, 1)
+		# SIN_OSCURIDAD=1 apaga los CanvasModulate (para revisar el arte con luz pareja);
+		# QUITAR="NodoA,NodoB" saca nodos de la sala (cinematicas, barreras de veneno...).
+		if OS.get_environment("SIN_OSCURIDAD") == "1":
+			for c in _todas(sala):
+				if c is CanvasModulate: c.visible = false
+		for q in OS.get_environment("QUITAR").split(",", false):
+			var nq := sala.get_node_or_null(q)
+			if nq: nq.queue_free()
 		var j := sala.get_node_or_null("Player")
 		if j:
 			j.process_mode = Node.PROCESS_MODE_DISABLED

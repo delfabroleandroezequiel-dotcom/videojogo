@@ -155,6 +155,7 @@ private async Task Ataque()
 - **Márgenes ocultos en los SpriteFrames:** algunos packs traen `margin = Rect2(...)` en sus AtlasTexture, y eso corre el dibujo respecto del cuerpo. Al Guerrero Rojo y a Arthur ya se les sacó. Paladin, Necromancer y ShieldKnight todavía los tienen y no están revisados.
   - **El `get_image()` en headless ignora el margen.** La posición del sprite se verifica con un **render real** (Godot con ventana y `root.get_texture().get_image().save_png(...)`), no solo en headless.
 - **Celdas de distinto tamaño** dentro del mismo pack (170x96, 220x96, 260x128): calcular un `animOffset` por animación para que la figura del cuadro 0 quede donde está la de idle.
+- **Rampas (arreglado 2026-12-16):** los cuerpos rectangulares quedaban apoyados en la esquina de arriba de una rampa 2:1 y `HasGroundAhead` (14 px hacia abajo) veía un precipicio; subiendo, `CanStepTo` tomaba la rampa como pared. Ahora `HasGroundAhead` suma medio cuerpo × `RampaPendiente` (0.6) y `ChocaDeFrente` prueba el paso levantado. Desniveles de hasta ~25 px (bandido) se bajan caminando.
 - **Sprite propio para variantes:** copiar el `.tres` y las hojas a una carpeta propia (por ejemplo `assets/external/Chars/Arthur/`) antes de recolorear, así el original no cambia.
 
 ---

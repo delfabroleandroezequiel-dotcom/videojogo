@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/ProceduralWater.cs" id="1_agua"]
+
+[node name="AguaCueva" type="Node2D"]
+z_index = 10
+script = ExtResource("1_agua")
+Width = 884
+Height = 425
+WaveFrequency = 26.0
+Opacity = 0.31
+PixelBlockSize = 1.0
+Pixelated = false
+HasCaustics = true
+CausticFrequency = 22.0
+CausticSpeed = 0.3
+CausticThreshold = 0.72
+CausticStrength = 0.4
+CausticColor = Color(0.6, 0.85, 0.75, 1)
+ShallowColor = Color(0.25, 0.55, 0.45, 1)
+DeepColor = Color(0.02, 0.1, 0.1, 1)
+HasWavyTop = true
+IsSwimmable = true
+InstantKill = false

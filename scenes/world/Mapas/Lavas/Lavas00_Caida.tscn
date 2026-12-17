@@ -202,7 +202,7 @@ Bandera = "lavas_vuelta_caida"
 [node name="SalidaCueva" parent="." instance=ExtResource("transition")]
 position = Vector2(70, -3020)
 TargetScenePath = "res://scenes/world/Mapas/SpiderBossArena.tscn"
-TargetSpawnPosition = Vector2(0, 0)
+TargetSpawnPosition = Vector2(1280, 376)
 Width = 100
 Height = 60
 

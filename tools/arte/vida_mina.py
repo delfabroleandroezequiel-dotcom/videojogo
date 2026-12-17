@@ -64,7 +64,9 @@ for _, p, q in pisos_v:
     if S(i, j) and S(i, j - 1) and S(i, j - 2): extremos.append((xa, y, False))
 rng.shuffle(extremos)
 cautivos = 0
-for tipo in ("CautivoPico", "CautivoSentado"):
+# CAUTIVOS=0: sin cautivos (salas fuera de la mina, como la de Capulino, donde el cautivo es él)
+CON_CAUTIVOS = os.environ.get("CAUTIVOS", "1") != "0"
+for tipo in (("CautivoPico", "CautivoSentado") if CON_CAUTIVOS else ()):
     for k, (xw, y, der) in enumerate(extremos):
         dx = 24 if tipo == "CautivoPico" else 30
         x = xw - dx if der else xw + dx
@@ -135,7 +137,7 @@ for tipo, cada in (("Salamandra", 1700), ("Escarabajo", 1500)):
         L.append(f'[node name="{tipo}{len(bichos)}" parent="Vida" instance=ExtResource("sc_{tipo}")]\nposition = Vector2({x:g}, {y - 1:g})\nmodulate = Color(0.72, 0.7, 0.72, 1)\n\n')
 
 # ---- cautiva cargando un saco, en un piso largo ----
-if cautivos < 2:
+if cautivos < 2 and CON_CAUTIVOS:
     for _, p, q in sorted(pisos_v, key=lambda s: -(s[2][0] - s[1][0])):
         xa, xb, y = p[0], q[0], p[1]
         x = (xa + xb) / 2

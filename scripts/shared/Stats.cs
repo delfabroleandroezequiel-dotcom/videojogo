@@ -122,6 +122,12 @@ public partial class Stats : Node
 	// (re-)armed by this call same as any hit, it's just not used to block THIS hit.
 	// armInvulnerability = false is for small damage-over-time ticks (e.g. GroundFire): they must
 	// not grant i-frames either, or standing in the hazard would make the target immune to real hits.
+	// Dev cheat (F2 menu, debug builds only): any hit on an enemy takes all its health. Health
+	// floors (MinHealth) still apply, so a boss with phases drops to its next stage in one hit.
+	public static bool DebugInstakill;
+	// Set by Enemy so the cheat only ever hits enemies, never the player.
+	public bool InstakillTarget;
+
 	public void TakeDamage(int incomingAttack, bool isProjectile = false, DamageElement element = DamageElement.Normal, bool ignoreInvulnerability = false, bool armInvulnerability = true)
 	{
 		if (GodMode || (IsInvulnerable && !ignoreInvulnerability))
@@ -143,6 +149,8 @@ public partial class Stats : Node
 		}
 
 		int damage = Mathf.Max(1, Mathf.RoundToInt(incomingAttack * multiplier) - Defense);
+		if (DebugInstakill && InstakillTarget && OS.IsDebugBuild())
+			damage = Mathf.Max(damage, CurrentHealth);
 		CurrentHealth = Mathf.Max(MinHealth, CurrentHealth - damage);
 		if (armInvulnerability)
 			_invulnerableTimer = InvulnerabilityDuration;
