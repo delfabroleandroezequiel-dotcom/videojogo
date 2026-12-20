@@ -218,7 +218,17 @@ if ACHIQUE > 0:
 out_img = Image.new("RGBA", (IW, IH), FILL_RGB + (0,))
 out_img.putalpha(relleno)
 solido = Image.new("RGBA", (IW, IH), FILL_RGB + (255,))
-Image.composite(solido, out_img, relleno).save(ruta_relleno)
+img_relleno = Image.composite(solido, out_img, relleno)
+# Salas muy largas (la carrera de vagoneta, 2026-12-19): una textura no puede pasar de 16384 px,
+# así que el relleno se parte en franjas de TROZO px de ancho, una imagen y un Sprite2D por franja.
+TROZO = 8192
+trozos = []  # (ruta, x en la imagen)
+if IW <= TROZO:
+    img_relleno.save(ruta_relleno); trozos.append((ruta_relleno, 0))
+else:
+    for k, x in enumerate(range(0, IW, TROZO), 1):
+        r = f"{dir_relleno}/Relleno_{nombre}_{k}.png"
+        img_relleno.crop((x, 0, min(IW, x + TROZO), IH)).save(r); trozos.append((r, x))
 
 # Bordes: cada cadena se parte en tramos de suelo / pared / techo segun hacia donde mira el aire.
 # Cueva: BordeSuelo tiene 3 filas transparentes arriba (el musgo macizo empieza en la fila 6), por eso 6 y no 3 (2026-12-16, "todos apenas elevados del suelo").
@@ -291,12 +301,14 @@ for rid, path in (("tx_suelo", f"res://assets/sprites/tiles/{DIR_BORDES}/BordeSu
                   ("tx_pared", f"res://assets/sprites/tiles/{DIR_BORDES}/BordePared.png"),
                   ("tx_techo", f"res://assets/sprites/tiles/{DIR_BORDES}/BordeTecho.png"),
                   ("tx_tablon", "res://assets/sprites/tiles/CuevaBordes/RaizPlataforma.png" if KIT == "cueva" else "res://assets/sprites/tiles/MinaBordes/Tablon.png"),  # en cueva, raíz con musgo (2026-12-16)
-                  ("tx_relleno", "res://" + ruta_relleno)):
+                  *[("tx_relleno" if len(trozos) == 1 else f"tx_relleno{k}", "res://" + r) for k, (r, _) in enumerate(trozos, 1)]):
     L.append(f'[ext_resource type="Texture2D" path="{path}" id="{rid}"]\n')
 L.append('\n[node name="Arte" type="Node2D"]\n\n')
 L.append('[node name="Roca" type="Node2D" parent="."]\nz_index = -2\n\n')
-L.append(f'[node name="Relleno" type="Sprite2D" parent="Roca"]\nposition = Vector2({X0 - M}, {Y0 - M})\n'
-         f'texture = ExtResource("tx_relleno")\ncentered = false\n\n')
+for k, (_, x) in enumerate(trozos, 1):
+    uno = len(trozos) == 1
+    L.append(f'[node name="Relleno{"" if uno else k}" type="Sprite2D" parent="Roca"]\nposition = Vector2({X0 - M + x}, {Y0 - M})\n'
+             f'texture = ExtResource("{"tx_relleno" if uno else f"tx_relleno{k}"}")\ncentered = false\n\n')
 L.append('[node name="Bordes" type="Node2D" parent="Roca"]\n\n')
 for idx, (kind, pts) in enumerate(sorted(corridas, key=lambda c: ORDEN[c[0]]), 1):
     L.append(linea(kind, pts, idx))
@@ -417,3 +429,7 @@ open(out, "w", encoding="utf-8", newline="\n").write(variar_faroles("".join(L).r
     '\n[node name="Arte"', 1), nombre))
 print("marcos", len(marcos), "faroles", len(faroles), "siluetas", len(elegidos))
 print("rects", len(rects), "rampas", len(polys), "tablones", len(tablones), "lazos", len(lazos), "cadenas", len(cadenas), "corridas", len(corridas))
+
+# Muros secretos (2026-12-17): la tapa se viste con este mismo arte, de la sala "cerrada".
+if "MuroSecreto" in txt and not os.environ.get("TAPAR_INTERNO"):
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tapar_secretos.py"), src, out], check=True)

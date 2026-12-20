@@ -30,6 +30,20 @@ public partial class SaveManager : Node
 	// ladder at PendingSpawnPosition instead of dropping off it.
 	public bool PendingSpawnOnLadder { get; set; }
 
+	// Carrera de vagoneta: último punto de control alcanzado (índice en esa escena; -1 = ninguno).
+	// Solo vive en la sesión, no se guarda en disco. Morir en esa escena con uno marcado reaparece
+	// ahí (CarreraReaparecer) en vez de en la hoguera; CarreraVagoneta lo consume y lo limpia al llegar.
+	public string CarreraEscena { get; set; }
+	public int CarreraPuntoControl { get; set; } = -1;
+	public bool CarreraReaparecer { get; set; }
+
+	public void LimpiarCarrera()
+	{
+		CarreraEscena = null;
+		CarreraPuntoControl = -1;
+		CarreraReaparecer = false;
+	}
+
 	// Current HP/heal-charge count carried between scenes within the same play session.
 	// Null means "no cached value" — Stats/HealFlask keep their fresh full-refill default.
 	// Cleared on rest and on respawn, since those are the only moments meant to fully refill.

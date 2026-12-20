@@ -115,7 +115,6 @@ public partial class LevelBootstrap : Node
 		if (SaveManager.Instance.PendingSpawnPosition.HasValue)
 		{
 			_player.GlobalPosition = SaveManager.Instance.PendingSpawnPosition.Value;
-			_player.GetNode<Camera2D>("Camera2D").ResetSmoothing();
 			SaveManager.Instance.PendingSpawnPosition = null;
 			if (SaveManager.Instance.PendingSpawnOnLadder)
 				_player.LatchLadderOnSpawn();
@@ -130,6 +129,8 @@ public partial class LevelBootstrap : Node
 
 			SaveManager.Instance.ClearPendingLoad();
 		}
+		// Ya ubicado (hoguera, partida cargada o transición): la cámara arranca encuadrada.
+		_player.EncuadrarCamara();
 
 		SpawnCompanionIfRecruited();
 		SpawnEcosRemnant();
@@ -347,7 +348,15 @@ public partial class LevelBootstrap : Node
 		int slot = SaveManager.Instance.CurrentSlot;
 		string targetScenePath;
 
-		if (SaveManager.Instance.HasSaveFile(slot))
+		// Carrera de vagoneta: morir dentro de la carrera vuelve al último punto de control, no a la hoguera.
+		bool carrera = SaveManager.Instance.CarreraPuntoControl >= 0 && SaveManager.Instance.CarreraEscena == ScenePath;
+		if (!carrera)
+			SaveManager.Instance.LimpiarCarrera();
+		SaveManager.Instance.CarreraReaparecer = carrera;
+
+		if (carrera)
+			targetScenePath = ScenePath;
+		else if (SaveManager.Instance.HasSaveFile(slot))
 		{
 			SaveData data = SaveManager.Instance.PeekSave(slot);
 			targetScenePath = data.ScenePath;
@@ -381,7 +390,6 @@ public partial class LevelBootstrap : Node
 	private void ApplySave(SaveData data)
 	{
 		_player.GlobalPosition = new Vector2(data.PositionX, data.PositionY);
-		_player.GetNode<Camera2D>("Camera2D").ResetSmoothing();
 
 		PlayerAbilities abilities = _player.GetNode<PlayerAbilities>("Abilities");
 		foreach (string abilityId in data.UnlockedAbilities)

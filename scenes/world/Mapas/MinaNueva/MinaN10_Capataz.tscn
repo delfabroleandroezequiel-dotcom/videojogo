@@ -574,7 +574,7 @@ Height = 200.0
 
 [node name="HaciaContrapesos" parent="." unique_id=351342308 instance=ExtResource("transicion")]
 position = Vector2(2033, -128)
-TargetScenePath = "res://scenes/world/Mapas/MinaNueva/MinaN11_Contrapesos.tscn"
+TargetScenePath = "res://scenes/world/Mapas/MinaNueva/MinaN10b_Carrera.tscn"
 TargetSpawnPosition = Vector2(112, -40)
 Width = 30.0
 Height = 200.0

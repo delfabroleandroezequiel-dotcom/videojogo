@@ -1,0 +1,764 @@
+[gd_scene format=3 uid="uid://c1o4okhwbl0ng"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/PozaAcido.tscn" id="acido"]
+[ext_resource type="PackedScene" path="res://scenes/world/Mapas/MinaNueva/MinaN10b_Carrera_Arte.tscn" id="arte"]
+[ext_resource type="Script" uid="uid://cf0cw8l5t4n47" path="res://scripts/save/LevelBootstrap.cs" id="bootstrap"]
+[ext_resource type="Resource" path="res://resources/camera/OpenZoneCamera.tres" id="camara"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/CarreraVagoneta.tscn" id="carrera"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/PuntoControlVagoneta.tscn" id="control"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/GeiserVeneno.tscn" id="geiser"]
+[ext_resource type="PackedScene" uid="uid://b3xqj8m0p7v2k" path="res://scenes/player/Player.tscn" id="jugador"]
+[ext_resource type="PackedScene" uid="uid://524kpvop7d8i" path="res://scenes/world/Enemigos/MurcielagoChico.tscn" id="murcielago"]
+[ext_resource type="Script" uid="uid://krksx73xr6n7" path="res://scripts/world/ParallaxFollow.cs" id="parallax"]
+[ext_resource type="PackedScene" path="res://scenes/world/Enemigos/SerpienteCarrera.tscn" id="serpiente"]
+[ext_resource type="PackedScene" uid="uid://dwgsommb60mbk" path="res://scenes/world/LevelTransition.tscn" id="transicion"]
+[ext_resource type="Texture2D" uid="uid://dnqkem80pk854" path="res://assets/sprites/deco/Caverna minera con vetas doradas.png" id="tx_fondo"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Vagoneta.tscn" id="via"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/ObstaculoCarrera.tscn" id="viga"]
+
+[sub_resource type="RectangleShape2D" id="R_102304x160"]
+size = Vector2(102304, 160)
+
+[sub_resource type="RectangleShape2D" id="R_68224x320"]
+size = Vector2(68224, 320)
+
+[sub_resource type="RectangleShape2D" id="R_33696x928"]
+size = Vector2(33696, 928)
+
+[sub_resource type="RectangleShape2D" id="R_34464x320"]
+size = Vector2(34464, 320)
+
+[sub_resource type="RectangleShape2D" id="R_33760x352"]
+size = Vector2(33760, 352)
+
+[sub_resource type="RectangleShape2D" id="R_1120x288"]
+size = Vector2(1120, 288)
+
+[sub_resource type="RectangleShape2D" id="R_33728x32"]
+size = Vector2(33728, 32)
+
+[node name="MinaN10b_Carrera" type="Node2D" unique_id=1011035714]
+script = ExtResource("bootstrap")
+ScenePath = "res://scenes/world/Mapas/MinaNueva/MinaN10b_Carrera.tscn"
+ZoneName = "MINA_ZONA_NOMBRE"
+CameraProfile = ExtResource("camara")
+CameraLimitLeft = 0
+CameraLimitRight = 102304
+CameraLimitTop = -448
+CameraLimitBottom = 928
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=1984446262]
+z_index = -50
+offset_left = -400.0
+offset_top = -848.0
+offset_right = 102704.0
+offset_bottom = 1328.0
+color = Color(0.17, 0.18, 0.22, 1)
+
+[node name="FondoMina" type="Node2D" parent="." unique_id=217864246]
+modulate = Color(0.55, 0.55, 0.62, 1)
+z_index = -20
+script = ExtResource("parallax")
+ParallaxFactor = Vector2(0.9, 1)
+FollowCamera = true
+FitViewHeightSource = 384.0
+FitOverscan = 1.35
+
+[node name="Sprite" type="Sprite2D" parent="FondoMina" unique_id=1693596639]
+texture = ExtResource("tx_fondo")
+
+[node name="Oscuridad" type="CanvasModulate" parent="." unique_id=702069709]
+color = Color(0.05, 0.05, 0.08, 1)
+
+[node name="Colisiones" type="StaticBody2D" parent="." unique_id=2060804664]
+
+[node name="Roca1" type="CollisionShape2D" parent="Colisiones" unique_id=240833996]
+position = Vector2(51152, -368)
+shape = SubResource("R_102304x160")
+
+[node name="Roca2" type="CollisionShape2D" parent="Colisiones" unique_id=896703040]
+position = Vector2(68192, -128)
+shape = SubResource("R_68224x320")
+
+[node name="Roca3" type="CollisionShape2D" parent="Colisiones" unique_id=1378179993]
+position = Vector2(16848, 464)
+shape = SubResource("R_33696x928")
+
+[node name="Roca4" type="CollisionShape2D" parent="Colisiones" unique_id=571504843]
+position = Vector2(85072, 192)
+shape = SubResource("R_34464x320")
+
+[node name="Roca5" type="CollisionShape2D" parent="Colisiones" unique_id=763054691]
+position = Vector2(50576, 752)
+shape = SubResource("R_33760x352")
+
+[node name="Roca6" type="CollisionShape2D" parent="Colisiones" unique_id=1746925128]
+position = Vector2(101744, 784)
+shape = SubResource("R_1120x288")
+
+[node name="Roca7" type="CollisionShape2D" parent="Colisiones" unique_id=846908934]
+position = Vector2(84320, 912)
+shape = SubResource("R_33728x32")
+
+[node name="PlataformasOneWay" type="StaticBody2D" parent="." unique_id=2111144935]
+collision_layer = 49
+
+[node name="Visible" type="Node2D" parent="." unique_id=7836120]
+visible = false
+z_index = -1
+
+[node name="Roca1" type="ColorRect" parent="Visible" unique_id=1161965815]
+offset_top = -448.0
+offset_right = 102304.0
+offset_bottom = -288.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca2" type="ColorRect" parent="Visible" unique_id=691823071]
+offset_left = 34080.0
+offset_top = -288.0
+offset_right = 102304.0
+offset_bottom = 32.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca3" type="ColorRect" parent="Visible" unique_id=676672604]
+offset_right = 33696.0
+offset_bottom = 928.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca4" type="ColorRect" parent="Visible" unique_id=2107177886]
+offset_left = 67840.0
+offset_top = 32.0
+offset_right = 102304.0
+offset_bottom = 352.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca5" type="ColorRect" parent="Visible" unique_id=1289735288]
+offset_left = 33696.0
+offset_top = 576.0
+offset_right = 67456.0
+offset_bottom = 928.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca6" type="ColorRect" parent="Visible" unique_id=1730759597]
+offset_left = 101184.0
+offset_top = 640.0
+offset_right = 102304.0
+offset_bottom = 928.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca7" type="ColorRect" parent="Visible" unique_id=558712387]
+offset_left = 67456.0
+offset_top = 896.0
+offset_right = 101184.0
+offset_bottom = 928.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Borde1" type="ColorRect" parent="Visible" unique_id=761384517]
+offset_right = 33696.0
+offset_bottom = 4.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde2" type="ColorRect" parent="Visible" unique_id=429656766]
+offset_left = 33696.0
+offset_top = 576.0
+offset_right = 67456.0
+offset_bottom = 580.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde3" type="ColorRect" parent="Visible" unique_id=1550050084]
+offset_left = 101184.0
+offset_top = 640.0
+offset_right = 102304.0
+offset_bottom = 644.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde4" type="ColorRect" parent="Visible" unique_id=1242224720]
+offset_left = 67456.0
+offset_top = 896.0
+offset_right = 101184.0
+offset_bottom = 900.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Arte" parent="." unique_id=1443918695 instance=ExtResource("arte")]
+
+[node name="Objetos" type="Node2D" parent="." unique_id=310317350]
+
+[node name="VagonetaCarrera" parent="Objetos" unique_id=278600472 instance=ExtResource("via")]
+position = Vector2(272, 0)
+RailPoints = PackedVector2Array(0, 0, 33440, 0, 33760, 320, 67200, 320, 67520, 640, 101088, 640)
+SaltaConJinete = true
+ImpulsoSaltoJinete = 470.0
+TramosCaida = PackedInt32Array(1, 3)
+JineteFijo = true
+BoardDelay = 0.8
+StartSpeed = 560.0
+MinSpeed = 560.0
+MaxSpeed = 560.0
+Friction = 0.0
+ReturnWhenEmpty = false
+
+[node name="VagonetaParalela" parent="Objetos" unique_id=1418606072 instance=ExtResource("via")]
+position = Vector2(46864, 224)
+RailPoints = PackedVector2Array(0, 0, 7168, 0)
+SaltaConJinete = true
+CaeAlFinal = true
+Acompanar = NodePath("../VagonetaCarrera")
+StartSpeed = 560.0
+MinSpeed = 560.0
+MaxSpeed = 560.0
+Friction = 0.0
+ReturnWhenEmpty = false
+
+[node name="Trampas" type="Node2D" parent="." unique_id=2115591760]
+
+[node name="Veneno2" parent="Trampas" unique_id=765146491 instance=ExtResource("acido")]
+position = Vector2(33696, 518)
+Width = 33760.0
+Depth = 58.0
+
+[node name="Veneno3" parent="Trampas" unique_id=1513187329 instance=ExtResource("acido")]
+position = Vector2(67456, 838)
+Width = 33728.0
+Depth = 58.0
+
+[node name="Viga1" parent="Trampas" unique_id=1370330812 instance=ExtResource("viga")]
+position = Vector2(2672, 0)
+AltoTecho = 214.0
+
+[node name="Escombro1" parent="Trampas" unique_id=27979106 instance=ExtResource("viga")]
+position = Vector2(4112, 0)
+Tipo = 1
+
+[node name="Viga2" parent="Trampas" unique_id=335097878 instance=ExtResource("viga")]
+position = Vector2(5552, 0)
+AltoTecho = 214.0
+
+[node name="Escombro2" parent="Trampas" unique_id=2090291794 instance=ExtResource("viga")]
+position = Vector2(6992, 0)
+Tipo = 1
+
+[node name="Viga3" parent="Trampas" unique_id=934566589 instance=ExtResource("viga")]
+position = Vector2(8432, 0)
+AltoTecho = 214.0
+
+[node name="Viga4" parent="Trampas" unique_id=65525934 instance=ExtResource("viga")]
+position = Vector2(9872, 0)
+AltoTecho = 214.0
+
+[node name="Viga5" parent="Trampas" unique_id=1176567568 instance=ExtResource("viga")]
+position = Vector2(10704, 0)
+AltoTecho = 214.0
+
+[node name="Viga6" parent="Trampas" unique_id=1145974926 instance=ExtResource("viga")]
+position = Vector2(11536, 0)
+AltoTecho = 214.0
+
+[node name="Viga7" parent="Trampas" unique_id=334157714 instance=ExtResource("viga")]
+position = Vector2(12496, 0)
+AltoTecho = 214.0
+
+[node name="Escombro3" parent="Trampas" unique_id=1755178737 instance=ExtResource("viga")]
+position = Vector2(13584, 0)
+Tipo = 1
+
+[node name="Viga8" parent="Trampas" unique_id=1382403474 instance=ExtResource("viga")]
+position = Vector2(14672, 0)
+AltoTecho = 214.0
+
+[node name="Viga9" parent="Trampas" unique_id=1057810868 instance=ExtResource("viga")]
+position = Vector2(15632, 0)
+AltoTecho = 214.0
+
+[node name="Viga10" parent="Trampas" unique_id=1592865966 instance=ExtResource("viga")]
+position = Vector2(16464, 0)
+AltoTecho = 214.0
+
+[node name="Escombro4" parent="Trampas" unique_id=1793737995 instance=ExtResource("viga")]
+position = Vector2(17296, 0)
+Tipo = 1
+
+[node name="Escombro5" parent="Trampas" unique_id=1782456762 instance=ExtResource("viga")]
+position = Vector2(18384, 0)
+Tipo = 1
+
+[node name="Escombro6" parent="Trampas" unique_id=699801554 instance=ExtResource("viga")]
+position = Vector2(19216, 0)
+Tipo = 1
+
+[node name="Viga11" parent="Trampas" unique_id=340871042 instance=ExtResource("viga")]
+position = Vector2(20304, 0)
+AltoTecho = 214.0
+
+[node name="Escombro7" parent="Trampas" unique_id=1357788760 instance=ExtResource("viga")]
+position = Vector2(20784, 0)
+Tipo = 1
+
+[node name="Viga12" parent="Trampas" unique_id=1200180328 instance=ExtResource("viga")]
+position = Vector2(21616, 0)
+AltoTecho = 214.0
+
+[node name="Escombro8" parent="Trampas" unique_id=1384083855 instance=ExtResource("viga")]
+position = Vector2(22096, 0)
+Tipo = 1
+
+[node name="Viga13" parent="Trampas" unique_id=249697207 instance=ExtResource("viga")]
+position = Vector2(22928, 0)
+AltoTecho = 214.0
+
+[node name="Escombro9" parent="Trampas" unique_id=53275070 instance=ExtResource("viga")]
+position = Vector2(23408, 0)
+Tipo = 1
+
+[node name="Viga14" parent="Trampas" unique_id=1403998226 instance=ExtResource("viga")]
+position = Vector2(24240, 0)
+AltoTecho = 214.0
+
+[node name="Escombro10" parent="Trampas" unique_id=1663933371 instance=ExtResource("viga")]
+position = Vector2(24720, 0)
+Tipo = 1
+
+[node name="Viga15" parent="Trampas" unique_id=1589659538 instance=ExtResource("viga")]
+position = Vector2(25552, 0)
+AltoTecho = 214.0
+
+[node name="Escombro11" parent="Trampas" unique_id=128966064 instance=ExtResource("viga")]
+position = Vector2(26032, 0)
+Tipo = 1
+
+[node name="Viga16" parent="Trampas" unique_id=124809326 instance=ExtResource("viga")]
+position = Vector2(26864, 0)
+AltoTecho = 214.0
+
+[node name="Escombro12" parent="Trampas" unique_id=938160990 instance=ExtResource("viga")]
+position = Vector2(27344, 0)
+Tipo = 1
+
+[node name="Escombro13" parent="Trampas" unique_id=449087295 instance=ExtResource("viga")]
+position = Vector2(28176, 0)
+Tipo = 1
+
+[node name="Viga17" parent="Trampas" unique_id=358313464 instance=ExtResource("viga")]
+position = Vector2(28784, 0)
+AltoTecho = 214.0
+
+[node name="Escombro14" parent="Trampas" unique_id=674362595 instance=ExtResource("viga")]
+position = Vector2(29488, 0)
+Tipo = 1
+
+[node name="Escombro15" parent="Trampas" unique_id=1608946358 instance=ExtResource("viga")]
+position = Vector2(30096, 0)
+Tipo = 1
+
+[node name="Viga18" parent="Trampas" unique_id=2062749888 instance=ExtResource("viga")]
+position = Vector2(30800, 0)
+AltoTecho = 214.0
+
+[node name="Viga19" parent="Trampas" unique_id=2027789363 instance=ExtResource("viga")]
+position = Vector2(31472, 0)
+AltoTecho = 214.0
+
+[node name="Escombro16" parent="Trampas" unique_id=1993972440 instance=ExtResource("viga")]
+position = Vector2(32080, 0)
+Tipo = 1
+
+[node name="Viga20" parent="Trampas" unique_id=849521430 instance=ExtResource("viga")]
+position = Vector2(32784, 0)
+AltoTecho = 214.0
+
+[node name="Geiser1" parent="Trampas" unique_id=1840241109 instance=ExtResource("geiser")]
+position = Vector2(35472, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser2" parent="Trampas" unique_id=1051104214 instance=ExtResource("geiser")]
+position = Vector2(36592, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser3" parent="Trampas" unique_id=1105353603 instance=ExtResource("geiser")]
+position = Vector2(37712, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser4" parent="Trampas" unique_id=236591585 instance=ExtResource("geiser")]
+position = Vector2(38736, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser5" parent="Trampas" unique_id=710626611 instance=ExtResource("geiser")]
+position = Vector2(39632, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser6" parent="Trampas" unique_id=1601477798 instance=ExtResource("geiser")]
+position = Vector2(40528, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser7" parent="Trampas" unique_id=1400288133 instance=ExtResource("geiser")]
+position = Vector2(41648, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser8" parent="Trampas" unique_id=1175461321 instance=ExtResource("geiser")]
+position = Vector2(42672, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser9" parent="Trampas" unique_id=180371801 instance=ExtResource("geiser")]
+position = Vector2(43792, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser10" parent="Trampas" unique_id=1761352479 instance=ExtResource("geiser")]
+position = Vector2(44912, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser11" parent="Trampas" unique_id=1627630045 instance=ExtResource("geiser")]
+position = Vector2(45808, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Cortina" parent="Trampas" unique_id=76024101 instance=ExtResource("geiser")]
+position = Vector2(50448, 320)
+Profundidad = 198.0
+Alto = 110.0
+Ancho = 3584.0
+Aviso = 2.0
+Duracion = 7.9
+Adelanto = 1942.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser13" parent="Trampas" unique_id=1803064375 instance=ExtResource("geiser")]
+position = Vector2(54928, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser14" parent="Trampas" unique_id=2080434488 instance=ExtResource("geiser")]
+position = Vector2(55056, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser15" parent="Trampas" unique_id=523969342 instance=ExtResource("geiser")]
+position = Vector2(56240, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser16" parent="Trampas" unique_id=254084481 instance=ExtResource("geiser")]
+position = Vector2(57552, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser17" parent="Trampas" unique_id=1764164371 instance=ExtResource("geiser")]
+position = Vector2(57680, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser18" parent="Trampas" unique_id=706307444 instance=ExtResource("geiser")]
+position = Vector2(58864, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser19" parent="Trampas" unique_id=954108756 instance=ExtResource("geiser")]
+position = Vector2(59952, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser20" parent="Trampas" unique_id=255135736 instance=ExtResource("geiser")]
+position = Vector2(60080, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser21" parent="Trampas" unique_id=941411347 instance=ExtResource("geiser")]
+position = Vector2(61040, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser22" parent="Trampas" unique_id=1113247064 instance=ExtResource("geiser")]
+position = Vector2(61168, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser23" parent="Trampas" unique_id=1905831964 instance=ExtResource("geiser")]
+position = Vector2(62128, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser24" parent="Trampas" unique_id=1035617634 instance=ExtResource("geiser")]
+position = Vector2(62256, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser25" parent="Trampas" unique_id=1116749105 instance=ExtResource("geiser")]
+position = Vector2(63440, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser26" parent="Trampas" unique_id=1729919424 instance=ExtResource("geiser")]
+position = Vector2(63568, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser27" parent="Trampas" unique_id=822580600 instance=ExtResource("geiser")]
+position = Vector2(64528, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser28" parent="Trampas" unique_id=1346952066 instance=ExtResource("geiser")]
+position = Vector2(65840, 320)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser29" parent="Trampas" unique_id=255377681 instance=ExtResource("geiser")]
+position = Vector2(71376, 640)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Escombro17" parent="Trampas" unique_id=1094584419 instance=ExtResource("viga")]
+position = Vector2(72816, 640)
+Tipo = 1
+
+[node name="Escombro18" parent="Trampas" unique_id=1789904529 instance=ExtResource("viga")]
+position = Vector2(74256, 640)
+Tipo = 1
+
+[node name="Escombro19" parent="Trampas" unique_id=1586600613 instance=ExtResource("viga")]
+position = Vector2(76176, 640)
+Tipo = 1
+
+[node name="Geiser30" parent="Trampas" unique_id=2042934891 instance=ExtResource("geiser")]
+position = Vector2(77840, 640)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Escombro20" parent="Trampas" unique_id=1942220169 instance=ExtResource("viga")]
+position = Vector2(79280, 640)
+Tipo = 1
+
+[node name="Escombro21" parent="Trampas" unique_id=1359196772 instance=ExtResource("viga")]
+position = Vector2(80720, 640)
+Tipo = 1
+
+[node name="Geiser31" parent="Trampas" unique_id=493847451 instance=ExtResource("geiser")]
+position = Vector2(82160, 640)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser32" parent="Trampas" unique_id=935607944 instance=ExtResource("geiser")]
+position = Vector2(83600, 640)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Geiser33" parent="Trampas" unique_id=1004789473 instance=ExtResource("geiser")]
+position = Vector2(85040, 640)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Escombro22" parent="Trampas" unique_id=857452592 instance=ExtResource("viga")]
+position = Vector2(86480, 640)
+Tipo = 1
+
+[node name="Viga21" parent="Trampas" unique_id=982695611 instance=ExtResource("viga")]
+position = Vector2(88400, 640)
+AltoTecho = 214.0
+
+[node name="Escombro23" parent="Trampas" unique_id=1407078549 instance=ExtResource("viga")]
+position = Vector2(89840, 640)
+Tipo = 1
+
+[node name="Geiser34" parent="Trampas" unique_id=1583926401 instance=ExtResource("geiser")]
+position = Vector2(91504, 640)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Viga22" parent="Trampas" unique_id=487355239 instance=ExtResource("viga")]
+position = Vector2(92944, 640)
+AltoTecho = 214.0
+
+[node name="Geiser35" parent="Trampas" unique_id=975082907 instance=ExtResource("geiser")]
+position = Vector2(94608, 640)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Viga23" parent="Trampas" unique_id=2039445511 instance=ExtResource("viga")]
+position = Vector2(96528, 640)
+AltoTecho = 214.0
+
+[node name="Geiser36" parent="Trampas" unique_id=306672385 instance=ExtResource("geiser")]
+position = Vector2(98192, 640)
+Profundidad = 198.0
+Aviso = 1.0
+Duracion = 1.4
+Adelanto = 448.0
+VelocidadCarrera = 560.0
+
+[node name="Enemigos" type="Node2D" parent="." unique_id=660528849]
+
+[node name="Murcielago1" parent="Enemigos" unique_id=2046369046 instance=ExtResource("murcielago")]
+position = Vector2(14000, -176)
+
+[node name="Murcielago2" parent="Enemigos" unique_id=741361959 instance=ExtResource("murcielago")]
+position = Vector2(15216, -176)
+
+[node name="Murcielago3" parent="Enemigos" unique_id=399977653 instance=ExtResource("murcielago")]
+position = Vector2(23568, -176)
+
+[node name="Murcielago4" parent="Enemigos" unique_id=455047182 instance=ExtResource("murcielago")]
+position = Vector2(24752, -176)
+
+[node name="Murcielago5" parent="Enemigos" unique_id=1742318122 instance=ExtResource("murcielago")]
+position = Vector2(31344, -176)
+
+[node name="Murcielago6" parent="Enemigos" unique_id=1577925300 instance=ExtResource("murcielago")]
+position = Vector2(41200, 144)
+
+[node name="Murcielago7" parent="Enemigos" unique_id=1128659950 instance=ExtResource("murcielago")]
+position = Vector2(42384, 144)
+
+[node name="Murcielago8" parent="Enemigos" unique_id=829656311 instance=ExtResource("murcielago")]
+position = Vector2(57936, 144)
+
+[node name="Murcielago9" parent="Enemigos" unique_id=1044020040 instance=ExtResource("murcielago")]
+position = Vector2(62096, 144)
+
+[node name="Serpiente1" parent="Enemigos" unique_id=1776238472 instance=ExtResource("serpiente")]
+position = Vector2(68112, 640)
+Vagoneta = NodePath("../../Objetos/VagonetaCarrera")
+ActivarEnX = 68976
+RetirarEnX = 99856
+ProfundidadVeneno = 198
+
+[node name="Carrera" parent="." unique_id=1960962147 instance=ExtResource("carrera")]
+Vagoneta = NodePath("../Objetos/VagonetaCarrera")
+Paralela = NodePath("../Objetos/VagonetaParalela")
+EmpezarEnPuntoControl = 3
+Cortina = NodePath("../Trampas/Cortina")
+
+[node name="PuntoControl1" parent="Carrera" unique_id=1169186409 instance=ExtResource("control")]
+position = Vector2(464, 0)
+
+[node name="PuntoControl2" parent="Carrera" unique_id=1552769873 instance=ExtResource("control")]
+position = Vector2(34096, 320)
+
+[node name="PuntoControl3" parent="Carrera" unique_id=576835481 instance=ExtResource("control")]
+position = Vector2(67856, 640)
+
+[node name="HaciaCapataz" parent="." unique_id=809811893 instance=ExtResource("transicion")]
+position = Vector2(15, 0)
+TargetScenePath = "res://scenes/world/Mapas/MinaNueva/MinaN10_Capataz.tscn"
+TargetSpawnPosition = Vector2(1936, -168)
+Width = 30.0
+Height = 200.0
+
+[node name="HaciaContrapesos" parent="." unique_id=432601721 instance=ExtResource("transicion")]
+position = Vector2(102289, 592)
+TargetScenePath = "res://scenes/world/Mapas/MinaNueva/MinaN11_Contrapesos.tscn"
+TargetSpawnPosition = Vector2(112, -40)
+Width = 30.0
+Height = 200.0
+
+[node name="Player" parent="." unique_id=88145776 instance=ExtResource("jugador")]
+position = Vector2(112, -40)

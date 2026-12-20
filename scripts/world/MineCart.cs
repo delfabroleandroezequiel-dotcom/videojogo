@@ -64,10 +64,24 @@ public partial class MineCart : AnimatableBody2D
 	[Export] public float SaltoGravedad = 1100f;
 	// Coyote time over a pit edge (s): the cart rolls on thin air this long before it drops.
 	[Export] public float SaltoTolerancia = 0.12f;
+	// Impulso del salto (carrera): con SaltaConJinete, la vagoneta que salta lanza al jinete más alto
+	// que su salto normal (velocidad hacia arriba, px/s; 0 = sin impulso). Hace falta para pasarse a
+	// la vagoneta de la vía de arriba: el salto a pie llega a ~89 px y esa cubierta está a 96.
+	[Export] public float ImpulsoSaltoJinete;
 
 	// The rail just ends (broken bridge, collapsed track): the cart rolls off the far end and falls,
 	// crashing a moment later.
 	[Export] public bool CaeAlFinal;
+
+	// Bajadas en escalón (carrera de vagoneta, 2026-12-18): índices de segmentos (i = punto i → i+1)
+	// donde la vía se corta y la vagoneta cae, en marcha, sobre la vía de abajo. El tramo no se dibuja
+	// y el recorrido es una parábola (la x avanza pareja, la y cae acelerando), así que se lee como un
+	// salto al vacío y no como una vía en diagonal. Al aterrizar sacude y suena.
+	[Export] public int[] TramosCaida = System.Array.Empty<int>();
+
+	// Jinete fijo (carrera): mientras el jugador va arriba, no puede salirse de la cubierta (ni
+	// caminando ni por el empujón de un golpe). La carrera es de saltar, agacharse y pegar.
+	[Export] public bool JineteFijo;
 
 	// Cambio de vagoneta: an empty cart on a parallel rail that sets off when the leader passes it and
 	// keeps level with it (same screen X), so the rider can jump across. Once someone boards it, it
@@ -128,6 +142,8 @@ public partial class MineCart : AnimatableBody2D
 	private State _state = State.Parked;
 	private Vector2[] _path = System.Array.Empty<Vector2>();
 	private bool[] _pathGaps = System.Array.Empty<bool>();
+	private bool[] _pathDrops = System.Array.Empty<bool>();
+	private bool _enCaida;
 	private bool _onBranch;
 	private float _forkDistance;
 	private bool _braking;
@@ -186,7 +202,7 @@ public partial class MineCart : AnimatableBody2D
 		RebuildPath();
 		_distance = StartAtEnd == 1 ? _railLength : 0f;
 		Direction = StartAtEnd == 1 ? -1 : 1;
-		_railPos = _origin + MineRail.Sample(_path, _distance, out Vector2 startTangent);
+		_railPos = _origin + PuntoVia(_distance, out Vector2 startTangent);
 		Position = _railPos;
 		if (Mathf.Abs(startTangent.X) > 0.01f)
 			_facing = Mathf.Sign(startTangent.X * Direction);
@@ -196,7 +212,11 @@ public partial class MineCart : AnimatableBody2D
 		Node parent = GetParent();
 		Callable.From(() =>
 		{
-			_mainRails = MineRail.BuildVisual(parent, _railPoints, GapFlags(_railPoints.Length - 1, TramosSalto), Name + "_Rieles", Width / 2f + 6f);
+			bool[] huecos = GapFlags(_railPoints.Length - 1, TramosSalto);
+			bool[] caidas = GapFlags(_railPoints.Length - 1, TramosCaida);
+			for (int i = 0; i < huecos.Length; i++)
+				huecos[i] |= caidas[i];
+			_mainRails = MineRail.BuildVisual(parent, _railPoints, huecos, Name + "_Rieles", Width / 2f + 6f);
 			_mainRails.Position = _origin;
 			if (HasBranch)
 			{
@@ -207,7 +227,11 @@ public partial class MineCart : AnimatableBody2D
 		}).CallDeferred();
 		BuildDeckZone();
 		if (Acompanar != null && !Acompanar.IsEmpty)
+		{
 			_leader = GetNodeOrNull<MineCart>(Acompanar);
+			// La de arriba se atraviesa con abajo + salto, como una plataforma: así volvés a tu vagoneta.
+			CollisionLayer |= PhysicsLayers.OneWayPlatforms;
+		}
 	}
 
 	// ── Path: main rail, optional switch branch, jump gaps ─────────────────────────────────────
@@ -267,6 +291,7 @@ public partial class MineCart : AnimatableBody2D
 			_pathGaps = gaps.ToArray();
 		}
 		_railLength = MineRail.Length(_path);
+		_pathDrops = _path == _railPoints ? GapFlags(_railPoints.Length - 1, TramosCaida) : new bool[Mathf.Max(0, _path.Length - 1)];
 		if (HasBranch)
 			_forkDistance = MineRail.Length(_railPoints[..(DesvioDesde + 1)]);
 	}
@@ -297,6 +322,76 @@ public partial class MineCart : AnimatableBody2D
 		if (_branchRails != null && IsInstanceValid(_branchRails))
 			_branchRails.Modulate = _onBranch ? Colors.White : new Color(1f, 1f, 1f, 0.35f);
 	}
+
+	// Punto de la vía a `distancia` (relativo al origen). En un tramo de caída la y sigue una parábola.
+	private Vector2 PuntoVia(float distancia, out Vector2 tangente)
+	{
+		Vector2 punto = MineRail.Sample(_path, distancia, out tangente);
+		int seg = MineRail.SegmentAt(_path, distancia);
+		if (seg < 0 || seg >= _pathDrops.Length || !_pathDrops[seg])
+			return punto;
+		Vector2 a = _path[seg], b = _path[seg + 1];
+		float largo = a.DistanceTo(b);
+		float t = largo < 0.001f ? 1f : Mathf.Clamp(a.DistanceTo(punto) / largo, 0f, 1f);
+		tangente = new Vector2(b.X - a.X, 2f * t * (b.Y - a.Y)).Normalized();
+		return new Vector2(Mathf.Lerp(a.X, b.X, t), a.Y + (b.Y - a.Y) * t * t);
+	}
+
+	private bool EnTramoCaida()
+	{
+		int seg = MineRail.SegmentAt(_path, _distance);
+		return seg >= 0 && seg < _pathDrops.Length && _pathDrops[seg];
+	}
+
+	// Distancia sobre la vía principal del punto cuya x es `xGlobal` (vías que avanzan en x).
+	public float DistanciaEnX(float xGlobal)
+	{
+		float x = xGlobal - (Engine.IsEditorHint() ? Position.X : _origin.X);
+		float total = 0f;
+		for (int i = 1; i < _path.Length; i++)
+		{
+			Vector2 a = _path[i - 1], b = _path[i];
+			float largo = a.DistanceTo(b);
+			if (x <= b.X || i == _path.Length - 1)
+				return total + largo * Mathf.Clamp((x - a.X) / Mathf.Max(0.001f, b.X - a.X), 0f, 1f);
+			total += largo;
+		}
+		return total;
+	}
+
+	// Punto de control de la carrera: la vagoneta aparece en `distancia`, ya andando hacia adelante.
+	public void ArrancarEn(float distancia)
+	{
+		_distance = Mathf.Clamp(distancia, 0f, _railLength);
+		Direction = 1;
+		_facing = 1f;
+		_railPos = _origin + PuntoVia(_distance, out _);
+		Position = _railPos;
+		_airborne = false;
+		_hopY = 0f;
+		_enCaida = EnTramoCaida();
+		_lostTimer = 0f;
+		_braking = false;
+		_waitForRiderToLeave = false;
+		Speed = StartSpeed;
+		_state = State.Rolling;
+	}
+
+	// Altura de la cubierta (donde pisa el jinete), en coordenadas globales.
+	public float AlturaCubierta => GlobalPosition.Y - DeckHeight;
+
+	// Dónde está la vagoneta sobre la vía, en global. Recién movida (ArrancarEn) GlobalPosition todavía
+	// devuelve el lugar viejo hasta el próximo paso de física (SyncToPhysics); esto ya da el nuevo.
+	// El jugador está parado sobre la cubierta (no en el aire encima). Más tolerante que
+	// RiderStandingOnDeck: cayendo en una bajada la cubierta baja rápido y los pies quedan unos px atrás.
+	public bool JineteParado => _rider != null && IsInstanceValid(_rider) && _rider.IsOnFloor()
+		&& Mathf.Abs(_rider.GlobalPosition.Y + 32f - (GlobalPosition.Y - DeckHeight)) < 24f
+		&& Mathf.Abs(_rider.GlobalPosition.X - GlobalPosition.X) < Width / 2f + 12f;
+
+	// En una bajada en escalón (TramosCaida): la vagoneta va cayendo a la vía de abajo.
+	public bool Cayendo => EnTramoCaida();
+
+	public Vector2 PosicionEnVia => GetParent() is Node2D padre ? padre.ToGlobal(_railPos) : _railPos;
 
 	private bool InGap()
 	{
@@ -429,6 +524,13 @@ public partial class MineCart : AnimatableBody2D
 		// Airborne rider above the deck: carry them along with the cart's own frame.
 		if (_riderAttached && _rider != null && IsInstanceValid(_rider) && !_rider.IsOnFloor() && moved != Vector2.Zero)
 			_rider.MoveAndCollide(moved);
+		if (JineteFijo && _riderAttached && _rider != null && IsInstanceValid(_rider))
+		{
+			float margen = Width / 2f - 18f;
+			float dx = _rider.GlobalPosition.X - GlobalPosition.X;
+			if (Mathf.Abs(dx) > margen)
+				_rider.GlobalPosition = new Vector2(GlobalPosition.X + Mathf.Clamp(dx, -margen, margen), _rider.GlobalPosition.Y);
+		}
 
 		UpdateVisual(dt, moved);
 		KeepRiderOnTiltedDeck(dt);
@@ -489,7 +591,11 @@ public partial class MineCart : AnimatableBody2D
 		if (_distance >= _railLength) { _distance = _railLength; arrived = true; }
 		if (_distance <= 0f) { _distance = 0f; arrived = true; }
 
-		Vector2 target = _origin + MineRail.Sample(_path, _distance, out _);
+		Vector2 target = _origin + PuntoVia(_distance, out _);
+		bool enCaida = EnTramoCaida();
+		if (_enCaida && !enCaida)
+			Aterrizar();
+		_enCaida = enCaida;
 		RailVelocity = (target - _railPos) / Mathf.Max(dt, 0.0001f);
 		_railPos = target;
 		Position = target + new Vector2(0f, _hopY);
@@ -514,15 +620,28 @@ public partial class MineCart : AnimatableBody2D
 		}
 	}
 
+	private void Aterrizar()
+	{
+		_shake = 5f;
+		Sfx.PlayAt(this, "World/Mining", "mine", 1100f);
+		if (_riderAttached && GetTree().GetFirstNodeInGroup("player") is Metroidvania.Player.Player p)
+			p.ShakeCamera(5f, 0.25f);
+	}
+
 	// ── Salto, caída, acompañante ──────────────────────────────────────────────────────────────
 
 	private void UpdateHop(float dt)
 	{
 		// The rider just left the deck going up (a jump, not a fall): the cart hops with them.
-		if (!_airborne && _riderWasStanding && _rider != null && IsInstanceValid(_rider) && !_rider.IsOnFloor() && _rider.Velocity.Y < -150f)
+		// Solo un salto de verdad (botón apretado): el empujón de un golpe también te levanta y no
+		// tiene que hacer saltar la vagoneta.
+		if (!_airborne && _riderWasStanding && _rider != null && IsInstanceValid(_rider) && !_rider.IsOnFloor() && _rider.Velocity.Y < -150f
+			&& Input.IsActionPressed("jump"))
 		{
 			_airborne = true;
 			_hopVel = -SaltoVelocidad;
+			if (ImpulsoSaltoJinete > 0f && _rider.Velocity.Y > -ImpulsoSaltoJinete)
+				_rider.Velocity = new Vector2(_rider.Velocity.X, -ImpulsoSaltoJinete);
 			Sfx.PlayAt(this, "World/Mining", "mine", 1300f);
 		}
 		if (_airborne)
@@ -776,7 +895,9 @@ public partial class MineCart : AnimatableBody2D
 	{
 		if (_tilt == null)
 			return;
-		MineRail.Sample(_path.Length > 0 ? _path : _railPoints, _distance, out Vector2 tangent);
+		Vector2 tangent = Vector2.Right;
+		if (_path.Length > 0)
+			PuntoVia(_distance, out tangent);
 		// Tilt follows the slope only; a rail laid leftwards would otherwise flip the cart ~180°.
 		// The art faces where it's going (lantern in front), so it's mirrored when rolling left.
 		if (tangent.X < 0f)
