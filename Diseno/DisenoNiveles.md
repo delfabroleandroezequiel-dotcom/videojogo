@@ -612,6 +612,31 @@ La puerta vieja de `InteriorCuevaBosqueLobos4` a la arena sigue existiendo, pero
 
 **Probado:** verificador (todas las salidas y los dos cofres desde cada entrada) y `tools/salas/probar_arana.gd` (11 llegadas en headless, todas paradas en piso). **Falla preexistente:** subir de la sala de Capulino al Árbol 2_7 te deja en (−661, −408), justo arriba del hueco del Árbol que te devuelve a la sala; la llegada y el hueco son los de antes. **Probado headless:** la araña sigue dormida hasta que el jugador entra a la zona; ahí arranca la cinemática y despierta, y después Alathea cambia de puesto. **Sin probar a mano:** la pelea entera, cómo se ve la cinemática ahora que el jugador llega caminando, y el ritmo de Alathea (en la prueba tardó unos 10 s en hacer su primer cambio). **Conexión con la Mina Nueva (pedido del autor, mismo día):** la salida este de la sala de Capulino (`HaciaBocamina`) entra a `MinaN01_Bocamina` por su boca oeste, en (144, −360). En la N01, el marcador `ConexionPendiente_Superficie` pasó a ser la transición `HaciaCapulino`, editada a mano (la N01 no se regenera). La Mina vieja (`Mina07a_Bajada`) todavía apunta a la sala de Capulino, pero ya nada lleva a ella. Hojas: `Diseno/SpiderBossArena_Arte.png` y `Diseno/HabitacionRecompensaSpider_Arte.png`, sin la oscuridad de cueva, para ver el arte.
 
+## 6m. La carrera de vagoneta (greybox, 2026-12-18, pedido del autor)
+
+Las vagonetas en diagonal se bugeaban y los enemigos que caen arriba de la vagoneta molestaban. El autor
+decidió **un solo mapa de vagoneta**, después del Capataz: `MinaN10b_Carrera` (generador
+`tools/salas/salas_carrera.py`). La salida alta de N10 lleva ahí y la carrera termina en N11 Contrapesos.
+Las vagonetas que ya existen se repiensan aparte.
+
+- **Todo horizontal, nunca diagonal.** El mapa baja en **tres escalones**: la vía se corta y la vagoneta
+  cae en marcha sobre la de abajo (`MineCart.TramosCaida`, una parábola sin riel dibujado).
+- **Largo de verdad:** velocidad constante de 560 px/s (subida de 300 el 2026-12-19, pedido del autor: "más rápido", "más aún"; el generador estira todo por VEL/300 para mantener los tiempos), unos 3 minutos y ~100.000 px. Postes detrás y
+  siluetas delante pasan rápido y venden la velocidad.
+- **Escalón 1:** vigas bajas (agacharse), escombros (saltar con la vagoneta) y murciélagos.
+- **Escalón 2:** el veneno corre debajo y de él saltan géiseres (`GeiserVeneno`, se esquivan saltando);
+  **nunca pozos**. En el medio va el cambio de vía saltando: sobre tu vía cae una cortina de veneno que
+  no se salta, así que saltás a la vagoneta que corre a la par en la vía de arriba, y volvés a bajar
+  antes de que esa vía se corte. Para llegar arriba (96 px), la vagoneta de la carrera te lanza más alto
+  que el salto a pie (`ImpulsoSaltoJinete`); para bajar: abajo + salto, como en una plataforma.
+- **Escalón 3:** la serpiente gigante (`SerpienteCarrera`, arte PixelLab 2026-12-19 en `assets/external/Chars/PixelLab/SerpienteCarrera/`: persigue en loop, abre la boca de aviso al acercarse, muerde)
+  sale del veneno y persigue. Se acerca sola, cada vez más rápido, y cada golpe la empuja para atrás.
+  **Si te alcanza te come: muerte.**
+- **Puntos de control al empezar cada escalón** (`CarreraVagoneta` + `PuntoControlVagoneta`). Morir en
+  la carrera vuelve ahí, ya andando, y no a la hoguera. El dato vive solo en la sesión (`SaveManager`).
+- En la carrera el jugador no puede salirse de la cubierta (`MineCart.JineteFijo`) y los golpes no
+  empujan: es de saltar, agacharse y pegar.
+
 ## 7. Lo que el autor rechazó (no repetir)
 
 - **Plantilla repetida:** La Sima v1, 40 pisos en zigzag con un obstáculo cada uno ("bastante repetitivo"). Mezclar tipos: pozos verticales, cavernas anchas, diagonales, chimeneas de viento, salas de rebote, santuarios.
