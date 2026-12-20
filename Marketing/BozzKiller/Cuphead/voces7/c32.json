@@ -1,0 +1,128 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Cuphead.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Cuphead.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\voces7\\c32_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\Short32_KingDiceCalloway.mp4",
+ "body": 7.6,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 845.0,
+   "d": 1.2,
+   "mode": "fit",
+   "x": 240,
+   "w": 1680,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 847.4,
+   "d": 1.5,
+   "mode": "fit",
+   "x": 240,
+   "w": 1680,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 629.2,
+   "d": 1.7,
+   "mode": "crop",
+   "x": 1050
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 642.0,
+   "d": 2.0,
+   "mode": "still",
+   "x": 560,
+   "y": 0,
+   "w": 608,
+   "h": 1080,
+   "zoom": 0.12,
+   "pad": false
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 845.3,
+   "d": 0.6,
+   "mode": "box",
+   "x": 700,
+   "y": 0,
+   "w": 520,
+   "h": 924
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 642.5,
+   "d": 0.6,
+   "mode": "still",
+   "x": 640,
+   "y": 20,
+   "w": 460,
+   "h": 818,
+   "zoom": 0.08,
+   "pad": false
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.48
+  ],
+  [
+   "KING DICE",
+   "yellow",
+   0.48,
+   1.22
+  ],
+  [
+   "EL JEFE|DEL CASINO",
+   "white,yellow",
+   1.22,
+   2.08
+  ],
+  [
+   "DE CUPHEAD",
+   "white",
+   2.08,
+   2.72
+  ],
+  [
+   "ESTA BASADO EN",
+   "white",
+   2.72,
+   3.54
+  ],
+  [
+   "CAB|CALLOWAY",
+   "yellow",
+   3.54,
+   4.52
+  ],
+  [
+   "UN CANTANTE|DE JAZZ",
+   "white,yellow",
+   4.52,
+   5.34
+  ],
+  [
+   "DE LOS AÑOS 30",
+   "white",
+   5.34,
+   6.48
+  ],
+  [
+   "MIRA ESA|SONRISA",
+   "white,yellow",
+   6.48,
+   7.5
+  ]
+ ]
+}

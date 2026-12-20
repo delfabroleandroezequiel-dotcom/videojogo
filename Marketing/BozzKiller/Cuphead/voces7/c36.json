@@ -1,0 +1,121 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Cuphead.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Cuphead.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\voces7\\c36_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\Short36_JefesCortados.mp4",
+ "body": 7.55,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 851.6,
+   "d": 1.2,
+   "mode": "fit",
+   "x": 60,
+   "w": 1800,
+   "y": 240,
+   "h": 840
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 845.7,
+   "d": 1.85,
+   "mode": "fit",
+   "x": 240,
+   "w": 1680,
+   "y": 0,
+   "h": 1080
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 855.4,
+   "d": 0.95,
+   "mode": "fit",
+   "x": 60,
+   "w": 1800,
+   "y": 240,
+   "h": 840
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 853.2,
+   "d": 1.05,
+   "mode": "fit",
+   "x": 60,
+   "w": 1800,
+   "y": 240,
+   "h": 840
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 856.4,
+   "d": 1.25,
+   "mode": "fit",
+   "x": 60,
+   "w": 1800,
+   "y": 240,
+   "h": 840
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 857.6,
+   "d": 1.25,
+   "mode": "box",
+   "x": 860,
+   "y": 250,
+   "w": 900,
+   "h": 700
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.48
+  ],
+  [
+   "CUPHEAD ESCONDE",
+   "white",
+   0.48,
+   1.18
+  ],
+  [
+   "JEFES|CORTADOS",
+   "yellow",
+   1.18,
+   1.86
+  ],
+  [
+   "DEL CASINO|DE KING DICE",
+   "white,yellow",
+   1.86,
+   3.16
+  ],
+  [
+   "UN PACHINKO",
+   "yellow",
+   3.16,
+   3.96
+  ],
+  [
+   "UNO DE|RAYOS LASER",
+   "white,yellow",
+   3.96,
+   5.14
+  ],
+  [
+   "Y EN EL ESCENARIO|TODAVIA DICE",
+   "white",
+   5.14,
+   6.26
+  ],
+  [
+   "PLACEHOLDER",
+   "yellow",
+   6.26,
+   7.45
+  ]
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Cuphead.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Cuphead.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\voces7\\c33_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\Short33_CerdoWonderBoy.mp4",
+ "body": 7.5,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 644.1,
+   "d": 0.55,
+   "mode": "crop",
+   "x": 600
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 647.6,
+   "d": 2.35,
+   "mode": "fit",
+   "x": 240,
+   "w": 1680,
+   "y": 0,
+   "h": 700
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 646.6,
+   "d": 1.2,
+   "mode": "still",
+   "x": 1342,
+   "y": 116,
+   "w": 490,
+   "h": 434,
+   "zoom": 0.12,
+   "pad": true
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 649.6,
+   "d": 1.4,
+   "mode": "still",
+   "x": 560,
+   "y": 0,
+   "w": 1300,
+   "h": 600,
+   "zoom": 0.12,
+   "pad": true
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 644.6,
+   "d": 0.55,
+   "mode": "still",
+   "x": 600,
+   "y": 0,
+   "w": 400,
+   "h": 711,
+   "zoom": 0.1,
+   "pad": false
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 646.6,
+   "d": 0.55,
+   "mode": "still",
+   "x": 1460,
+   "y": 110,
+   "w": 260,
+   "h": 462,
+   "zoom": 0.1,
+   "pad": false
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 651.1,
+   "d": 0.9,
+   "mode": "still",
+   "x": 1280,
+   "y": 10,
+   "w": 590,
+   "h": 440,
+   "zoom": 0.12,
+   "pad": true
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0,
+   0.48
+  ],
+  [
+   "PORKRIND",
+   "yellow",
+   0.48,
+   1.24
+  ],
+  [
+   "EL CERDO QUE|TE VENDE ARMAS",
+   "white,yellow",
+   1.24,
+   2.42
+  ],
+  [
+   "EN CUPHEAD",
+   "white",
+   2.42,
+   3.06
+  ],
+  [
+   "ES UN HOMENAJE",
+   "white",
+   3.06,
+   3.66
+  ],
+  [
+   "AL CERDO|PIRATA",
+   "yellow",
+   3.66,
+   4.36
+  ],
+  [
+   "DE WONDER|BOY 3",
+   "white,yellow",
+   4.36,
+   5.48
+  ],
+  [
+   "MISMO|PARCHE",
+   "yellow",
+   5.48,
+   6.52
+  ],
+  [
+   "MISMO|NEGOCIO",
+   "yellow",
+   6.52,
+   7.4
+  ]
+ ]
+}
