@@ -247,13 +247,11 @@ public partial class Chest : Area2D
 			rewardLines.Add(string.Format(TranslationServer.Translate("UI_ITEM_OBTAINED_GOLD_LINE"), GoldReward));
 		}
 
-		if (ItemReward is not null && _playerInventory is not null)
-		{
-			_playerInventory.CollectItem(ItemReward);
-			rewardLines.Add(TranslationServer.Translate(ItemReward.ItemName));
-		}
-
+		// The gold gets its own card; the item announces itself (PlayerInventory.CollectItem).
 		ItemRewardPopup.Instance.Show(rewardLines);
+
+		if (ItemReward is not null && _playerInventory is not null)
+			_playerInventory.CollectItem(ItemReward);
 
 		_interactPrompt.Visible = false;
 	}

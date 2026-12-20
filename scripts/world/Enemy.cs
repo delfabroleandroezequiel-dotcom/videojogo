@@ -753,8 +753,10 @@ public partial class Enemy : CharacterBody2D
 					pickup.Item = entry.RewardItem;
 				GetTree().CurrentScene.AddChild(dropNode);
 
+				// Pops out in an arc and can't be picked up until it lands (see SaltoBotin).
 				if (dropNode is Node2D dropNode2D)
-					dropNode2D.GlobalPosition = GlobalPosition;
+					SaltoBotin.Lanzar(dropNode2D, GlobalPosition + new Vector2(0f, -10f),
+						new Godot.Collections.Array<Rid> { GetRid() });
 
 				if (dropNode is Coin coin)
 					coin.Value = LootRng.RandiRange(entry.MinAmount, entry.MaxAmount);
@@ -934,9 +936,10 @@ public partial class Enemy : CharacterBody2D
 				}
 				Visual.Scale = new Vector2(FacingRight ? 1 : -1, 1);
 
-				velocity.X = ComputeMoveX(player, distanceX, velocity.X, delta);
+				if (!MantieneVelocidadEnElAire)
+					velocity.X = ComputeMoveX(player, distanceX, velocity.X, delta);
 			}
-			else
+			else if (!MantieneVelocidadEnElAire)
 			{
 				_isHoldingDistance = false;
 				_turnAwayTimer = 0f;
@@ -1033,7 +1036,7 @@ public partial class Enemy : CharacterBody2D
 	// Pendiente más empinada que el terreno usa como rampa caminable (2:1 = 0.5), con margen.
 	protected const float RampaPendiente = 0.6f;
 
-	private bool ChocaDeFrente(float sign)
+	protected bool ChocaDeFrente(float sign)
 	{
 		var paso = new Vector2(sign * 12f, 0f);
 		if (!TestMove(GlobalTransform, paso)) return false;
@@ -1132,6 +1135,10 @@ public partial class Enemy : CharacterBody2D
 	// switch out of the "attack" animation to show a run), reading as the player getting magnet-
 	// pulled back into a dodged hit instead of the attack whiffing like it should.
 	protected virtual bool CanChase => true;
+
+	// Mientras dura un salto balístico (MeleeEnemy.Hopping) el bucle no recalcula la X: el arco ya
+	// se simuló con esa velocidad, y un ComputeMoveX que la frena (CanStepTo en el aire) lo arruina.
+	protected virtual bool MantieneVelocidadEnElAire => false;
 
 	protected virtual bool CanMoveInDirection(float sign)
 	{

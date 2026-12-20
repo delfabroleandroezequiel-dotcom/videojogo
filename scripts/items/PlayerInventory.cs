@@ -3,6 +3,7 @@ using Godot;
 using Metroidvania.Player;
 using Metroidvania.Save;
 using Metroidvania.Shared;
+using Metroidvania.UI;
 using Metroidvania.World;
 
 namespace Metroidvania.Items;
@@ -75,7 +76,10 @@ public partial class PlayerInventory : Node
 
 	public bool HasItem(string itemId) => SaveManager.Instance.HasItem(itemId);
 
-	public void CollectItem(Item item)
+	// The one door every received item comes through (chests, pickups, NPC gifts, quest rewards,
+	// cinematics), so it's also where the "Has obtenido" card is raised. announce = false for sources
+	// that already say it themselves (the shop's "Bought" line).
+	public void CollectItem(Item item, bool announce = true)
 	{
 		if (item is null || string.IsNullOrEmpty(item.Id))
 			return;
@@ -83,6 +87,8 @@ public partial class PlayerInventory : Node
 		if (item.Stackable)
 		{
 			SaveManager.Instance.AddItemCount(item.Id, 1);
+			if (announce)
+				ItemRewardPopup.Instance?.ShowItem(item);
 			EmitSignal(SignalName.ItemCollected, item.Id);
 			return;
 		}
@@ -98,6 +104,8 @@ public partial class PlayerInventory : Node
 		if (item.Type == ItemType.HealUpgrade)
 			_healFlask.UnlockCharge();
 
+		if (announce)
+			ItemRewardPopup.Instance?.ShowItem(item);
 		EmitSignal(SignalName.ItemCollected, item.Id);
 	}
 

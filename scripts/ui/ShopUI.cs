@@ -334,7 +334,7 @@ public partial class ShopUI : CanvasLayer
 
 		PlayerInventory inventory = (GetTree().GetFirstNodeInGroup("player") as Node)?.GetNodeOrNull<PlayerInventory>("Inventory");
 		if (inventory is not null)
-			inventory.CollectItem(item);
+			inventory.CollectItem(item, announce: false);
 		else if (item.Stackable)
 			SaveManager.Instance.AddItemCount(item.Id, 1);
 		else

@@ -110,12 +110,25 @@ public partial class MeleeEnemy : Enemy
 			StopDistance = AttackRange * 0.8f;
 		}
 
+		// Rozando la pared del escalón, MoveAndSlide le borra la X: se la devolvemos cada cuadro para
+		// que pase por encima del borde (la simulación del salto asume esa misma X constante).
+		if (_saltoPersecucionActivo && Hopping)
+			Velocity = new Vector2(_velXSalto, Velocity.Y);
+
 		base._PhysicsProcess(delta);
 		if (IsQueuedForRemoval)
 			return;
 
 		if (Hopping && IsOnFloor() && Velocity.Y >= 0f)
+		{
 			Hopping = false;
+			if (_saltoPersecucionActivo)
+				_saltoPersecucionCooldown = SaltoPersecucionCooldown;
+		}
+		if (!Hopping)
+			_saltoPersecucionActivo = false;
+
+		ActualizarSaltoPersecucion((float)delta);
 
 		if (Attacking || !CanAttack || _yieldTimer > 0f || Hopping || IsFlinching || Sobresaltado || Distraido)
 			return;
@@ -192,6 +205,161 @@ public partial class MeleeEnemy : Enemy
 	}
 
 	protected bool AttackWasInterrupted => _runningAttackEpoch != _attackEpoch;
+
+	// ── Salto de persecución ──
+	// Si persigue al jugador y queda trabado contra un escalón (jugador arriba) o en un borde (jugador
+	// abajo), salta para subir o bajar. Antes simula el arco con colisión real: nunca salta a un pozo,
+	// contra el techo ni a un escalón que no alcanza. Los jefes nunca lo usan (tienen su propio movimiento).
+	[Export] public bool PuedeSaltarPersiguiendo = true;
+	[Export] public float AlturaSaltoMax = 110f;
+	[Export] public float CaidaMax = 220f;
+	[Export] public float SaltoPersecucionEspera = 0.25f;
+	[Export] public float SaltoPersecucionCooldown = 0.8f;
+	private float _trabadoTimer;
+	private float _saltoPersecucionCooldown;
+	private bool _saltoPersecucionActivo;
+	private float _velXSalto;
+	private const float DesnivelMinimo = 24f;
+	private static readonly float[] FactoresVelX = { 1f, 0.8f, 1.3f, 0.5f };
+
+	private void ActualizarSaltoPersecucion(float dt)
+	{
+		_saltoPersecucionCooldown -= dt;
+		if (!PuedeSaltarPersiguiendo || IsInGroup("boss") || !PlayerDetected || Hopping || Attacking
+			|| !IsOnFloor() || IsFlinching || Sobresaltado || Distraido)
+		{
+			_trabadoTimer = 0f;
+			return;
+		}
+
+		Node2D target = CurrentTarget();
+		if (target is null)
+		{
+			_trabadoTimer = 0f;
+			return;
+		}
+
+		float dx = target.GlobalPosition.X - GlobalPosition.X;
+		float dy = target.GlobalPosition.Y - GlobalPosition.Y; // > 0: el jugador está más abajo
+		float toward = Mathf.Sign(dx);
+		if (toward == 0f || Mathf.Abs(dx) <= StopDistance || CanStepTo(toward))
+		{
+			_trabadoTimer = 0f;
+			return;
+		}
+
+		_trabadoTimer += dt;
+		if (_trabadoTimer < SaltoPersecucionEspera || _saltoPersecucionCooldown > 0f)
+			return;
+
+		// Sin piso adelante = borde; con piso = algo lo frena (pared, escalón, a veces a unos px de él).
+		bool pared = HasGroundAhead(toward);
+		if (pared && dy < DesnivelMinimo)
+			IntentarSaltoArriba(toward);
+		else if (!pared && dy > DesnivelMinimo)
+			IntentarSaltoAbajo(toward);
+
+		_trabadoTimer = 0f;
+		// Si no encontró salto posible, no vuelve a calcular cada cuadro.
+		_saltoPersecucionCooldown = SaltoPersecucionCooldown;
+	}
+
+	private bool IntentarSaltoArriba(float toward)
+	{
+		// Altura del escalón: el primer alto al que el cuerpo levantado ya no choca al avanzar.
+		// 40 px: a veces se planta un poco antes de la pared (StopDistance, LedgeCheck).
+		var paso = new Vector2(toward * 40f, 0f);
+		if (!TestMove(GlobalTransform, paso))
+			return false; // no hay pared cerca: lo frena otra cosa
+		float altura = -1f;
+		for (float h = 8f; h <= AlturaSaltoMax; h += 8f)
+		{
+			if (TestMove(GlobalTransform, new Vector2(0f, -h)))
+				return false; // techo antes de llegar a esa altura
+			if (!TestMove(GlobalTransform.Translated(new Vector2(0f, -h)), paso))
+			{
+				altura = h;
+				break;
+			}
+		}
+		if (altura < 0f)
+			return false;
+
+		float feetY = GlobalPosition.Y;
+		float vy = -Mathf.Sqrt(2f * Gravity * (altura + 14f));
+		foreach (float f in FactoresVelX)
+		{
+			var launch = new Vector2(toward * MoveSpeed * f, vy);
+			if (SimularAterrizaje(launch, out float aterrizaY) && aterrizaY < feetY - 10f)
+				return Saltar(launch);
+		}
+		return false;
+	}
+
+	private bool IntentarSaltoAbajo(float toward)
+	{
+		float feetY = GlobalPosition.Y;
+		foreach (float vy in new[] { -150f, -200f, -100f })
+		{
+			foreach (float f in FactoresVelX)
+			{
+				var launch = new Vector2(toward * MoveSpeed * f, vy);
+				if (SimularAterrizaje(launch, out float aterrizaY) && aterrizaY > feetY + 10f
+					&& aterrizaY <= feetY + CaidaMax)
+					return Saltar(launch);
+			}
+		}
+		return false;
+	}
+
+	private bool Saltar(Vector2 launch)
+	{
+		Velocity = launch;
+		Hopping = true;
+		_saltoPersecucionActivo = true;
+		_velXSalto = launch.X;
+		return true;
+	}
+
+	// Simula el salto con la colisión del cuerpo (se desliza por paredes como MoveAndSlide) y devuelve
+	// la Y del origen donde se apoya. Falso si no toca piso en 2 s (pozo) o si cae más que CaidaMax.
+	private bool SimularAterrizaje(Vector2 launch, out float aterrizaY)
+	{
+		const float step = 1f / 60f;
+		Transform2D probe = GlobalTransform;
+		Vector2 velocity = launch;
+		var col = new KinematicCollision2D();
+		for (float t = 0f; t < 2f; t += step)
+		{
+			velocity.Y += Gravity * step;
+			Vector2 motion = velocity * step;
+			if (TestMove(probe, motion, col))
+			{
+				probe.Origin += col.GetTravel();
+				Vector2 n = col.GetNormal();
+				if (n.Y < -0.7f && velocity.Y > 0f)
+				{
+					aterrizaY = probe.Origin.Y;
+					return true;
+				}
+				// Como MoveAndSlide: lo que sobra del paso se desliza por la superficie.
+				Vector2 resto = col.GetRemainder().Slide(n);
+				if (!TestMove(probe, resto))
+					probe.Origin += resto;
+				velocity = new Vector2(launch.X, velocity.Slide(n).Y);
+				if (n.Y > 0.7f && velocity.Y < 0f)
+					velocity.Y = 0f; // cabeza contra el techo
+			}
+			else
+			{
+				probe.Origin += motion;
+			}
+			if (probe.Origin.Y > GlobalPosition.Y + CaidaMax)
+				break;
+		}
+		aterrizaY = 0f;
+		return false;
+	}
 
 	protected override void OnPoiseHit()
 	{
@@ -277,6 +445,7 @@ public partial class MeleeEnemy : Enemy
 	// visually detach the hit from whatever the animation is actually telegraphing.
 	protected override bool CanTurnToFacePlayer => !Attacking;
 	protected override bool CanChase => !Attacking;
+	protected override bool MantieneVelocidadEnElAire => Hopping;
 	protected override bool ContactDamageEnabled => false;
 
 	protected override void UpdateAnimation(Vector2 velocity)
