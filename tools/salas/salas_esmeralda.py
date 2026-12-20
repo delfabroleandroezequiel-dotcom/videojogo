@@ -47,6 +47,8 @@ EXTRA = {
     "cuerdas": ("PackedScene", R + "Rehusables/RopeAccordion.tscn", "Cuerdas", 0, "Objetos"),
     "compuerta": ("PackedScene", R + "Rehusables/CompuertaCandadosCueva.tscn", "GranSello", -8, "."),
     "corpulento": ("PackedScene", R + "Enemigos/BandidoCorpulento.tscn", "BandidoCorpulento", 43, "Enemigos"),
+    # soga suelta que se balancea sola (Rope.cs); se cuelga del techo con techo=<fila de aire más alta>
+    "cuerda": ("PackedScene", R + "Rehusables/Rope.tscn", "Cuerda", 0, "Objetos"),
 }
 
 
@@ -208,7 +210,7 @@ def nido():
     s.cosa("aranaoscura", 33, 30)
     s.cosa("cofre", 43, 30, oro=150, nombre="CofreNido", dy=2, props=["SkinIndex = 2"])
     s.salida("HaciaCueva3", "oeste", 0, 7, ruta("InteriorCueva3Esmeralda"), (57, 23))
-    s.salida("HaciaCampamento", "oeste", 0, 30, "res://scenes/world/Mapas/Cueva1/CuevaCampamento.tscn", mundo=(1300, -40))
+    s.salida("HaciaCampamento", "oeste", 0, 30, ruta("CuevaCampamentoEsmeralda"), (41, 9))
     s.salida("HaciaCueva5", "este", 51, 17, ruta("InteriorCueva5Esmeralda"), (2, 18))
     return s
 
@@ -308,7 +310,29 @@ def cruce():
     return s
 
 
-SALAS = [gruta, pozo, rayos, nido, lago, escape, cruce]
+# ───────────────────────────── CuevaCampamentoEsmeralda ─────────────────────────────
+# Reemplaza a CuevaCampamento (el greybox viejo no se toca). Callejón al oeste del fondo del nido:
+# se llega por la cornisa del este y se ve, del otro lado de un pozo de ácido, el anillo de Capulino
+# en la cornisa del oeste. Se cruza solo con las 4 sogas que se balancean alternadas (hacen falta los
+# guantes: candado visible, como en la sala vieja). Sin guantes no hay nada más que hacer acá.
+def campamento():
+    s = Sala("CuevaCampamentoEsmeralda", 45, 27, 0)
+    s.aire(1, 1, 44, 9)                                      # caverna sobre las cornisas, piso 10
+    s.roca(42, 1, 44, 4)                                     # boca del túnel al nido (techo bajo)
+    s.aire(10, 10, 34, 24)                                   # el pozo, fondo en la fila 25
+    s.cosa("jugador", 41, 9)
+    s.cosa("acido", 10, 23, nombre="PozoAcido", hasta=34, hondo=2)
+    for i, (cx, dx) in enumerate(((15, -6), (20, 4), (25, 14), (31, -8))):   # x 490/660/830/1000, como la vieja
+        s.cosa("cuerda", cx, 1, techo=1, dx=dx, nombre=f"Cuerda{i + 1}",
+               props=["Length = 220.0"] + (["PhaseOffset = 3.1416"] if i % 2 == 0 else []))
+    s.cosa("llave", 3, 9, item="anillo_capulino", nombre="AnilloCapulino")
+    s.cosa("luz", 22, 9, nombre="LuzSogas")                  # el medio del pozo no tiene piso con deco
+    s.cosa("luz", 16, 22, nombre="LuzAcidoOeste"); s.cosa("luz", 29, 22, nombre="LuzAcidoEste")
+    s.salida("HaciaCueva4", "este", 44, 9, ruta("InteriorCueva4Esmeralda"), (2, 30))
+    return s
+
+
+SALAS = [gruta, pozo, rayos, nido, lago, escape, cruce, campamento]
 
 
 # La parte de arriba de cada escalera tiene que quedar al ras de un piso de al lado (o de una salida):

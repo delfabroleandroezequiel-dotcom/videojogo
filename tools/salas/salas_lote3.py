@@ -70,7 +70,8 @@ def capataz():
     s.cosa("cofre", 60, 13, oro=150, nombre="CofreCapataz")
     s.cosa("jugador", 4, 21)
     s.salida("HaciaNoria", "oeste", 0, 21, ruta("MinaN09_Noria"), (96, 6))
-    s.salida("HaciaContrapesos", "este", 63, 13, ruta("MinaN11_Contrapesos"), (3, 19))
+    # La salida alta lleva a la carrera de vagoneta (salas_carrera.py), que termina en los Contrapesos.
+    s.salida("HaciaContrapesos", "este", 63, 13, ruta("MinaN10b_Carrera"), mundo=(112, -40))
     s.salida("TunelAntesala", "este", 63, 21, ruta("MinaN12_Antesala"), (3, 29))
     return s
 

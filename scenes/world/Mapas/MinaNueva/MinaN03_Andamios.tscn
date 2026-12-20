@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/Enemigos/Bandido5Garrote.tscn" id="garrote"]
 [ext_resource type="PackedScene" uid="uid://b3xqj8m0p7v2k" path="res://scenes/player/Player.tscn" id="jugador"]
 [ext_resource type="PackedScene" uid="uid://524kpvop7d8i" path="res://scenes/world/Enemigos/MurcielagoChico.tscn" id="murcielago"]
-[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/MuroCargado.tscn" id="muro"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/MuroCargadoMina.tscn" id="muro"]
 [ext_resource type="Script" uid="uid://krksx73xr6n7" path="res://scripts/world/ParallaxFollow.cs" id="parallax"]
 [ext_resource type="PackedScene" uid="uid://dwgsommb60mbk" path="res://scenes/world/LevelTransition.tscn" id="transicion"]
 [ext_resource type="PackedScene" path="res://scenes/world/Mapas/MinaNueva/MinaN03_Andamios_Arte.tscn" id="arte"]
@@ -46,8 +46,11 @@ size = Vector2(672, 256)
 [sub_resource type="RectangleShape2D" id="R_288x64"]
 size = Vector2(288, 64)
 
-[sub_resource type="RectangleShape2D" id="R_32x288"]
-size = Vector2(32, 288)
+[sub_resource type="RectangleShape2D" id="R_32x128"]
+size = Vector2(32, 128)
+
+[sub_resource type="RectangleShape2D" id="R_32x224"]
+size = Vector2(32, 224)
 
 [sub_resource type="RectangleShape2D" id="R_224x288"]
 size = Vector2(224, 288)
@@ -200,8 +203,12 @@ position = Vector2(1776, -352)
 shape = SubResource("R_288x64")
 
 [node name="Roca10" type="CollisionShape2D" parent="Colisiones" unique_id=134884953]
-position = Vector2(1936, -16)
-shape = SubResource("R_32x288")
+position = Vector2(1936, 64)
+shape = SubResource("R_32x128")
+
+[node name="ParedBordeEste" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(2576, -592)
+shape = SubResource("R_32x224")
 
 [node name="Roca11" type="CollisionShape2D" parent="Colisiones" unique_id=757974243]
 position = Vector2(2448, -16)
@@ -330,7 +337,7 @@ color = Color(0.1, 0.1, 0.12, 1)
 
 [node name="Roca10" type="ColorRect" parent="Visible" unique_id=311201061]
 offset_left = 1920.0
-offset_top = -160.0
+offset_top = 0.0
 offset_right = 1952.0
 offset_bottom = 128.0
 color = Color(0.1, 0.1, 0.12, 1)
@@ -528,16 +535,16 @@ SkinIndex = 2
 VisualScale = 1.5
 
 [node name="Escalera1" parent="Objetos" unique_id=1232459367 instance=ExtResource("escalera")]
-position = Vector2(1200, -80)
-Length = 160
+position = Vector2(1200, -64)
+Length = 128
 
 [node name="Escalera2" parent="Objetos" unique_id=1863049180 instance=ExtResource("escalera")]
-position = Vector2(1456, -208)
-Length = 160
+position = Vector2(1456, -192)
+Length = 128
 
 [node name="Escalera3" parent="Objetos" unique_id=946617760 instance=ExtResource("escalera")]
-position = Vector2(1328, -336)
-Length = 160
+position = Vector2(1328, -320)
+Length = 128
 
 [node name="Escalera4" parent="Objetos" unique_id=459718751 instance=ExtResource("escalera")]
 position = Vector2(2448, -656)
@@ -553,7 +560,7 @@ RubbleHeight = 64.0
 PersistenceId = "minan03_derrumbe"
 
 [node name="MuroCargado" parent="Trampas" unique_id=1665252679 instance=ExtResource("muro")]
-position = Vector2(1968, -84)
+position = Vector2(1936, -84)
 
 [node name="Enemigos" type="Node2D" parent="." unique_id=713205095]
 

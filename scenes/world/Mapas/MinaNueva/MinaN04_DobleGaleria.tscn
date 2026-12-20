@@ -100,6 +100,12 @@ size = Vector2(192, 12)
 [sub_resource type="RectangleShape2D" id="R_128x12"]
 size = Vector2(128, 12)
 
+[sub_resource type="RectangleShape2D" id="R_96x12"]
+size = Vector2(96, 12)
+
+[sub_resource type="RectangleShape2D" id="R_32x192"]
+size = Vector2(32, 192)
+
 [node name="MinaN04_DobleGaleria" type="Node2D" unique_id=1260259093]
 script = ExtResource("bootstrap")
 ScenePath = "res://scenes/world/Mapas/MinaNueva/MinaN04_DobleGaleria.tscn"
@@ -307,6 +313,10 @@ shape = SubResource("R_64x96")
 position = Vector2(1344, 96)
 shape = SubResource("R_512x64")
 
+[node name="ParedEste" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(2544, -96)
+shape = SubResource("R_32x192")
+
 [node name="Rampa1" type="CollisionPolygon2D" parent="Colisiones" unique_id=790684762]
 polygon = PackedVector2Array(1024, 0, 1152, 64, 1024, 64)
 
@@ -327,6 +337,11 @@ one_way_collision = true
 [node name="Tablon2" type="CollisionShape2D" parent="PlataformasOneWay" unique_id=1705626181]
 position = Vector2(2240, -314)
 shape = SubResource("R_128x12")
+one_way_collision = true
+
+[node name="TapaPozo" type="CollisionShape2D" parent="PlataformasOneWay"]
+position = Vector2(2448, 6)
+shape = SubResource("R_96x12")
 one_way_collision = true
 
 [node name="Visible" type="Node2D" parent="." unique_id=1560696779]
@@ -739,10 +754,12 @@ color = Color(0.62, 0.46, 0.27, 1)
 [node name="Objetos" type="Node2D" parent="." unique_id=1187121994]
 
 [node name="Escalera1" parent="Objetos" unique_id=2092242551 instance=ExtResource("escalera")]
-position = Vector2(2448, 48)
+position = Vector2(2448, 64)
+Length = 128.0
 
 [node name="Escalera2" parent="Objetos" unique_id=1502256926 instance=ExtResource("escalera")]
 position = Vector2(336, -144)
+Length = 288.0
 
 [node name="Trampas" type="Node2D" parent="." unique_id=2034409171]
 

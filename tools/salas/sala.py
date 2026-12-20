@@ -46,6 +46,10 @@ class Sala:
                 self.g[fila][x] = ('a' if k == 0 else 'b') if sube_derecha else ('c' if k == 0 else 'd')
                 for yy in range(fila + 1, fila_baja):
                     self.g[yy][x] = '#'
+                # Encima de la diagonal, hasta el piso alto, va aire: si la rampa se tallaba en roca
+                # maciza quedaba un bloque flotando sobre ella (LlaveVerde1, 2026-12-17).
+                for yy in range(fila_baja - n, fila):
+                    self.g[yy][x] = '.'
 
     # ---- content ---------------------------------------------------------------------------
     def cosa(self, tipo, cx, cy, **p):

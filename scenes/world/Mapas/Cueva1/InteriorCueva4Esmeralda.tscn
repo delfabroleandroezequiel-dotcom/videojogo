@@ -126,7 +126,7 @@ region_rect = Rect2(0, 0, 2640, 224)
 [node name="Oscuridad" type="CanvasModulate" parent="."]
 color = Color(0.05, 0.05, 0.08, 1)
 
-[node name="Colisiones"type="StaticBody2D" parent="."]
+[node name="Colisiones" type="StaticBody2D" parent="."]
 
 [node name="PlataformasOneWay" type="StaticBody2D" parent="."]
 collision_layer = 49
@@ -430,8 +430,8 @@ Height = 200
 
 [node name="HaciaCampamento" parent="." instance=ExtResource("transicion")]
 position = Vector2(15, 992)
-TargetScenePath = "res://scenes/world/Mapas/Cueva1/CuevaCampamento.tscn"
-TargetSpawnPosition = Vector2(1300, -40)
+TargetScenePath = "res://scenes/world/Mapas/Cueva1/CuevaCampamentoEsmeralda.tscn"
+TargetSpawnPosition = Vector2(1328, 280)
 Width = 30
 Height = 200
 

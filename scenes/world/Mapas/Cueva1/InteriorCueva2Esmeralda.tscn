@@ -472,53 +472,7 @@ position = Vector2(960, 656)
 Width = 64
 Height = 96
 CustomPersistenceId = "cueva2esm_secreto"
-OverlayArte = NodePath("../ArteSecreto1")
-
-[node name="ArteSecreto1" type="Node2D" parent="."]
-z_index = 5
-
-[node name="Roca1" type="Polygon2D" parent="ArteSecreto1"]
-color = Color(0.025, 0.072, 0.069, 1)
-polygon = PackedVector2Array(896, 576, 992, 576, 992, 736, 896, 736)
-
-[node name="Roca2" type="Polygon2D" parent="ArteSecreto1"]
-color = Color(0.025, 0.072, 0.069, 1)
-polygon = PackedVector2Array(736, 576, 960, 576, 960, 736, 736, 736)
-
-[node name="Cara" type="Line2D" parent="ArteSecreto1"]
-texture_repeat = 2
-points = PackedVector2Array(978, 568, 978, 712)
-width = 32.0
-texture = ExtResource("tx_pared")
-texture_mode = 1
-joint_mode = 2
-
-[node name="Grieta" type="Line2D" parent="ArteSecreto1"]
-points = PackedVector2Array(982, 614, 986, 624, 980, 632, 978, 640, 977, 654, 985, 663, 981, 673, 979, 683, 986, 692, 980, 703)
-width = 2.0
-default_color = Color(0.02, 0.02, 0.03, 1)
-
-[node name="GrietaLuz" type="Line2D" parent="ArteSecreto1"]
-position = Vector2(-1, 0)
-points = PackedVector2Array(982, 614, 986, 624, 980, 632, 978, 640, 977, 654, 985, 663, 981, 673, 979, 683, 986, 692, 980, 703)
-width = 1.0
-default_color = Color(0.42, 0.36, 0.3, 0.8)
-
-[node name="Piedra1" type="Polygon2D" parent="ArteSecreto1"]
-color = Color(0.2, 0.27, 0.22, 1)
-polygon = PackedVector2Array(998, 704, 1002, 704, 1001, 701, 999, 700)
-
-[node name="Piedra2" type="Polygon2D" parent="ArteSecreto1"]
-color = Color(0.2, 0.27, 0.22, 1)
-polygon = PackedVector2Array(1004, 704, 1009, 704, 1008, 700, 1005, 699)
-
-[node name="Piedra3" type="Polygon2D" parent="ArteSecreto1"]
-color = Color(0.2, 0.27, 0.22, 1)
-polygon = PackedVector2Array(1016, 704, 1020, 704, 1019, 701, 1017, 700)
-
-[node name="Piedra4" type="Polygon2D" parent="ArteSecreto1"]
-color = Color(0.2, 0.27, 0.22, 1)
-polygon = PackedVector2Array(1021, 704, 1025, 704, 1024, 701, 1022, 700)
+OverlayArte = NodePath("../Arte/TapaSecreto1")
 
 [node name="CofreGrieta" parent="Objetos" instance=ExtResource("cofre")]
 position = Vector2(816, 702)

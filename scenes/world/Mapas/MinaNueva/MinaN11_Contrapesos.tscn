@@ -468,53 +468,7 @@ position = Vector2(256, 144)
 Width = 64
 Height = 96
 CustomPersistenceId = "minan11_secreto"
-OverlayArte = NodePath("../ArteSecreto1")
-
-[node name="ArteSecreto1" type="Node2D" parent="."]
-z_index = 5
-
-[node name="Roca1" type="Polygon2D" parent="ArteSecreto1"]
-color = Color(0.098, 0.11, 0.133, 1)
-polygon = PackedVector2Array(192, 64, 288, 64, 288, 224, 192, 224)
-
-[node name="Roca2" type="Polygon2D" parent="ArteSecreto1"]
-color = Color(0.098, 0.11, 0.133, 1)
-polygon = PackedVector2Array(0, 32, 256, 32, 256, 224, 0, 224)
-
-[node name="Cara" type="Line2D" parent="ArteSecreto1"]
-texture_repeat = 2
-points = PackedVector2Array(274, 56, 274, 200)
-width = 32.0
-texture = ExtResource("tx_pared")
-texture_mode = 1
-joint_mode = 2
-
-[node name="Grieta" type="Line2D" parent="ArteSecreto1"]
-points = PackedVector2Array(278, 102, 282, 112, 272, 123, 274, 135, 277, 146, 272, 159, 274, 169, 279, 179, 275, 190)
-width = 2.0
-default_color = Color(0.02, 0.02, 0.03, 1)
-
-[node name="GrietaLuz" type="Line2D" parent="ArteSecreto1"]
-position = Vector2(-1, 0)
-points = PackedVector2Array(278, 102, 282, 112, 272, 123, 274, 135, 277, 146, 272, 159, 274, 169, 279, 179, 275, 190)
-width = 1.0
-default_color = Color(0.42, 0.36, 0.3, 0.8)
-
-[node name="Piedra1" type="Polygon2D" parent="ArteSecreto1"]
-color = Color(0.36, 0.3, 0.25, 1)
-polygon = PackedVector2Array(294, 192, 297, 192, 296, 190, 295, 189)
-
-[node name="Piedra2" type="Polygon2D" parent="ArteSecreto1"]
-color = Color(0.36, 0.3, 0.25, 1)
-polygon = PackedVector2Array(300, 192, 303, 192, 302, 190, 301, 189)
-
-[node name="Piedra3" type="Polygon2D" parent="ArteSecreto1"]
-color = Color(0.36, 0.3, 0.25, 1)
-polygon = PackedVector2Array(309, 192, 314, 192, 313, 188, 310, 187)
-
-[node name="Piedra4" type="Polygon2D" parent="ArteSecreto1"]
-color = Color(0.36, 0.3, 0.25, 1)
-polygon = PackedVector2Array(319, 192, 322, 192, 321, 190, 320, 189)
+OverlayArte = NodePath("../Arte/TapaSecreto1")
 
 [node name="CofreSecreto" parent="Objetos" instance=ExtResource("cofre")]
 position = Vector2(112, 192)

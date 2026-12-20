@@ -27,6 +27,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/Helechos1.png" id="tx_Helechos1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/Helechos2.png" id="tx_Helechos2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/Helechos3.png" id="tx_Helechos3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/MinaBordes/Rellenos/Relleno_InteriorCueva2Esmeralda_Secreto1.png" id="tx_tapa1"]
 
 [node name="Arte" type="Node2D"]
 
@@ -636,4 +637,50 @@ flip_h = true
 position = Vector2(176, 244.5)
 texture = ExtResource("tx_RaicesMusgo1")
 flip_h = false
+
+[node name="TapaSecreto1" type="Node2D" parent="."]
+metadata/cara = 1
+metadata/tapa = PackedFloat32Array(928, 608, 992, 704, 768, 608, 928, 704)
+
+[node name="Relleno" type="Sprite2D" parent="TapaSecreto1"]
+z_index = 1
+position = Vector2(736, 576)
+texture = ExtResource("tx_tapa1")
+centered = false
+
+[node name="Pared1" type="Line2D" parent="TapaSecreto1"]
+z_index = -2
+texture_repeat = 2
+points = PackedVector2Array(979.0, 576.0, 979.0, 691.0, 980.3, 698.3, 983.1, 704.1)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Pared2" type="Line2D" parent="TapaSecreto1"]
+z_index = -2
+texture_repeat = 2
+points = PackedVector2Array(983.1, 735.9, 983.1, 736.0)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Techo3" type="Line2D" parent="TapaSecreto1"]
+z_index = 1
+texture_repeat = 2
+points = PackedVector2Array(992.0, 731.9, 988.3, 735.4)
+width = 32.0
+texture = ExtResource("tx_techo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Suelo4" type="Line2D" parent="TapaSecreto1"]
+z_index = 1
+texture_repeat = 2
+points = PackedVector2Array(986.2, 703.9, 991.9, 709.4, 992.0, 709.5)
+width = 32.0
+texture = ExtResource("tx_suelo")
+texture_mode = 1
+joint_mode = 2
 

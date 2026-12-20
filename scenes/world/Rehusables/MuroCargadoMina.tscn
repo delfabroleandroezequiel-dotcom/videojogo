@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/MuroCargado.tscn" id="muro"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/MuroCargadoMina.png" id="tx"]
+
+[node name="MuroCargadoMina" instance=ExtResource("muro")]
+ShowFill = false
+AlwaysShowCracks = false
+
+[node name="Arte" type="Sprite2D" parent="."]
+show_behind_parent = true
+texture_filter = 1
+self_modulate = Color(0.72, 0.66, 0.6, 1)
+position = Vector2(0, 4)
+texture = ExtResource("tx")

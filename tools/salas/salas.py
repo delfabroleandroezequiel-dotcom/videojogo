@@ -74,20 +74,28 @@ def bocamina():
 # Vertical hub. You drop in from the top (no way back up on foot); the winch lift at the bottom
 # is the shortcut up. Bonfire halfway; the gate opposite it opens from the far side (MinaN04).
 def malacate():
-    s = Sala("MinaN02_Malacate", 40, 62, 58)
+    s = Sala("MinaN02_Malacate", 48, 62, 58)     # 48 de ancho: la galería secreta de la cornisa alta (2026-12-17)
     s.piso(0, 15, 12, 6)                     # L4: arrival from the Bocamina
     s.aire(16, 4, 23, 57)                    # the shaft
     s.piso(2, 15, 20, 14)                    # L3 west: bonfire
-    s.piso(24, 39, 20, 14)                   # L3 east: gate + lever, exit to the double gallery
+    s.piso(24, 47, 20, 14)                   # L3 east: gate + lever, exit to the double gallery
     # ledges going down, alternating sides, 4 rows apart: easy to drop, too high to climb back
     for fila, oeste in ((24, False), (28, True), (32, False), (36, True), (44, False), (48, True), (52, False)):
         x0 = 12 if oeste else 24
         s.aire(x0, fila - 3, x0 + 3, fila - 1); s.roca(x0, fila, x0 + 3, fila)
     s.piso(2, 15, 40, 34)                    # L1 west gallery: chest + bats
-    s.aire(10, 52, 39, 57)                   # L0 bottom, floor 58
+    s.aire(10, 52, 47, 57)                   # L0 bottom, floor 58
     s.roca(28, 57, 31, 57)                   # rubble mound by the lift
     s.aire(26, 8, 39, 11)                    # high east ledge: the Vía de vuelta comes out here
-    s.aire(26, 12, 27, 13)                   # its lip: drop down to the gate side (one way)
+    s.aire(26, 12, 27, 13)                   # its lip: drop down to the gate side
+    # 2026-12-17: the ledge can be climbed back with double jump only: a 2-cell plank in the mouth
+    # of the lip, 192 px over the gate floor. Measured with the real Player (ledge grab included):
+    # single jump reaches 176 px, double 224+; from the plank the ledge is 64 px up.
+    s.tablon(26, 27, 14)
+    # east end of the ledge: a cracked wall (one hit) hides a short gallery with a chest
+    s.aire(40, 9, 41, 11); s.aire(42, 8, 46, 11)
+    s.cosa("secreto", 40, 11, alto=3, ancho=2, cara=-1, id="minan02_secreto", tapa=[(40, 9, 41, 11), (42, 8, 46, 11)])
+    s.cosa("cofre", 45, 11, oro=300, nombre="CofreDobleSalto")
     s.llegadas = [(37, 11)]
     s.cosa("jugador", 4, 11)
     s.cosa("hoguera", 8, 19)
@@ -149,7 +157,7 @@ def doble_galeria():
     s.aire(32, 18, 35, 23); s.rampa(32, 24, 2, False)   # ramp down 22 → 24
     s.piso(36, 47, 24, 18)                   # the dip under the gas dome
     s.aire(48, 18, 51, 23); s.rampa(48, 24, 2, True)    # ramp up 24 → 22
-    s.piso(52, 79, 22, 16)
+    s.piso(52, 78, 22, 16)                   # col 79 stays rock: closes the east edge
     s.roca(60, 21, 63, 21)                   # mound
     s.aire(75, 22, 77, 25); s.escalera(76, 21, 25)      # hole down to the Andamios
     # high tunnel (floor 14)
@@ -264,7 +272,7 @@ def via_muerta():
     s.piso(0, 14, 20, 14)                                    # west station
     s.aire(15, 4, 74, 24)                                    # chasm
     s.aire(15, 25, 74, 26)                                   # acid pit, floor 27
-    s.piso(75, 89, 20, 15)                                   # dead-end station
+    s.piso(75, 88, 20, 15)                                   # dead-end station (col 89 stays rock: east edge)
     s.tablon(48, 62, 12)                                     # plank over the crest
     s.roca(63, 12, 74, 13)                                   # high ledge
     s.piso(75, 89, 12, 7)                                    # high corridor onward

@@ -339,18 +339,21 @@ modulate = Color(0.9, 0.8, 0.88, 1)
 
 [node name="Escalera1" parent="Objetos" unique_id=836764135 instance=ExtResource("escalera")]
 position = Vector2(304, 432)
+Length = 352.0
 LadderTexture = ExtResource("tx_escalera_raices")
 VisualWidth = 44.0
 TileSourceRect = Rect2(0, 0, 32, 97)
 
 [node name="Escalera2" parent="Objetos" unique_id=202694466 instance=ExtResource("escalera")]
 position = Vector2(1456, 464)
+Length = 288.0
 LadderTexture = ExtResource("tx_escalera_raices")
 VisualWidth = 44.0
 TileSourceRect = Rect2(0, 0, 32, 97)
 
 [node name="Escalera3" parent="Objetos" unique_id=430863259 instance=ExtResource("escalera")]
 position = Vector2(1296, 160)
+Length = 320.0
 LadderTexture = ExtResource("tx_escalera_raices")
 VisualWidth = 44.0
 TileSourceRect = Rect2(0, 0, 32, 97)
@@ -404,4 +407,4 @@ Width = 96.0
 Height = 40.0
 
 [node name="Player" parent="." unique_id=1118528341 instance=ExtResource("jugador")]
-position = Vector2(849, 709)
+position = Vector2(68.14865, 210.37483)

@@ -437,53 +437,7 @@ position = Vector2(1440, -688)
 Width = 64
 Height = 96
 CustomPersistenceId = "recompensa_arana_secreto"
-OverlayArte = NodePath("../ArteSecreto1")
-
-[node name="ArteSecreto1" type="Node2D" parent="."]
-z_index = 5
-
-[node name="Roca1" type="Polygon2D" parent="ArteSecreto1"]
-color = Color(0.098, 0.11, 0.133, 1)
-polygon = PackedVector2Array(1408, -768, 1504, -768, 1504, -608, 1408, -608)
-
-[node name="Roca2" type="Polygon2D" parent="ArteSecreto1"]
-color = Color(0.098, 0.11, 0.133, 1)
-polygon = PackedVector2Array(1440, -768, 1568, -768, 1568, -608, 1440, -608)
-
-[node name="Cara" type="Line2D" parent="ArteSecreto1"]
-texture_repeat = 2
-points = PackedVector2Array(1422, -632, 1422, -776)
-width = 32.0
-texture = ExtResource("tx_pared")
-texture_mode = 1
-joint_mode = 2
-
-[node name="Grieta" type="Line2D" parent="ArteSecreto1"]
-points = PackedVector2Array(1418, -730, 1424, -721, 1418, -710, 1424, -696, 1423, -684, 1420, -673, 1417, -660, 1415, -646)
-width = 2.0
-default_color = Color(0.02, 0.02, 0.03, 1)
-
-[node name="GrietaLuz" type="Line2D" parent="ArteSecreto1"]
-position = Vector2(1, 0)
-points = PackedVector2Array(1418, -730, 1424, -721, 1418, -710, 1424, -696, 1423, -684, 1420, -673, 1417, -660, 1415, -646)
-width = 1.0
-default_color = Color(0.42, 0.36, 0.3, 0.8)
-
-[node name="Piedra1" type="Polygon2D" parent="ArteSecreto1"]
-color = Color(0.36, 0.3, 0.25, 1)
-polygon = PackedVector2Array(1402, -640, 1405, -640, 1404, -642, 1403, -643)
-
-[node name="Piedra2" type="Polygon2D" parent="ArteSecreto1"]
-color = Color(0.36, 0.3, 0.25, 1)
-polygon = PackedVector2Array(1395, -640, 1400, -640, 1399, -644, 1396, -645)
-
-[node name="Piedra3" type="Polygon2D" parent="ArteSecreto1"]
-color = Color(0.36, 0.3, 0.25, 1)
-polygon = PackedVector2Array(1388, -640, 1392, -640, 1391, -643, 1389, -644)
-
-[node name="Piedra4" type="Polygon2D" parent="ArteSecreto1"]
-color = Color(0.36, 0.3, 0.25, 1)
-polygon = PackedVector2Array(1376, -640, 1381, -640, 1380, -644, 1377, -645)
+OverlayArte = NodePath("../Arte/TapaSecreto1")
 
 [node name="CofreSecreto" parent="Objetos" instance=ExtResource("cofre")]
 position = Vector2(1488, -664)

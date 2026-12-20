@@ -38,6 +38,14 @@ centered = false
 
 [node name="Bordes" type="Node2D" parent="Roca"]
 
+[node name="ParedEste" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(2862.0, 0.0, 2862.0, -160.0)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
 [node name="Pared1" type="Line2D" parent="Roca/Bordes"]
 texture_repeat = 2
 points = PackedVector2Array(2415.1, -428.1, 2414.0, -430.0, 2414.0, -431.1, 2414.0, -499.1, 2412.6, -506.7, 2409.8, -512.6)

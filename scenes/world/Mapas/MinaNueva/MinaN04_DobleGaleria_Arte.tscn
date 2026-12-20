@@ -43,6 +43,14 @@ centered = false
 
 [node name="Bordes" type="Node2D" parent="Roca"]
 
+[node name="ParedEste" type="Line2D" parent="Roca/Bordes"]
+texture_repeat = 2
+points = PackedVector2Array(2542.0, 0.0, 2542.0, -192.0)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
 [node name="Pared1" type="Line2D" parent="Roca/Bordes"]
 texture_repeat = 2
 points = PackedVector2Array(2230.2, -608.6, 2227.4, -602.7, 2226.0, -595.1, 2226.0, -463.1, 2226.0, -462.0, 2224.9, -460.1)
@@ -504,6 +512,18 @@ offset_left = 2172
 offset_top = -324
 offset_right = 2308
 offset_bottom = -294
+mouse_filter = 2
+texture = ExtResource("tx_tablon")
+patch_margin_left = 24
+patch_margin_right = 24
+axis_stretch_horizontal = 1
+
+[node name="TapaPozo" type="NinePatchRect" parent="Tablones"]
+texture_repeat = 2
+offset_left = 2396
+offset_top = -4
+offset_right = 2500
+offset_bottom = 26
 mouse_filter = 2
 texture = ExtResource("tx_tablon")
 patch_margin_left = 24

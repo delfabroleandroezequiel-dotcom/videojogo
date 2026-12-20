@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/FarolPared.png" id="tx_FarolPared"]
 [ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/VelaViga.png" id="tx_VelaViga"]
 [ext_resource type="Script" path="res://scripts/world/FlickerLight.cs" id="sc_titila"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/MinaBordes/Rellenos/Relleno_MinaN12_Antesala_Secreto1.png" id="tx_tapa1"]
 
 [node name="Arte" type="Node2D"]
 
@@ -907,3 +908,41 @@ tangential_accel_max = 40.0
 scale_amount_min = 1.0
 scale_amount_max = 2.0
 color = Color(1, 0.88, 0.66, 0.9)
+
+[node name="TapaSecreto1" type="Node2D" parent="."]
+metadata/cara = -1
+metadata/tapa = PackedFloat32Array(992, 96, 1056, 192, 1056, 32, 1280, 192)
+
+[node name="Relleno" type="Sprite2D" parent="TapaSecreto1"]
+z_index = 1
+position = Vector2(992, 0)
+texture = ExtResource("tx_tapa1")
+centered = false
+
+[node name="Pared1" type="Line2D" parent="TapaSecreto1"]
+z_index = -2
+texture_repeat = 2
+points = PackedVector2Array(1001.8, 192.6, 1004.6, 186.7, 1006.0, 179.1, 1006.0, 44.9, 1004.6, 37.3, 1001.8, 31.4)
+width = 32.0
+texture = ExtResource("tx_pared")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Techo2" type="Line2D" parent="TapaSecreto1"]
+z_index = 1
+texture_repeat = 2
+points = PackedVector2Array(994.3, 32.8, 992.0, 30.6)
+width = 32.0
+texture = ExtResource("tx_techo")
+texture_mode = 1
+joint_mode = 2
+
+[node name="Suelo3" type="Line2D" parent="TapaSecreto1"]
+z_index = 1
+texture_repeat = 2
+points = PackedVector2Array(992.0, 200.8, 993.9, 199.8, 1000.0, 194.0)
+width = 32.0
+texture = ExtResource("tx_suelo")
+texture_mode = 1
+joint_mode = 2
+
