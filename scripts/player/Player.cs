@@ -3515,6 +3515,19 @@ public partial class Player : CharacterBody2D
 		_parryBubbleTween.TweenCallback(Callable.From(() => _parryBubble.Visible = false));
 	}
 
+	// Al aparecer en un lugar nuevo (cargar partida, descansar en la hoguera, entrar por una
+	// transición): la cámara salta ya encuadrada, sin el paneo de suavizado ni el offset vertical
+	// acomodándose de a poco. ForceUpdateScroll porque descansar recarga la escena con el árbol en
+	// pausa (RestScreen), y en pausa la Camera2D no actualiza su vista hasta despausar: sin esto, al
+	// aclarar se veía la vista vieja y después la cámara corría hasta el jugador.
+	public void EncuadrarCamara()
+	{
+		_lookOffset = new Vector2(0f, BaseCameraOffsetY + ProfileCameraOffsetY);
+		_camera.ResetSmoothing();
+		_camera.Offset = _lookOffset;
+		_camera.ForceUpdateScroll();
+	}
+
 	private void UpdateCameraLook(double delta)
 	{
 		bool lookingUp = Input.IsActionPressed("move_up");

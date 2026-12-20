@@ -93,6 +93,34 @@ public partial class SavePoint : Area2D
 	private void Rest()
 	{
 		if (GetTree().CurrentScene is LevelBootstrap level)
-			RestScreen.Instance.Show("UI_RESTSCREEN_TEXT", () => level.SaveAtCheckpoint(GlobalPosition + RespawnOffset));
+		{
+			Vector2 punto = PuntoDeReaparicion();
+			RestScreen.Instance.Show("UI_RESTSCREEN_TEXT", () => level.SaveAtCheckpoint(punto));
+		}
+	}
+
+	// Al jugador se lo ubica por el centro del cuerpo, pero la hoguera está casi a ras del suelo: usar
+	// su altura tal cual lo hacía reaparecer con las piernas metidas en el piso (el frame siguiente la
+	// física lo empujaba para arriba). Busca el piso debajo del punto y apoya ahí los pies.
+	private const float BusquedaPisoArriba = 48f;
+	private const float BusquedaPisoAbajo = 160f;
+
+	private Vector2 PuntoDeReaparicion()
+	{
+		Vector2 punto = GlobalPosition + RespawnOffset;
+		if (PlayerReads.Find(this) is not { } jugador
+			|| jugador.GetNodeOrNull<CollisionShape2D>("CollisionShape2D") is not { Shape: RectangleShape2D cuerpo } forma)
+			return punto;
+
+		var rayo = PhysicsRayQueryParameters2D.Create(
+			punto + new Vector2(0f, -BusquedaPisoArriba), punto + new Vector2(0f, BusquedaPisoAbajo), jugador.CollisionMask);
+		rayo.CollideWithAreas = false;
+		Godot.Collections.Dictionary choque = GetWorld2D().DirectSpaceState.IntersectRay(rayo);
+		if (choque.Count == 0)
+			return punto;
+
+		float pisoY = ((Vector2)choque["position"]).Y;
+		float centroAPies = forma.Position.Y + cuerpo.Size.Y * 0.5f;
+		return new Vector2(punto.X, pisoY - centroAPies);
 	}
 }
