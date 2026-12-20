@@ -24,6 +24,8 @@ public partial class SpiderBossArena
 	private ulong _nextHurtSoundMsec;
 
 	protected override float SpitWindupDuration => ArenaSpitWindup;
+	// La arena pone sus propios sonidos; los de la araña de la cueva (SpiderBoss) quedan apagados.
+	protected override bool SonidosDeCueva => false;
 
 	private void SetupWeight()
 	{

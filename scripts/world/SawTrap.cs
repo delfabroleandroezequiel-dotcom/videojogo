@@ -68,6 +68,13 @@ public partial class SawTrap : Node2D
 	[Export] public Color RailColor = new(0.06f, 0.06f, 0.07f, 0.9f);
 	[Export] public float RailWidth = 6f;
 
+	// Zumbido en loop que viaja con la hoja (Sonidos/Trampas/Sierra); se apaga con la distancia.
+	[ExportGroup("Sonido")]
+	[Export] public string SonidoCategoria = "Trampas/Sierra";
+	[Export] public string SonidoClave = "Sierra";
+	[Export] public float SonidoVolumenDb = -8f;
+	[Export] public float SonidoDistancia = 520f;
+
 	[ExportGroup("Damage")]
 	[Export] public bool InstantKill = false;
 	[Export] public int Damage = 25;
@@ -98,6 +105,7 @@ public partial class SawTrap : Node2D
 
 			_progress = Mathf.Clamp(StartProgress, 0f, 1f);
 			_mover.Position = TravelOffset * _progress;
+			IniciarZumbido();
 		}
 
 		_initialized = true;
@@ -132,6 +140,29 @@ public partial class SawTrap : Node2D
 		}
 
 		_mover.Position = TravelOffset * _progress;
+	}
+
+	private void IniciarZumbido()
+	{
+		AudioStream stream = Metroidvania.Shared.Sfx.Load(SonidoCategoria, SonidoClave);
+		if (stream is null)
+			return;
+		switch (stream)
+		{
+			case AudioStreamMP3 mp3: mp3.Loop = true; break;
+			case AudioStreamOggVorbis ogg: ogg.Loop = true; break;
+			case AudioStreamWav wav: wav.LoopMode = AudioStreamWav.LoopModeEnum.Forward; wav.LoopEnd = (int)(wav.GetLength() * wav.MixRate); break;
+		}
+		var player = new AudioStreamPlayer2D
+		{
+			Stream = stream,
+			VolumeDb = SonidoVolumenDb,
+			MaxDistance = SonidoDistancia,
+			Attenuation = 1.6f,
+		};
+		_mover.AddChild(player);
+		// Cada sierra arranca en otro punto del loop, así dos juntas no suenan en fase.
+		player.Play((float)GD.RandRange(0.0, stream.GetLength()));
 	}
 
 	public override void _Draw()

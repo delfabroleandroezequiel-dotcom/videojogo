@@ -1,4 +1,5 @@
 using Godot;
+using Metroidvania.Shared;
 
 namespace Metroidvania.World;
 
@@ -87,6 +88,32 @@ public partial class Elevator : AnimatableBody2D
 
 	private float _autoTravelTimer;
 
+	// Sonido del montacargas: un golpe al arrancar, el traqueteo de la cadena en loop mientras
+	// viaja y otro golpe al frenar. Sigue la convención de carpetas de Sfx (categoría + clave).
+	[ExportGroup("Sonido")]
+	[Export] public string SonidoCategoria = "World/Doors";
+	[Export] public string SonidoArranque = "Gate Open";
+	[Export] public string SonidoMarcha = "Portcullis Gate";
+	[Export] public string SonidoFrenado = "Gate Close";
+
+	// Tramo (en segundos) del clip de marcha que se repite: "Portcullis Gate" sube el volumen
+	// durante el primer segundo y se apaga después del décimo; en el medio queda un traqueteo parejo.
+	[Export] public float MarchaLoopDesde = 1f;
+	[Export] public float MarchaLoopHasta = 10f;
+
+	[Export] public float SonidoDistancia = 600f;
+	[Export] public float SonidoVolumenDb = -4f;
+
+	private AudioStreamPlayer2D _sonidoMarcha;
+	private Tween _fundidoMarcha;
+	private bool _enMarcha;
+
+	// Si al bajar el ascensor está por pisar al jugador, se frena y vuelve a subir (en vez de
+	// hundirlo en el piso). Se chequea con la forma del ascensor desplazada este paso + este margen.
+	private const float MargenAplastamiento = 2f;
+	private const uint CapaJugador = 2;
+	private CollisionShape2D _formaAscensor;
+
 	private Vector2 _bottomPosition;
 	private Vector2 _topPosition;
 	private Vector2 _target;
@@ -147,6 +174,100 @@ public partial class Elevator : AnimatableBody2D
 
 		if (Switches != ElevatorSwitches.None)
 			SpawnSwitches();
+
+		_formaAscensor = GetNodeOrNull<CollisionShape2D>("CollisionShape2D");
+		PrepararSonidoMarcha();
+	}
+
+	private void PrepararSonidoMarcha()
+	{
+		AudioStream stream = Sfx.Load(SonidoCategoria, SonidoMarcha);
+		if (stream is null)
+			return;
+
+		// Copia propia: el recurso cargado es el mismo que usan las puertas y la vagoneta, y
+		// marcarle el loop ahí los haría repetirse a ellos también.
+		stream = (AudioStream)stream.Duplicate();
+		switch (stream)
+		{
+			case AudioStreamWav wav:
+				int largo = (int)(wav.GetLength() * wav.MixRate);
+				int desde = Mathf.Clamp((int)(MarchaLoopDesde * wav.MixRate), 0, largo);
+				int hasta = Mathf.Clamp((int)(MarchaLoopHasta * wav.MixRate), desde + 1, largo);
+				wav.LoopMode = AudioStreamWav.LoopModeEnum.Forward;
+				wav.LoopBegin = desde;
+				wav.LoopEnd = hasta;
+				break;
+			case AudioStreamOggVorbis ogg:
+				ogg.Loop = true;
+				break;
+			case AudioStreamMP3 mp3:
+				mp3.Loop = true;
+				break;
+		}
+
+		_sonidoMarcha = new AudioStreamPlayer2D
+		{
+			Name = "SonidoMarcha",
+			Stream = stream,
+			VolumeDb = SonidoVolumenDb,
+			MaxDistance = SonidoDistancia,
+			Attenuation = 1.6f,
+		};
+		AddChild(_sonidoMarcha);
+	}
+
+	private void ArrancarSonido()
+	{
+		Sfx.PlayAt(this, SonidoCategoria, SonidoArranque, SonidoDistancia, SonidoVolumenDb);
+		if (_sonidoMarcha is null)
+			return;
+
+		_fundidoMarcha?.Kill();
+		_sonidoMarcha.VolumeDb = SonidoVolumenDb;
+		if (!_sonidoMarcha.Playing)
+			_sonidoMarcha.Play(MarchaLoopDesde);
+	}
+
+	private void FrenarSonido()
+	{
+		Sfx.PlayAt(this, SonidoCategoria, SonidoFrenado, SonidoDistancia, SonidoVolumenDb);
+		if (_sonidoMarcha is null || !_sonidoMarcha.Playing)
+			return;
+
+		// Corte con un fundido corto: frenar en seco el traqueteo se oye como un click.
+		_fundidoMarcha?.Kill();
+		_fundidoMarcha = CreateTween();
+		_fundidoMarcha.TweenProperty(_sonidoMarcha, "volume_db", -40f, 0.15f);
+		_fundidoMarcha.TweenCallback(Callable.From(_sonidoMarcha.Stop));
+	}
+
+	// True si, bajando `paso` px este frame, la forma del ascensor pisaría al jugador que está debajo.
+	private bool AplastariaAlJugador(Vector2 paso)
+	{
+		if (_formaAscensor?.Shape is null || paso.Y <= 0f)
+			return false;
+
+		Transform2D destino = _formaAscensor.GlobalTransform.Translated(paso + new Vector2(0f, MargenAplastamiento));
+		var consulta = new PhysicsShapeQueryParameters2D
+		{
+			Shape = _formaAscensor.Shape,
+			Transform = destino,
+			CollisionMask = CapaJugador,
+			CollideWithBodies = true,
+			CollideWithAreas = false,
+		};
+		consulta.Exclude = new Godot.Collections.Array<Rid> { GetRid() };
+
+		float centroAscensorY = _formaAscensor.GlobalPosition.Y;
+		foreach (Godot.Collections.Dictionary choque in GetWorld2D().DirectSpaceState.IntersectShape(consulta, 4))
+		{
+			if (choque["collider"].AsGodotObject() is Node2D cuerpo && cuerpo.IsInGroup("player")
+				&& cuerpo.GlobalPosition.Y > centroAscensorY)
+				return true;
+		}
+
+		return false;
 	}
 
 	// Re-derives _topPosition from the fixed _bottomPosition (the car's placed/resting spot, never
@@ -203,7 +324,28 @@ public partial class Elevator : AnimatableBody2D
 			return;
 		}
 
-		Position = Position.MoveToward(_target, Speed * (float)delta);
+		Vector2 siguiente = Position.MoveToward(_target, Speed * (float)delta);
+		Vector2 paso = siguiente - Position;
+
+		if (AplastariaAlJugador(paso))
+		{
+			// Rebota: vuelve hacia la punta de arriba en vez de seguir bajando sobre el jugador.
+			// La cadena sigue sonando (sigue en marcha), con un golpe de freno que marca el rebote.
+			Sfx.PlayAt(this, SonidoCategoria, SonidoFrenado, SonidoDistancia, SonidoVolumenDb);
+			_target = _bottomPosition.Y < _topPosition.Y ? _bottomPosition : _topPosition;
+			_autoTravelTimer = 0f;
+			siguiente = Position.MoveToward(_target, Speed * (float)delta);
+			paso = siguiente - Position;
+		}
+
+		bool enMarcha = paso != Vector2.Zero;
+		if (enMarcha && !_enMarcha)
+			ArrancarSonido();
+		else if (!enMarcha && _enMarcha)
+			FrenarSonido();
+		_enMarcha = enMarcha;
+
+		Position = siguiente;
 		UpdateRopeExtend();
 
 		if (!AutoTravel)

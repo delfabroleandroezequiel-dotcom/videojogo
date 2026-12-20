@@ -1,4 +1,5 @@
 using Godot;
+using Metroidvania.Shared;
 
 namespace Metroidvania.World;
 
@@ -43,6 +44,19 @@ public partial class SpiderBoss : Boss
 	[Export] public float MeleeTelegraphLead = 0.05f;
 	[Export] public float LungeLead = 0.3f;
 
+	// Voz y cuerpo de la araña de la cueva: los mismos sonidos de ElevenLabs que la de la arena
+	// (Sonidos/Bosses/AranaGigante). La arena tiene los suyos (SpiderBossArenaFx) y apaga estos.
+	[ExportGroup("Sonidos")]
+	[Export] public string SonidosCategoria = "Bosses/AranaGigante";
+	[Export] public float IntervaloPatas = 0.9f;
+	[Export] public float SegundosPatas = 0.7f;
+	[Export(PropertyHint.Range, "0,1")] public float ChanceQuejido = 0.45f;
+	[Export] public float EsperaQuejido = 1.5f;
+	protected virtual bool SonidosDeCueva => true;
+	private float _patasTimer;
+	private ulong _proximoQuejidoMsec;
+	private bool _rugio;
+
 	private Sprite2D _telegraphGlow;
 	private Tween _telegraphTween;
 	private float _webSpitCooldownTimer;	private bool _isWebSpitting;
@@ -74,10 +88,56 @@ public partial class SpiderBoss : Boss
 			ShowBehindParent = true,
 		};
 		Visual.AddChild(_telegraphGlow);
+
+		if (SonidosDeCueva)
+		{
+			Stats.HitTaken += _ => Quejido();
+			Stats.Died += () => Sonido("Muerte");
+		}
+	}
+
+	private void Sonido(string clave, float maxSegundos = 0f)
+	{
+		if (SonidosDeCueva)
+			Sfx.PlayIfExistsAt(this, SonidosCategoria, clave, maxDistance: 1400f, maxSeconds: maxSegundos);
+	}
+
+	private void Quejido()
+	{
+		if (Stats.CurrentHealth <= 0 || Time.GetTicksMsec() < _proximoQuejidoMsec || GD.Randf() > ChanceQuejido)
+			return;
+		_proximoQuejidoMsec = Time.GetTicksMsec() + (ulong)(EsperaQuejido * 1000f);
+		Sonido("Quejido");
+	}
+
+	// Ruge la primera vez que te ve; las patas suenan mientras camina (no cada paso: el clip ya trae varios).
+	private void SonidosDeMovimiento(float delta)
+	{
+		if (!SonidosDeCueva)
+			return;
+		if (PlayerDetected && !_rugio)
+		{
+			_rugio = true;
+			Sonido("Rugido", 1.2f);
+		}
+		if (!IsOnFloor() || Mathf.Abs(Velocity.X) <= 5f)
+		{
+			_patasTimer = 0f;
+			return;
+		}
+		_patasTimer -= delta;
+		if (_patasTimer > 0f)
+			return;
+		Sonido("Patas", SegundosPatas);
+		_patasTimer = IntervaloPatas;
 	}
 
 	protected override float LungeTelegraphLead => LungeLead;
-	protected override void OnAttackTelegraph(float duration) => Telegraph(duration);
+	protected override void OnAttackTelegraph(float duration)
+	{
+		Telegraph(duration);
+		Sonido("Carga", duration + 0.1f);
+	}
 
 	private void Telegraph(float duration)
 	{
@@ -123,6 +183,7 @@ public partial class SpiderBoss : Boss
 			return;
 
 		CheckSummonThreshold();
+		SonidosDeMovimiento((float)delta);
 
 		_webSpitCooldownTimer -= (float)delta;
 		if (_isWebSpitting || _webSpitCooldownTimer > 0f || PoisonSpitScene is null)
@@ -205,6 +266,7 @@ public partial class SpiderBoss : Boss
 		// ArcGravity is 0 on PoisonSpitBoss.tscn, so this straight-line velocity is the whole
 		// trajectory — no lob, just a direct spit toward wherever the player was at release time.
 		spit.Launch((targetPosition - GlobalPosition).Normalized() * PoisonSpitSpeed, Stats);
+		Sonido("Escupitajo");
 		OnSpitReleased(spit);
 
 		await ToSignal(GetTree().CreateTimer(WebSpitRecoverDuration), SceneTreeTimer.SignalName.Timeout);

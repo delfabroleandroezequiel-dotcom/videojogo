@@ -1,4 +1,5 @@
 using Godot;
+using Metroidvania.Shared;
 
 namespace Metroidvania.World;
 
@@ -36,7 +37,7 @@ public partial class Cangilones : Node2D
 	[Export] public int Baldes = 6;
 	[Export] public float Velocidad = 55f;
 	// Ancho de la parte pisable de cada balde.
-	[Export] public float AnchoBalde = 44f;
+	[Export] public float AnchoBalde = 68f;
 	// Cuántos px antes de la rueda final el balde empieza a inclinarse (aviso) y vuelca.
 	[Export] public float AvisoVuelco = 40f;
 	// Adelanta la cadena estos segundos al cargar, para desfasar dos norias iguales.
@@ -45,11 +46,26 @@ public partial class Cangilones : Node2D
 	[ExportGroup("Arte")]
 	[Export] public Texture2D ArteBalde;
 	[Export] public Texture2D ArteRueda;
-	[Export] public float EscalaBalde = 0.5f;
+	[Export] public float EscalaBalde = 0.8f;
 	// Fila del dibujo del balde (en px de la textura) donde está el borde que se pisa.
 	[Export] public float BordeBalde = 10f;
 	[Export] public float EscalaRueda = 0.75f;
 	[Export] public Color ColorCadena = new(0.2f, 0.18f, 0.17f, 1f);
+
+	// Sonido: el traqueteo de la cadena en loop (una fuente en el medio de la cadena) y un clac
+	// metálico cada vez que un balde vuelca en la rueda final, que además marca el ritmo del salto.
+	[ExportGroup("Sonido")]
+	[Export] public string SonidoCategoria = "World/Doors";
+	[Export] public string SonidoCadena = "Portcullis Gate";
+	[Export] public string SonidoVuelco = "Lock Unlock";
+	// Tramo parejo del clip de cadena que se repite (ver Elevator: mismo clip).
+	[Export] public float CadenaLoopDesde = 1f;
+	[Export] public float CadenaLoopHasta = 10f;
+	[Export] public float CadenaVolumenDb = -10f;
+	// Se suma a la mitad del largo: una noria larga se oye en todo su recorrido.
+	[Export] public float CadenaDistancia = 500f;
+	[Export] public float VuelcoVolumenDb = -8f;
+	[Export] public float VuelcoDistancia = 450f;
 
 	private sealed class Balde
 	{
@@ -57,6 +73,7 @@ public partial class Cangilones : Node2D
 		public CollisionShape2D Forma;
 		public Sprite2D Dibujo;
 		public float S;
+		public bool EnCarga;
 	}
 
 	private readonly System.Collections.Generic.List<Balde> _baldes = new();
@@ -79,7 +96,8 @@ public partial class Cangilones : Node2D
 		for (int i = 0; i < Baldes; i++)
 			_baldes.Add(NuevoBalde(i * paso));
 		_avance = StartOffset * Velocidad;
-		Colocar();
+		Colocar(conSonido: false);
+		IniciarSonidoCadena();
 	}
 
 	private Sprite2D NuevaRueda(Vector2 pos)
@@ -126,16 +144,61 @@ public partial class Cangilones : Node2D
 		if (Engine.IsEditorHint())
 			return;
 		_avance += Velocidad * (float)delta;
-		Colocar();
+		Colocar(conSonido: true);
 	}
 
-	private void Colocar()
+	private void IniciarSonidoCadena()
+	{
+		AudioStream stream = Sfx.Load(SonidoCategoria, SonidoCadena);
+		if (stream is null)
+			return;
+
+		// Copia propia: el recurso cargado lo comparten las puertas, y marcarle el loop ahí las
+		// haría repetirse a ellas también.
+		stream = (AudioStream)stream.Duplicate();
+		switch (stream)
+		{
+			case AudioStreamWav wav:
+				int largo = (int)(wav.GetLength() * wav.MixRate);
+				int desde = Mathf.Clamp((int)(CadenaLoopDesde * wav.MixRate), 0, largo);
+				int hasta = Mathf.Clamp((int)(CadenaLoopHasta * wav.MixRate), desde + 1, largo);
+				wav.LoopMode = AudioStreamWav.LoopModeEnum.Forward;
+				wav.LoopBegin = desde;
+				wav.LoopEnd = hasta;
+				break;
+			case AudioStreamOggVorbis ogg:
+				ogg.Loop = true;
+				break;
+			case AudioStreamMP3 mp3:
+				mp3.Loop = true;
+				break;
+		}
+
+		var cadena = new AudioStreamPlayer2D
+		{
+			Name = "SonidoCadena",
+			Stream = stream,
+			Position = Centro1 * 0.5f,
+			VolumeDb = CadenaVolumenDb,
+			MaxDistance = CadenaDistancia + _largo * 0.5f,
+			Attenuation = 1.6f,
+		};
+		AddChild(cadena);
+		// Cada noria arranca en otro punto del tramo, así dos cerca no suenan en fase.
+		cadena.Play((float)GD.RandRange(CadenaLoopDesde, Mathf.Min(CadenaLoopHasta, (float)stream.GetLength())));
+	}
+
+	private void Colocar(bool conSonido = false)
 	{
 		float per = Perimetro;
 		foreach (Balde b in _baldes)
 		{
 			float s = Mathf.PosMod(b.S + _avance * Sentido, per);
 			Vector2 p = PuntoCadena(s, out float giro, out bool carga);
+			// Dejó el tramo de carga: acaba de volcar en la rueda final.
+			if (conSonido && b.EnCarga && !carga)
+				Sfx.PlayAt(b.Cuerpo, SonidoCategoria, SonidoVuelco, VuelcoDistancia, VuelcoVolumenDb);
+			b.EnCarga = carga;
 			// En el lado de carga, cerca de la rueda final: se inclina y después vuelca.
 			float aFinal = Sentido > 0 ? _largo - s : s;
 			float incl = 0f;
