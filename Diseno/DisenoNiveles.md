@@ -1,6 +1,6 @@
 # Diseño de niveles — guía del diseñador
 
-Documento vivo. **Leerlo antes de armar, generar o tocar cualquier mapa** (greybox, trampas, zonas nuevas, atajos, secretos) y sumarle lo que se aprenda en cada uno. Última actualización: 2026-11-12.
+Documento vivo. **Leerlo antes de armar, generar o tocar cualquier mapa** (greybox, trampas, zonas nuevas, atajos, secretos) y sumarle lo que se aprenda en cada uno. Última actualización: 2026-12-20.
 
 El mapa grande del mundo (actos, tramos, llaves y cerraduras) vive en **`Diseno/DisenoMundo.md`**. Este documento es el oficio de cada sala y cada zona.
 
@@ -565,8 +565,11 @@ Seis salas que siguen a la N07 y terminan en la entrada de mina de **BosqueLobos
   - **Fase final (pedido del autor, 2026-12-15):**
     - **Cuándo arranca:** al 10 % de vida (`FaseFinalUmbral`). El daño no lo baja de ese umbral hasta que la fase empieza (`Stats.MinHealth`), así que un golpe fuerte no se la saltea. Si está a mitad de un ataque, lo termina antes.
     - **Grito:** mira al cuerpo de Roberto y vuelve a gritar "¡ROBERTOOOO!" durante 2,2 s. Es invulnerable mientras grita.
-    - **Trance:** queda plantado para siempre en `invocar`, con el aura ×2,8. Suelta su clon de sombra, ahora sin límite de tiempo ni de ataques, y una sombra de Roberto (`SombraRoberto.cs`) que sale del cuerpo del perro. Esa sombra tiene el mismo aspecto que el clon, persigue, hace dash, avisa con el gruñido agachado y muerde saltando (daño ×0,7).
-    - **Cómo se gana:** ninguna de las dos sombras se puede lastimar. Los golpes al Capataz ya no cortan el trance y le sacan vida normal hasta matarlo. Al morir se cortan el trance y las dos sombras.
+    - **Trance (rehecho 2026-12-21, pedido del autor: el clon y Roberto a la vez era injusto):** queda plantado en `invocar`, con el aura ×2,8. Suelta **solo** la sombra de Roberto (`SombraRoberto.cs`), que sale del cuerpo del perro: persigue, hace dash, avisa con el gruñido agachado y muerde saltando (daño ×0,7). Su propio clon ya no aparece en esta fase.
+    - **Rombos:** 4 rombos naranjas (su aura) sobre la cabeza (`RombosFinal`), como los del samurái. Mientras quede alguno no se lo puede lastimar; cada golpe rompe uno (uno por golpe real, 0,18 s entre roturas).
+    - **Cómo se gana:** al romper el cuarto se corta el trance, la sombra de Roberto deja de atacar y se queda quieta (`SombraRoberto.Calmarse`), se le apaga el aura y él cae de rodillas respirando (pose agachada del martillazo). Queda vulnerable sin límite de tiempo hasta que lo rematás.
+    - **Al morir (autor, 2026-12-21):** su única línea, *"Roberto... ven aquí, muchacho."* (`BARK_CAPATAZ_DERROTA`, subtítulo; voz pendiente, consultar antes de generarla). La sombra del perro camina hasta su lado, se echa (`dormido`) y llora con sollozos (`SombraRoberto.Echarse`; el sonido `Voice/Perro/Llanto` todavía no existe). Quedan así `DueloSegundos` (4,5 s) y se desvanecen juntos. El autor descartó las otras líneas del trance: el trance es mudo.
+  - **Golpe fuerte (2026-12-21):** toda piña suya que conecta (en las dos fases, y las del clon) congela 0,4 s, hace un zoom de 1,25× y suma un impacto más fuerte y un golpe grave (`Player.GolpeFuerte`). Cualquier knockback rápido (≥450 px/s) deja una estela blanca de siluetas.
   - **Golpes pesados (pedido del autor, 2026-12-15; `GolpePesado.cs`):** sus piñas y las de su clon empujan a 520 (el espadón sigue en 250) y sacuden la cámara.
     - **Golpe en el aire:** si te pega en el aire, salís volando en línea recta a 1050 px/s, alejándote de él, hasta chocar con la pared (hasta 2 s). Ahí hay golpe seco, polvo, una sacudida fuerte y un rebotecito.
     - **Parry:** un golpe parado no te manda a volar.
@@ -637,6 +640,41 @@ Las vagonetas que ya existen se repiensan aparte.
 - En la carrera el jugador no puede salirse de la cubierta (`MineCart.JineteFijo`) y los golpes no
   empujan: es de saltar, agacharse y pegar.
 
+## 6n. Las Raíces nuevas, lote 1 (2026-12-20)
+
+Zona opcional y muy difícil, pensada para la vuelta de Enterbill. Se entra con guantes y doble salto, y la ruta principal está medida al límite de ese kit. Salas en `scenes/world/Mapas/RaicesNueva/`; las genera `tools/salas/salas_raices.py` y las viste `KIT=raices tools/arte/vestir_sala.py`.
+
+| Sala | Qué es | Cerraduras |
+|---|---|---|
+| RaicesN02_Enredo | Isletas sobre barro, una maraña alta y cuerdas que se balancean | Cofre en un nicho que pide dash |
+| RaicesN03_Pozo | Bajada en zigzag con espinas en las paredes y una liana | Túnel detrás de un muro cargado |
+| RaicesN04_Cuna | El cubo de la zona, con hoguera | Reja de atajo hacia la copa del Pantano; la palanca está del lado de la copa |
+| RaicesN05_Pantano | Abajo, raíces que se hunden y una soga; arriba, una copa que baja hacia el este | De arriba se baja; de abajo no se sube |
+| RaicesN06_Columpios | Caverna alta: abajo, cuatro cuerdas de isleta en isleta hacia el oeste; desde el islote, tres repisas con el doble salto entero y una cuerda alta hasta la copa del Pantano | La vuelta a la Cuna por la reja |
+| RaicesN07_Espinas | Dos caminos al islote. Arriba, cuerdas con espinas retráctiles del techo y pájaros. Abajo, raíces que se hunden y espinas que salen del barro. Final común con dos cuerdas | — |
+| RaicesN08_Chimenea | Vertical hacia arriba: repisas alternadas, descanso con liana y tres espinas retráctiles que cruzan desde las paredes | Hueco en el techo con `ConexionPendiente_Superficie` (raíz trepable, Acto 2) |
+| RaicesN09_ArbolHueco | Tronco hueco de tres alturas: se entra alto por el este, se baja entre dos arañas y se sale alto por el oeste por una liana | Cofre detrás de una reja de raíces sin palanca (`raices_espada_dios`): la Espada de Dios, Acto 2 |
+
+| RaicesN10_Rastro | Bajada en diagonal: cuatro rellanos con rampas 2:1, hoguera y dos lobos neutrales. Abajo, un estanque | Cofre y `ConexionPendiente_TunelNado` del otro lado del estanque: **nado** |
+| RaicesN11_Antesala | Sala abovedada en silencio, con raíces quemadas en el piso | Trampilla que abre una placa que solo pisa la **Sombra**; abajo, bóveda con escalera y cofre de 800 |
+| RaicesN12_Arena | Primera arena, en forma de cuenco: centro hundido, dos raíces de un sentido y una maraña alta | Jefe **pendiente** (se decide con el autor); por ahora `Boss.tscn` con paredes de niebla |
+| RaicesN13_Descanso | Respiro entre las arenas: una hoguera y nada más | — |
+| RaicesN14_ArenaLoboFuego | Raíces bajas, dos repisas a los lados y una alta y ancha al centro | **Lobo de Fuego pendiente**; por ahora `Boss.tscn` con niebla |
+| RaicesN15_Comunidad | El santuario: loma con hoguera, dos madrigueras altas, la peña de la loba vieja (liana) y tres lobos neutrales | Liana del **atajo a Raices1** (interactuar). Boca de InteriorArbol2 en el techo (`ConexionPendiente_InteriorArbol2`) |
+
+La zona nueva está completa y cerrada (2026-12-20): solo sale a Raices1, por el Enredo y por el atajo. Las salas viejas de `Mapas/Raices/` se **borraron** (2026-12-20, pedido del autor) y se sacaron del mapa del mundo; la tabla v2 de arriba queda como registro. Las `EspinasRetractiles` aceptan `Tint`.
+
+Verificador: `bloquea` en una cosa hace sólidas esas celdas (una trampilla cerrada, que además corta la escalera), y `sin_pie` saca celdas donde no se hace pie (agua honda que solo se cruza nadando).
+
+Aprendido:
+- **Aire de color, no gris.** Sin fondo pintado, cada módulo pone su `AIRE` y su `OSCURIDAD` (exportar.py los lee). En las Raíces: aire azul-violeta y penumbra fría; la única luz cálida son los hongos ámbar.
+- **Plano de escenario con troncos de raíz.** `deco_raices.py` pone troncos gigantes que se repiten en vertical en las columnas con 10 celdas o más de aire, oscurecidos detrás del juego. Sin ellos las salas se veían vacías entre isleta e isleta.
+- **No decorar el fondo del barro.** Lo que cae dentro de una `PozaAcido` se saltea.
+- **Cada pieza que se ve tiene que ser de la zona.** La reja (`RejaRaices.png`), el muro cargado (`MuroCargadoRaices.tscn`) y las raíces que se hunden (`RaizHundibleRaices.tscn`, con la raíz-plataforma del kit) tienen su versión. Las cuerdas y la liana van teñidas y más gruesas, y las espinas van en violeta.
+- **La celda de una raíz que se hunde es donde se para el jugador**, no la del piso: con la del piso quedó metida en el barro (Espinas).
+- **Un descanso sobre el borde de una repisa tapa el salto** (Chimenea): el verificador lo marcó como golpe de cabeza.
+- Pisos por pantalla quedó entre 1,6 y 2,3. Afterimage pide 3 o más; con isletas sueltas sobre barro cuesta. Pendiente para el pulido: sumar repisas a distintas alturas.
+
 ## 7. Lo que el autor rechazó (no repetir)
 
 - **Plantilla repetida:** La Sima v1, 40 pisos en zigzag con un obstáculo cada uno ("bastante repetitivo"). Mezclar tipos: pozos verticales, cavernas anchas, diagonales, chimeneas de viento, salas de rebote, santuarios.
@@ -677,6 +715,7 @@ Las vagonetas que ya existen se repiensan aparte.
 | 2026-11-07 | Mapa del mundo estilo Afterimage, generado desde las escenas (sala entera al visitarla, una región por carpeta o por puerta, M para abrirlo); ver §10 | Pedido del autor |
 | 2026-11-11 | Mina Honda: 5 salas de vuelta atrás desde la cornisa de Mina01, cada una pide una habilidad posterior. Raíces: 12 mapas hacia la izquierda de Raices1, con lianas y poco piso, terminan en la comunidad de los lobos (neutrales) tras el Lobo de Fuego (§6c) | Pedido del autor |
 | 2026-11-12 | Raíces v2: las 12 salas rehechas como circuito (hub en la Cuna, bucle por la copa del Pantano con reja de una vía, 2-3 pisos por sala, cerraduras de dash, cargado, nado, Sombra, raíz trepable y Espada de Dios) (§6c) | Rechazo del autor a la v1 |
+| 2026-12-20 | Raíces pasa a ser **zona opcional muy difícil** para la vuelta de Enterbill (ruta principal medida al límite con guantes y doble salto; las habilidades de después solo la facilitan). Se rehace de cero con el generador por grilla y arte nuevo de PixelLab. Dos arenas de jefe antes de la Comunidad, con una hoguera entre ellas (DisenoMundo) | Pedido del autor |
 | 2026-11-11 | Ullatorp es un pueblo "normal": un corredor plano del largo de Nix (`Mapas/Ullatorp/Ullatorp.tscn`), sin barrios en altura ni pista de obstáculos en el mapa. Greybox sin arte, conectado al borde este de BosqueLobos6 | Pedido del autor |
 | 2026-12-08 | Reglas medidas de forma de sala (§6f.5): 3+ pisos y 6+ superficies por pantalla, escalones de 32-96 px, el piso cambia cada 200-380 px, nada plano de más de 640 px, rutas alta y baja que se juntan | Análisis de Afterimage, pedido del autor ("solo el diseño de las salas") |
 | 2026-12-08 | La Quebrada queda sin usar; la Mina se rehace desde cero en `Mapas/MinaNueva/` con esas reglas, sin tocar la vieja. Lote 1: 4 salas en bucle con atajo a la hoguera (§6g) | Pedido del autor ("hoy la prioridad son las minas") |

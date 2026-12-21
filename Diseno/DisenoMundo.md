@@ -1,6 +1,6 @@
 # Diseño del mundo — Las Reliquias del Reino
 
-Última actualización: 2026-12-15. Documento vivo: lo decidido está marcado **DECIDIDO**, lo abierto **PENDIENTE**.
+Última actualización: 2026-12-20. Documento vivo: lo decidido está marcado **DECIDIDO**, lo abierto **PENDIENTE**.
 
 ---
 
@@ -84,6 +84,7 @@ Nix ─ BL1 ─ BL2 ✖ BL3 ─ BL4 ─ BL5 ─ BL6 ─ Ullatorp ─ BL7 ─ BL8
 1. Seguir a la derecha hacia Enterbill (BosqueLobos 7, 8, 9, mapas nuevos) está cortado por una **gran roca** que se ve y no se puede romper.
 2. Hay que **volver por BosqueLobos3**, que tiene la bifurcación, pasar por la **choza de Ovre** y meterse en el **desierto y la Pirámide** (encargo de Ovre).
 3. Con el **ataque cargado** que te da Ovre, **volvés al camino cortado y rompés la gran roca** → Enterbill.
+- **Fin de la demo (DECIDIDO, autor, 2026-12-20):** la demo termina al romper la gran roca de BosqueLobos 7-9 con el ataque cargado. Ahí aparece un cartel de "fin de la demo". La demo abarca entonces Nix, la Cueva, la Mina, Ullatorp, el desierto y la Pirámide.
 - Para llegar a BosqueLobos3 se vuelve por el bosque desde el lado este, el que no tiene bandidos: recorrés al revés el bosque que no pudiste cruzar al principio.
 - **Supuesto:** Ullatorp queda justo después de BosqueLobos6 y BosqueLobos 7-9 salen de Ullatorp. *(Confirmar.)*
 - La roca es la cerradura vista antes de la llave por excelencia: ubicarla bien a la vista, con algún indicio de que se puede romper (grietas que brillan al tener el cargado, como el `MuroCargado`).
@@ -98,9 +99,12 @@ Nix ─ BL1 ─ BL2 ✖ BL3 ─ BL4 ─ BL5 ─ BL6 ─ Ullatorp ─ BL7 ─ BL8
 - **Material existente:** sprite `Mapas/piramide.png`, pack de desierto GandalfHardcore (32x32), mapas `CaminoDesierto` y `CaminoDesierto1`.
 - **PENDIENTE:** ¿jefe guardando el núcleo? ¿El núcleo se ve antes de poder agarrarlo?
 
-### Zona: Las Raíces · GREYBOX (2026-11-11)
+### Zona: Las Raíces · OPCIONAL · SE REHACE (2026-12-20)
 
-- **Cuándo:** después de la Mina y de Ullatorp, así que llegás con **guantes de minero y doble salto**. El doble salto ya no sirve de cerradura acá.
+- **Zona opcional y muy difícil (DECIDIDO, autor, 2026-12-20):** las Raíces y el Árbol no son parte del camino principal. Están pensadas para la **vuelta desde Enterbill**, pero se pueden entrar antes: con mucha pericia se pasan, aunque "cuestan la vida".
+- **Cuándo:** se puede entrar desde después de la Mina y de Ullatorp, así que como mínimo llegás con **guantes de minero y doble salto**. La ruta principal se mide con ese kit, al límite: la dificultad sale de la ejecución (lianas con timing, barro, espinas, enemigos mal ubicados), no de cerraduras. Lo que se consigue de Enterbill en adelante (cargado, dash en el aire, nado, Sombra) abre rutas más seguras, atajos y cofres.
+- **Dos arenas de jefe antes del santuario (autor, 2026-12-20):** Antesala → Arena 1 → sala de descanso con hoguera → Arena 2 (Lobo de Fuego) → Comunidad. Las dos arenas tienen forma distinta. **PENDIENTE:** el segundo jefe se decide con el autor (propuesta: lo que asustó a los lobos).
+- **Se rehace (2026-12-20):** la zona se arma de cero con el generador por grilla y las reglas medidas de la Mina Nueva, con arte **todo nuevo de PixelLab** (no se reusan los kits de la mina ni de la cueva). Los fondos lejanos los hace el autor. Las salas nuevas están en `Mapas/RaicesNueva/` (14 salas); la v2 de `Mapas/Raices/` se borró el 2026-12-20.
 - **Entrada:** la que ya existía: después del jefe hongo, `InteriorArbolBosqueLobos2_10` te hace caer en **Raices1**. La zona sigue **a la izquierda** de Raices1 (salida en su borde oeste, arriba de la pared de espinas).
 - **Cómo se recorre:** casi sin piso. Abajo hay barro (te devuelve al último piso firme) o espinas (matan). Te movés con lianas, cuerdas que se balancean, sogas horizontales y raíces chicas, inclinadas o que se hunden.
 - **Lore:** es adonde se fueron los lobos, lo que se nota en los rastros del camino (eco de Tobías: "lobos muertos de miedo"). Los lobos de la comunidad son **neutrales y asustados**: gruñen y se esconden, y no atacan salvo que los ataques.
@@ -108,6 +112,7 @@ Nix ─ BL1 ─ BL2 ✖ BL3 ─ BL4 ─ BL5 ─ BL6 ─ Ullatorp ─ BL7 ─ BL8
 - **Estructura (v2, 2026-11-12):** circuito con hub en la Cuna (Raices04, hoguera). El bucle Cuna → Pantano → Columpios → copa del Pantano vuelve a la Cuna por una reja que se abre de un solo lado. Segunda hoguera en el Rastro (Raices10).
 - **Cerraduras para más adelante:** cofre a 420 px en Raices02 (**dash en el aire**), cueva con **muro cargado** en Raices03, estanque en Raices10 (**nado**: cofre y túnel pendiente), placa de **Sombra** en Raices11, raíz trepable en Raices08 hacia la superficie (**trepar raíces, Acto 2**), raíz de la **Espada de Dios** en Raices09.
 - **Atajo:** una liana larga en la comunidad (Raices13) te devuelve a Raices1.
+- **InteriorArbol2, la salida a Nix (DECIDIDO, autor, 2026-12-20):** después del santuario se sube por un mapa **vertical hacia arriba** dentro de un árbol. Termina en la **secoya de Nix** (`SecoyaSalida` en `Nix.tscn`): aparecés **arriba de la secoya** y cerrás la vuelta entera. **Es una sorpresa:** la puerta de la secoya no se ve desde Nix, así que el jugador no sabe que existe hasta que sale por ahí. **PENDIENTE:** cómo convive con que en el Acto 2 Nix solo se entra por las criptas.
 - **Mundo continuo:** además de Raices1, la zona tiene dos salidas pendientes (superficie desde la Chimenea y túnel inundado desde el Rastro) para engancharla a otras zonas.
 - Detalle por sala: `DisenoNiveles.md` §6c.
 

@@ -262,3 +262,33 @@ El usuario propuso cambiar el tema del canal (con 50 suscriptores, cambiar el ba
 **Riesgos:** Content ID de Paramount/Showtime con los clips (mismo criterio que con Los Simpson: narración arriba y audio original ≤15 s por clip). Además, el público de dramas es el terreno de Alanseries, aunque él no tocó Dexter.
 
 **Lectura:** Dexter tiene **más demanda reciente** que Los Simpson (por la temporada en emisión) y **más competencia**. Hay huecos claros de personaje. Puede ser un tema fuerte para el canal si se pivota a series.
+
+### 7.5 Números al 21 dic 2026 (#5 Chavo y #6 Trinity)
+
+| Video | Días | Vistas | Impresiones | CTR | Duración media | A los 0:30 | Fuente principal | Subs |
+|---|---|---|---|---|---|---|---|---|
+| #5 Chavo "El REGALO de Navidad…" (9:14) | 15 | **2.7K** | 54.2K | 1.6% | 3:57 (42%) | 63.4% | Sugeridos 74.8%, exploración 17.1% | +3 |
+| #6 Trinity "Trinity: el ÚNICO asesino que Dexter quería SER" (13:39) | 7 | 1.1K | 14.0K | 1.9% | 5:43–6:10 (41%) | **66.6%** | **Exploración 80.6%**, sugeridos 16.2% | +5 |
+
+- **Chavo:** es el video más visto del canal. Sigue a ~115 vistas por día (229 en 48 h), así que a los 28 días andaría por ~4K: cerca del criterio 1 (5K), pero probablemente no llega. Desde impresiones hace 1:44 de media: el público de sugeridos entra sin intención, como en el Plankton.
+- **Trinity:** es la **primera vez que el tráfico viene de Inicio** (exploración 80.6%, 71% en las últimas 48 h). Está acelerando: 226 vistas en 48 h, con las barras más altas al final. Es la primera vez que se pasa el objetivo de 65% a los 0:30. Ya cumple el piso del criterio 4 (>40% y >1K); falta confirmarlo a los 28 días (10 ene).
+- **Lectura:** el giro a series funciona con el molde de Homero. El #7 sigue con Dexter para comprobar que no fue solo el tirón de la temporada en emisión.
+
+### 7.6 Elección del #7: demanda por personaje de Dexter (2026-12-21)
+
+El usuario dudó de Debra, la recomendación del 8 dic. Medición: búsqueda de YouTube "<personaje> dexter explicado personaje", 30 resultados, sin canales oficiales, contando solo títulos que nombran al personaje.
+
+| Personaje | Mejor ensayo en español | Vistas |
+|---|---|---|
+| Doakes | Vurifa | 1.6M |
+| Trinity | Vurifa | 415K |
+| Brian Moser | Hayatttooo (en inglés, traducido) | 180K; en español, 3–14K |
+| Quinn | Abollado | 180K |
+| Masuka | Mundo Dexter | 143K |
+| Debra | Mundo Dexter | 27K |
+| Rita, Hannah, Lila | — | 16–28K |
+| Harry, Lumen, Miguel Prado, LaGuerta | — | nada |
+
+- **Lección:** lo que rinde son **los villanos** y **"el que sabía que Dexter era un asesino"** (Doakes, Quinn, Masuka). Los personajes del lado afectivo (Debra, Rita, Hannah) casi no se buscan. El relevamiento del 8 dic confundió falta de ensayos con hueco: no hay ensayos porque no hay demanda.
+- **Corrección de §7.4:** Brian Moser no estaba "tomado": el video de 178K es en inglés.
+- **Decisión:** #7 = **Brian Moser**. Guion en `Marketing/DonBozz/BrianMoser/Guion_BrianMoser.md`. Doakes queda para el #8 o el #9, con un ángulo distinto al de Vurifa.
