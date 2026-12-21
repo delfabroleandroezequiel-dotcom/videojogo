@@ -66,6 +66,26 @@ public partial class Player : CharacterBody2D
 	[Export] public float DamageTakenHitStopDuration = 0.2f;
 	[Export] public float DamageTakenShake = 4f;
 	[Export] public float DamageTakenShakeDuration = 0.25f;
+	// A heavy blow (the Capataz's fists, GolpePesado): a longer freeze, a quick zoom punch in and a
+	// louder impact on top of the normal one (user, 2026-12-21: "que se note que nos golpeó fuerte").
+	// 2026-12-21 second pass: 0.3 s / 1.15x got lost under the normal hit's freeze and shake.
+	[Export] public float GolpeFuerteFreeze = 0.4f;
+	[Export] public float GolpeFuerteZoom = 1.25f;
+	[Export] public float GolpeFuerteZoomEntrada = 0.05f;
+	[Export] public float GolpeFuerteZoomSalida = 0.45f;
+	[Export] public float GolpeFuerteVolumenDb = 6f;
+	// Low thud layered under the impact (no heavy-punch sample yet: the wall-crash stone thud).
+	[Export] public string GolpeFuerteGraveCategory = "Footsteps/Stone";
+	[Export] public string GolpeFuerteGraveKey = "Stone Chain Land";
+	[Export] public float GolpeFuerteGraveVolumenDb = 4f;
+	// Pale afterimages while flying from a knockback (see the knockback branch of _PhysicsProcess).
+	// White, not the dash's neon blue, so it doesn't read as the player's own magic.
+	[Export] public float KnockbackGhostMinSpeed = 450f;
+	[Export] public float KnockbackGhostInterval = 0.03f;
+	[Export] public float KnockbackGhostLifetime = 0.25f;
+	[Export] public float KnockbackGhostAlpha = 0.45f;
+	[Export] public float KnockbackGhostIntensity = 1.1f;
+	[Export] public Color KnockbackGhostColor = new(0.85f, 0.85f, 0.9f, 1f);
 	// The post-hit i-frames blink the sprite so it's always readable that you can't be hit again.
 	[Export] public float HitBlinkInterval = 0.08f;
 	[Export] public float HitBlinkAlpha = 0.25f;
@@ -2339,6 +2359,14 @@ public partial class Player : CharacterBody2D
 			Velocity = velocity;
 			MoveAndSlide();
 			UpdateAnimation(delta, false);
+			// Sent flying (a heavy punch, any big knockback): a pale trail of afterimages, so the
+			// throw reads. Small shoves stay under the speed gate and leave nothing.
+			_knockbackGhostTimer -= (float)delta;
+			if (Mathf.Abs(velocity.X) >= KnockbackGhostMinSpeed && _knockbackGhostTimer <= 0f)
+			{
+				_knockbackGhostTimer = KnockbackGhostInterval;
+				SpawnGhost(KnockbackGhostAlpha, KnockbackGhostIntensity, KnockbackGhostLifetime, KnockbackGhostColor);
+			}
 			return;
 		}
 
@@ -3621,6 +3649,28 @@ public partial class Player : CharacterBody2D
 		_essenceBar.CreateTween().TweenProperty(_essenceBar, "modulate", Colors.White, 1.2f);
 	}
 
+	// Zoom punch on top of whatever UpdateBossZoom aims for; _golpeZoomAplicado is the factor already
+	// baked into _camera.Zoom, divided back out each frame so it never compounds.
+	private float _knockbackGhostTimer;
+	private float _golpeZoom = 1f;
+	private float _golpeZoomAplicado = 1f;
+	private Tween _golpeZoomTween;
+
+	public void GolpeFuerte()
+	{
+		_ = HitStop(GolpeFuerteFreeze);
+		Sfx.PlayAt(this, HurtImpactCategory, HurtImpactKey, 1200f, GolpeFuerteVolumenDb);
+		Sfx.PlayAt(this, GolpeFuerteGraveCategory, GolpeFuerteGraveKey, 1200f, GolpeFuerteGraveVolumenDb);
+		_golpeZoomTween?.Kill();
+		// Ignores TimeScale: the zoom has to move during the freeze itself.
+		_golpeZoomTween = CreateTween().SetIgnoreTimeScale();
+		var fijar = Callable.From<float>(v => _golpeZoom = v);
+		_golpeZoomTween.TweenMethod(fijar, _golpeZoom, GolpeFuerteZoom, GolpeFuerteZoomEntrada)
+			.SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+		_golpeZoomTween.TweenMethod(fijar, GolpeFuerteZoom, 1f, GolpeFuerteZoomSalida)
+			.SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+	}
+
 	public void ShakeCamera(float strength, float duration)
 	{
 		_shakeStrength = strength;
@@ -3694,7 +3744,9 @@ public partial class Player : CharacterBody2D
 		}
 		if (_isBackstabbing)
 			targetZoom *= ExecutionZoomMultiplier;
-		float newZoom = Mathf.Lerp(_camera.Zoom.X, targetZoom, (float)delta * ZoomSmoothSpeed);
+		float newZoom = Mathf.Lerp(_camera.Zoom.X / _golpeZoomAplicado, targetZoom, (float)delta * ZoomSmoothSpeed);
+		_golpeZoomAplicado = _golpeZoom;
+		newZoom *= _golpeZoom;
 		_camera.Zoom = new Vector2(newZoom, newZoom);
 	}
 
@@ -3857,13 +3909,13 @@ public partial class Player : CharacterBody2D
 		dust.Play(animation);
 	}
 
-	private void SpawnGhost(float alpha, float intensity, float lifetime)
+	private void SpawnGhost(float alpha, float intensity, float lifetime, Color? tintOverride = null)
 	{
 		Texture2D frame = _sprite.SpriteFrames?.GetFrameTexture(_sprite.Animation, _sprite.Frame);
 		if (frame is null || GetTree().CurrentScene is not Node scene)
 			return;
 
-		Color tint = ElementGhostColor();
+		Color tint = tintOverride ?? ElementGhostColor();
 		// Solid neon silhouette (the frame's alpha filled with the tint, additive) — tinting the
 		// sprite's own colours instead left the mostly dark character nearly invisible.
 		var material = NeonSilhouette.CreateMaterial(tint, intensity);

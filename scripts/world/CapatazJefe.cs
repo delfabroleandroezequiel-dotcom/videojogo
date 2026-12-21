@@ -158,15 +158,26 @@ public partial class CapatazJefe : Enemy, IJefeConCompanero
 	// Whatever he does next waits at least this long after a meteor or a clone.
 	[Export] public float GrandesSeparacion = 4f;
 
-	// Last stand (user, 2026-12-15): at this fraction of his health he screams for Roberto again and
-	// goes into a trance he never comes out of, his shadow and Roberto's hunting the player. Hits no
-	// longer break it: they take health as normal until he dies, and his death ends it all.
+	// Last stand (user, 2026-12-15; reworked 2026-12-21): at this fraction of his health he screams
+	// for Roberto again and goes into a trance with RombosFinal diamonds over his head, Roberto's
+	// shadow hunting the player (his own clone no longer joins: both at once was unfair). He can't be
+	// hurt; every hit breaks a diamond. With the last one the trance breaks, the dog's shadow comes
+	// apart and he drops to his knees, open to be finished off. He grieves the dog in between.
 	// Damage can't take him past the threshold before it starts, so a big hit can't skip it.
 	[ExportGroup("Fase final")]
 	[Export(PropertyHint.Range, "0,0.5")] public float FaseFinalUmbral = 0.1f;
 	[Export] public float GritoFinalSeconds = 2.2f;
 	[Export] public float FaseFinalAura = 2.8f;
 	[Export] public float SombraPerroDanio = 0.7f;
+	[Export] public int RombosFinal = 4;
+	[Export] public float RombosAltura = 205f;
+	// His only last-stand line (user, 2026-12-21), when he falls: he calls the dog and its shadow comes
+	// to lie down at his side, crying. The rest of the trance is silent.
+	[Export] public string LineaDerrota = "BARK_CAPATAZ_DERROTA";
+	[Export] public float LineaDerrotaSegundos = 3f;
+	[Export] public float PerroEchadoDistancia = 85f;
+	// How long they stay there (him darkened, the dog crying) before both fade out.
+	[Export] public float DueloSegundos = 4.5f;
 	// How hard a landed punch shoves the player (the sword used 250).
 	[Export] public float EmpujePunos = 520f;
 
@@ -210,6 +221,10 @@ public partial class CapatazJefe : Enemy, IJefeConCompanero
 	private bool _faseFinal;
 	private bool _faseFinalPendiente;
 	private int _umbralFinalHp;
+	private bool _enTranceFinal;
+	private int _rombos;
+	private ulong _rombosCdMsec;
+	private Node2D _rombosVisual;
 	// Aura boost while he concentrates (1 = normal).
 	private float _auraRefuerzo = 1f;
 
@@ -277,7 +292,15 @@ public partial class CapatazJefe : Enemy, IJefeConCompanero
 
 	private bool ArmourBlocks()
 	{
-		if (!_armoured || Enemy.DealingContactDamage)
+		if (Enemy.DealingContactDamage)
+			return false;
+		// Last-stand trance: every hit breaks a diamond instead of taking health.
+		if (_enTranceFinal)
+		{
+			RomperRombo();
+			return true;
+		}
+		if (!_armoured)
 			return false;
 		var player = PlayerReads.Find(this);
 		Sfx.PlayAt(this, "Combat/Sword", "Sword Blocked", 2000f);
@@ -1525,48 +1548,109 @@ public partial class CapatazJefe : Enemy, IJefeConCompanero
 
 		SoltarSombras();
 		player?.ShakeCamera(8f, 0.4f);
-		Stats.MinHealth = 0;
+		// Untouchable while the diamonds last (ArmourBlocks breaks one per hit); the hits have to
+		// reach the interceptor, so not ExternalInvulnerable.
+		_rombos = RombosFinal;
+		_enTranceFinal = true;
+		DibujarRombos();
 		Stats.ExternalInvulnerable = false;
 
-		// Held there for good, trembling, until he dies (death bumps _abortSerial).
+		// Trembling in the trance until the last diamond breaks.
 		int f = 5;
-		while (true)
+		while (_enTranceFinal)
 		{
 			if (!await PlayFrames("invocar", f, f, 7f))
 				return;
 			f = f >= 8 ? 5 : f + 1;
 			Sprite.Offset = new Vector2(_rng.RandfRange(-1f, 1f), 0f);
 		}
+
+		// Broken: Roberto's shadow stops hunting, the aura dies down and he drops to his knees.
+		Sprite.Offset = Vector2.Zero;
+		_concentrado = false;
+		_sombraPerro?.Calmarse();
+		Sparks(GlobalPosition + new Vector2(0f, -RombosAltura));
+		player?.ShakeCamera(6f, 0.35f);
+		Sfx.PlayAt(this, "Combat/Sword", "Sword Blocked", 2000f, 4f);
+		Tween baja = CreateTween();
+		baja.TweenMethod(Callable.From<float>(v => _auraRefuerzo = v), _auraRefuerzo, 0.5f, 0.8f);
+		if (_auraLight is not null)
+			baja.Parallel().TweenProperty(_auraLight, "energy", 0.6f, 0.8f);
+		Stats.MinHealth = 0;
+		// On his knees (the hammer's crouch, the same pose he dies in), breathing, until finished off.
+		Sprite.Play("martillazo");
+		Sprite.Pause();
+		Sprite.Frame = 12;
+		float respiro = 0f;
+		while (true)
+		{
+			await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+			if (!IsInstanceValid(this) || IsQueuedForRemoval || serial != _abortSerial || Sprite is null)
+				return;
+			respiro += (float)GetPhysicsProcessDeltaTime();
+			Sprite.Offset = new Vector2(0f, Mathf.Sin(respiro * 3.2f) * 1.5f);
+		}
 	}
 
-	// His own clone (no time or attack limit now) and Roberto's, torn out of the dog's body.
+	private void Decir(string key)
+	{
+		if (string.IsNullOrEmpty(key))
+			return;
+		Sfx.PlayVoice(this, key, this);
+		FloatingSubtitle.Show(this, key, LineaDerrotaSegundos, RombosAltura + 60f);
+	}
+
+	private void RomperRombo()
+	{
+		// A combo's pulses land a few ms apart: one diamond per real hit.
+		ulong ahora = Time.GetTicksMsec();
+		if (_rombos <= 0 || ahora < _rombosCdMsec)
+			return;
+		_rombosCdMsec = ahora + 180;
+		_rombos--;
+		Vector2 en = _rombosVisual.GlobalPosition + new Vector2((_rombos - (RombosFinal - 1) * 0.5f) * 16f, 0f);
+		Sparks(en);
+		Sfx.PlayAt(this, "Combat/Sword", "Sword Blocked", 2000f, 2f);
+		DibujarRombos();
+		if (_rombos <= 0)
+			_enTranceFinal = false;
+	}
+
+	// Diamonds over his head, in his aura's colour (the samurai's are violet: that's his shadow).
+	private void DibujarRombos()
+	{
+		if (_rombosVisual is null)
+		{
+			_rombosVisual = new Node2D { Name = "RombosTrance", Position = new Vector2(0f, -RombosAltura), ZIndex = 4 };
+			AddChild(_rombosVisual);
+		}
+		foreach (Node n in _rombosVisual.GetChildren())
+			n.QueueFree();
+		var aditivo = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add };
+		for (int i = 0; i < _rombos; i++)
+		{
+			var rombo = new Node2D { Position = new Vector2((i - (RombosFinal - 1) * 0.5f) * 16f, 0f) };
+			rombo.AddChild(new Polygon2D
+			{
+				Polygon = new[] { new Vector2(0f, -8f), new Vector2(5f, 0f), new Vector2(0f, 8f), new Vector2(-5f, 0f) },
+				Color = AuraColor,
+				Material = aditivo,
+			});
+			rombo.AddChild(new Polygon2D
+			{
+				Polygon = new[] { new Vector2(0f, -4f), new Vector2(2.5f, 0f), new Vector2(0f, 4f), new Vector2(-2.5f, 0f) },
+				Color = Colors.White,
+				Material = aditivo,
+			});
+			_rombosVisual.AddChild(rombo);
+		}
+	}
+
+	// Roberto's shadow, torn out of the dog's body (his own clone stays out of the last stand).
 	private void SoltarSombras()
 	{
 		if (GetParent() is not Node2D sala)
 			return;
-		float dir = FacingRight ? 1f : -1f;
-		_clon = new SombraCapataz
-		{
-			Name = "SombraCapataz",
-			Frames = Sprite.SpriteFrames,
-			SpritePosicion = Sprite.Position,
-			SpriteEscala = Sprite.Scale,
-			Atacante = Stats,
-			ColorBorde = AuraColor,
-			Gravedad = Gravity,
-			Duracion = float.MaxValue,
-			MaxAtaques = int.MaxValue,
-			MartilloHitbox = MartilloHitbox,
-			MartilloCentroX = MartilloCentroX,
-			GanchoHitbox = GanchoHitbox,
-			GanchoCentro = GanchoCentro,
-			SonidosCategoria = SonidosCategory,
-			ZIndex = ZIndex + 1,
-		};
-		_clon.Termino += () => _clon = null;
-		sala.AddChild(_clon);
-		_clon.GlobalPosition = GlobalPosition + new Vector2(-dir * 40f, 0f);
-
 		var perro = IsInstanceValid(_roberto) ? _roberto.GetNodeOrNull<AnimatedSprite2D>("Visual/CharacterSprite") : null;
 		if (perro?.SpriteFrames is null)
 			return;
@@ -1604,7 +1688,17 @@ public partial class CapatazJefe : Enemy, IJefeConCompanero
 		_abortSerial++;
 		_concentrado = false;
 		_clon?.Cancelar();
-		_sombraPerro?.Cancelar();
+		// Beaten in the last stand: he calls the dog and its shadow comes to lie down at his side,
+		// crying, until both fade out together.
+		SombraRoberto perro = _faseFinal && IsInstanceValid(_sombraPerro) && _sombraPerro.Activo ? _sombraPerro : null;
+		if (perro is not null)
+		{
+			float lado = FacingRight ? 1f : -1f;
+			perro.Echarse(GlobalPosition + new Vector2(lado * PerroEchadoDistancia, 0f), GlobalPosition.X);
+			Decir(LineaDerrota);
+		}
+		else
+			_sombraPerro?.Cancelar();
 		Sprite?.Set("offset", Vector2.Zero);
 		RemoveFromGroup("boss");
 		_slam.CallDeferred(Hitbox.MethodName.Deactivate);
@@ -1628,7 +1722,9 @@ public partial class CapatazJefe : Enemy, IJefeConCompanero
 		}
 		Tween tween = Visual.CreateTween();
 		tween.TweenProperty(Visual, "modulate", new Color(0.35f, 0.33f, 0.33f, 1f), 1.4f);
-		tween.TweenInterval(1.2f);
+		tween.TweenInterval(perro is not null ? DueloSegundos : 1.2f);
+		if (perro is not null)
+			tween.TweenCallback(Callable.From(() => { if (IsInstanceValid(perro)) perro.Cancelar(); }));
 		tween.TweenProperty(Visual, "modulate:a", 0f, 1.6f);
 		tween.TweenCallback(Callable.From(QueueFree));
 	}

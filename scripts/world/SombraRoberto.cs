@@ -47,6 +47,8 @@ public partial class SombraRoberto : CharacterBody2D
 	private PointLight2D _luz;
 	private bool _derecha = true;
 	private bool _fin;
+	// Calmed (the Capataz's trance broke): stops hunting for good, harmless.
+	private bool _manso;
 	private bool _enAire;
 	private float _vx;
 	private float _respiro;
@@ -140,7 +142,7 @@ public partial class SombraRoberto : CharacterBody2D
 		}
 		_luz.Energy = 0.7f + 0.15f * r;
 		_estela -= dt;
-		if (!_fin && Mathf.Abs(Velocity.X) > 300f && _estela <= 0f)
+		if (!_fin && !_manso && Mathf.Abs(Velocity.X) > 300f && _estela <= 0f)
 		{
 			_estela = 0.05f;
 			Estela();
@@ -152,6 +154,77 @@ public partial class SombraRoberto : CharacterBody2D
 		if (_fin)
 			return;
 		_ = Disolver();
+	}
+
+	// The trance broke: it stops hunting and stands still, harmless.
+	public void Calmarse()
+	{
+		if (_fin || _manso)
+			return;
+		_manso = true;
+		_vx = 0f;
+		_enAire = false;
+		_mordida.Deactivate();
+		_cuerpo.SpeedScale = 1f;
+		_visual.Scale = new Vector2(Dir, 1f);
+		Anim("idle");
+	}
+
+	// The Capataz falls (user, 2026-12-21): it walks to his side, lies down and cries.
+	public void Echarse(Vector2 junto, float mirarHaciaX)
+	{
+		Calmarse();
+		if (!_fin)
+			_ = IrYEcharse(junto, mirarHaciaX);
+	}
+
+	private async Task IrYEcharse(Vector2 junto, float mirarHaciaX)
+	{
+		float t = 0f;
+		while (Mathf.Abs(junto.X - GlobalPosition.X) > 8f && t < 2.5f)
+		{
+			float dx = junto.X - GlobalPosition.X;
+			Mirar(dx);
+			_vx = Mathf.Sign(dx) * Velocidad * 0.45f;
+			Anim("walk");
+			if (!await FrameVivo())
+				return;
+			t += (float)GetPhysicsProcessDeltaTime();
+		}
+		_vx = 0f;
+		Mirar(mirarHaciaX - GlobalPosition.X);
+		Anim("dormido");
+		// Crying: a sob every so often (a "Llanto" clip in VozCategoria, when there is one), the body
+		// shuddering with it.
+		// The clips (Voice/Perro/Llanto N, ElevenLabs SFX, 4 s) play back to back; the shudder keeps
+		// its own shorter beat.
+		float sollozo = 0f;
+		float llanto = 0f;
+		float r = 0f;
+		while (true)
+		{
+			if (!await FrameVivo())
+				return;
+			float dt = (float)GetPhysicsProcessDeltaTime();
+			r += dt;
+			sollozo -= dt;
+			llanto -= dt;
+			if (sollozo <= 0f)
+				sollozo = 1.6f;
+			if (llanto <= 0f)
+			{
+				llanto = 4.3f;
+				Sfx.PlayIfExistsAt(this, VozCategoria, "Llanto", 1600f);
+			}
+			float s = Mathf.Max(0f, Mathf.Sin(r * 11f)) * Mathf.Max(0f, 1f - (1.6f - sollozo) * 1.4f);
+			_visual.Scale = new Vector2(Dir * (1f + 0.02f * s), 1f - 0.06f * s);
+		}
+	}
+
+	private async Task<bool> FrameVivo()
+	{
+		await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+		return IsInstanceValid(this) && !_fin;
 	}
 
 	private async Task Cazar()
@@ -296,7 +369,7 @@ public partial class SombraRoberto : CharacterBody2D
 	private async Task<bool> Frame()
 	{
 		await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
-		return IsInstanceValid(this) && !_fin;
+		return IsInstanceValid(this) && !_fin && !_manso;
 	}
 
 	private async Task<bool> Esperar(float s)

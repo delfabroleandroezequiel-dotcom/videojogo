@@ -35,10 +35,15 @@ public static class GolpePesado
 
 		hitbox.HitTarget += body =>
 		{
-			if (body is not Metroidvania.Player.Player p || !(activo?.Invoke() ?? true))
+			if (body is not Metroidvania.Player.Player p)
 				return;
 			Escuchar();
 			if (frameGolpe != Engine.GetPhysicsFrames() || escuchado is null || escuchado.CurrentHealth <= 0)
+				return;
+			// Every punch that lands, in any phase: freeze, zoom punch, louder impact.
+			p.GolpeFuerte();
+			// The shove and the launch into the wall stay behind `activo` (phase 2 on the Capataz).
+			if (!(activo?.Invoke() ?? true))
 				return;
 			float dir = p.GlobalPosition.X >= hitbox.GlobalPosition.X ? 1f : -1f;
 			if (p.IsOnFloor())
