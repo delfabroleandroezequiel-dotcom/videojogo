@@ -21,3 +21,22 @@ test.txt
 
 # Reference-only art (not integrated into the game, kept out of git history for size)
 assets/external/HollowKight/
+
+# Video renders, downloaded sources and their scratch folders (2026-12-21: ~46 GB, many files
+# over GitHub's 100 MB limit). Videos already tracked stay tracked; new ones are ignored.
+Marketing/**/*.mp4
+Marketing/**/*.mov
+Marketing/**/*.mkv
+Marketing/**/*.webm
+Marketing/**/build/
+Marketing/**/parts/
+Marketing/**/tmp/
+Marketing/**/work/
+# Audio pulled out of those videos and Demucs stem separations (50-120 MB each).
+Marketing/Canal/*/audio*.wav
+Marketing/**/sep/
+Referencias/**/*.mp4
+
+# Stray file left by an empty sound key
+/.mp3
+/.mp3.import
