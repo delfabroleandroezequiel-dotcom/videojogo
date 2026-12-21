@@ -15,6 +15,7 @@ RES_EXTRA = {f"tx_estalactita{i}": ("Texture2D", f"res://assets/sprites/deco/Cue
 RES_EXTRA["tx_escalera_raices"] = ("Texture2D", "res://assets/sprites/deco/CuevaKit/EscaleraRaices.png")
 RES_EXTRA["tx_reja_zona"] = ("Texture2D", "res://assets/sprites/deco/CuevaKit/RejaCueva.png")  # gates
 RES_EXTRA["muro"] = ("PackedScene", "res://scenes/world/Rehusables/MuroCargadoCueva.tscn")  # charged wall with cave art
+RES_EXTRA["pendulo"] = ("PackedScene", "res://scenes/world/Rehusables/PendulumTrapBosque.tscn")  # bola de musgo con liana (la del árbol), no la de hierro de la mina
 # escaleras de raíces y lianas (PixelLab, 32x97 que se repite sin costura) en vez de la de madera de la mina
 ESCALERA_PROPS = ['LadderTexture = ExtResource("tx_escalera_raices")', "TileSourceRect = Rect2(0, 0, 32, 97)", "VisualWidth = 44.0"]
 ESCALERA_USA = ["tx_escalera_raices"]
@@ -49,7 +50,17 @@ EXTRA = {
     "corpulento": ("PackedScene", R + "Enemigos/BandidoCorpulento.tscn", "BandidoCorpulento", 43, "Enemigos"),
     # soga suelta que se balancea sola (Rope.cs); se cuelga del techo con techo=<fila de aire más alta>
     "cuerda": ("PackedScene", R + "Rehusables/Rope.tscn", "Cuerda", 0, "Objetos"),
+    # liana verde trepable (Vine.cs): pide los guantes del minero; se cuelga con techo=<fila de aire más alta>
+    "liana": ("PackedScene", R + "Rehusables/Vine.tscn", "Liana", 0, "Objetos"),
+    # cocodrilo acechador (Cocodrilo.cs): origen = fondo del agua; solo se le ven los ojos hasta que muerde
+    "cocodrilo": ("PackedScene", R + "Enemigos/Cocodrilo.tscn", "Cocodrilo", 0, "Enemigos"),
 }
+
+
+def liana(s, cx, fila_arriba, fila_abajo, une=(), **kw):
+    """Liana trepable (con guantes) que cuelga desde el techo de la fila `fila_arriba` hasta los pies en `fila_abajo`."""
+    largo = (fila_abajo + 1 - fila_arriba) * 32
+    s.cosa("liana", cx, 0, techo=fila_arriba, props=[f"Length = {largo}.0", "Sway = true", "VineScale = 0.6"], une=list(une), **kw)
 
 
 def RAYO(largo, demora):
@@ -66,7 +77,9 @@ def ruta(n):
 # Boca baja desde el bosque (oeste) -> repisa y escalón -> la gruta: un hoyo de musgo bajo el techo
 # bajo (con estalactita), la rampa al campamento de los bandidos sobre una meseta (fogata, perro),
 # y al este dos rampas que suben al túnel de InteriorCueva2. Por arriba: tablón sobre el campamento
-# y una cornisa con murciélagos y un cofre, mirando al pozo del este.
+# y una cornisa con murciélagos y un cofre, mirando al pozo del este. Al borde de la cornisa cuelga una
+# liana (con guantes, a la vuelta de la mina) hasta una repisa pegada al techo con otro cofre: 9 filas
+# sobre la cornisa, ni el doble salto llega.
 def gruta():
     s = Sala("InteriorCueva1Esmeralda", 56, 30, 0)
     s.piso(0, 7, 22, 18)                                     # boca desde el bosque
@@ -83,6 +96,8 @@ def gruta():
     s.piso(52, 55, 21, 17)                                   # túnel a InteriorCueva2
     s.tablon(33, 36, 21)                                     # tablón al lado de la fogata
     s.roca(37, 19, 44, 19)                                   # cornisa alta, piso 19
+    s.roca(30, 10, 34, 11)                                   # repisa del techo, piso 10 (solo por la liana)
+    liana(s, 36, 6, 18, une=[((37, 18), (33, 9))], nombre="LianaCornisa")
     s.cosa("jugador", 3, 21)
     s.cosa("estalactita", 19, 0, techo=12, props=VERDE(1, 111), usa=["tx_estalactita1"])
     s.cosa("estalactita", 25, 0, techo=6, dx=-8, props=VERDE(2, 117), usa=["tx_estalactita2"])
@@ -95,6 +110,7 @@ def gruta():
     s.cosa("murcielago", 41, 18, dormido=True, techo=10)
     s.cosa("murcielago", 14, 23, dormido=True, techo=12)
     s.cosa("cofre", 43, 18, oro=120, nombre="CofreCornisa", dy=2, props=["SkinIndex = 2"])  # origen = base; skin de la Mina Nueva
+    s.cosa("cofre", 31, 9, oro=250, nombre="CofreLiana", dy=2, props=["SkinIndex = 2"])
     s.salida("HaciaBosque", "oeste", 0, 21, "res://scenes/world/Mapas/BosqueLobos1.tscn", mundo=(1464, 263))
     s.salida("HaciaCueva2", "este", 55, 20, ruta("InteriorCueva2Esmeralda"), (2, 10))
     return s
@@ -126,6 +142,9 @@ def pozo():
     s.cosa("secreto", 29, 21, alto=3, ancho=2, cara=1, id="cueva2esm_secreto", tapa=[(29, 19, 30, 21), (24, 19, 28, 21)])
     s.cosa("cofre", 25, 21, oro=150, nombre="CofreGrieta", dy=2, props=["SkinIndex = 2"])
     s.cosa("jugador", 3, 10)
+    # charco bajo el péndulo (32 px, no se nada ni lastima) con un cocodrilo que asoma y muerde
+    s.cosa("agua", 18, 0, techo=12, dx=-16, nombre="CharcoHoyo", props=["Width = 160", "Height = 32", "IsSwimmable = false", "Harmless = true", "WaveEdgeAmplitude = 1.5", "WaveEdgeFrequency = 2.0", "CrestColor = Color(0.6, 0.85, 0.75, 0.55)"])
+    s.cosa("cocodrilo", 20, 12, nombre="CocodriloHoyo")
     s.cosa("pendulo", 20, 10, nombre="PenduloHoyo", x_px=656, y_px=128,
            props=["ChainLength = 150.0", "BallDiameter = 48.0", "MaxAngleDegrees = 50.0", "StartPhase = 0.0"])
     s.cosa("murcielago", 11, 10, dormido=True, techo=4)
@@ -133,6 +152,9 @@ def pozo():
     s.cosa("perrito", 26, 10)
     s.cosa("murcielago", 35, 20)
     s.cosa("flechas", 42, 24, nombre="BallestaPozo", props=["Direction = Vector2(-1, 0)", "FireInterval = 2.2", "MaxDistance = 380.0"])
+    # dos más que puso el usuario en Godot (2026-12-20), a las mismas posiciones exactas
+    s.cosa("flechas", 42, 20, nombre="BallestaPozo2", dx=-1, ajuste_y=13, props=["Direction = Vector2(-1, 0)", "FireInterval = 2.2", "MaxDistance = 380.0"])
+    s.cosa("flechas", 31, 16, nombre="BallestaPozo3", dx=4, ajuste_y=21, props=["FireInterval = 2.2", "MaxDistance = 380.0"])
     s.cosa("hongo", 25, 35)
     s.cosa("estalactita", 27, 0, techo=30, props=VERDE(1, 111), usa=["tx_estalactita1"])
     s.salida("HaciaGruta", "oeste", 0, 10, ruta("InteriorCueva1Esmeralda"), (53, 20))

@@ -11,7 +11,8 @@ src, out = sys.argv[1], sys.argv[2]
 # ni la vida de mina; la deco de cueva la pone tools/arte/deco_cueva.py.
 import os
 KIT = os.environ.get("KIT", "mina")
-DIR_BORDES = "CuevaBordes" if KIT == "cueva" else "MinaBordes"
+# KIT=raices (2026-12-20): bordes de raíces azul-violeta de RaicesBordes/, sin nada de mina; deco en deco_raices.py.
+DIR_BORDES = {"cueva": "CuevaBordes", "raices": "RaicesBordes"}.get(KIT, "MinaBordes")
 FLIP = len(sys.argv) > 3 and sys.argv[3] == "flip"
 txt = open(src, encoding="utf-8").read()
 C = 32
@@ -200,7 +201,7 @@ for lz in lazos:
     if len(cur) > 1: cadenas.append(cur)
 
 # Relleno: una sola imagen de color liso con la forma ya redondeada.
-FILL_RGB = (7, 23, 20) if KIT == "cueva" else (25, 28, 34)
+FILL_RGB = {"cueva": (7, 23, 20), "raices": (12, 11, 23)}.get(KIT, (25, 28, 34))
 dir_relleno = "assets/sprites/tiles/MinaBordes/Rellenos"
 os.makedirs(dir_relleno, exist_ok=True)
 ruta_relleno = f"{dir_relleno}/Relleno_{nombre}.png"
@@ -232,7 +233,8 @@ else:
 
 # Bordes: cada cadena se parte en tramos de suelo / pared / techo segun hacia donde mira el aire.
 # Cueva: BordeSuelo tiene 3 filas transparentes arriba (el musgo macizo empieza en la fila 6), por eso 6 y no 3 (2026-12-16, "todos apenas elevados del suelo").
-AIRE = {"suelo": 6, "pared": 3, "techo": 7} if KIT == "cueva" else {"suelo": 3, "pared": 2, "techo": 9}
+# Raíces: el suelo tiene la maraña maciza desde la fila ~10; las raicitas del techo cuelgan ~12 px.
+AIRE = {"cueva": {"suelo": 6, "pared": 3, "techo": 7}, "raices": {"suelo": 9, "pared": 8, "techo": 12}}.get(KIT, {"suelo": 3, "pared": 2, "techo": 9})
 W = 32
 TEX = {"suelo": "tx_suelo", "pared": "tx_pared", "techo": "tx_techo"}
 ORDEN = {"pared": 0, "techo": 1, "suelo": 2}
@@ -300,7 +302,7 @@ L.append('[gd_scene format=3]\n\n')
 for rid, path in (("tx_suelo", f"res://assets/sprites/tiles/{DIR_BORDES}/BordeSuelo.png"),
                   ("tx_pared", f"res://assets/sprites/tiles/{DIR_BORDES}/BordePared.png"),
                   ("tx_techo", f"res://assets/sprites/tiles/{DIR_BORDES}/BordeTecho.png"),
-                  ("tx_tablon", "res://assets/sprites/tiles/CuevaBordes/RaizPlataforma.png" if KIT == "cueva" else "res://assets/sprites/tiles/MinaBordes/Tablon.png"),  # en cueva, raíz con musgo (2026-12-16)
+                  ("tx_tablon", f"res://assets/sprites/tiles/{DIR_BORDES}/RaizPlataforma.png" if KIT != "mina" else "res://assets/sprites/tiles/MinaBordes/Tablon.png"),  # en cueva, raíz con musgo (2026-12-16)
                   *[("tx_relleno" if len(trozos) == 1 else f"tx_relleno{k}", "res://" + r) for k, (r, _) in enumerate(trozos, 1)]):
     L.append(f'[ext_resource type="Texture2D" path="{path}" id="{rid}"]\n')
 L.append('\n[node name="Arte" type="Node2D"]\n\n')
@@ -340,7 +342,7 @@ for _, p, q in pisos:
         x0, x1 = cx - ANCHO / 2, cx + ANCHO / 2
         top = max(techo_sobre(x0 + 8, y), techo_sobre(x1 - 8, y))
         h = y - top
-        if h < 128 or h > 360 or KIT == "cueva": continue
+        if h < 128 or h > 360 or KIT != "mina": continue
         # todo el marco tiene que estar en aire: si cruza roca queda un muñon de viga asomando
         if any(roca(xx, yy) for xx in range(int(x0) - 8, int(x1) + 9, 16) for yy in range(int(top) + 6, int(y) - 4, 16)): continue
         # ...ni detras de un tablon: la viga oscura se pega al tablon y queda una pieza rara
@@ -408,9 +410,9 @@ for n, (x0, y, flip) in enumerate(elegidos, 1):
              f'flip_h = {"true" if flip else "false"}\n\n')
 
 EXT_VIDA = ""
-if KIT == "cueva" and os.environ.get("VIDA", "1") != "0":  # deco de cueva verde (tools/arte/deco_cueva.py)
-    exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "deco_cueva.py"), encoding="utf-8").read())
-elif os.environ.get("VIDA", "1") != "0" and KIT != "cueva":  # utileria + vida (tools/arte/vida_mina.py)
+if KIT in ("cueva", "raices") and os.environ.get("VIDA", "1") != "0":  # deco de cueva verde / raíces
+    exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"deco_{KIT}.py"), encoding="utf-8").read())
+elif os.environ.get("VIDA", "1") != "0" and KIT == "mina":  # utileria + vida (tools/arte/vida_mina.py)
     exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vida_mina.py"), encoding="utf-8").read())
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

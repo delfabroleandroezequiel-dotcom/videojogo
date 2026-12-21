@@ -77,7 +77,7 @@ RES.update({k: (v[0], v[1]) for k, v in EXTRA.items()})
 RES.update(getattr(MOD, 'RES_EXTRA', {}))  # recursos sueltos que una cosa nombra en sus props ("usa")
 if "tx_reja_zona" in RES: RES["tx_reja"] = RES["tx_reja_zona"]  # a module's own gate art (RES_EXTRA["tx_reja_zona"])
 if getattr(MOD, 'FONDO_RUTA', None): RES["tx_fondo"] = ("Texture2D", MOD.FONDO_RUTA)
-AIRE = "Color(0.17, 0.18, 0.22, 1)"
+AIRE = getattr(MOD, "AIRE", "Color(0.17, 0.18, 0.22, 1)")  # color del aire (sin fondo pintado)
 ENEMIGOS = ("rata", "murcielago", "garrote", "dagas", "bombas", "arana", "aranaoscura", "bandido4", "bandido5", "bandido6", "bandido7")
 NOMBRE_ENEMIGO = {"rata": "Rata", "murcielago": "Murcielago", "garrote": "BandidoGarrote", "dagas": "BandidoDagas", "bombas": "BandidoBombas", "arana": "Arana", "aranaoscura": "AranaOscura", "bandido4": "Bandido4_", "bandido5": "Bandido5_", "bandido6": "Bandido6_", "bandido7": "Bandido7_"}
 
@@ -187,6 +187,7 @@ def exportar(s):
             _, _, nom, dy, padre = EXTRA[t]; n_en[t] = n_en.get(t, 0) + 1
             usados.update(c.get("usa", []))
             y = Y(c["techo"]) + dy if c.get("techo") is not None else piso - dy
+            y += c.get("ajuste_y", 0)  # px fino (p.ej. piezas que el usuario movió a mano en Godot)
             props = [f"position = Vector2({f(x + c.get('dx', 0))}, {f(y)})"] + c.get("props", [])
             nodo(f'[node name="{c.get("nombre", nom + str(n_en[t]))}" parent="{padre}" instance=ExtResource("{t}")]', props)
         elif t in ENEMIGOS:
@@ -298,7 +299,7 @@ def exportar(s):
         elif t == "acido":
             nodo(f'[node name="{c["nombre"]}" parent="Trampas" instance=ExtResource("acido")]',
                  [f"position = Vector2({f(c['cx'] * T)}, {f(Y(c['cy']) + 6)})", f"Width = {f((c['hasta'] - c['cx'] + 1) * T)}",
-                  f"Depth = {f(c['hondo'] * T - 6)}"])
+                  f"Depth = {f(c['hondo'] * T - 6)}"] + list(c.get("props", [])))  # p.ej. barro de las Raíces
         elif t == "escombro":
             w, h = c.get("ancho", 2) * T, c["alto"] * T
             nodo(f'[node name="{c["nombre"]}" parent="Trampas" instance=ExtResource("escombro")]',
@@ -420,7 +421,7 @@ def exportar(s):
         usados.add("escalera"); usados.update(getattr(MOD, "ESCALERA_USA", []))
         top, bot = Y(a), Y(b + 1)
         nodo(f'[node name="Escalera{i}" parent="Objetos" instance=ExtResource("escalera")]',
-             [f"position = Vector2({f(s.wx(cx))}, {f((top + bot) / 2)})", f"Length = {f(bot - top)}"]
+             [f"position = Vector2({f(s.wx(cx))}, {f((top + bot) / 2)})", f"Length = {float(bot - top):.1f}"]
              + list(getattr(MOD, "ESCALERA_PROPS", [])))  # p.ej. otra textura de escalera por zona
     # exits
     for e in s.salidas:
@@ -470,7 +471,7 @@ def exportar(s):
           '[node name="Sprite" type="Sprite2D" parent="FondoMina"]', 'texture = ExtResource("tx_fondo")', ""]
     L += L2
     # Oscuridad de cueva: casi negro, los faroles del _Arte la atraviesan.
-    L += ['[node name="Oscuridad" type="CanvasModulate" parent="."]', "color = Color(0.05, 0.05, 0.08, 1)", ""]
+    L += ['[node name="Oscuridad" type="CanvasModulate" parent="."]', f"color = {getattr(MOD, 'OSCURIDAD', 'Color(0.05, 0.05, 0.08, 1)')}", ""]
     L += ['[node name="Colisiones" type="StaticBody2D" parent="."]', "",
           '[node name="PlataformasOneWay" type="StaticBody2D" parent="."]', "collision_layer = 49", "",
           '[node name="Visible" type="Node2D" parent="."]', "z_index = -1", "",

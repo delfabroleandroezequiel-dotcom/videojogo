@@ -23,7 +23,7 @@ arte = sys.argv[2] if len(sys.argv) > 2 else src[:-5] + "_Arte.tscn"
 nombre = os.path.splitext(os.path.basename(src))[0]
 txt = open(src, encoding="utf-8").read()
 atxt = open(arte, encoding="utf-8").read()
-KIT = "cueva" if "CuevaBordes" in atxt else "mina"
+KIT = "cueva" if "CuevaBordes" in atxt else ("raices" if "RaicesBordes" in atxt else "mina")
 
 
 def bloques(t):

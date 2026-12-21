@@ -533,22 +533,22 @@ texture = ExtResource("tx_luz")
 texture_scale = 3.0
 
 [node name="Helechos14" type="Sprite2D" parent="DecoCueva"]
-position = Vector2(522, 327)
+position = Vector2(266, 327)
 texture = ExtResource("tx_Helechos3")
 flip_h = true
 
 [node name="Helechos15" type="Sprite2D" parent="DecoCueva"]
-position = Vector2(269, 327.5)
+position = Vector2(365, 327.5)
 texture = ExtResource("tx_Helechos2")
 flip_h = true
 
 [node name="Helechos16" type="Sprite2D" parent="DecoCueva"]
-position = Vector2(364, 327.5)
+position = Vector2(876, 679.5)
 texture = ExtResource("tx_Helechos2")
 flip_h = true
 
 [node name="HongosLuz17" type="Sprite2D" parent="DecoCueva"]
-position = Vector2(887, 682)
+position = Vector2(1239, 1130)
 texture = ExtResource("tx_HongosLuz2")
 flip_h = false
 
@@ -559,52 +559,38 @@ energy = 0.7
 texture = ExtResource("tx_luz")
 texture_scale = 3.0
 
-[node name="CristalesVerdes18" type="Sprite2D" parent="DecoCueva"]
-position = Vector2(686, 396.5)
-texture = ExtResource("tx_CristalesVerdes3")
+[node name="RaicesMusgo18" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(1136, 147.5)
+texture = ExtResource("tx_RaicesMusgo4")
+flip_h = true
+
+[node name="RaicesMusgo19" type="Sprite2D" parent="DecoCueva"]
+position = Vector2(48, 243)
+texture = ExtResource("tx_RaicesMusgo2")
 flip_h = false
-
-[node name="Luz" type="PointLight2D" parent="DecoCueva/CristalesVerdes18"]
-position = Vector2(0, -12.25)
-color = Color(0.68, 0.9, 0.8, 1)
-energy = 0.7
-texture = ExtResource("tx_luz")
-texture_scale = 3.0
-
-[node name="CristalesVerdes19" type="Sprite2D" parent="DecoCueva"]
-position = Vector2(1235, 1128)
-texture = ExtResource("tx_CristalesVerdes2")
-flip_h = false
-
-[node name="Luz" type="PointLight2D" parent="DecoCueva/CristalesVerdes19"]
-position = Vector2(0, -14.5)
-color = Color(0.68, 0.9, 0.8, 1)
-energy = 0.7
-texture = ExtResource("tx_luz")
-texture_scale = 3.0
 
 [node name="RaicesMusgo20" type="Sprite2D" parent="DecoCueva"]
-position = Vector2(624, 147.5)
+position = Vector2(400, 147.5)
 texture = ExtResource("tx_RaicesMusgo4")
-flip_h = false
+flip_h = true
 
 [node name="RaicesMusgo21" type="Sprite2D" parent="DecoCueva"]
-position = Vector2(880, 982)
-texture = ExtResource("tx_RaicesMusgo3")
-flip_h = false
+position = Vector2(816, 979.5)
+texture = ExtResource("tx_RaicesMusgo4")
+flip_h = true
 
 [node name="RaicesMusgo22" type="Sprite2D" parent="DecoCueva"]
-position = Vector2(336, 150)
+position = Vector2(560, 150)
 texture = ExtResource("tx_RaicesMusgo3")
 flip_h = false
 
 [node name="RaicesMusgo23" type="Sprite2D" parent="DecoCueva"]
-position = Vector2(1072, 755)
+position = Vector2(688, 147)
 texture = ExtResource("tx_RaicesMusgo2")
 flip_h = true
 
 [node name="RaicesMusgo24" type="Sprite2D" parent="DecoCueva"]
-position = Vector2(1200, 147.5)
+position = Vector2(1264, 659.5)
 texture = ExtResource("tx_RaicesMusgo4")
 flip_h = false
 
@@ -614,29 +600,14 @@ texture = ExtResource("tx_RaicesMusgo3")
 flip_h = false
 
 [node name="RaicesMusgo26" type="Sprite2D" parent="DecoCueva"]
-position = Vector2(752, 150)
+position = Vector2(944, 150)
 texture = ExtResource("tx_RaicesMusgo3")
 flip_h = true
 
 [node name="RaicesMusgo27" type="Sprite2D" parent="DecoCueva"]
-position = Vector2(1328, 147)
+position = Vector2(176, 243)
 texture = ExtResource("tx_RaicesMusgo2")
 flip_h = true
-
-[node name="RaicesMusgo28" type="Sprite2D" parent="DecoCueva"]
-position = Vector2(496, 147.5)
-texture = ExtResource("tx_RaicesMusgo4")
-flip_h = false
-
-[node name="RaicesMusgo29" type="Sprite2D" parent="DecoCueva"]
-position = Vector2(48, 243)
-texture = ExtResource("tx_RaicesMusgo2")
-flip_h = true
-
-[node name="RaicesMusgo30" type="Sprite2D" parent="DecoCueva"]
-position = Vector2(176, 244.5)
-texture = ExtResource("tx_RaicesMusgo1")
-flip_h = false
 
 [node name="TapaSecreto1" type="Node2D" parent="."]
 metadata/cara = 1

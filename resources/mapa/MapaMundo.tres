@@ -16,7 +16,7 @@ Escena = "res://scenes/world/Mapas/MarNix.tscn"
 Region = "Nix"
 Rect = Rect2(-4975, 75, 3337, 621)
 Origen = Vector2(-3310, 290)
-Puertas = PackedVector2Array(-4577, 367)
+Puertas = PackedVector2Array(-4577, 367, -2331, 420)
 
 [sub_resource type="Resource" id="Resource_oe25t"]
 script = ExtResource("1_qo618")
@@ -32,7 +32,7 @@ Escena = "res://scenes/world/Mapas/BosqueLobos2.tscn"
 Region = "Nix"
 Rect = Rect2(7082, -673, 1760, 1353)
 Origen = Vector2(7082, 230)
-Puertas = PackedVector2Array(8124, 520)
+Puertas = PackedVector2Array(8562, 520)
 
 [sub_resource type="Resource" id="Resource_bwdxv"]
 script = ExtResource("1_qo618")
@@ -126,82 +126,74 @@ PuertaMundo = Vector2(-4577, 367)
 
 [sub_resource type="Resource" id="Resource_fu1m8"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Cueva1/InteriorCueva1.tscn"
-Region = "Cueva1"
-Rect = Rect2(6676, 731, 1536, 1024)
-Origen = Vector2(6676, 731)
-Puertas = PackedVector2Array(6595, 1637)
+Escena = "res://scenes/world/Mapas/CubiertaBarco.tscn"
+Region = "CubiertaBarco"
+Rect = Rect2(-2567, 65, 1672, 621)
+Origen = Vector2(-1731, 280)
+Puertas = PackedVector2Array(-1331, 428)
+Interior = true
+PuertaMundo = Vector2(-2331, 420)
 
 [sub_resource type="Resource" id="Resource_n684q"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Cueva1/InteriorCueva2.tscn"
+Escena = "res://scenes/world/Mapas/Cueva1/InteriorCueva1Esmeralda.tscn"
 Region = "Cueva1"
-Rect = Rect2(8212, 1107.59, 1536, 1024)
-Origen = Vector2(8237, 1426.59)
+Rect = Rect2(6710, 793, 1792, 960)
+Origen = Vector2(6710, 793)
+Puertas = PackedVector2Array(6725, 1497)
 
 [sub_resource type="Resource" id="Resource_3vdqq"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Cueva1/InteriorCueva3.tscn"
+Escena = "res://scenes/world/Mapas/Cueva1/InteriorCueva2Esmeralda.tscn"
 Region = "Cueva1"
-Rect = Rect2(8225.357, 2131.5898, 1421, 1024)
-Origen = Vector2(8250.357, 2450.5898)
+Rect = Rect2(8502, 1153, 1600, 1280)
+Origen = Vector2(8502, 1153)
 
 [sub_resource type="Resource" id="Resource_g22ol"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Cueva1/InteriorCueva4.tscn"
+Escena = "res://scenes/world/Mapas/Cueva1/InteriorCueva3Esmeralda.tscn"
 Region = "Cueva1"
-Rect = Rect2(8988.357, 3155.5898, 1637, 1024)
-Origen = Vector2(9114.357, 3474.5898)
+Rect = Rect2(9750, 2433, 1920, 960)
+Origen = Vector2(9750, 2433)
 
 [sub_resource type="Resource" id="Resource_iotcx"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Cueva1/InteriorCueva5.tscn"
+Escena = "res://scenes/world/Mapas/Cueva1/InteriorCueva4Esmeralda.tscn"
 Region = "Cueva1"
-Rect = Rect2(10625.357, 3185.5898, 1536, 1024)
-Origen = Vector2(10625.357, 3185.5898)
-Hogueras = PackedVector2Array(11941.357, 3766.5898)
+Rect = Rect2(11670, 2985, 1664, 1088)
+Origen = Vector2(11670, 2985)
 
 [sub_resource type="Resource" id="Resource_4u6xy"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Cueva1/InteriorCueva6.tscn"
+Escena = "res://scenes/world/Mapas/Cueva1/CuevaCampamentoEsmeralda.tscn"
 Region = "Cueva1"
-Rect = Rect2(12161.357, 2858.5898, 2914, 1024)
-Origen = Vector2(12161.357, 2858.5898)
+Rect = Rect2(10230, 3697, 1440, 864)
+Origen = Vector2(10230, 3697)
 
 [sub_resource type="Resource" id="Resource_kp5qv"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Cueva1/InteriorCueva7.tscn"
+Escena = "res://scenes/world/Mapas/Cueva1/InteriorCueva5Esmeralda.tscn"
 Region = "Cueva1"
-Rect = Rect2(15075.357, 3400.5898, 1595, 720)
-Origen = Vector2(15060.357, 3920.5898)
-Puertas = PackedVector2Array(15860.357, 4315.59)
+Rect = Rect2(13334, 2993, 1600, 1088)
+Origen = Vector2(13334, 2993)
+Hogueras = PackedVector2Array(14822, 3595)
 
 [sub_resource type="Resource" id="Resource_1fw7j"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Cueva1/InteriorCueva8.tscn"
+Escena = "res://scenes/world/Mapas/Cueva1/InteriorCueva6Esmeralda.tscn"
 Region = "Cueva1"
-Rect = Rect2(12075.357, 2860.5898, 3000, 1160)
-Origen = Vector2(14975.357, 3860.5898)
-Hogueras = PackedVector2Array(14735.357, 3860.5898)
+Rect = Rect2(14934, 2713, 2944, 1024)
+Origen = Vector2(14934, 2713)
 
 [sub_resource type="Resource" id="Resource_dm7j2"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Cueva1/InteriorCueva9.tscn"
+Escena = "res://scenes/world/Mapas/Cueva1/InteriorCueva7Esmeralda.tscn"
 Region = "Cueva1"
-Rect = Rect2(16670.357, 2902.5898, 3000, 1160)
-Origen = Vector2(16770.357, 3902.5898)
-Puertas = PackedVector2Array(19555.357, 3202.5898)
+Rect = Rect2(17878, 2945, 1664, 768)
+Origen = Vector2(17878, 2945)
+Puertas = PackedVector2Array(17893, 3553, 19527, 3553, 19174, 2992, 18726, 3740)
 
 [sub_resource type="Resource" id="Resource_t6wc4"]
-script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Cueva1/InteriorCueva10.tscn"
-Region = "Cueva1"
-Rect = Rect2(15970.357, 2040.5898, 4019, 1360)
-Origen = Vector2(16110.357, 3240.5898)
-Hogueras = PackedVector2Array(16410.357, 3240.5898)
-Puertas = PackedVector2Array(20002.357, 2610.5898)
-
-[sub_resource type="Resource" id="Resource_bucq2"]
 script = ExtResource("1_qo618")
 Escena = "res://scenes/world/Mapas/CaminoDesierto.tscn"
 Region = "CaminoDesierto"
@@ -209,7 +201,7 @@ Rect = Rect2(6957, -1217, 1774, 550)
 Origen = Vector2(6957, -1217)
 Puertas = PackedVector2Array(6989, -958, 8691, -927)
 
-[sub_resource type="Resource" id="Resource_0fub1"]
+[sub_resource type="Resource" id="Resource_bucq2"]
 script = ExtResource("1_qo618")
 Escena = "res://scenes/world/Mapas/CaminoDesierto1.tscn"
 Region = "CaminoDesierto"
@@ -217,176 +209,196 @@ Rect = Rect2(5183, -1187, 1774, 550)
 Origen = Vector2(5183, -1187)
 Puertas = PackedVector2Array(6088, -897)
 
-[sub_resource type="Resource" id="Resource_t4fdc"]
+[sub_resource type="Resource" id="Resource_0fub1"]
 script = ExtResource("1_qo618")
 Escena = "res://scenes/world/Mapas/Arbol1/InteriorArbolBosqueLobos2.tscn"
 Region = "Arbol1"
-Rect = Rect2(7356, -3552, 1524, 1020)
-Origen = Vector2(8124, -2960)
-Puertas = PackedVector2Array(7354, -2652)
+Rect = Rect2(7794, -3552, 1524, 1020)
+Origen = Vector2(8562, -2960)
+Puertas = PackedVector2Array(7792, -2652)
 
-[sub_resource type="Resource" id="Resource_y3y2v"]
+[sub_resource type="Resource" id="Resource_t4fdc"]
 script = ExtResource("1_qo618")
 Escena = "res://scenes/world/Mapas/Arbol1/InteriorArbolBosqueLobos2_5.tscn"
 Region = "Arbol1"
-Rect = Rect2(7264, -2532, 1809, 1289)
-Origen = Vector2(8117, -1685)
+Rect = Rect2(7702, -2532, 1809, 1289)
+Origen = Vector2(8555, -1685)
 
-[sub_resource type="Resource" id="Resource_trug2"]
+[sub_resource type="Resource" id="Resource_y3y2v"]
 script = ExtResource("1_qo618")
 Escena = "res://scenes/world/Mapas/Arbol1/InteriorArbolBosqueLobos2_8.tscn"
 Region = "Arbol1"
-Rect = Rect2(5782, -3778, 1574, 1022)
-Origen = Vector2(6603, -3354)
-Puertas = PackedVector2Array(6006, -3048)
+Rect = Rect2(6220, -3778, 1574, 1022)
+Origen = Vector2(7041, -3354)
+Puertas = PackedVector2Array(6444, -3048)
 
-[sub_resource type="Resource" id="Resource_b2gkk"]
+[sub_resource type="Resource" id="Resource_trug2"]
 script = ExtResource("1_qo618")
 Escena = "res://scenes/world/Mapas/Arbol1/InteriorArbolBosqueLobos2_3.tscn"
 Region = "Arbol1"
-Rect = Rect2(9076, -4662, 1542, 1110)
-Origen = Vector2(9897, -4150)
-Puertas = PackedVector2Array(9300, -3844)
+Rect = Rect2(9514, -4662, 1542, 1110)
+Origen = Vector2(10335, -4150)
+Puertas = PackedVector2Array(9738, -3844)
 
-[sub_resource type="Resource" id="Resource_nged6"]
+[sub_resource type="Resource" id="Resource_b2gkk"]
 script = ExtResource("1_qo618")
 Escena = "res://scenes/world/Mapas/Arbol1/InteriorArbolBosqueLobos2_6.tscn"
 Region = "Arbol1"
-Rect = Rect2(7789, -3398, 1432, 866)
-Origen = Vector2(8486, -2974)
-Puertas = PackedVector2Array(7889, -2668)
+Rect = Rect2(8227, -3398, 1432, 866)
+Origen = Vector2(8924, -2974)
+Puertas = PackedVector2Array(8327, -2668)
 
-[sub_resource type="Resource" id="Resource_i75sk"]
+[sub_resource type="Resource" id="Resource_nged6"]
 script = ExtResource("1_qo618")
 Escena = "res://scenes/world/Mapas/Arbol1/InteriorArbolBosqueLobos2_4.tscn"
 Region = "Arbol1"
-Rect = Rect2(4262, -2756, 1361, 1022)
-Origen = Vector2(4867, -2332)
+Rect = Rect2(4700, -2756, 1361, 1022)
+Origen = Vector2(5305, -2332)
 
-[sub_resource type="Resource" id="Resource_jk65u"]
+[sub_resource type="Resource" id="Resource_i75sk"]
 script = ExtResource("1_qo618")
 Escena = "res://scenes/world/Mapas/Arbol1/InteriorArbolBosqueLobos2_9.tscn"
 Region = "Arbol1"
-Rect = Rect2(7375, -3552, 1542, 1022)
-Origen = Vector2(8161, -3128)
+Rect = Rect2(7813, -3552, 1542, 1022)
+Origen = Vector2(8599, -3128)
 
-[sub_resource type="Resource" id="Resource_ylfbu"]
+[sub_resource type="Resource" id="Resource_jk65u"]
 script = ExtResource("1_qo618")
 Escena = "res://scenes/world/Mapas/Arbol1/InteriorArbolBosqueLobos2_7.tscn"
 Region = "Arbol1"
-Rect = Rect2(6758, -2532, 2068, 1289)
-Origen = Vector2(7870, -1685)
-Puertas = PackedVector2Array(7206, -1853, 6518, -2029)
+Rect = Rect2(7196, -2532, 2068, 1289)
+Origen = Vector2(8308, -1685)
+Puertas = PackedVector2Array(7644, -1853, 6956, -2029)
 
-[sub_resource type="Resource" id="Resource_r6o3w"]
+[sub_resource type="Resource" id="Resource_ylfbu"]
 script = ExtResource("1_qo618")
 Escena = "res://scenes/world/Mapas/Arbol1/InteriorArbolBosqueLobos2_10.tscn"
 Region = "Arbol1"
-Rect = Rect2(6398, -3582, 977, 2027)
-Origen = Vector2(6535, -3158)
-Puertas = PackedVector2Array(6853, -1509)
+Rect = Rect2(6836, -3582, 977, 2027)
+Origen = Vector2(6973, -3158)
+Puertas = PackedVector2Array(7291, -1509)
+
+[sub_resource type="Resource" id="Resource_r6o3w"]
+script = ExtResource("1_qo618")
+Escena = "res://scenes/world/Mapas/MinaNueva/MinaN14_Montacargas.tscn"
+Region = "MinaNueva"
+Rect = Rect2(13436, 4207, 1280, 1600)
+Origen = Vector2(13436, 5615)
+Puertas = PackedVector2Array(14701, 4463)
 
 [sub_resource type="Resource" id="Resource_mkv8i"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Mina/Mina01_Bocamina.tscn"
-Region = "Mina"
-Rect = Rect2(12114, 4523, 2640, 900)
-Origen = Vector2(12134, 4783)
-Puertas = PackedVector2Array(14719, 4730, 13554, 4883)
+Escena = "res://scenes/world/Mapas/MinaNueva/MinaN13_Jefe.tscn"
+Region = "MinaNueva"
+Rect = Rect2(11516, 5015, 1920, 768)
+Origen = Vector2(11516, 5591)
 
 [sub_resource type="Resource" id="Resource_fg8qv"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Mina/Mina02_Grisu.tscn"
-Region = "Mina"
-Rect = Rect2(9274, 4790, 2840, 980)
-Origen = Vector2(9294, 5270)
+Escena = "res://scenes/world/Mapas/MinaNueva/MinaN12_Antesala.tscn"
+Region = "MinaNueva"
+Rect = Rect2(9276, 5055, 2240, 1088)
+Origen = Vector2(9276, 5823)
+Hogueras = PackedVector2Array(9772, 5689)
 
 [sub_resource type="Resource" id="Resource_fksfc"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Mina/Mina02b_Polvorin.tscn"
-Region = "Mina"
-Rect = Rect2(10034, 4270, 940, 520)
-Origen = Vector2(10054, 4550)
+Escena = "res://scenes/world/Mapas/MinaNueva/MinaN11_Contrapesos.tscn"
+Region = "MinaNueva"
+Rect = Rect2(6204, 5095, 3072, 960)
+Origen = Vector2(6204, 5735)
 
 [sub_resource type="Resource" id="Resource_g32gc"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Mina/Mina03_Pozo.tscn"
-Region = "Mina"
-Rect = Rect2(7734, 5337, 1540, 1320)
-Origen = Vector2(7754, 5597)
-Hogueras = PackedVector2Array(8954, 5597)
+Escena = "res://scenes/world/Mapas/MinaNueva/MinaN10_Capataz.tscn"
+Region = "MinaNueva"
+Rect = Rect2(7228, 5351, 2048, 832)
+Origen = Vector2(7228, 5927)
 
 [sub_resource type="Resource" id="Resource_sdvhb"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Mina/Mina04_Andamios.tscn"
-Region = "Mina"
-Rect = Rect2(5294, 6324, 2440, 920)
-Origen = Vector2(5314, 6584)
+Escena = "res://scenes/world/Mapas/MinaNueva/MinaN09_Noria.tscn"
+Region = "MinaNueva"
+Rect = Rect2(4028, 5871, 3200, 1088)
+Origen = Vector2(4028, 6511)
+Hogueras = PackedVector2Array(6860, 6089)
 
 [sub_resource type="Resource" id="Resource_h3vt8"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Mina/Mina05_Capataz.tscn"
-Region = "Mina"
-Rect = Rect2(2554, 6741, 2740, 680)
-Origen = Vector2(2574, 7001)
+Escena = "res://scenes/world/Mapas/MinaNueva/MinaN10b_Carrera.tscn"
+Region = "MinaNueva"
+Rect = Rect2(9276, 5391, 102304, 1376)
+Origen = Vector2(9276, 5839)
 
 [sub_resource type="Resource" id="Resource_23kha"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Mina/Mina06_LagoAcido.tscn"
-Region = "Mina"
-Rect = Rect2(-486, 6858, 3040, 640)
-Origen = Vector2(-466, 7138)
+Escena = "res://scenes/world/Mapas/MinaNueva/MinaN07_ViaMuerta.tscn"
+Region = "MinaNueva"
+Rect = Rect2(1148, 6359, 2880, 896)
+Origen = Vector2(1148, 6999)
 
 [sub_resource type="Resource" id="Resource_dh4fb"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Mina/Mina07c_Cambio.tscn"
-Region = "Mina"
-Rect = Rect2(-9226, 6055, 8740, 1710)
-Origen = Vector2(-9206, 6475)
-Hogueras = PackedVector2Array(-8946, 6475, -1046, 7325)
+Escena = "res://scenes/world/Mapas/MinaNueva/MinaN05_Cocheras.tscn"
+Region = "MinaNueva"
+Rect = Rect2(-1604, 6575, 2752, 1088)
+Origen = Vector2(-1604, 6991)
+Hogueras = PackedVector2Array(-1332, 6985)
 
 [sub_resource type="Resource" id="Resource_sn37v"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Mina/Mina07b_Persecucion.tscn"
-Region = "Mina"
-Rect = Rect2(-17486, 5062, 8260, 1860)
-Origen = Vector2(-17466, 5482)
-Hogueras = PackedVector2Array(-17206, 5482)
+Escena = "res://scenes/world/Mapas/MinaNueva/MinaN04_DobleGaleria.tscn"
+Region = "MinaNueva"
+Rect = Rect2(-4164, 6711, 2560, 832)
+Origen = Vector2(-4164, 7415)
 
 [sub_resource type="Resource" id="Resource_qd3aj"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Mina/Mina07a_Bajada.tscn"
-Region = "Mina"
-Rect = Rect2(-25426, 4089, 7940, 1820)
-Origen = Vector2(-25406, 4509)
-Hogueras = PackedVector2Array(-25106, 4509)
-Puertas = PackedVector2Array(-25391, 4456)
+Escena = "res://scenes/world/Mapas/MinaNueva/MinaN06_Rampa.tscn"
+Region = "MinaNueva"
+Rect = Rect2(1148, 6551, 2240, 1152)
+Origen = Vector2(1148, 7543)
 
 [sub_resource type="Resource" id="Resource_vabim"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Mina/Mina08_Fundicion.tscn"
-Region = "Mina"
-Rect = Rect2(-20326, 5529, 2840, 680)
-Origen = Vector2(-20306, 5789)
+Escena = "res://scenes/world/Mapas/MinaNueva/MinaN02_Malacate.tscn"
+Region = "MinaNueva"
+Rect = Rect2(-5700, 6507, 1536, 1984)
+Origen = Vector2(-5700, 8363)
+Hogueras = PackedVector2Array(-5428, 7141)
 
 [sub_resource type="Resource" id="Resource_k8upu"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Mina/Mina09_Montacargas.tscn"
-Region = "Mina"
-Rect = Rect2(-22166, 4596, 1840, 1480)
-Origen = Vector2(-22146, 5976)
-Hogueras = PackedVector2Array(-20646, 5976)
+Escena = "res://scenes/world/Mapas/MinaNueva/MinaN03_Andamios.tscn"
+Region = "MinaNueva"
+Rect = Rect2(-4164, 7543, 2560, 960)
+Origen = Vector2(-4164, 8375)
 
 [sub_resource type="Resource" id="Resource_sp71y"]
+script = ExtResource("1_qo618")
+Escena = "res://scenes/world/Mapas/MinaNueva/MinaN08_ViaDeVuelta.tscn"
+Region = "MinaNueva"
+Rect = Rect2(540, 7703, 2880, 960)
+Origen = Vector2(540, 8471)
+
+[sub_resource type="Resource" id="Resource_qwm7u"]
+script = ExtResource("1_qo618")
+Escena = "res://scenes/world/Mapas/MinaNueva/MinaN01_Bocamina.tscn"
+Region = "MinaNueva"
+Rect = Rect2(-8772, 6273, 3072, 960)
+Origen = Vector2(-8772, 6881)
+Puertas = PackedVector2Array(-8757, 6561)
+
+[sub_resource type="Resource" id="Resource_tks01"]
 script = ExtResource("1_qo618")
 Escena = "res://scenes/world/Mapas/Ullatorp/Ullatorp.tscn"
 Region = "Ullatorp"
 Rect = Rect2(15472, 788, 6960, 900)
 Origen = Vector2(15472, 1488)
 Hogueras = PackedVector2Array(18972, 1488)
-Puertas = PackedVector2Array(15487, 1435)
+Puertas = PackedVector2Array(15487, 1435, 22412, 1435, 16772, 1435)
 
-[sub_resource type="Resource" id="Resource_qwm7u"]
+[sub_resource type="Resource" id="Resource_qjvj2"]
 script = ExtResource("1_qo618")
 Escena = "res://scenes/world/Mapas/Cripta/Cripta1_Escalera.tscn"
 Region = "Cripta"
@@ -395,59 +407,93 @@ Origen = Vector2(979, 983)
 Hogueras = PackedVector2Array(2179, 1943)
 Puertas = PackedVector2Array(2264, 930)
 
-[sub_resource type="Resource" id="Resource_tks01"]
+[sub_resource type="Resource" id="Resource_r2sxy"]
 script = ExtResource("1_qo618")
 Escena = "res://scenes/world/Mapas/Cripta/Cripta2_Osario.tscn"
 Region = "Cripta"
 Rect = Rect2(-1481, 1810, 2440, 900)
 Origen = Vector2(-1461, 2250)
 
-[sub_resource type="Resource" id="Resource_qjvj2"]
+[sub_resource type="Resource" id="Resource_gmvuo"]
 script = ExtResource("1_qo618")
 Escena = "res://scenes/world/Mapas/Cripta/Cripta3_Sepulcro.tscn"
 Region = "Cripta"
 Rect = Rect2(1919, 2563, 1860, 840)
 Origen = Vector2(1939, 3043)
 
-[sub_resource type="Resource" id="Resource_r2sxy"]
-script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/SpiderBossArena.tscn"
-Region = "SpiderBossArena"
-Rect = Rect2(15151.357, 12280.59, 1661, 959)
-Origen = Vector2(16010.357, 12755.59)
-
-[sub_resource type="Resource" id="Resource_gmvuo"]
-script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/InteriorCuevaBosqueLobos4.tscn"
-Region = "SpiderBossArena"
-Rect = Rect2(13785.357, 11513.59, 1366, 1165)
-Origen = Vector2(14509.357, 12110.59)
-
 [sub_resource type="Resource" id="Resource_8nb7v"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/HabitacionRecompensaSpider.tscn"
-Region = "SpiderBossArena"
-Rect = Rect2(16812.357, 12363.682, 1285, 853)
-Origen = Vector2(17397.357, 12732.682)
-Puertas = PackedVector2Array(18018.357, 12292.682, 18117.357, 13020.682)
+Escena = "res://scenes/world/Mapas/Cueva1/Llaves/LlaveRoja1_Galeria.tscn"
+Region = "Cueva1/Llaves"
+Rect = Rect2(15190, 6857, 2688, 1088)
+Origen = Vector2(15190, 7497)
+Hogueras = PackedVector2Array(17670, 7491)
+Puertas = PackedVector2Array(17863, 7433)
 
 [sub_resource type="Resource" id="Resource_7w7ny"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/InteriorCuevaBosqueLobos2.tscn"
-Region = "SpiderBossArena"
-Rect = Rect2(10154.357, 10915.59, 3631, 1526)
-Origen = Vector2(10605.357, 11706.59)
-Puertas = PackedVector2Array(13937.357, 11356.59)
+Escena = "res://scenes/world/Mapas/Cueva1/Llaves/LlaveRoja2_Pozo.tscn"
+Region = "Cueva1/Llaves"
+Rect = Rect2(12886, 6769, 2304, 1184)
+Origen = Vector2(12886, 7569)
 
 [sub_resource type="Resource" id="Resource_gq3ue"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/InteriorCuevaBosqueLobos1.tscn"
-Region = "SpiderBossArena"
-Rect = Rect2(6107.0166, 7219.59, 5786, 3696)
-Origen = Vector2(6401.0166, 8565.59)
-Puertas = PackedVector2Array(7919.0166, 8568.59)
+Escena = "res://scenes/world/Mapas/Cueva1/Llaves/LlaveVerde1_Campamento.tscn"
+Region = "Cueva1/Llaves_LlaveVerde1_Campamento"
+Rect = Rect2(19542, 2889, 2880, 960)
+Origen = Vector2(19542, 3593)
+Puertas = PackedVector2Array(19557, 3593)
 
 [sub_resource type="Resource" id="Resource_rscf3"]
+script = ExtResource("1_qo618")
+Escena = "res://scenes/world/Mapas/Cueva1/Llaves/LlaveVerde2_Chimenea.tscn"
+Region = "Cueva1/Llaves_LlaveVerde1_Campamento"
+Rect = Rect2(22422, 1969, 1472, 1408)
+Origen = Vector2(22422, 3249)
+Puertas = PackedVector2Array(23879, 2225)
+
+[sub_resource type="Resource" id="Resource_hq0h8"]
+script = ExtResource("1_qo618")
+Escena = "res://scenes/world/Mapas/Cueva1/Llaves/LlaveVioleta1_Cubos.tscn"
+Region = "Cueva1/Llaves_LlaveVioleta1_Cubos"
+Rect = Rect2(18902, 3841, 2560, 1024)
+Origen = Vector2(18902, 4705)
+Hogueras = PackedVector2Array(19270, 4699)
+Puertas = PackedVector2Array(18982, 4892)
+
+[sub_resource type="Resource" id="Resource_ora3f"]
+script = ExtResource("1_qo618")
+Escena = "res://scenes/world/Mapas/Cueva1/Llaves/LlaveVioleta2_Raices.tscn"
+Region = "Cueva1/Llaves_LlaveVioleta1_Cubos"
+Rect = Rect2(21462, 3817, 2240, 960)
+Origen = Vector2(21462, 4297)
+Puertas = PackedVector2Array(23687, 4297)
+
+[sub_resource type="Resource" id="Resource_nwvu3"]
+script = ExtResource("1_qo618")
+Escena = "res://scenes/world/Mapas/AntesalaArana.tscn"
+Region = "AntesalaArana"
+Rect = Rect2(18518, 6753, 768, 1280)
+Origen = Vector2(18518, 7649)
+Hogueras = PackedVector2Array(18950, 7643)
+
+[sub_resource type="Resource" id="Resource_sb8ca"]
+script = ExtResource("1_qo618")
+Escena = "res://scenes/world/Mapas/SpiderBossArena.tscn"
+Region = "AntesalaArana"
+Rect = Rect2(19286, 7305, 2688, 832)
+Origen = Vector2(19286, 7593)
+
+[sub_resource type="Resource" id="Resource_ymp5q"]
+script = ExtResource("1_qo618")
+Escena = "res://scenes/world/Mapas/HabitacionRecompensaSpider.tscn"
+Region = "AntesalaArana"
+Rect = Rect2(21974, 7217, 1536, 1024)
+Origen = Vector2(21974, 8049)
+Puertas = PackedVector2Array(23270, 7264, 23495, 8049)
+
+[sub_resource type="Resource" id="Resource_00eqh"]
 script = ExtResource("1_qo618")
 Escena = "res://scenes/world/Mapas/CaminoNieve.tscn"
 Region = "CaminoNieve"
@@ -457,58 +503,33 @@ Puertas = PackedVector2Array(8631, -907, 10325, -907)
 Interior = true
 PuertaMundo = Vector2(8691, -927)
 
-[sub_resource type="Resource" id="Resource_hq0h8"]
+[sub_resource type="Resource" id="Resource_6571o"]
 script = ExtResource("1_qo618")
 Escena = "res://scenes/world/Mapas/Raices1.tscn"
 Region = "Raices1"
-Rect = Rect2(3579.0898, -1555, 1536, 970)
-Origen = Vector2(4347.09, -1097)
-Puertas = PackedVector2Array(3592.0898, -1427)
-
-[sub_resource type="Resource" id="Resource_ora3f"]
-script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Mina/Mina10_Galeria.tscn"
-Region = "Mina_Mina10_Galeria"
-Rect = Rect2(13394, 5523, 1400, 1420)
-Origen = Vector2(13394, 6843)
-
-[sub_resource type="Resource" id="Resource_nwvu3"]
-script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Mina/Mina11_Derrumbe.tscn"
-Region = "Mina_Mina10_Galeria"
-Rect = Rect2(14794, 5353, 2600, 520)
-Origen = Vector2(14794, 5773)
-
-[sub_resource type="Resource" id="Resource_sb8ca"]
-script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Mina/Mina12_Inundada.tscn"
-Region = "Mina_Mina10_Galeria"
-Rect = Rect2(17394, 5420, 2400, 800)
-Origen = Vector2(17394, 5760)
-
-[sub_resource type="Resource" id="Resource_ymp5q"]
-script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Mina/Mina13_Fosos.tscn"
-Region = "Mina_Mina10_Galeria"
-Rect = Rect2(19794, 5327, 2600, 620)
-Origen = Vector2(19794, 5747)
-
-[sub_resource type="Resource" id="Resource_00eqh"]
-script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Mina/Mina14_Corazon.tscn"
-Region = "Mina_Mina10_Galeria"
-Rect = Rect2(22394, 5134, 2800, 920)
-Origen = Vector2(22394, 5734)
-Puertas = PackedVector2Array(25134, 5534)
-
-[sub_resource type="Resource" id="Resource_6571o"]
-script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Mina/Mina15_Contrapeso.tscn"
-Region = "Mina_Mina10_Galeria"
-Rect = Rect2(25194, 5251, 1400, 680)
-Origen = Vector2(25194, 5571)
+Rect = Rect2(9617.09, -1555, 1536, 970)
+Origen = Vector2(10385.09, -1097)
+Puertas = PackedVector2Array(9630.09, -1427)
 
 [sub_resource type="Resource" id="Resource_h5bia"]
+script = ExtResource("1_qo618")
+Escena = "res://scenes/world/Mapas/BosqueLobos7.tscn"
+Region = "BosqueLobos7"
+Rect = Rect2(22432, 775, 2400, 900)
+Origen = Vector2(22432, 1475)
+Puertas = PackedVector2Array(22447, 1422)
+
+[sub_resource type="Resource" id="Resource_20567"]
+script = ExtResource("1_qo618")
+Escena = "res://scenes/world/Mapas/Ullatorp/TabernaUllatorp.tscn"
+Region = "Ullatorp_TabernaUllatorp"
+Rect = Rect2(15935, 790, 2200, 1300)
+Origen = Vector2(17035, 1440)
+Puertas = PackedVector2Array(16677.98, 1547.1)
+Interior = true
+PuertaMundo = Vector2(16772, 1435)
+
+[sub_resource type="Resource" id="Resource_r0pkf"]
 script = ExtResource("1_qo618")
 Escena = "res://scenes/world/Mapas/MuelleNieve.tscn"
 Region = "MuelleNieve"
@@ -518,95 +539,110 @@ Puertas = PackedVector2Array(10265, -897)
 Interior = true
 PuertaMundo = Vector2(10325, -907)
 
-[sub_resource type="Resource" id="Resource_20567"]
-script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Raices/Raices02_Enredo.tscn"
-Region = "Raices"
-Rect = Rect2(979.08984, -3327, 2600, 1420)
-Origen = Vector2(979.08984, -2347)
-Puertas = PackedVector2Array(3564.0898, -2400)
-
-[sub_resource type="Resource" id="Resource_r0pkf"]
-script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Raices/Raices03_Pozo.tscn"
-Region = "Raices"
-Rect = Rect2(-420.91016, -2680, 1400, 2420)
-Origen = Vector2(-420.91016, -2360)
-
 [sub_resource type="Resource" id="Resource_t2sra"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Raices/Raices04_Cuna.tscn"
-Region = "Raices"
-Rect = Rect2(-2020.9102, -1123, 1600, 840)
-Origen = Vector2(-2020.9102, -423)
-Hogueras = PackedVector2Array(-1670.9102, -423)
+Escena = "res://scenes/world/Mapas/RaicesNueva/RaicesN02_Enredo.tscn"
+Region = "RaicesNueva"
+Rect = Rect2(6929.09, -6411, 2688, 1024)
+Origen = Vector2(6929.09, -5707)
+Puertas = PackedVector2Array(9602.09, -5707)
 
 [sub_resource type="Resource" id="Resource_a8c2x"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Raices/Raices05_Pantano.tscn"
-Region = "Raices"
-Rect = Rect2(-4820.91, -1436, 2800, 1220)
-Origen = Vector2(-4820.91, -436)
+Escena = "res://scenes/world/Mapas/RaicesNueva/RaicesN03_Pozo.tscn"
+Region = "RaicesNueva"
+Rect = Rect2(5521.09, -5795, 1408, 2048)
+Origen = Vector2(5521.09, -5603)
 
 [sub_resource type="Resource" id="Resource_7225a"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Raices/Raices06_Columpios.tscn"
-Region = "Raices"
-Rect = Rect2(-7420.91, -1549, 2600, 1540)
-Origen = Vector2(-7420.91, -449)
+Escena = "res://scenes/world/Mapas/RaicesNueva/RaicesN04_Cuna.tscn"
+Region = "RaicesNueva"
+Rect = Rect2(3857.0898, -4603, 1664, 832)
+Origen = Vector2(3857.0898, -3899)
+Hogueras = PackedVector2Array(4257.09, -3905)
 
 [sub_resource type="Resource" id="Resource_smtcv"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Raices/Raices07_EspinasVivas.tscn"
-Region = "Raices"
-Rect = Rect2(-10020.91, -1102, 2600, 1080)
-Origen = Vector2(-10020.91, -462)
+Escena = "res://scenes/world/Mapas/RaicesNueva/RaicesN05_Pantano.tscn"
+Region = "RaicesNueva"
+Rect = Rect2(1041.0898, -4691, 2816, 1088)
+Origen = Vector2(1041.0898, -3859)
 
 [sub_resource type="Resource" id="Resource_w7c1t"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Raices/Raices08_Chimenea.tscn"
-Region = "Raices"
-Rect = Rect2(-11120.91, -2975, 1100, 2580)
-Origen = Vector2(-11120.91, -2275)
+Escena = "res://scenes/world/Mapas/RaicesNueva/RaicesN06_Columpios.tscn"
+Region = "RaicesNueva"
+Rect = Rect2(-1518.9102, -4683, 2560, 1088)
+Origen = Vector2(-1518.9102, -3851)
 
 [sub_resource type="Resource" id="Resource_23j1u"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Raices/Raices09_ArbolHueco.tscn"
-Region = "Raices"
-Rect = Rect2(-12920.91, -3048, 1800, 1200)
-Origen = Vector2(-12920.91, -1948)
+Escena = "res://scenes/world/Mapas/RaicesNueva/RaicesN07_Espinas.tscn"
+Region = "RaicesNueva"
+Rect = Rect2(-4206.91, -4611, 2688, 960)
+Origen = Vector2(-4206.91, -3843)
 
 [sub_resource type="Resource" id="Resource_jijur"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Raices/Raices10_Rastro.tscn"
-Region = "Raices"
-Rect = Rect2(-15320.91, -2941, 2400, 1220)
-Origen = Vector2(-15320.91, -2041)
-Hogueras = PackedVector2Array(-13670.91, -2491)
+Escena = "res://scenes/world/Mapas/RaicesNueva/RaicesN08_Chimenea.tscn"
+Region = "RaicesNueva"
+Rect = Rect2(-5358.91, -5659, 1152, 2048)
+Origen = Vector2(-5358.91, -3803)
 
 [sub_resource type="Resource" id="Resource_x22r5"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Raices/Raices11_Antesala.tscn"
-Region = "Raices"
-Rect = Rect2(-17120.91, -2854, 1800, 1160)
-Origen = Vector2(-17120.91, -2054)
+Escena = "res://scenes/world/Mapas/RaicesNueva/RaicesN09_ArbolHueco.tscn"
+Region = "RaicesNueva"
+Rect = Rect2(-7278.91, -5619, 1920, 1152)
+Origen = Vector2(-7278.91, -5331)
 
 [sub_resource type="Resource" id="Resource_y7fqu"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Raices/Raices12_ArenaLoboFuego.tscn"
-Region = "Raices"
-Rect = Rect2(-18920.91, -2867, 1800, 920)
-Origen = Vector2(-18920.91, -2067)
+Escena = "res://scenes/world/Mapas/RaicesNueva/RaicesN10_Rastro.tscn"
+Region = "RaicesNueva"
+Rect = Rect2(-9838.91, -5483, 2560, 1024)
+Origen = Vector2(-9838.91, -4651)
+Hogueras = PackedVector2Array(-8158.91, -5201)
 
 [sub_resource type="Resource" id="Resource_gy4hb"]
 script = ExtResource("1_qo618")
-Escena = "res://scenes/world/Mapas/Raices/Raices13_Comunidad.tscn"
-Region = "Raices"
-Rect = Rect2(-21320.91, -3080, 2400, 1120)
-Origen = Vector2(-21320.91, -2080)
-Hogueras = PackedVector2Array(-20120.91, -2140)
-Puertas = PackedVector2Array(-21020.91, -2140)
+Escena = "res://scenes/world/Mapas/RaicesNueva/RaicesN11_Antesala.tscn"
+Region = "RaicesNueva"
+Rect = Rect2(-11630.91, -5347, 1792, 832)
+Origen = Vector2(-11630.91, -4707)
+
+[sub_resource type="Resource" id="Resource_1to5g"]
+script = ExtResource("1_qo618")
+Escena = "res://scenes/world/Mapas/RaicesNueva/RaicesN12_Arena.tscn"
+Region = "RaicesNueva"
+Rect = Rect2(-13230.91, -5211, 1600, 832)
+Origen = Vector2(-13230.91, -4571)
+
+[sub_resource type="Resource" id="Resource_clcpy"]
+script = ExtResource("1_qo618")
+Escena = "res://scenes/world/Mapas/RaicesNueva/RaicesN13_Descanso.tscn"
+Region = "RaicesNueva"
+Rect = Rect2(-14190.91, -5011, 960, 512)
+Origen = Vector2(-14190.91, -4627)
+Hogueras = PackedVector2Array(-13694.91, -4665)
+
+[sub_resource type="Resource" id="Resource_og347"]
+script = ExtResource("1_qo618")
+Escena = "res://scenes/world/Mapas/RaicesNueva/RaicesN14_ArenaLoboFuego.tscn"
+Region = "RaicesNueva"
+Rect = Rect2(-15982.91, -5259, 1792, 896)
+Origen = Vector2(-15982.91, -4587)
+
+[sub_resource type="Resource" id="Resource_lpi22"]
+script = ExtResource("1_qo618")
+Escena = "res://scenes/world/Mapas/RaicesNueva/RaicesN15_Comunidad.tscn"
+Region = "RaicesNueva"
+Rect = Rect2(-18414.91, -5507, 2432, 1152)
+Origen = Vector2(-18414.91, -4547)
+Hogueras = PackedVector2Array(-17182.91, -4649)
+Puertas = PackedVector2Array(-17726.91, -4597)
 
 [resource]
 script = ExtResource("2_1dk0n")
-Salas = Array[ExtResource("1_qo618")]([SubResource("Resource_nhnjp"), SubResource("Resource_k7va5"), SubResource("Resource_oe25t"), SubResource("Resource_vefpm"), SubResource("Resource_bwdxv"), SubResource("Resource_qfm07"), SubResource("Resource_3jw4y"), SubResource("Resource_kedxv"), SubResource("Resource_lfma7"), SubResource("Resource_grwff"), SubResource("Resource_c1l8j"), SubResource("Resource_kq3us"), SubResource("Resource_k2x12"), SubResource("Resource_jh8rr"), SubResource("Resource_fu1m8"), SubResource("Resource_n684q"), SubResource("Resource_3vdqq"), SubResource("Resource_g22ol"), SubResource("Resource_iotcx"), SubResource("Resource_4u6xy"), SubResource("Resource_kp5qv"), SubResource("Resource_1fw7j"), SubResource("Resource_dm7j2"), SubResource("Resource_t6wc4"), SubResource("Resource_bucq2"), SubResource("Resource_0fub1"), SubResource("Resource_t4fdc"), SubResource("Resource_y3y2v"), SubResource("Resource_trug2"), SubResource("Resource_b2gkk"), SubResource("Resource_nged6"), SubResource("Resource_i75sk"), SubResource("Resource_jk65u"), SubResource("Resource_ylfbu"), SubResource("Resource_r6o3w"), SubResource("Resource_mkv8i"), SubResource("Resource_fg8qv"), SubResource("Resource_fksfc"), SubResource("Resource_g32gc"), SubResource("Resource_sdvhb"), SubResource("Resource_h3vt8"), SubResource("Resource_23kha"), SubResource("Resource_dh4fb"), SubResource("Resource_sn37v"), SubResource("Resource_qd3aj"), SubResource("Resource_vabim"), SubResource("Resource_k8upu"), SubResource("Resource_sp71y"), SubResource("Resource_qwm7u"), SubResource("Resource_tks01"), SubResource("Resource_qjvj2"), SubResource("Resource_r2sxy"), SubResource("Resource_gmvuo"), SubResource("Resource_8nb7v"), SubResource("Resource_7w7ny"), SubResource("Resource_gq3ue"), SubResource("Resource_rscf3"), SubResource("Resource_hq0h8"), SubResource("Resource_ora3f"), SubResource("Resource_nwvu3"), SubResource("Resource_sb8ca"), SubResource("Resource_ymp5q"), SubResource("Resource_00eqh"), SubResource("Resource_6571o"), SubResource("Resource_h5bia"), SubResource("Resource_20567"), SubResource("Resource_r0pkf"), SubResource("Resource_t2sra"), SubResource("Resource_a8c2x"), SubResource("Resource_7225a"), SubResource("Resource_smtcv"), SubResource("Resource_w7c1t"), SubResource("Resource_23j1u"), SubResource("Resource_jijur"), SubResource("Resource_x22r5"), SubResource("Resource_y7fqu"), SubResource("Resource_gy4hb")])
+Salas = Array[ExtResource("1_qo618")]([SubResource("Resource_nhnjp"), SubResource("Resource_k7va5"), SubResource("Resource_oe25t"), SubResource("Resource_vefpm"), SubResource("Resource_bwdxv"), SubResource("Resource_qfm07"), SubResource("Resource_3jw4y"), SubResource("Resource_kedxv"), SubResource("Resource_lfma7"), SubResource("Resource_grwff"), SubResource("Resource_c1l8j"), SubResource("Resource_kq3us"), SubResource("Resource_k2x12"), SubResource("Resource_jh8rr"), SubResource("Resource_fu1m8"), SubResource("Resource_n684q"), SubResource("Resource_3vdqq"), SubResource("Resource_g22ol"), SubResource("Resource_iotcx"), SubResource("Resource_4u6xy"), SubResource("Resource_kp5qv"), SubResource("Resource_1fw7j"), SubResource("Resource_dm7j2"), SubResource("Resource_t6wc4"), SubResource("Resource_bucq2"), SubResource("Resource_0fub1"), SubResource("Resource_t4fdc"), SubResource("Resource_y3y2v"), SubResource("Resource_trug2"), SubResource("Resource_b2gkk"), SubResource("Resource_nged6"), SubResource("Resource_i75sk"), SubResource("Resource_jk65u"), SubResource("Resource_ylfbu"), SubResource("Resource_r6o3w"), SubResource("Resource_mkv8i"), SubResource("Resource_fg8qv"), SubResource("Resource_fksfc"), SubResource("Resource_g32gc"), SubResource("Resource_sdvhb"), SubResource("Resource_h3vt8"), SubResource("Resource_23kha"), SubResource("Resource_dh4fb"), SubResource("Resource_sn37v"), SubResource("Resource_qd3aj"), SubResource("Resource_vabim"), SubResource("Resource_k8upu"), SubResource("Resource_sp71y"), SubResource("Resource_qwm7u"), SubResource("Resource_tks01"), SubResource("Resource_qjvj2"), SubResource("Resource_r2sxy"), SubResource("Resource_gmvuo"), SubResource("Resource_8nb7v"), SubResource("Resource_7w7ny"), SubResource("Resource_gq3ue"), SubResource("Resource_rscf3"), SubResource("Resource_hq0h8"), SubResource("Resource_ora3f"), SubResource("Resource_nwvu3"), SubResource("Resource_sb8ca"), SubResource("Resource_ymp5q"), SubResource("Resource_00eqh"), SubResource("Resource_6571o"), SubResource("Resource_h5bia"), SubResource("Resource_20567"), SubResource("Resource_r0pkf"), SubResource("Resource_t2sra"), SubResource("Resource_a8c2x"), SubResource("Resource_7225a"), SubResource("Resource_smtcv"), SubResource("Resource_w7c1t"), SubResource("Resource_23j1u"), SubResource("Resource_jijur"), SubResource("Resource_x22r5"), SubResource("Resource_y7fqu"), SubResource("Resource_gy4hb"), SubResource("Resource_1to5g"), SubResource("Resource_clcpy"), SubResource("Resource_og347"), SubResource("Resource_lpi22")])

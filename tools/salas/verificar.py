@@ -84,9 +84,10 @@ def vecinos(s, P, escal, sol, max_sube=None):
     for (cx, a, b) in escal:  # ladders: every cell of the column links up/down + to stands beside
         col = [(cx, y) for y in range(a, b + 1)]
         for i, c in enumerate(col):
+            if c in sol: continue  # una trampilla cerrada corta la escalera
             E.setdefault(c, [])
-            if i: E[c].append(col[i - 1])
-            if i + 1 < len(col): E[c].append(col[i + 1])
+            if i and col[i - 1] not in sol: E[c].append(col[i - 1])
+            if i + 1 < len(col) and col[i + 1] not in sol: E[c].append(col[i + 1])
             for q in ((cx, c[1]), (cx - 1, c[1]), (cx + 1, c[1]), (cx - 2, c[1]), (cx + 2, c[1]), (cx, c[1] - 1)):
                 if q in P and q != c:
                     E[c].append(q); E.setdefault(q, []).append(c)
@@ -173,9 +174,11 @@ for f in SALAS:
             sol |= {(c["cx"], c["cy"] - k) for k in range(c["alto"])}
         if c["tipo"] == "muro":
             sol |= {(c["cx"], c["cy"] - k) for k in range(5)}
+        sol |= {tuple(k) for k in c.get("bloquea", [])}  # agua que solo se cruza nadando, trampillas cerradas
         if c["tipo"] == "escombro" and not DESPUES:
             sol |= {(c["cx"] + i, c["cy"] - k) for i in range(c.get("ancho", 2)) for k in range(c["alto"])}
     P = puestos(s, sol)
+    P -= {tuple(k) for c in s.cosas for k in c.get("sin_pie", [])}  # agua honda: sin nado no se hace pie
     # en el juego los pies suben hasta el borde de arriba de la escalera (Y(a)): o sea, parado en la fila a-1
     escal = [(cx, a - 1, b) for (cx, a, b) in s.escaleras]
     for c in s.cosas:  # the lift behaves like a ladder you can step off at any height
@@ -233,6 +236,14 @@ for f in SALAS:
             continue
         for a, b in zip(cel, cel[1:]):
             E[a].append(b); E[b].append(a)
+    # Cuerdas, lianas, sogas y raíces que se hunden (Raíces, 2026-12-20): el verificador no simula el
+    # balanceo, así que cada pieza declara qué puestos une: une=[(a, b), ...], ida y vuelta salvo
+    # une_ida=[...] (una sola vía). Los puestos se suman aunque estén en el aire (la punta de la liana).
+    for c in s.cosas:
+        for a, b in c.get("une", []):
+            P.update((a, b)); E.setdefault(a, []).append(b); E.setdefault(b, []).append(a)
+        for a, b in c.get("une_ida", []):
+            P.update((a, b)); E.setdefault(a, []).append(b); E.setdefault(b, [])
     ini = next((c["cx"], c["cy"]) for c in s.cosas if c["tipo"] == "jugador")
     R = alcanzables(E, ini)
     dibujar(s, P, R, os.path.join(out, s.nombre + ".png"))

@@ -1,84 +1,88 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dtb1wtm25ew56"]
 
-[ext_resource type="PackedScene" path="res://scenes/world/Enemys/Bandido1.tscn" id="bandido1"]
+[ext_resource type="PackedScene" path="res://scenes/world/Mapas/Cueva1/InteriorCueva1Esmeralda_Arte.tscn" id="arte"]
+[ext_resource type="PackedScene" uid="uid://duh0skspcxwjr" path="res://scenes/world/Enemys/Bandido1.tscn" id="bandido1"]
 [ext_resource type="PackedScene" path="res://scenes/world/Enemys/Bandido2.tscn" id="bandido2"]
-[ext_resource type="Script" path="res://scripts/save/LevelBootstrap.cs" id="bootstrap"]
+[ext_resource type="Script" uid="uid://cf0cw8l5t4n47" path="res://scripts/save/LevelBootstrap.cs" id="bootstrap"]
 [ext_resource type="Resource" path="res://resources/camera/OpenZoneCamera.tres" id="camara"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/CantoBandidosFogata.tscn" id="canto"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Chest.tscn" id="cofre"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Estalactita.tscn" id="estalactita"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/CookingArea.tscn" id="fogata"]
-[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="jugador"]
-[ext_resource type="PackedScene" path="res://scenes/world/Enemigos/MurcielagoChico.tscn" id="murcielago"]
-[ext_resource type="Script" path="res://scripts/world/ParallaxFollow.cs" id="parallax"]
-[ext_resource type="PackedScene" path="res://scenes/world/Enemys/Perrito1.tscn" id="perrito"]
-[ext_resource type="PackedScene" path="res://scenes/world/LevelTransition.tscn" id="transicion"]
-[ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/EstalactitaVerde1.png" id="tx_estalactita1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/EstalactitaVerde2.png" id="tx_estalactita2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/deco/CavernaEsmeraldaSuave.png" id="tx_fondo"]
-[ext_resource type="PackedScene" path="res://scenes/world/Mapas/Cueva1/InteriorCueva1Esmeralda_Arte.tscn" id="arte"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/CuevaCapas/CapaSiluetasVerdeSinTecho.png" id="tx_cueva_siluetas"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/CuevaCapas/RocasTechoVerde.png" id="tx_cueva_techo"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/CuevaCapas/RocasSueloVerde.png" id="tx_cueva_suelo"]
-
-[sub_resource type="RectangleShape2D" id="R_128x12"]
-size = Vector2(128, 12)
-
-[sub_resource type="RectangleShape2D" id="R_128x128"]
-size = Vector2(128, 128)
-
-[sub_resource type="RectangleShape2D" id="R_128x192"]
-size = Vector2(128, 192)
-
-[sub_resource type="RectangleShape2D" id="R_128x288"]
-size = Vector2(128, 288)
+[ext_resource type="PackedScene" uid="uid://b3xqj8m0p7v2k" path="res://scenes/player/Player.tscn" id="jugador"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Vine.tscn" id="liana"]
+[ext_resource type="PackedScene" uid="uid://524kpvop7d8i" path="res://scenes/world/Enemigos/MurcielagoChico.tscn" id="murcielago"]
+[ext_resource type="Script" uid="uid://krksx73xr6n7" path="res://scripts/world/ParallaxFollow.cs" id="parallax"]
+[ext_resource type="PackedScene" uid="uid://drser5bfbd5kp" path="res://scenes/world/Enemys/Perrito1.tscn" id="perrito"]
+[ext_resource type="PackedScene" uid="uid://dwgsommb60mbk" path="res://scenes/world/LevelTransition.tscn" id="transicion"]
+[ext_resource type="Texture2D" uid="uid://cx8fjty8af2in" path="res://assets/backgrounds/CuevaCapas/CapaSiluetasVerdeSinTecho.png" id="tx_cueva_siluetas"]
+[ext_resource type="Texture2D" uid="uid://de1adtw63684a" path="res://assets/backgrounds/CuevaCapas/RocasSueloVerde.png" id="tx_cueva_suelo"]
+[ext_resource type="Texture2D" uid="uid://cmj2ld8oqwo7u" path="res://assets/backgrounds/CuevaCapas/RocasTechoVerde.png" id="tx_cueva_techo"]
+[ext_resource type="Texture2D" uid="uid://gglrwbyybx4v" path="res://assets/sprites/deco/CuevaKit/EstalactitaVerde1.png" id="tx_estalactita1"]
+[ext_resource type="Texture2D" uid="uid://bhbcg28xxoeju" path="res://assets/sprites/deco/CuevaKit/EstalactitaVerde2.png" id="tx_estalactita2"]
+[ext_resource type="Texture2D" uid="uid://8t5n16x8ouff" path="res://assets/sprites/deco/CavernaEsmeraldaSuave.png" id="tx_fondo"]
 
 [sub_resource type="RectangleShape2D" id="R_1792x192"]
 size = Vector2(1792, 192)
 
-[sub_resource type="RectangleShape2D" id="R_192x96"]
-size = Vector2(192, 96)
-
-[sub_resource type="RectangleShape2D" id="R_256x192"]
-size = Vector2(256, 192)
-
-[sub_resource type="RectangleShape2D" id="R_256x32"]
-size = Vector2(256, 32)
-
-[sub_resource type="RectangleShape2D" id="R_288x224"]
-size = Vector2(288, 224)
-
-[sub_resource type="RectangleShape2D" id="R_320x96"]
-size = Vector2(320, 96)
-
-[sub_resource type="RectangleShape2D" id="R_384x256"]
-size = Vector2(384, 256)
+[sub_resource type="RectangleShape2D" id="R_672x192"]
+size = Vector2(672, 192)
 
 [sub_resource type="RectangleShape2D" id="R_608x128"]
 size = Vector2(608, 128)
 
-[sub_resource type="RectangleShape2D" id="R_64x128"]
-size = Vector2(64, 128)
+[sub_resource type="RectangleShape2D" id="R_160x64"]
+size = Vector2(160, 64)
 
-[sub_resource type="RectangleShape2D" id="R_64x160"]
-size = Vector2(64, 160)
+[sub_resource type="RectangleShape2D" id="R_320x96"]
+size = Vector2(320, 96)
 
-[sub_resource type="RectangleShape2D" id="R_64x192"]
-size = Vector2(64, 192)
+[sub_resource type="RectangleShape2D" id="R_256x192"]
+size = Vector2(256, 192)
 
-[sub_resource type="RectangleShape2D" id="R_64x224"]
-size = Vector2(64, 224)
+[sub_resource type="RectangleShape2D" id="R_128x128"]
+size = Vector2(128, 128)
+
+[sub_resource type="RectangleShape2D" id="R_256x32"]
+size = Vector2(256, 32)
+
+[sub_resource type="RectangleShape2D" id="R_128x288"]
+size = Vector2(128, 288)
+
+[sub_resource type="RectangleShape2D" id="R_384x256"]
+size = Vector2(384, 256)
 
 [sub_resource type="RectangleShape2D" id="R_64x256"]
 size = Vector2(64, 256)
 
-[sub_resource type="RectangleShape2D" id="R_672x192"]
-size = Vector2(672, 192)
+[sub_resource type="RectangleShape2D" id="R_288x224"]
+size = Vector2(288, 224)
+
+[sub_resource type="RectangleShape2D" id="R_64x224"]
+size = Vector2(64, 224)
+
+[sub_resource type="RectangleShape2D" id="R_64x192"]
+size = Vector2(64, 192)
+
+[sub_resource type="RectangleShape2D" id="R_128x192"]
+size = Vector2(128, 192)
+
+[sub_resource type="RectangleShape2D" id="R_64x160"]
+size = Vector2(64, 160)
+
+[sub_resource type="RectangleShape2D" id="R_64x128"]
+size = Vector2(64, 128)
 
 [sub_resource type="RectangleShape2D" id="R_96x128"]
 size = Vector2(96, 128)
 
-[node name="InteriorCueva1Esmeralda" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="R_192x96"]
+size = Vector2(192, 96)
+
+[sub_resource type="RectangleShape2D" id="R_128x12"]
+size = Vector2(128, 12)
+
+[node name="InteriorCueva1Esmeralda" type="Node2D" unique_id=2116958312]
 script = ExtResource("bootstrap")
 ScenePath = "res://scenes/world/Mapas/Cueva1/InteriorCueva1Esmeralda.tscn"
 ZoneName = "CUEVA ESMERALDA"
@@ -88,15 +92,15 @@ CameraLimitRight = 1792
 CameraLimitTop = 0
 CameraLimitBottom = 960
 
-[node name="Fondo" type="ColorRect" parent="."]
+[node name="Fondo" type="ColorRect" parent="." unique_id=81099460]
 z_index = -50
-offset_left = -400
-offset_top = -400
-offset_right = 2192
-offset_bottom = 1360
+offset_left = -400.0
+offset_top = -400.0
+offset_right = 2192.0
+offset_bottom = 1360.0
 color = Color(0.17, 0.18, 0.22, 1)
 
-[node name="FondoMina" type="Node2D" parent="."]
+[node name="FondoMina" type="Node2D" parent="." unique_id=238907491]
 modulate = Color(0.82, 0.8, 0.86, 1)
 z_index = -20
 script = ExtResource("parallax")
@@ -105,19 +109,19 @@ FollowCamera = true
 FitViewHeightSource = 916.0
 FitOverscan = 1.35
 
-[node name="Sprite" type="Sprite2D" parent="FondoMina"]
+[node name="Sprite" type="Sprite2D" parent="FondoMina" unique_id=406528587]
 texture = ExtResource("tx_fondo")
 
-[node name="CapaSiluetasCueva" type="Node2D" parent="."]
+[node name="CapaSiluetasCueva" type="Node2D" parent="." unique_id=1347414973]
 z_index = -9
 script = ExtResource("parallax")
 ParallaxFactor = Vector2(0.75, 1)
 FollowCamera = true
 FitViewHeightSource = 384.0
 
-[node name="Sprite" type="Sprite2D" parent="CapaSiluetasCueva"]
-texture_repeat = 3
+[node name="Sprite" type="Sprite2D" parent="CapaSiluetasCueva" unique_id=1685938650]
 modulate = Color(0.52, 0.46, 0.5, 1)
+texture_repeat = 3
 position = Vector2(-8000, -114)
 scale = Vector2(1.4, 1.4)
 texture = ExtResource("tx_cueva_siluetas")
@@ -125,13 +129,13 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 8448, 224)
 
-[node name="RocasFrenteCueva" type="Node2D" parent="."]
+[node name="RocasFrenteCueva" type="Node2D" parent="." unique_id=395682523]
 z_index = 10
 script = ExtResource("parallax")
 ParallaxFactor = Vector2(-0.15, 0)
 FollowCamera = true
 
-[node name="Techo" type="Sprite2D" parent="RocasFrenteCueva"]
+[node name="Techo" type="Sprite2D" parent="RocasFrenteCueva" unique_id=1242598705]
 texture_repeat = 3
 position = Vector2(-1000, -40)
 scale = Vector2(1.2, 1.2)
@@ -140,7 +144,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 3168, 224)
 
-[node name="Suelo" type="Sprite2D" parent="RocasFrenteCueva"]
+[node name="Suelo" type="Sprite2D" parent="RocasFrenteCueva" unique_id=1956048296]
 texture_repeat = 3
 position = Vector2(-1000, 807)
 scale = Vector2(1.2, 1.2)
@@ -149,449 +153,473 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 3168, 224)
 
-[node name="Oscuridad" type="CanvasModulate" parent="."]
+[node name="Oscuridad" type="CanvasModulate" parent="." unique_id=2109872364]
 color = Color(0.05, 0.05, 0.08, 1)
 
-[node name="Colisiones"type="StaticBody2D" parent="."]
+[node name="Colisiones" type="StaticBody2D" parent="." unique_id=983632479]
 
-[node name="PlataformasOneWay" type="StaticBody2D" parent="."]
-collision_layer = 49
-
-[node name="Visible" type="Node2D" parent="."]
-visible = false
-z_index = -1
-
-[node name="Arte" parent="." instance=ExtResource("arte")]
-modulate = Color(0.9, 0.8, 0.88, 1)
-
-[node name="Objetos" type="Node2D" parent="."]
-
-[node name="Trampas" type="Node2D" parent="."]
-
-[node name="Enemigos" type="Node2D" parent="."]
-
-[node name="Roca1" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca1" type="CollisionShape2D" parent="Colisiones" unique_id=407858743]
 position = Vector2(896, 96)
 shape = SubResource("R_1792x192")
 
-[node name="Roca1" type="ColorRect" parent="Visible"]
-offset_left = 0
-offset_top = 0
-offset_right = 1792
-offset_bottom = 192
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca2" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca2" type="CollisionShape2D" parent="Colisiones" unique_id=80571896]
 position = Vector2(336, 288)
 shape = SubResource("R_672x192")
 
-[node name="Roca2" type="ColorRect" parent="Visible"]
-offset_left = 0
-offset_top = 192
-offset_right = 672
-offset_bottom = 384
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca3" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca3" type="CollisionShape2D" parent="Colisiones" unique_id=1177355392]
 position = Vector2(1488, 256)
 shape = SubResource("R_608x128")
 
-[node name="Roca3" type="ColorRect" parent="Visible"]
-offset_left = 1184
-offset_top = 192
-offset_right = 1792
-offset_bottom = 320
-color = Color(0.1, 0.1, 0.12, 1)
+[node name="Roca4" type="CollisionShape2D" parent="Colisiones" unique_id=270343505]
+position = Vector2(1040, 352)
+shape = SubResource("R_160x64")
 
-[node name="Roca4" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca5" type="CollisionShape2D" parent="Colisiones" unique_id=919996308]
 position = Vector2(1632, 368)
 shape = SubResource("R_320x96")
 
-[node name="Roca4" type="ColorRect" parent="Visible"]
-offset_left = 1472
-offset_top = 320
-offset_right = 1792
-offset_bottom = 416
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca5" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca6" type="CollisionShape2D" parent="Colisiones" unique_id=727374748]
 position = Vector2(128, 480)
 shape = SubResource("R_256x192")
 
-[node name="Roca5" type="ColorRect" parent="Visible"]
-offset_left = 0
-offset_top = 384
-offset_right = 256
-offset_bottom = 576
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca6" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca7" type="CollisionShape2D" parent="Colisiones" unique_id=298864546]
 position = Vector2(1728, 480)
 shape = SubResource("R_128x128")
 
-[node name="Roca6" type="ColorRect" parent="Visible"]
-offset_left = 1664
-offset_top = 416
-offset_right = 1792
-offset_bottom = 544
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca7" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca8" type="CollisionShape2D" parent="Colisiones" unique_id=910082417]
 position = Vector2(1312, 624)
 shape = SubResource("R_256x32")
 
-[node name="Roca7" type="ColorRect" parent="Visible"]
-offset_left = 1184
-offset_top = 608
-offset_right = 1440
-offset_bottom = 640
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca8" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca9" type="CollisionShape2D" parent="Colisiones" unique_id=2079226174]
 position = Vector2(1728, 816)
 shape = SubResource("R_128x288")
 
-[node name="Roca8" type="ColorRect" parent="Visible"]
-offset_left = 1664
-offset_top = 672
-offset_right = 1792
-offset_bottom = 960
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca9" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca10" type="CollisionShape2D" parent="Colisiones" unique_id=1115363753]
 position = Vector2(192, 832)
 shape = SubResource("R_384x256")
 
-[node name="Roca9" type="ColorRect" parent="Visible"]
-offset_left = 0
-offset_top = 704
-offset_right = 384
-offset_bottom = 960
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca10" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca11" type="CollisionShape2D" parent="Colisiones" unique_id=441416155]
 position = Vector2(1632, 832)
 shape = SubResource("R_64x256")
 
-[node name="Roca10" type="ColorRect" parent="Visible"]
-offset_left = 1600
-offset_top = 704
-offset_right = 1664
-offset_bottom = 960
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca11" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca12" type="CollisionShape2D" parent="Colisiones" unique_id=977099143]
 position = Vector2(1040, 848)
 shape = SubResource("R_288x224")
 
-[node name="Roca11" type="ColorRect" parent="Visible"]
-offset_left = 896
-offset_top = 736
-offset_right = 1184
-offset_bottom = 960
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca12" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca13" type="CollisionShape2D" parent="Colisiones" unique_id=57472757]
 position = Vector2(1568, 848)
 shape = SubResource("R_64x224")
 
-[node name="Roca12" type="ColorRect" parent="Visible"]
-offset_left = 1536
-offset_top = 736
-offset_right = 1600
-offset_bottom = 960
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca13" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca14" type="CollisionShape2D" parent="Colisiones" unique_id=745931747]
 position = Vector2(416, 864)
 shape = SubResource("R_64x192")
 
-[node name="Roca13" type="ColorRect" parent="Visible"]
-offset_left = 384
-offset_top = 768
-offset_right = 448
-offset_bottom = 960
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca14" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca15" type="CollisionShape2D" parent="Colisiones" unique_id=386806875]
 position = Vector2(864, 864)
 shape = SubResource("R_64x192")
 
-[node name="Roca14" type="ColorRect" parent="Visible"]
-offset_left = 832
-offset_top = 768
-offset_right = 896
-offset_bottom = 960
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca15" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca16" type="CollisionShape2D" parent="Colisiones" unique_id=8717125]
 position = Vector2(1472, 864)
 shape = SubResource("R_128x192")
 
-[node name="Roca15" type="ColorRect" parent="Visible"]
-offset_left = 1408
-offset_top = 768
-offset_right = 1536
-offset_bottom = 960
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca16" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca17" type="CollisionShape2D" parent="Colisiones" unique_id=92942477]
 position = Vector2(800, 880)
 shape = SubResource("R_64x160")
 
-[node name="Roca16" type="ColorRect" parent="Visible"]
-offset_left = 768
-offset_top = 800
-offset_right = 832
-offset_bottom = 960
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca17" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca18" type="CollisionShape2D" parent="Colisiones" unique_id=1247750143]
 position = Vector2(1216, 880)
 shape = SubResource("R_64x160")
 
-[node name="Roca17" type="ColorRect" parent="Visible"]
-offset_left = 1184
-offset_top = 800
-offset_right = 1248
-offset_bottom = 960
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca18" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca19" type="CollisionShape2D" parent="Colisiones" unique_id=573173409]
 position = Vector2(1376, 880)
 shape = SubResource("R_64x160")
 
-[node name="Roca18" type="ColorRect" parent="Visible"]
-offset_left = 1344
-offset_top = 800
-offset_right = 1408
-offset_bottom = 960
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca19" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca20" type="CollisionShape2D" parent="Colisiones" unique_id=389701553]
 position = Vector2(480, 896)
 shape = SubResource("R_64x128")
 
-[node name="Roca19" type="ColorRect" parent="Visible"]
-offset_left = 448
-offset_top = 832
-offset_right = 512
-offset_bottom = 960
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca20" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca21" type="CollisionShape2D" parent="Colisiones" unique_id=1748987897]
 position = Vector2(736, 896)
 shape = SubResource("R_64x128")
 
-[node name="Roca20" type="ColorRect" parent="Visible"]
-offset_left = 704
-offset_top = 832
-offset_right = 768
-offset_bottom = 960
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca21" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca22" type="CollisionShape2D" parent="Colisiones" unique_id=937338451]
 position = Vector2(1296, 896)
 shape = SubResource("R_96x128")
 
-[node name="Roca21" type="ColorRect" parent="Visible"]
-offset_left = 1248
-offset_top = 832
-offset_right = 1344
-offset_bottom = 960
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca22" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca23" type="CollisionShape2D" parent="Colisiones" unique_id=1828824088]
 position = Vector2(608, 912)
 shape = SubResource("R_192x96")
 
-[node name="Roca22" type="ColorRect" parent="Visible"]
-offset_left = 512
-offset_top = 864
-offset_right = 704
-offset_bottom = 960
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Borde1" type="ColorRect" parent="Visible"]
-offset_left = 1184
-offset_top = 608
-offset_right = 1440
-offset_bottom = 612
-color = Color(0.45, 0.4, 0.33, 1)
-
-[node name="Borde2" type="ColorRect" parent="Visible"]
-offset_left = 1664
-offset_top = 672
-offset_right = 1792
-offset_bottom = 676
-color = Color(0.45, 0.4, 0.33, 1)
-
-[node name="Borde3" type="ColorRect" parent="Visible"]
-offset_left = 0
-offset_top = 704
-offset_right = 384
-offset_bottom = 708
-color = Color(0.45, 0.4, 0.33, 1)
-
-[node name="Borde4" type="ColorRect" parent="Visible"]
-offset_left = 896
-offset_top = 736
-offset_right = 1184
-offset_bottom = 740
-color = Color(0.45, 0.4, 0.33, 1)
-
-[node name="Borde5" type="ColorRect" parent="Visible"]
-offset_left = 384
-offset_top = 768
-offset_right = 448
-offset_bottom = 772
-color = Color(0.45, 0.4, 0.33, 1)
-
-[node name="Borde6" type="ColorRect" parent="Visible"]
-offset_left = 1408
-offset_top = 768
-offset_right = 1472
-offset_bottom = 772
-color = Color(0.45, 0.4, 0.33, 1)
-
-[node name="Borde7" type="ColorRect" parent="Visible"]
-offset_left = 1184
-offset_top = 800
-offset_right = 1248
-offset_bottom = 804
-color = Color(0.45, 0.4, 0.33, 1)
-
-[node name="Borde8" type="ColorRect" parent="Visible"]
-offset_left = 448
-offset_top = 832
-offset_right = 512
-offset_bottom = 836
-color = Color(0.45, 0.4, 0.33, 1)
-
-[node name="Borde9" type="ColorRect" parent="Visible"]
-offset_left = 1248
-offset_top = 832
-offset_right = 1280
-offset_bottom = 836
-color = Color(0.45, 0.4, 0.33, 1)
-
-[node name="Borde10" type="ColorRect" parent="Visible"]
-offset_left = 512
-offset_top = 864
-offset_right = 704
-offset_bottom = 868
-color = Color(0.45, 0.4, 0.33, 1)
-
-[node name="Rampa1" type="CollisionPolygon2D" parent="Colisiones"]
+[node name="Rampa1" type="CollisionPolygon2D" parent="Colisiones" unique_id=606351037]
 polygon = PackedVector2Array(704, 832, 896, 736, 896, 832)
 
-[node name="Rampa1" type="Polygon2D" parent="Visible"]
-color = Color(0.1, 0.1, 0.12, 1)
-polygon = PackedVector2Array(704, 832, 896, 736, 896, 832)
-
-[node name="Rampa1Borde" type="Line2D" parent="Visible"]
-points = PackedVector2Array(704, 832, 896, 736)
-width = 4.0
-default_color = Color(0.45, 0.4, 0.33, 1)
-
-[node name="Rampa2" type="CollisionPolygon2D" parent="Colisiones"]
+[node name="Rampa2" type="CollisionPolygon2D" parent="Colisiones" unique_id=1635458864]
 polygon = PackedVector2Array(1280, 832, 1408, 768, 1408, 832)
 
-[node name="Rampa2" type="Polygon2D" parent="Visible"]
-color = Color(0.1, 0.1, 0.12, 1)
-polygon = PackedVector2Array(1280, 832, 1408, 768, 1408, 832)
-
-[node name="Rampa2Borde" type="Line2D" parent="Visible"]
-points = PackedVector2Array(1280, 832, 1408, 768)
-width = 4.0
-default_color = Color(0.45, 0.4, 0.33, 1)
-
-[node name="Rampa3" type="CollisionPolygon2D" parent="Colisiones"]
+[node name="Rampa3" type="CollisionPolygon2D" parent="Colisiones" unique_id=1157357844]
 polygon = PackedVector2Array(1472, 768, 1664, 672, 1664, 768)
 
-[node name="Rampa3" type="Polygon2D" parent="Visible"]
-color = Color(0.1, 0.1, 0.12, 1)
-polygon = PackedVector2Array(1472, 768, 1664, 672, 1664, 768)
+[node name="PlataformasOneWay" type="StaticBody2D" parent="." unique_id=1842381045]
+collision_layer = 49
 
-[node name="Rampa3Borde" type="Line2D" parent="Visible"]
-points = PackedVector2Array(1472, 768, 1664, 672)
-width = 4.0
-default_color = Color(0.45, 0.4, 0.33, 1)
-
-[node name="Tablon1" type="CollisionShape2D" parent="PlataformasOneWay"]
+[node name="Tablon1" type="CollisionShape2D" parent="PlataformasOneWay" unique_id=198179693]
 position = Vector2(1120, 678)
 shape = SubResource("R_128x12")
 one_way_collision = true
 
-[node name="Tablon1" type="ColorRect" parent="Visible"]
-offset_left = 1056
-offset_top = 672
-offset_right = 1184
-offset_bottom = 680
+[node name="Visible" type="Node2D" parent="." unique_id=2008379675]
+visible = false
+z_index = -1
+
+[node name="Roca1" type="ColorRect" parent="Visible" unique_id=123509143]
+offset_right = 1792.0
+offset_bottom = 192.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca2" type="ColorRect" parent="Visible" unique_id=1780485437]
+offset_top = 192.0
+offset_right = 672.0
+offset_bottom = 384.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca3" type="ColorRect" parent="Visible" unique_id=1715127889]
+offset_left = 1184.0
+offset_top = 192.0
+offset_right = 1792.0
+offset_bottom = 320.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca4" type="ColorRect" parent="Visible" unique_id=2020060684]
+offset_left = 960.0
+offset_top = 320.0
+offset_right = 1120.0
+offset_bottom = 384.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca5" type="ColorRect" parent="Visible" unique_id=808939494]
+offset_left = 1472.0
+offset_top = 320.0
+offset_right = 1792.0
+offset_bottom = 416.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca6" type="ColorRect" parent="Visible" unique_id=1404723565]
+offset_top = 384.0
+offset_right = 256.0
+offset_bottom = 576.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca7" type="ColorRect" parent="Visible" unique_id=1938732798]
+offset_left = 1664.0
+offset_top = 416.0
+offset_right = 1792.0
+offset_bottom = 544.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca8" type="ColorRect" parent="Visible" unique_id=1924072176]
+offset_left = 1184.0
+offset_top = 608.0
+offset_right = 1440.0
+offset_bottom = 640.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca9" type="ColorRect" parent="Visible" unique_id=1306221518]
+offset_left = 1664.0
+offset_top = 672.0
+offset_right = 1792.0
+offset_bottom = 960.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca10" type="ColorRect" parent="Visible" unique_id=544597269]
+offset_top = 704.0
+offset_right = 384.0
+offset_bottom = 960.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca11" type="ColorRect" parent="Visible" unique_id=1818859821]
+offset_left = 1600.0
+offset_top = 704.0
+offset_right = 1664.0
+offset_bottom = 960.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca12" type="ColorRect" parent="Visible" unique_id=626407405]
+offset_left = 896.0
+offset_top = 736.0
+offset_right = 1184.0
+offset_bottom = 960.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca13" type="ColorRect" parent="Visible" unique_id=1587435475]
+offset_left = 1536.0
+offset_top = 736.0
+offset_right = 1600.0
+offset_bottom = 960.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca14" type="ColorRect" parent="Visible" unique_id=1628556166]
+offset_left = 384.0
+offset_top = 768.0
+offset_right = 448.0
+offset_bottom = 960.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca15" type="ColorRect" parent="Visible" unique_id=387440215]
+offset_left = 832.0
+offset_top = 768.0
+offset_right = 896.0
+offset_bottom = 960.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca16" type="ColorRect" parent="Visible" unique_id=1537928477]
+offset_left = 1408.0
+offset_top = 768.0
+offset_right = 1536.0
+offset_bottom = 960.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca17" type="ColorRect" parent="Visible" unique_id=490425177]
+offset_left = 768.0
+offset_top = 800.0
+offset_right = 832.0
+offset_bottom = 960.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca18" type="ColorRect" parent="Visible" unique_id=78204802]
+offset_left = 1184.0
+offset_top = 800.0
+offset_right = 1248.0
+offset_bottom = 960.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca19" type="ColorRect" parent="Visible" unique_id=316920098]
+offset_left = 1344.0
+offset_top = 800.0
+offset_right = 1408.0
+offset_bottom = 960.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca20" type="ColorRect" parent="Visible" unique_id=817849056]
+offset_left = 448.0
+offset_top = 832.0
+offset_right = 512.0
+offset_bottom = 960.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca21" type="ColorRect" parent="Visible" unique_id=231402001]
+offset_left = 704.0
+offset_top = 832.0
+offset_right = 768.0
+offset_bottom = 960.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca22" type="ColorRect" parent="Visible" unique_id=395616849]
+offset_left = 1248.0
+offset_top = 832.0
+offset_right = 1344.0
+offset_bottom = 960.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca23" type="ColorRect" parent="Visible" unique_id=1721370575]
+offset_left = 512.0
+offset_top = 864.0
+offset_right = 704.0
+offset_bottom = 960.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Borde1" type="ColorRect" parent="Visible" unique_id=1296735180]
+offset_left = 960.0
+offset_top = 320.0
+offset_right = 1120.0
+offset_bottom = 324.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde2" type="ColorRect" parent="Visible" unique_id=1879240436]
+offset_left = 1184.0
+offset_top = 608.0
+offset_right = 1440.0
+offset_bottom = 612.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde3" type="ColorRect" parent="Visible" unique_id=1752752028]
+offset_left = 1664.0
+offset_top = 672.0
+offset_right = 1792.0
+offset_bottom = 676.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde4" type="ColorRect" parent="Visible" unique_id=75243731]
+offset_top = 704.0
+offset_right = 384.0
+offset_bottom = 708.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde5" type="ColorRect" parent="Visible" unique_id=154314157]
+offset_left = 896.0
+offset_top = 736.0
+offset_right = 1184.0
+offset_bottom = 740.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde6" type="ColorRect" parent="Visible" unique_id=1741687144]
+offset_left = 384.0
+offset_top = 768.0
+offset_right = 448.0
+offset_bottom = 772.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde7" type="ColorRect" parent="Visible" unique_id=288679301]
+offset_left = 1408.0
+offset_top = 768.0
+offset_right = 1472.0
+offset_bottom = 772.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde8" type="ColorRect" parent="Visible" unique_id=600044603]
+offset_left = 1184.0
+offset_top = 800.0
+offset_right = 1248.0
+offset_bottom = 804.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde9" type="ColorRect" parent="Visible" unique_id=283657094]
+offset_left = 448.0
+offset_top = 832.0
+offset_right = 512.0
+offset_bottom = 836.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde10" type="ColorRect" parent="Visible" unique_id=1165093056]
+offset_left = 1248.0
+offset_top = 832.0
+offset_right = 1280.0
+offset_bottom = 836.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde11" type="ColorRect" parent="Visible" unique_id=1224310046]
+offset_left = 512.0
+offset_top = 864.0
+offset_right = 704.0
+offset_bottom = 868.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Rampa1" type="Polygon2D" parent="Visible" unique_id=1857390771]
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(704, 832, 896, 736, 896, 832)
+
+[node name="Rampa1Borde" type="Line2D" parent="Visible" unique_id=546858909]
+points = PackedVector2Array(704, 832, 896, 736)
+width = 4.0
+default_color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Rampa2" type="Polygon2D" parent="Visible" unique_id=327689075]
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(1280, 832, 1408, 768, 1408, 832)
+
+[node name="Rampa2Borde" type="Line2D" parent="Visible" unique_id=49441829]
+points = PackedVector2Array(1280, 832, 1408, 768)
+width = 4.0
+default_color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Rampa3" type="Polygon2D" parent="Visible" unique_id=707126454]
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(1472, 768, 1664, 672, 1664, 768)
+
+[node name="Rampa3Borde" type="Line2D" parent="Visible" unique_id=1075999133]
+points = PackedVector2Array(1472, 768, 1664, 672)
+width = 4.0
+default_color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Tablon1" type="ColorRect" parent="Visible" unique_id=1800100604]
+offset_left = 1056.0
+offset_top = 672.0
+offset_right = 1184.0
+offset_bottom = 680.0
 color = Color(0.62, 0.46, 0.27, 1)
 
-[node name="Estalactita1" parent="Trampas" instance=ExtResource("estalactita")]
+[node name="Arte" parent="." unique_id=1709850632 instance=ExtResource("arte")]
+modulate = Color(0.9, 0.8, 0.88, 1)
+
+[node name="Objetos" type="Node2D" parent="." unique_id=429343486]
+
+[node name="LianaCornisa" parent="Objetos" unique_id=626897914 instance=ExtResource("liana")]
+position = Vector2(1168, 192)
+Length = 416.0
+VineScale = 0.6
+Sway = true
+
+[node name="Fogata1" parent="Objetos" unique_id=1141567233 instance=ExtResource("fogata")]
+position = Vector2(1008, 702)
+
+[node name="CantoBandidos" parent="Objetos" unique_id=703493937 instance=ExtResource("canto")]
+position = Vector2(1008, 706)
+Cantores = [NodePath("../../Enemigos/Bandido1_1"), NodePath("../../Enemigos/Bandido2_1")]
+Oyentes = [NodePath("../../Enemigos/Perrito1")]
+
+[node name="CofreCornisa" parent="Objetos" unique_id=1866067176 instance=ExtResource("cofre")]
+position = Vector2(1392, 606)
+SkinIndex = 2
+GoldReward = 120
+
+[node name="CofreLiana" parent="Objetos" unique_id=170262220 instance=ExtResource("cofre")]
+position = Vector2(1008, 318)
+SkinIndex = 2
+GoldReward = 250
+
+[node name="Trampas" type="Node2D" parent="." unique_id=788006492]
+
+[node name="Estalactita1" parent="Trampas" unique_id=180987453 instance=ExtResource("estalactita")]
 position = Vector2(624, 384)
-RockTexture = ExtResource("tx_estalactita1")
 Length = 111.0
 Width = 40.0
 RockColor = Color(0.12, 0.19, 0.14, 1)
 ShadowColor = Color(0.03, 0.07, 0.05, 1)
 HighlightColor = Color(0.42, 0.53, 0.44, 1)
+RockTexture = ExtResource("tx_estalactita1")
 
-[node name="Estalactita2" parent="Trampas" instance=ExtResource("estalactita")]
+[node name="Estalactita2" parent="Trampas" unique_id=15500299 instance=ExtResource("estalactita")]
 position = Vector2(808, 192)
-RockTexture = ExtResource("tx_estalactita2")
 Length = 117.0
 Width = 40.0
 RockColor = Color(0.12, 0.19, 0.14, 1)
 ShadowColor = Color(0.03, 0.07, 0.05, 1)
 HighlightColor = Color(0.42, 0.53, 0.44, 1)
+RockTexture = ExtResource("tx_estalactita2")
 
-[node name="Fogata1" parent="Objetos" instance=ExtResource("fogata")]
-position = Vector2(1008, 702)
+[node name="Enemigos" type="Node2D" parent="." unique_id=611666229]
 
-[node name="CantoBandidos" parent="Objetos" instance=ExtResource("canto")]
-position = Vector2(1008, 706)
-Cantores = Array[NodePath]([NodePath("../../Enemigos/Bandido1_1"), NodePath("../../Enemigos/Bandido2_1")])
-Oyentes = Array[NodePath]([NodePath("../../Enemigos/Perrito1")])
-
-[node name="Bandido1_1" parent="Enemigos" instance=ExtResource("bandido1")]
+[node name="Bandido1_1" parent="Enemigos" unique_id=1573500383 instance=ExtResource("bandido1")]
 position = Vector2(976, 693)
+Backstabbable = true
 
-[node name="Bandido2_1" parent="Enemigos" instance=ExtResource("bandido2")]
+[node name="Bandido2_1" parent="Enemigos" unique_id=1629991049 instance=ExtResource("bandido2")]
 position = Vector2(1136, 695)
+Backstabbable = true
 
-[node name="Perrito1" parent="Enemigos" instance=ExtResource("perrito")]
+[node name="Perrito1" parent="Enemigos" unique_id=350400009 instance=ExtResource("perrito")]
 position = Vector2(944, 701)
 
-[node name="Murcielago1" parent="Enemigos" instance=ExtResource("murcielago")]
+[node name="Murcielago1" parent="Enemigos" unique_id=1756327995 instance=ExtResource("murcielago")]
 position = Vector2(1328, 332)
 StartsAsleep = true
 
-[node name="Murcielago2" parent="Enemigos" instance=ExtResource("murcielago")]
+[node name="Murcielago2" parent="Enemigos" unique_id=625186743 instance=ExtResource("murcielago")]
 position = Vector2(464, 396)
 StartsAsleep = true
 
-[node name="CofreCornisa" parent="Objetos" instance=ExtResource("cofre")]
-position = Vector2(1392, 606)
-GoldReward = 120
-SkinIndex = 2
-
-[node name="HaciaBosque" parent="." instance=ExtResource("transicion")]
+[node name="HaciaBosque" parent="." unique_id=1333545344 instance=ExtResource("transicion")]
 position = Vector2(15, 704)
 TargetScenePath = "res://scenes/world/Mapas/BosqueLobos1.tscn"
 TargetSpawnPosition = Vector2(1464, 263)
-Width = 30
-Height = 200
+Width = 30.0
+Height = 200.0
 
-[node name="HaciaCueva2" parent="." instance=ExtResource("transicion")]
+[node name="HaciaCueva2" parent="." unique_id=1771052666 instance=ExtResource("transicion")]
 position = Vector2(1777, 672)
 TargetScenePath = "res://scenes/world/Mapas/Cueva1/InteriorCueva2Esmeralda.tscn"
 TargetSpawnPosition = Vector2(80, 312)
-Width = 30
-Height = 200
+Width = 30.0
+Height = 200.0
 
-[node name="Player" parent="." instance=ExtResource("jugador")]
+[node name="Player" parent="." unique_id=1500867073 instance=ExtResource("jugador")]
 position = Vector2(112, 664)
-
