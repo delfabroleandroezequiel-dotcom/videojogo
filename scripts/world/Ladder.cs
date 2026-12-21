@@ -6,6 +6,9 @@ public partial class Ladder : Area2D
 {
 	[Export] public float Length = 128f;
 	[Export] public float Width = 20f;
+	// Ability the player needs to grab it (empty = anyone). Vine sets it to the miner's gloves; the
+	// player says MissingVineThoughts when he reaches for it without them.
+	[Export] public string RequiredAbility = "";
 	[Export] public Texture2D LadderTexture;
 	[Export] public float VisualWidth = 48f;
 

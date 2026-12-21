@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/RaizHundible.tscn" id="raiz"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/RaicesBordes/RaizPlataforma.png" id="tx"]
+
+[node name="RaizHundibleRaices" instance=ExtResource("raiz")]
+RootColor = Color(0, 0, 0, 0)
+
+[node name="Arte" type="NinePatchRect" parent="."]
+texture_repeat = 2
+offset_left = -49.0
+offset_top = -4.0
+offset_right = 49.0
+offset_bottom = 26.0
+mouse_filter = 2
+texture = ExtResource("tx")
+patch_margin_left = 24
+patch_margin_right = 24
+axis_stretch_horizontal = 1

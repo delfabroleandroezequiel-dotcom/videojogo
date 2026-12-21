@@ -1623,6 +1623,9 @@ public partial class Player : CharacterBody2D
 	// array holds translation keys, spoken in rotation (voice from Voces/<locale>/<KEY>.mp3 + a
 	// floating subtitle). ThoughtCooldown keeps it from nagging on every touch.
 	[Export] public string[] MissingRopeSwingThoughts = { "PENSAR_SOGA_SIN_GUANTES_1", "PENSAR_SOGA_SIN_GUANTES_2" };
+	// Reaching for a vine (a Ladder with RequiredAbility) without that ability. Only the first rope
+	// line: the second one names the rope.
+	[Export] public string[] MissingVineThoughts = { "PENSAR_SOGA_SIN_GUANTES_1" };
 	[Export] public float ThoughtCooldown = 8f;
 	[Export] public float ThoughtHeight = 95f;
 	private float _thoughtCooldownTimer;
@@ -2469,7 +2472,10 @@ public partial class Player : CharacterBody2D
 		if (_latchLadderOnSpawnTimer > 0f)
 			_latchLadderOnSpawnTimer -= (float)delta;
 
-		if (_ladder != null && !_isClimbing && _latchLadderOnSpawnTimer > 0f)
+		bool ladderLocked = _ladder != null && !string.IsNullOrEmpty(_ladder.RequiredAbility)
+			&& !_abilities.Has(_ladder.RequiredAbility);
+
+		if (_ladder != null && !_isClimbing && _latchLadderOnSpawnTimer > 0f && !ladderLocked)
 		{
 			_latchLadderOnSpawnTimer = 0f;
 			_isClimbing = true;
@@ -2484,8 +2490,15 @@ public partial class Player : CharacterBody2D
 			// Once latched, down still climbs down (see climbInput below).
 			if (!_isClimbing && _ladderGrabLockout <= 0f && Input.IsActionPressed("move_up"))
 			{
-				_isClimbing = true;
-				SnapToLadder();
+				if (ladderLocked)
+				{
+					SayThought(MissingVineThoughts);
+				}
+				else
+				{
+					_isClimbing = true;
+					SnapToLadder();
+				}
 			}
 		}
 		else

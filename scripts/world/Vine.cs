@@ -79,6 +79,9 @@ public partial class Vine : Node2D
 	// handles it. ClimbWidth is how close (horizontally) the player has to be to grab it.
 	[Export] public bool Climbable = true;
 	[Export] public float ClimbWidth = 20f;
+	// Green vines need the miner's gloves (same ability as the swing rope; user's call, 2026-12-20).
+	// Empty = anyone can climb it.
+	[Export] public string RequiredAbility = "rope_swing";
 
 	private const int Segments = 12;
 
@@ -160,6 +163,7 @@ public partial class Vine : Node2D
 			Name = "ClimbZone",
 			Length = _length,
 			Width = ClimbWidth,
+			RequiredAbility = RequiredAbility,
 			CollisionLayer = 0,
 			CollisionMask = 2,
 			Position = new Vector2(0f, _length / 2f),

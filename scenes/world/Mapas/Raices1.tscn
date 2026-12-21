@@ -17413,7 +17413,7 @@ position = Vector2(-152, 312)
 
 [node name="HaciaRaices02" parent="." instance=ExtResource("11_transicion")]
 position = Vector2(-755, -330)
-TargetScenePath = "res://scenes/world/Mapas/Raices/Raices02_Enredo.tscn"
-TargetSpawnPosition = Vector2(2440, -40)
+TargetScenePath = "res://scenes/world/Mapas/RaicesNueva/RaicesN02_Enredo.tscn"
+TargetSpawnPosition = Vector2(2576, -40)
 Width = 20.0
 Height = 140.0

@@ -18,6 +18,8 @@ public partial class EspinasRetractiles : Node2D
 	// Seconds into the cycle at start, so neighbours can be put out of step.
 	[Export] public float Phase;
 	[Export] public float VineScale = 0.3f;
+	// Passed to the inner ThornVine, so each zone can recolour the green thorns.
+	[Export] public Color Tint = Colors.White;
 
 	private enum Stage { Retracted, Warning, Out, Retracting }
 
@@ -32,6 +34,7 @@ public partial class EspinasRetractiles : Node2D
 		var thorn = GD.Load<PackedScene>(ThornScenePath).Instantiate<Node2D>();
 		thorn.Set("Width", Length);
 		thorn.Set("VineScale", VineScale);
+		thorn.Set("Tint", Tint);
 		_pivot.AddChild(thorn);
 		SetScale(0.001f);
 		_timer = RetractedTime - Mathf.PosMod(Phase, CycleLength());

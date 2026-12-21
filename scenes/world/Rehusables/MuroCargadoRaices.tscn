@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/MuroCargado.tscn" id="muro"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/RaicesKit/MuroCargadoRaices.png" id="tx"]
+
+[node name="MuroCargadoRaices" instance=ExtResource("muro")]
+ShowFill = false
+AlwaysShowCracks = false
+
+[node name="Arte" type="Sprite2D" parent="."]
+show_behind_parent = true
+texture_filter = 1
+position = Vector2(0, 4)
+texture = ExtResource("tx")
