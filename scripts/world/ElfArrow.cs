@@ -13,6 +13,9 @@ namespace Metroidvania.World;
 public partial class ElfArrow : Area2D
 {
 	[Export] public float Speed = 420f;
+	// Pulls the arrow down (px/s²) so it flies in an arc and turns to follow it. 0 = straight, as
+	// every archer had it. BandidaRubia lobs hers with it; a parried arrow flies straight back.
+	[Export] public float Gravity = 0f;
 	[Export] public float Lifetime = 2.2f;
 	[Export] public float KnockbackForce = 160f;
 	// Fraction of the shooter's AttackPower each arrow deals — multi-arrow volleys pass their own
@@ -74,6 +77,14 @@ public partial class ElfArrow : Area2D
 		if (_done)
 			return;
 
+		if (Gravity > 0f && !_reflected)
+		{
+			Vector2 velocity = _direction * Speed;
+			velocity.Y += Gravity * (float)delta;
+			Speed = velocity.Length();
+			_direction = velocity / Speed;
+			Rotation = _direction.Angle();
+		}
 		GlobalPosition += _direction * Speed * (float)delta;
 		RecordTrailPoint();
 

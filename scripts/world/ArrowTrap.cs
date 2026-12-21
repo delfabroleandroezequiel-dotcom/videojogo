@@ -7,8 +7,9 @@ namespace Metroidvania.World;
 // forever, starting FireInterval - StartOffset seconds after _Ready. StartOffset is what
 // ArrowTrapAccordion staggers per instance — 0 on every trap fires them all in sync ("todas
 // juntas"), a growing offset per trap fires them as a wave ("accordion") — same knob SpikeTrap
-// exposes for the same reason. No visual of its own: dress the wall hole with real art
-// separately, this piece only owns the firing logic and the muzzle point.
+// exposes for the same reason. The "Boca" sprite is the stone launcher the arrows come out of
+// (so they don't appear out of thin air); _Ready turns it to face Direction. The art faces right
+// with its hole BocaHole px from the sprite's centre, so the hole lands on the Muzzle.
 public partial class ArrowTrap : Node2D
 {
 	[Export] public PackedScene ProjectileScene;
@@ -30,9 +31,33 @@ public partial class ArrowTrap : Node2D
 
 	private float _timer;
 
+	private const float BocaHole = 17f;
+
 	public override void _Ready()
 	{
 		_timer = FireInterval - StartOffset;
+		OrientBoca();
+	}
+
+	// Horizontal shots mirror the art (moss stays on top); vertical ones rotate it a quarter turn.
+	private void OrientBoca()
+	{
+		Sprite2D boca = GetNodeOrNull<Sprite2D>("Boca");
+		if (boca is null || Direction == Vector2.Zero)
+			return;
+		Vector2 dir = Direction.Normalized();
+		Vector2 muzzle = GetNode<Marker2D>("Muzzle").Position;
+		boca.Position = muzzle - dir * BocaHole;
+		if (Mathf.Abs(dir.X) >= Mathf.Abs(dir.Y))
+		{
+			boca.FlipH = dir.X < 0f;
+			boca.Rotation = 0f;
+		}
+		else
+		{
+			boca.FlipH = false;
+			boca.Rotation = dir.Angle();
+		}
 	}
 
 	public override void _Process(double delta)

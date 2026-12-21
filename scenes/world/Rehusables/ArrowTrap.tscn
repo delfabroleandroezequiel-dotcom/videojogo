@@ -2,9 +2,15 @@
 
 [ext_resource type="Script" path="res://scripts/world/ArrowTrap.cs" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/ArrowProjectile.tscn" id="2_projectile"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/Trampas/BocaFlechas.png" id="3_boca"]
 
 [node name="ArrowTrap" type="Node2D"]
 script = ExtResource("1_script")
 ProjectileScene = ExtResource("2_projectile")
 
 [node name="Muzzle" type="Marker2D" parent="."]
+
+[node name="Boca" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-17, 0)
+texture = ExtResource("3_boca")
