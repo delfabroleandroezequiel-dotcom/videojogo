@@ -165,6 +165,11 @@ En 2D no hay lentes ni ángulos: los planos se arman con **zoom + punto de foco 
     - **Derrota → fase bestial:** de rodillas: "Espera... fue ella. Yo no quería, ¿me oyes?" 1.5 s. La voz doble se ríe: "Mentira. Sí quería." y se transforma.
     - **Muerte:** "Llévatela... Igual llegaste tarde." (siembra lo que le espera a Nix; confirmar con el autor).
     - **Repetida:** si ya se vio, sólo las líneas 5 y 6.
+- `CinematicaVerdugo` en InteriorCueva7Esmeralda (2026-12-26, idea y líneas elegidas por el autor): **Delfrad entiende que los muertos son comida de algo que está abajo.** Unos 19 s sin voz.
+    - **Disparo:** `ZonaCinematicaVerdugo` en el balcón, una vez por partida (`cine_verdugo_pila`). `RinconVerdugo.cs` deja quietos y enfrentados a los dos bandidos y después los suelta.
+    - **Puesta:** plano general de la pila → los dos (zoom 1.8): "Déjame quemarlos..." / "No. Lo de abajo no come ceniza." → inserto de la compuerta: algo se mueve abajo (`Patas`, temblor corto) → vuelve a los dos: "¿Y cuando se acaben?" / 0.6 s / "Baja el que pregunta."
+    - **Al ver al jugador**, el verdugo dice "Este le gustará más." (una vez por visita, sin quitar el control).
+    - **Aprendido:** un personaje oscuro se pierde contra una pila detallada: dejarlo contra el fondo vacío y poner solo al de la antorcha delante de los cuerpos.
 - **Pasos nuevos:** `StepAnimate.Backwards` (una caída al revés se lee como levantarse), `StepMeteor` (un meteoro inofensivo con tiempo propio) y `StepActorOffset` (corre el dibujo de un actor sin mover su cuerpo, para acostarlo en una cama o bajarlo de un salto; puede esconder la capa).
 - **`CinematicaApertura` en Casa1:** Delfrad arranca acostado en la cama (dibujo corrido 55, -46, sin capa) y se levanta después de la última línea de Arthur.
 

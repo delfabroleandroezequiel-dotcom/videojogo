@@ -79,6 +79,14 @@ Cada vez que toque el canal, trabajo con el rol de **estratega de contenido y ed
 
 Producción: se graba en cada sesión de prueba y se editan los 7 de la semana de una sola vez.
 
+**Formato "pregunta fija" (el autor confirmó el 2026-12-25 que le sirvió en Jekyria; faltan los números):**
+- ~10 s, 1080×1920 a 60 fps, fondo negro. El juego va recortado en una franja casi cuadrada en el medio.
+- Una sola pregunta en inglés, en dos líneas arriba, **fija de principio a fin**. Letra Anton blanca con borde negro, que entra con un destello blanco de menos de 0.5 s.
+- 2 o 3 planos: primero la situación, después el golpe o la pelea. Sin cierre.
+- Los dos primeros (el minero arrodillado y el jefe dorado) usaron "Did you catch the reference?".
+- Variante para medir si gusta una mecánica: nombrarla y pedir una postura. Primera prueba: "Minecart boss fight: yes or no?" (`Marketing/Canal/ShortsJekyria/HugeSnake_YesOrNo.mp4`, sin publicar al 2026-12-25). La acción arranca en el segundo 0, así que la pregunta no carga sola con el gancho.
+- Recortar fuera del cuadro el HUD y la marca "Activar Windows" de las grabaciones.
+
 **Estructura:**
 1. **Segundo 0: la acción ya empezó.** Nada de logo, nada de "hola". El primer cuadro tiene que ser el momento más fuerte o su inicio inmediato (el jefe cargando el ataque, el prota a punto de morir).
 2. **Texto de gancho en pantalla** en los primeros 1–2 s, corto, legible en el celular: "Este jefe no perdona un solo error".
@@ -252,6 +260,12 @@ En los dos se aplica la lección del devlog de Malenia: el jefe famoso tiene que
   - **Curva:** subió en escalón alrededor del día 1.5–2 (de ~15 a ~55 vistas), siguió creciendo despacio hasta ~75 y desde el día ~3 queda casi plana. Es el mismo goteo de ~150–200 impresiones/día que Bowser (742 a las 90 h).
   - **Lectura:** la fórmula de franquicia + superlativo visible todavía no cambió la distribución. El CTR de 3.0% queda en el piso del umbral de 3–4.5%. Lo nuevo es la duración: 2.0 h / 81 vistas da **~1:29 de media (~23%)**, contra 57% de Bowser y ~60% del gigante de 29K. Falta separar las causas: si son vistas cortas desde un short enlazado, el promedio engaña; si las vistas interesadas desde impresiones también se van temprano, el problema está en la apertura o el ritmo. **Próximo paso:** mirar retención a 30 s y vistas interesadas con su duración media. La miniatura es la palanca más directa (Probar y comparar de Studio). No dar veredicto antes de los 28–30 días: el de 29K despegó cerca del día 20.
   - **Por qué el canal "parece muerto":** los ~11K suscriptores son público de shorts y no miran largos (4 vistas desde canales de usuario, casi nada de notificaciones; 2.6% habituales en el diagnóstico). Cada largo arranca en frío y depende de que la página principal lo pruebe con desconocidos.
+- **Lectura pública de Bozz Killer (25 dic 2026, sin Studio; 11,9K suscriptores):**
+  - **"Lo olvidado" no funcionó en largos:** Jefes olvidados de Mario 211 vistas (3 semanas), de Sonic 145 (2 semanas). Contradice la fórmula del 16 nov: no proponer más largos de "olvidado/borrado" sin datos nuevos. DLC de Silksong: 390 (10 días).
+  - **Lo que sí funcionó son rankings de jefes:** gigante 29K, aura de FromSoftware 5,8K, rápido 5,4K, dragón de From 5,4K, más difícil de Blasphemous 4,5K, "TRAMPA" 3,5K, "6 jefes de Cuphead que son un ROBO" 2,9K. Desde hace ~5 meses casi ningún largo pasa de 1K, tampoco con esa fórmula, salvo Breaking Bad y "mejor Souls" (1,9K cada uno).
+  - **Curiosidades de Mario/Cuphead en largo:** 245 a 1,2K. Eso rinde en shorts, no en largos.
+  - **Shorts:** Cuphead suele andar cerca de 30K; Mario llega a 30K pero cae más seguido a 4-10K.
+  - Bowser y Gigantes de Sonic no aparecen en la pestaña pública de videos.
 - **Diagnóstico de nicho de Bozz Killer (Studio, 16 nov 2026, últimos 28 días):**
   - **Datos:** público mensual 224.9K y +328 suscriptores. Nuevos 60.5%, ocasionales 36.9%, habituales 2.6%, campana 1.6%.
     - "Popular entre públicos nuevos": shorts de Mario y Cuphead con 20–27K cada uno.

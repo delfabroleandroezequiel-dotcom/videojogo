@@ -29,6 +29,7 @@ Documento vivo con todo lo que hace falta para diseñar o tocar la IA de un enem
 | `EnemyCombatCoordinator` | `scripts/world/EnemyCombatCoordinator.cs` | Cupo de atacantes simultáneos: `TryAcquireAttackSlot` / `ReleaseAttackSlot` (si no hay cupo, esperar). |
 | Parry → stun | `Enemy.RegisterParried` | Con `ParriesToStun` parries (un parry perfecto cuenta 2) se aturde `StunDuration`, y se lo puede ejecutar. |
 | Poise | `Enemy.TakePoiseDamage` | Postura que se rompe con golpes; el flinch solo aplica a `MeleeEnemy`, el resto tiene hiperarmadura. |
+| Patada del jugador | `Enemy.OpenGuard`, `Enemy.ShrugsOffKick` | Todo enemigo nuevo que bloquee debe sobrescribir `OpenGuard`: soltar la guardia los segundos pedidos, sin contraataque, y devolver `true`. Si ataca con su propia corrutina (no `MeleeEnemy`), sobrescribir `OnKicked` para cortar el ataque; si es pesado, `ShrugsOffKick => true`. |
 | `GuerreroReino` | `scripts/world/GuerreroReino.cs` | Base abstracta de los guerreros de Enterbill y Radem (subclase de `MeleeEnemy`). No tiene movimientos propios: cada soldado define `Kit()`. Aporta el ciclo del ataque (cupo, cooldown + `ExtraCooldown`, corte limpio si lo aturden, ejecutan o estremecen) y `Wait()`, que devuelve `false` en esos casos. También `Strike(anim, desde, hasta, cuadroGolpe, alcance, tamaño, ...)` (el hitbox se prende solo en el cuadro dibujado, con forma propia por instancia), `Telegraph`, `Lunge`, la estela en el color del reino, `ShieldUp` + `FrontShieldDefense` (escudo frontal) y las voces "Alerta" (al verte) y "Ataque". |
 | `LoboBase` | `scripts/world/Lobos/LoboBase.cs` | Base abstracta de los lobos (subclase de `MeleeEnemy`). Sin movimientos propios: cada lobo define `Kit()`. Aporta el ciclo del ataque (cupo, cooldown, `NextCooldown` para un lobo que solo se reposicionó, corte limpio si lo aturden), `Bite()` (estocada con mordida medida por cuadro: `BiteHitFrame`, `BiteReach`, `BiteY`) y `Pounce()` (salto apuntado), `RushIn`, `HopBack`, merodeo con amagos (`ProwlMoveX`), `Think()` por cuadro para reacciones, la manada (`PackMates`, `Hasten`, `Scare`), esconderse (`SetHidden`: invisible e invulnerable) con `TryTeleportTo` (piso a la misma altura, sin paredes en medio) y efectos procedurales (`SpawnPuffs`, `SpawnGlow`, `SpawnRing`). |
 | `ProyectilArqueado` | `scripts/world/ProyectilArqueado.cs` | Proyectil con gravedad, sin sprite (asta `Line2D` y punta `Polygon2D`): se clava donde falla y, con `GroundFireScene`, deja fuego. Lo usan la jabalina y la flecha incendiaria. |
@@ -116,6 +117,13 @@ Bandido pelado, traje gris, pata de palo (PixelLab, 2026-12-10). Élite: 90 de v
 - **Furia:** con la mitad de la vida o menos, las ráfagas son de 4 flechas y un 20% más rápidas.
 - **Voz:** `Voice/ArqueroPataPalo/Burla N` (inglés) al detectar al jugador y a veces antes de una ráfaga, con un enfriamiento de 4 s; `Golpeado` y `Muerte` siguen la regla de pocos quejidos.
 - **Prueba:** `test_arquero.gd` (Player real sobre un piso; de lejos cuenta los impactos y las flechas vivas, después lo deja pegado para ver `puno` y `salto`).
+
+### Arañas chicas (`SpiderEnemy.cs` + `SpiderEnemySeda.cs`, 2026-12-22)
+- **Espera fuera de la espada:** mientras no puede atacar se queda a 125-155 px (la espada llega a ~115). Solo entra para morder o saltar.
+- **Esquive:** lee el espadazo una vez por golpe (`IsAttacking` con marca) y sale despedida hacia atrás; acorralada, salta por encima del jugador. `EvadeChance` 0.75, `EvadeCooldown` 1.5 s: ese enfriamiento es la abertura. Nunca esquiva mientras ataca. Medido: libre, 1 de 24 golpes; atacando, 29 de 29. Antes entraban 94 de 96.
+- **Contraataque:** si el jugador falla, sale de un dash o está envuelto, le salta encima.
+- **Seda:** animación `spit`, sale en el cuadro 5 (0,42 s de aviso). Atrapa 2,2 s como máximo o 4 toques de ataque. Se evita con roll, dash, parry, una pared o pegándole durante el aviso. Reloj compartido (`_sedaGrupoHasta`): tras un capullo, 5 s sin sedas de ninguna araña chica. Las crías de la pelea del jefe no la tiran (`TiraSeda = false`).
+- **Sonidos:** `Voice/AranaChica`, hechos con los de la gigante más agudos y bajos. `Enemy.SonidoPaso()` es virtual para cuerpos que no suenan a botas.
 
 ### Otros con IA propia, para consultar
 - **Bandido5:** salto y explosiones con `GroundSlamFx`.

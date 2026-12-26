@@ -1,6 +1,6 @@
 # Diseño de niveles — guía del diseñador
 
-Documento vivo. **Leerlo antes de armar, generar o tocar cualquier mapa** (greybox, trampas, zonas nuevas, atajos, secretos) y sumarle lo que se aprenda en cada uno. Última actualización: 2026-12-20.
+Documento vivo. **Leerlo antes de armar, generar o tocar cualquier mapa** (greybox, trampas, zonas nuevas, atajos, secretos) y sumarle lo que se aprenda en cada uno. Última actualización: 2026-12-23.
 
 El mapa grande del mundo (actos, tramos, llaves y cerraduras) vive en **`Diseno/DisenoMundo.md`**. Este documento es el oficio de cada sala y cada zona.
 
@@ -54,15 +54,18 @@ Decorar o poner enemigos antes de cerrar la geometría obliga a rehacerlo cada v
 - **Diagonales:** meter rampas (2:1, como mucho 3:2) entre descansos planos. Que no sea todo recto.
 
 **Números del jugador (para calcular, no adivinar):**
-- Salto simple: unos **89 px de alto** y **178 px de largo**.
+- Salto simple: unos **92 px de alto** y **163 px de largo** al mismo nivel (medido en el juego el 2026-12-23); unos 145 si el destino está 32 px más arriba y 125 si está 64 (calculado). *Los 178 de antes eran de cuando se caía con la misma gravedad que se subía.*
+- Doble salto (el segundo en el punto más alto): unos **183 px de alto** (medido) y **277 px de largo** (calculado).
+- Dash: **146 px**, solo horizontal, sin caer mientras dura; también sirve en el aire. Salto + dash: unos **300 px**.
 - Ciclo de dash: **0.78 s**.
-- Gravedad 900 sin velocidad terminal, y la cámara muestra solo unos 200 px hacia abajo: las caídas largas no se leen. Diseñarlas como tramos cortos de "leer y comprometerse" (~320 px) con repisas seguras.
+- Gravedad 900 al subir y 1530 al caer, con tope de caída de 560 px/s, y la cámara muestra solo unos 200 px hacia abajo: las caídas largas no se leen. Diseñarlas como tramos cortos de "leer y comprometerse" (~320 px) con repisas seguras.
 - Al caer de una repisa quedás pegado a su costado hasta que la cabeza la pasa (~60 px): un pincho de pared va al menos ~200 px debajo.
 
 **Conexiones:**
 - La zona del `LevelTransition` está ~47 px por encima del nodo.
 - El punto de llegada, al menos a **140 px** de la salida (si no, el input sostenido te devuelve).
 - Sin `SavePoint` en el mapa, morir te manda al último guardado o a Casa1.
+- **Caminos en profundidad (a prueba, 2026-12-22, solo BosqueLobos3 ↔ CaminoDesierto1):** el que se va al fondo se toma con ↑ y el que viene hacia la cámara con ↓ (E también sirve). En `LevelTransition`: `Camino` = AlFondo / ALaCamara y `CaminoDestino` = hasta dónde camina el dibujo. La vuelta se dibuja como un sendero que se abre hacia el borde de abajo (`SenderoBajada.png`), con cartel propio y luz desde el sendero, no con el haz del cielo. El piso sigue siendo sólido: se puede pasar de largo.
 
 **Escenas:**
 - Raíz con `LevelBootstrap`. Nombres de escenas y nodos en castellano.
@@ -320,7 +323,7 @@ Probado sin pantalla (cada pieza por separado). **Sigue pendiente:** el Lobo de 
 
 ## 6e. Aprendido de videos de diseño (2026-11-25, pedido del autor)
 
-Vistos completos (transcripción): **"Super Mario 3D World's 4 Step Level Design"** (GMTK), **"Why You (Probably) Didn't Get Lost in Metroid Dread"** (Boss Keys) y **"The World Design of Hollow Knight"** (Boss Keys). Pendientes por bloqueo de YouTube: "Level Design Workshop: Designing Celeste" (GDC) y "Ten Principles for Good Level Design" (GDC).
+Vistos completos (transcripción): **"Super Mario 3D World's 4 Step Level Design"** (GMTK), **"Why You (Probably) Didn't Get Lost in Metroid Dread"** (Boss Keys) y **"The World Design of Hollow Knight"** (Boss Keys). La charla de Celeste (GDC) ya está leída: ver §6r. Pendiente por bloqueo de YouTube: "Ten Principles for Good Level Design" (GDC).
 
 **1. Cada sala, una historia en 4 tiempos (Mario 3D World, kishōtenketsu).**
 - **Presentación segura:** la idea nueva aparece donde fallar no castiga (en Mario, caés a un piso de abajo y no perdés la vida).
@@ -627,11 +630,10 @@ Las vagonetas que ya existen se repiensan aparte.
 - **Largo de verdad:** velocidad constante de 560 px/s (subida de 300 el 2026-12-19, pedido del autor: "más rápido", "más aún"; el generador estira todo por VEL/300 para mantener los tiempos), unos 3 minutos y ~100.000 px. Postes detrás y
   siluetas delante pasan rápido y venden la velocidad.
 - **Escalón 1:** vigas bajas (agacharse), escombros (saltar con la vagoneta) y murciélagos.
-- **Escalón 2:** el veneno corre debajo y de él saltan géiseres (`GeiserVeneno`, se esquivan saltando);
-  **nunca pozos**. En el medio va el cambio de vía saltando: sobre tu vía cae una cortina de veneno que
-  no se salta, así que saltás a la vagoneta que corre a la par en la vía de arriba, y volvés a bajar
-  antes de que esa vía se corte. Para llegar arriba (96 px), la vagoneta de la carrera te lanza más alto
-  que el salto a pie (`ImpulsoSaltoJinete`); para bajar: abajo + salto, como en una plataforma.
+- **Escalón 2** (~45 s): el veneno corre debajo y de él saltan géiseres (`GeiserVeneno`, se esquivan
+  saltando), primero de a uno y después de a dos; **nunca pozos**. El cambio de vagoneta en marcha con la
+  cortina de veneno alta **se sacó el 2026-12-23** (al autor no le gustaba): se recortaron 250 celdas
+  (8.000 px, ~14 s) y todo lo que sigue se corrió igual. La carrera entera dura ~2 min 45 s.
 - **Escalón 3:** la serpiente gigante (`SerpienteCarrera`, arte PixelLab 2026-12-19 en `assets/external/Chars/PixelLab/SerpienteCarrera/`: persigue en loop, abre la boca de aviso al acercarse, muerde)
   sale del veneno y persigue. Se acerca sola, cada vez más rápido, y cada golpe la empuja para atrás.
   **Si te alcanza te come: muerte.**
@@ -639,6 +641,25 @@ Las vagonetas que ya existen se repiensan aparte.
   la carrera vuelve ahí, ya andando, y no a la hoguera. El dato vive solo en la sesión (`SaveManager`).
 - En la carrera el jugador no puede salirse de la cubierta (`MineCart.JineteFijo`) y los golpes no
   empujan: es de saltar, agacharse y pegar.
+- **Arte (2026-12-23):** el fondo faltaba porque era una sola imagen con parallax 0.9: en 94.000 px se corre
+  9.400 y queda atrás. **En salas muy largas el fondo se repite** (espejado, sin costura) y se suma la capa
+  de siluetas; lo hace `tools/salas/terminar_carrera.py`, siempre después de exportar, vestir y enchufar.
+  `CarreraVagoneta` arma con piezas del kit los marcos con faroles, el puente de caballetes sobre el veneno
+  y las siluetas de adelante. El punto de control es un farol que se enciende al pasar.
+- **Antesala (2026-12-23, pedido del autor):** antes de la vagoneta hay mineros muertos y uno sin piernas que se
+  arrastra alejándose de la vía y avisa que no te subas; si subís igual, grita (`AvisoMineros.tscn`,
+  `MineroArrastrado.cs`, frases `AMB_MINERO_VIA_*`). Por eso la vagoneta arranca en la celda 22 y no en la 8.
+- **Vía limpia (2026-12-23, pedido del autor):** no se distinguía la basura del decorado. Regla: sobre los rieles
+  solo hay obstáculos. `terminar_carrera.py` saca toda la utilería y los bichos del piso entre la vagoneta y la
+  estación; el escombro tiene arte propio, claro y con filo cálido (`EscombroVia.png`, `escombro_via.py`), y las
+  siluetas de adelante no pasan delante de un obstáculo.
+- **El prota grita** "¡Oh, Dios mío!" la primera vez que sale la serpiente (`PENSAR_SERPIENTE_DIOS`); no se repite al
+  reaparecer en el punto de control.
+- **Serpiente en silueta (2026-12-23, elegida por el autor):** cuerpo casi negro; ojo, dientes, baba y filo verde brillan
+  sin sombra (`silueta_serpiente.py`; los originales quedan en la carpeta). Al pegarle se enciende verde.
+- **Persecución escapable (2026-12-23, "me termina morfando"):** la espada llega apenas abre la boca (el hocico cuenta como
+  cabeza), con la boca abierta se acerca al 70%, acercamiento 50→80 px/s (era 60→110) y cada golpe la aleja 260 px (era 190).
+  Un bot que reacciona entre 0,2 y 0,6 s escapa siempre; sin pegarle, te come. Tarascón propio: `Voice/SerpienteCarrera`.
 
 ## 6n. Las Raíces nuevas, lote 1 (2026-12-20)
 
@@ -674,6 +695,24 @@ Aprendido:
 - **La celda de una raíz que se hunde es donde se para el jugador**, no la del piso: con la del piso quedó metida en el barro (Espinas).
 - **Un descanso sobre el borde de una repisa tapa el salto** (Chimenea): el verificador lo marcó como golpe de cabeza.
 - Pisos por pantalla quedó entre 1,6 y 2,3. Afterimage pide 3 o más; con isletas sueltas sobre barro cuesta. Pendiente para el pulido: sumar repisas a distintas alturas.
+
+## 6o. El camino del desierto (2026-12-22, pedido del autor: "5 mapas hasta la pirámide")
+
+Cinco salas entre `CaminoDesierto1` y `CaminoDesierto`, en `scenes/world/Mapas/Desierto/`. Kit del tramo: guantes y doble salto. Las genera `tools/salas/salas_desierto.py`.
+
+| Sala | Idea | Piezas |
+|---|---|---|
+| 01 Linde | La arena no es piso | Movediza corta para aprender, losas que se hunden, nicho con muro cargado (se ve antes de tener el ataque de Ovre) |
+| 02 Oasis | Descanso y cruce | Hoguera, lugar para la choza de Ovre, reja del atajo (se abre con palanca desde el lado alto) |
+| 03 Cañón | Bajar y volver a subir | Losas rotas, plataforma móvil, corriente térmica, cofre abajo; ruta alta de una sola mano (este → oeste) |
+| 04 Tormenta | Esperar el momento | Ráfagas y cascadas de arena sobre pilares; arriba empieza la ruta alta que vuelve al Oasis |
+| 05 Escalinata | Entrada a la Pirámide | Roca que rueda, rampas, cripta lateral con cofre |
+
+- **La Pirámide crece en el horizonte sala a sala** (escala `s.piramide`): el objetivo se ve desde la primera.
+- **Un enemigo a menos de ~10 celdas de una llegada te pega al entrar y te devuelve por la salida.** Pasó con el jinete y el beduino; hay que dejar lejos a los que cargan o disparan.
+- **Los enemigos y las trampas de ciclo se prueban con intentos a distinto momento**, no siempre en la misma fase.
+- **Arte:** kit propio de PixelLab **Pro** (`DesiertoBordes/`, `DesiertoKit/`; tomas en `Referencias/PixelLab/DesiertoKit/Pro/`): tira de la cueva como guía de forma, pirámide como color. Pared y techo se pasaron a la paleta exacta de la roca del suelo, y el techo va más oscuro. El fondo es provisorio (nodo `FondoProvisorio`): lo elige el autor.
+- **Rehacer las salas:** `exportar.py` → `KIT=desierto vestir_sala.py` → `enchufar_arte.py` → `vestir_desierto.py`. Pisa los cambios hechos a mano en Godot. Prueba: `tools/salas/probar_desierto.gd` (llegadas y saltos).
 
 ## 7. Lo que el autor rechazó (no repetir)
 
@@ -732,3 +771,165 @@ Aprendido:
 - **Un solo mundo:** cada región se ubica respecto de su entrada. Por una puerta, su spawn cae en la puerta (la cueva queda bajo su boca); cruzando de carpeta, se pega al borde. Si pisa otra zona se corre al lugar libre más cercano, primero hacia abajo, y el reporte lo marca como **MOVIDA**. Los interiores de una sola sala detrás de una puerta (casas, iglesia) no se dibujan: adentro, tu marcador va en su puerta.
 - **En el juego:** cada sala aparece entera la primera vez que se entra (`SaveData.VisitedScenes`). Se ve todo lo visitado de todas las regiones, con un tono y el nombre de cada una. Se abre con M o desde el menú de pausa, enfocado en tu región; con zoom out ves el resto. El nombre de cada región va en `MAPA_REGION_<CARPETA>` en `strings.csv`.
 - **Estado al 2026-11-07:** 63 salas en 16 regiones. La Quebrada (circuito 01→05 que vuelve a la 01), las salas del Árbol, la Cripta 2↔3 y la Cueva 7↔8 tienen circuitos que no cierran. La Mina y la Sima todavía no están conectadas.
+
+## 6p. El muelle de Nix (2026-12-22, reemplaza a MarNix)
+
+Dos salas en `Mapas/MuelleNix/`, arte propio de PixelLab Pro (`deco/MuelleKit`), con el estilo de la casa del puerto de Nix. Zona tranquila: sin enemigos, el agua no lastima.
+
+- **Muelle01_Mercado:** abajo, el muelle partido por dos huecos que se cruzan en bote. Arriba (desde la escalera o la salida alta de Nix), carga colgante → balcón → techo del galpón → pasarela.
+- **Muelle02_Darsena:** el barco de Coka es el camino hacia arriba: jarcias → verga → carga colgante que cruza el puerto → galería del faro, con el cofre. Abajo, el barco hundido es el puente al islote.
+- **Todo se hace con salto simple.** Caer al agua devuelve al último piso firme (`AcidPool.IsWater`); con la habilidad de nadar se nada, y se sale subiendo a cualquier bote.
+- La garita quedó afuera por decisión del autor: `InteriorMuelle` y `MarNix` siguen en el proyecto, sin entrada.
+- Se arma con `tools/arte/kit_muelle.py` y `tools/salas/muelle.py` (correrlo pisa los cambios a mano) y se prueba con `probar_muelle.gd`.
+
+
+## InteriorCueva4: atajo de la telaraña (2026-12-22)
+
+Idea del usuario: una telaraña grande cierra la última plataforma del techo al piso; hay que caer al nido y subir por la escalera. `Rehusables/TelaranaBarrera.tscn` solo se corta desde un lado (`CutFromRight`, 2 golpes) y queda abierta en el save, así la vuelta desde la cueva 5 es un atajo. La araña de esa plataforma pasó al piso de la derecha.
+
+**Cómo se entiende el lado (2026-12-23):** el usuario notó que quien la prueba desde el lado malo aprende "esto no se rompe" y no vuelve a pegarle. Ahora hay un **bulto de seda con oro** pegado al lado bueno, que brilla a través de la telaraña y da un motivo para golpearla; el lado malo solo vibra (y el bulto destella), el primer golpe bueno ya la parte en dos, y la primera vez que le pegás del lado malo el personaje lo piensa. Regla: **una cerradura de un solo lado necesita una señal en cada lado**.
+
+**Enemigas que hablan solas (cueva esmeralda, 2026-12-23):** la arquera de la cueva 2 (junto a la pica con la cabeza) y la bandida de las dagas de la cueva 5 (junto a la hoguera, con murciélagos muertos) usan el modo Pasatiempo: murmuran a la vista (`VozAmbiente`) y recién atacan de cerca. Regla: si el alcance de detección es mayor que media pantalla (384 px), el murmullo nunca se oye; hay que bajarlo con `PasatiempoDetectionFactor` y `PasatiempoEspaldaFactor`.
+
+**Luz de la cueva esmeralda (2026-12-23):** el autor la vio muy iluminada. Fondo pintado 40% más oscuro y luces de hongos/cristales con 25% menos energía y 15% menos radio: el fondo se adivina y la luz marca dónde pisar. Más oscuro que eso, los saltos hacia zonas sin hongos quedan a ciegas.
+
+**Luz del cielo (`Rehusables/LuzDelCielo.tscn`, 2026-12-23, idea del autor):** haces sutiles que entran por el techo, para dar aire y mostrar el terreno en tramos sin hongos. Se cuelga del techo; `Largo` hasta el piso, `Inclinacion`, `Intensidad`, `LuzPiso`. Puestas en las ocho salas de la cueva y las seis de llaves (sobre la llave, el cofre o el camino). Pocos por sala: uno donde haya algo que mirar o un camino que marcar.
+
+**Ambiente vivo (2026-12-23, hongos en las 14 salas; niebla solo en cuevas 1, 4, 7 y tunel del Pozo; reflejos en 2, 5 y Campamento):** `HongosVivos` (uno por sala; busca solo los `HongosLuz*` de Arte/DecoCueva, se encienden cerca y sueltan esporas al correr o pegar al lado), `NieblaBaja` (arriba a la izquierda del tramo; mide el piso y se abre al paso) y `ReflejosAgua` (sobre la superficie; tinte verde para acido). La niebla nunca sobre pinchos ni sierras: los taparia.
+
+---
+
+## 6q. La espiral de la cueva (2026-12-23, pedido del autor)
+
+`InteriorCuevaEspiralEsmeralda`, entre la Cueva 5 (hoguera) y la 6. Está en `tools/salas/salas_esmeralda.py` (`espiral()`).
+
+- **Idea:** dos caminos a la vista. El recto al este está cerrado por una reja; el pozo baja a un caracol que sale del otro lado de la misma reja. Al llegar se abre sola (`ZonaFinEspiral`) y queda abierta (`cueva_espiral_reja`): morir después cuesta cruzar el pasillo, no repetir la espiral. Viniendo de la 6 también se abre, nadie queda encerrado.
+- **Recorrido:** pozo con ballesta y murciélagos → pasillo del fondo (cocodrilo, loma del hongo, ácido con péndulo, araña) → tronquitos y raíz que sube sola, con ballesta → caída a la galería → escalera del oeste → pasillo de la sierra por encima de la galería → puente detrás de la reja.
+- **InteriorCueva6Esmeralda (2026-12-26, pedido del autor):** sin escalera; del piso se vuelve a subir por el primer tronquito. Contra la pared este, cerradura a la vista: `PozoHaciaLavas.tscn`, un piso que solo se rompe con la **picada** (se ve en el tutorial, se abre mucho después y va a Las Lavas). **Pendiente:** al conectarlo, sacar `TopeHastaLavas` y poner la transición.
+- **InteriorCueva6Esmeralda, a oscuras (2026-12-26, idea del autor):** la única sala MUY oscura de la cueva. `OscuridadDeSala` apaga las luces en los primeros pasos y Delfrad dice "¿Por qué está tan oscuro?" (una vez por partida); los hongos se encienden solo cerca de él. De fondo, una telaraña grande extendida y cinco cortinas con capullos de techo a piso (gigantes, pedido del autor: nada de telarañas chicas mezcladas). De la araña se ven solo los ojos (`OjosEnLaOscuridad`). Cofres y estalactita con brillo leve; el atajo a Las Lavas, rojo tenue. **Aura de Delfrad** más chica y sin iluminar el fondo en toda la mina y la cueva (`Player.SmallAuraMaps`).
+- **Bajada del pozo (2026-12-25, pedido del autor):** sin escalera; las repisas no se entendían al lado de ella. Ahora van alternadas de pared a pared, con pinchos (`PinchosCueva.tscn`), y no se vuelve a subir: se sale por la reja del final. Con 32 px de techo libre no se saltan pinchos: ahí castigan caer corriendo. Prueba: `probar_plataformas.gd -- espiral`.
+- **La galería: encerrona de cuatro oleadas** (`scripts/world/Encerrona.cs`, reutilizable; oleadas a mano en `Rehusables/EncerronaEspiral.tscn`): 2 ratas, 3 arañas, 2 ratas + 3 arañas, 2 hongos estáticos en los balcones + `HongoJefeChico` (el jefe hongo al 60 %, solo primera fase). Se cierra la reja del oeste y se abre al ganar; ganada una vez, no se repite.
+- **Secreto:** al pie del pozo, pared oeste (del lado contrario al camino), un cofre.
+- **Aprendido con el péndulo:** si la bola barre siempre a la altura del cuerpo no hay ventana. Tiene que pasar por encima de la cabeza en los extremos (cadena corta y ángulo grande), y los saltos van fuera del barrido. Medirlo, no estimarlo.
+- **Un atajo que se repite en cada muerte no puede tener un salto justo:** la boca del pozo quedó en 3 bloques.
+
+## 6r. Plataformeo: aprendido de Celeste (2026-12-23, pedido del autor)
+
+**Qué miré:** una partida completa sin comentarios (2 h 16 min) por muestreo de cuadros: un poco más de la mitad del juego a un cuadro cada 30 s, con partes de los siete capítulos, el capítulo 1 segundo a segundo y tramos del 3, el 4 y el 7. Leí enteras la charla de GDC de su director, "Designing Celeste", y "Why Does Celeste Feel So Good to Play?" (GMTK).
+
+**1. Cada sala se cuenta en una frase.** "Trepo el bloque que se cae y salto antes de que me agarren los pinchos." Esa frase decide todo: lo que la sirve queda y se exige; lo que no, se hace fácil o se saca. Llegar al bloque no era la historia, así que lo agrandaron para que cualquiera llegue.
+
+**2. La seguridad es la perilla del ritmo.** Más que la dificultad de cada salto, importa cuánto descanso hay entre uno y otro:
+- Saltos difíciles con descansos firmes: sala lenta y tensa.
+- Saltos fáciles sin descanso: una sola corrida fluida.
+- Hay grados: piso firme, pared (se gasta el agarre), plataforma que se rompe (te recarga, pero te echa).
+- Si el jugador llega a un piso totalmente seguro, preguntarse por qué la sala no termina ahí. Alargarla solo sirve para subir lo que se arriesga.
+
+**3. Una pieza se enseña, se aprieta y se mezcla.** El bloque que se desliza, en el capítulo 1:
+
+| Minuto | Sala | Qué agrega |
+|---|---|---|
+| 2:25 | Un bloque que cruza en horizontal | Presentación |
+| 2:37 | Un bloque que sube | La misma idea en otra dirección |
+| 3:02 | Dos bloques, con pinchos en el camino | Hay que saltar durante el viaje |
+| 3:28 | Dos bloques seguidos, uno entra en un pozo de pinchos | Encadenar |
+| 3:37 | Bloque con pinchos arriba | **Giro:** ya no se viaja parado, hay que ir colgado del costado |
+| 3:58 | Resorte + bloque + plataforma que se rompe | **Mezcla** de tres piezas ya conocidas |
+
+Entre una y otra hay salas de otras piezas: no se repite dos veces seguidas lo mismo.
+
+**4. Salas cortas y reintento inmediato.** En el capítulo 1 casi todas entran en una pantalla y un jugador que sabe las pasa en 5 a 10 segundos. Se puede exigir mucho porque fallar cuesta segundos. Nunca hacer esperar un ciclo al empezar la sala.
+
+**5. Varias soluciones, pero que lo imposible se vea imposible.** Si un atajo parece posible y no lo es, el jugador se encapricha y se frustra. Se corrige con geometría (subir los pinchos, alejar la repisa), no con un cartel. Los atajos para expertos quedan, mientras nadie los confunda con el camino.
+
+**6. Enseñar sin texto.** Primero la pieza aparece donde no molesta, después donde falla barato y al final se exige. Para el que se traba, un desvío opcional con la versión simple que lo devuelve al mismo lugar; el que ya entendió ni lo ve.
+
+**7. El premio opcional está a la vista y al costado.** Las frutillas se ven desde el camino, en un nicho con pinchos o en una repisa apartada: dificultad elegida, no impuesta.
+
+**8. La forma de la sala.** El borde entero es roca irregular y el centro es aire con pocas piezas, de 2 a 5. Los pinchos no están sueltos: tapizan justo la superficie que rompería la idea. La salida suele quedar arriba y del lado contrario a la entrada.
+
+**9. La zona es una canción.** Exploración tranquila, novedad que entusiasma, persecución, enfriamiento. En el sueño del capítulo 2 el director borró todos los pinchos del tramo final y mejoró mucho.
+
+**10. También hay algo de metroidvania.** En el hotel (17:51 a 18:48) se ven la puerta con candado y la llave encerrada antes de poder agarrarla, se da la vuelta por varias salas y se vuelve a la puerta. En 18:18, cuatro interruptores en el orden que uno quiera abren la reja.
+
+### Cómo lo traigo a nuestro juego
+
+**Lo que no se copia:** la protagonista de Celeste salta tres veces su altura, trepa cualquier pared y hace dash en ocho direcciones. El nuestro salta 1,3 veces su altura y el dash es horizontal. Copiar sus salas no funciona; copiar el método sí. Y esto son **salas dentro de una zona**, no la zona: sigue mandando el checklist de §2.
+
+| Regla | Valor para nosotros |
+|---|---|
+| Hueco cómodo, mismo nivel | hasta 96 px (3 celdas) |
+| Hueco exigente | 128 px (4 celdas): es casi el tope, solo con fallo barato |
+| Hueco que pide dash | 192 a 256 px, y que se note que saltando no se llega |
+| Hueco que parece posible y no lo es | 165 a 185 px sin dash: **evitarlo** |
+| Subida cómoda / exigente | 32 a 64 px / hasta 75 px |
+| Largo de la sala de plataformeo | 1 a 2 pantallas, un solo reto entre descansos |
+| Piezas por sala | 1 idea, 2 a 5 piezas |
+| Fallar | devuelve al último piso firme con daño (`PozaAcido`, `PozaLava`), no a la hoguera |
+
+**Piezas nuestras que cumplen cada papel:** plataforma que se rompe = `CrumbleFloor` con `RespawnDelay`; bloque que arranca al pisarlo = `MovingPlatform` con `StartOnStep`; resorte = `Trampolin`; ritmo = `PlataformaIntermitente`; empuje de viento = `CorrienteAire` y `Rafaga`.
+
+**Ficha antes de construir una sala de plataformeo:**
+1. La historia en una frase.
+2. Qué pieza enseña, aprieta o mezcla, y en qué sala se vio antes.
+3. Dónde están los descansos y de qué grado son.
+4. Qué pasa si fallo y cuántos segundos pierdo.
+5. Qué atajo falso puede tentar y cómo se ve que no.
+6. Qué premio opcional se ve desde el camino.
+7. Qué cierra en el mapa: atajo, llave o cerradura a la vista.
+
+### Las cinco salas de prueba (2026-12-23, esperando que el autor las juegue)
+
+`scenes/world/Mapas/Cueva1/Plataformas/CuevaSalto1` a `5`, generadas por `tools/salas/salas_plataformas.py`. Sueltas del mundo, encadenadas entre sí (1-2-3-4-5-1), con hoguera al entrar. Salen con salto simple; caer al ácido cuesta 10 de vida y devuelve a la última piedra.
+
+| Sala | La frase | Pieza |
+|---|---|---|
+| 1 Quebradizas | Las raíces se quiebran: no te quedes parado | `RaizQuebradiza` (nueva, reutilizable) |
+| 2 Trampolines | Elegí dónde y cuándo caer; al final, rebotar esperando que se aleje la sierra | `Trampolin` |
+| 3 Raíz viajera | Saltá la piedra que se cruza y volvé a caer en la raíz que sigue viaje | `RaizElevadora` en horizontal |
+| 4 Péndulos | Mirá antes de pisar: el puente no te deja esperar | `PendulumTrapBosque` + quebradizas |
+| 5 La vuelta | La salida y el cofre se ven tras la reja; se llega por arriba y se abre desde el otro lado | mezcla de las anteriores |
+
+- **Medido con el piloto (`tools/salas/probar_plataformas.gd`):** saltar por debajo de un péndulo casi no tiene ventana, porque la cabeza sube justo a la altura de la bola. Los saltos van fuera del barrido y debajo se pasa corriendo.
+- **Una plataforma que se rompe sobre ácido tiene que ser `AnimatableBody2D`:** si es estática, `AcidPool` la toma como piso firme y te devuelve sobre el aire.
+
+### La sala difícil de trampolines (2026-12-24, esperando que el autor la juegue)
+
+El autor probó la 2: le gustó la idea y le pareció "super fácil". Por qué lo era: se puede rebotar en el lugar sin límite, hay piso firme después de cada salto y el aire frena en seco. Sumar pinchos no arregla eso; hay que sacar el tiempo para pensar.
+
+`CuevaSalto6_Sombra`: la `SombraPerseguidora` repite el recorrido 1,15 s atrás, casi lo mismo que dura un rebote de 600. **Rebotar dos veces quieto en el mismo trampolín es golpe.** Recorrido: dos limpios, ventana de espinas en lo alto del arco, péndulo, piedra de descanso, trampolín que se mueve (se lo persigue dos rebotes), zigzag cruzándose con la sombra y ventana angosta final. Cofre al costado, sobre la piedra.
+
+- **Pieza nueva:** `TrampolinRaiz` (trampolín sobre raíz flotante; con `AutoPatrol` se mueve). No cuenta como piso firme.
+- **La sombra va en dos zonas** que dejan afuera la entrada y la piedra: ahí se descansa, y al caer arranca de cero.
+- **Ventana entre dos trampolines:** centrarla en lo alto del arco. Con la parte baja 20 px más arriba no pasaba nadie.
+- **Medido con el piloto (`tools/salas/probar_sombra.gd`):** sin golpes, 18 de 98 combinaciones de momento de salida y esperas en la primera mitad; cerca de 1 de cada 8 en la segunda.
+
+**Alargada el mismo día (al autor le gustó; pidió el triple, arte de hongos y una galería para un jefe):** de 2 a 6 tramos, 5824 px, con una piedra firme entre tramo y tramo y hogueras al principio, a un tercio y al final.
+
+| Tramo | Problema | Pasadas sin golpe del piloto |
+|---|---|---|
+| 1 | Ventana de espinas y péndulo | 11 de 78 |
+| 2 | Hongo que se mueve, zigzag con la sombra, ventana | 12 de 103 |
+| 3 | Tres sierras que suben y bajan por el arco | 9 de 48 |
+| 4 | Bajada: esperar la caída para pasar bajo la espina | 16 de 52 |
+| 5 | Chimenea en zigzag con una sierra que la recorre | 13 de 32 |
+| 6 | Dos hongos a destiempo y ventana angosta | 38 de 180, rebotando dos veces en uno de los dos |
+
+- **Piezas nuevas:** `HongoTrampolin` (quieto) y `HongoTrampolinMovil` (sombrero redondo = se mueve). Se aplastan y sueltan esporas al rebotar. Reemplazan a `TrampolinRaiz` en esta sala.
+- **`CuevaSalto7_Galeria`:** arena vacía para el jefe pendiente, 42 celdas de piso plano y repisas. Es escena aparte porque `BossFogWall` se cierra al cargar la escena.
+- **La demora de la sombra cambia por tramo:** 1,15 s; en la chimenea 1,4.
+- **Salas de más de ~5000 px:** el fondo pintado se termina; se repite espejado con `FONDO_EXTRA` en el módulo de salas.
+
+## Pendiente: personalidad de las salas de llaves de la cueva (2026-12-26)
+
+El autor dio por buena la primera zona; falta darle personalidad a las seis salas de llaves. Nada empezado.
+
+**Idea del autor:** como cada enemigo es ÚNICO, las salas de llaves que todavía no se trabajaron llevan **bandidos que aún no se usaron**, con ataques nuevos pensados para cada sala. Falta elegir los bandidos y diseñar los ataques.
+
+**Ideas propuestas por Claude (sin aprobar, hechas sin mirar las salas):**
+- **Roja 1, Galería — la despensa de la araña:** capullos colgando; si corrés por debajo, alguno se abre y cae una araña. "Ese se movió."
+- **Roja 2, Pozo — el pozo que respira:** bocanadas de aire caliente, con aviso, que dan un salto más alto. Conecta con Las Lavas.
+- **Verde 1, Campamento — se fueron hace un minuto:** fuego prendido y nadie; al agarrar la llave vuelven los bandidos por la entrada.
+- **Verde 2, Chimenea — el que no llegó:** restos de otro escalador durante la subida; arriba está él, a un metro de la llave.
+- **Violeta 1, Cubos — la máquina antigua:** runas y notas al pisar los cubos; todos encendidos abren el paso.
+- **Violeta 2, Raíces — está viva:** las raíces se apartan y se cierran detrás; anticipa la zona de Raíces.

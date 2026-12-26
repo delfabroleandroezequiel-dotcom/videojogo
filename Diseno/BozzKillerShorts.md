@@ -200,3 +200,15 @@ Ejemplos de referencia, que el usuario dejó el 2026-11-18 en `Downloads/`:
   - En la tienda de Porkrind el menú de armas entra a ~644.7: el primer plano del cerdo dura como mucho 0.55 s desde 644.1.
   - Las láminas que la fuente pega encima (el cerdo de Wonder Boy, la pantalla de la tienda) dan freeze aunque vayan como `fit` sobre fondo difuminado → `still` con `pad`.
   - El jefe de cartas cortado está quieto en 850.9-851.5: arrancar en 851.6.
+- **2026-12-21, lote de 15 (Mario Short10-14, Cuphead Short37-41, Silksong Short04-08):** guiones y fuentes en `Herramientas/specs/lote15_datos.py`, specs en `Herramientas/specs/mkspecs_lote15.py`. Voces en `MarioClasico/voces3/`, `Cuphead/voces8/` y `Silksong/voces/` (k4-k8).
+  - **Cortes y subtítulos escritos en tiempo de la voz original:** el script aplica solo el `atempo`, el LEAD y el retraso del corte. Cambiar la velocidad de una toma ya no obliga a rehacer los tiempos. ElevenLabs devuelve los tiempos por palabra con cada generación, así que no hace falta whisper.
+  - **Hornet y Trobbio siguen quedando detrás de los subtítulos con `box`** cuando están pegados al piso. Lo que funciona: `fit` casi cuadrado (620-740 px de lado, con el borde de abajo cerca de y=1080). El personaje queda grande y arriba del texto, y el desenfoque solo ocupa la franja de los subtítulos.
+  - Los planos quietos de escenas oscuras (salida de la carrera, Kin's Hunger) van como `still` con `pad`: el negro se funde con la escena.
+  - `-ss` no lee un JPG: pasarlo antes a un mp4 de 1 s.
+  - "BAÑARTE" lleva la Ñ (Anton la tiene); sin ella cambia la palabra.
+  - Fuentes de Silksong: Thienna `FHOds2x3q4o` y `Ewk0cTwAD34`. Título propio arriba (y<360) al empezar cada dato y comentarios de YouTube pegados a la derecha.
+- **2026-12-25, Mario clásico Short15-19:** Hermano Martillo que persigue, Koopa del 8-2 en Europa, Koopa que camina en el aire, plataforma asesina del 6-3, caparazón de 8.000 puntos. Guiones y respaldo en `MarioClasico/voces4/guiones.md`, specs en `Herramientas/specs/mkspecs_clasico4.py`.
+  - 25-28 palabras dieron 6,5 a 8,2 s de voz; las dos de 8,17 s van con `atempo` 1.07.
+  - Los clips de @MarioBrothBlog dentro del video de Llennox traen cartel arriba (y<232) y crédito abajo (y>990): recortar entre esas dos líneas.
+  - `freezedetect` marca los planos del NES con fondo fijo y un enemigo chico moviéndose: mirar la tira antes de tratarlos como congelados.
+  - No frenar para que el autor apruebe la voz ni los guiones: pidió hacerlos "como siempre".

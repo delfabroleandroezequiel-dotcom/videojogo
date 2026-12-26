@@ -96,6 +96,7 @@ Nix ─ BL1 ─ BL2 ✖ BL3 ─ BL4 ─ BL5 ─ BL6 ─ Ullatorp ─ BL7 ─ BL8
 - **Recompensa (por qué te da la habilidad):** con esa piedra, Ovre **encanta tu espada**, que "aprende a guardar el golpe" → **ataque cargado**. No es una técnica tuya, es la espada. Es un primer toque mágico chiquito antes de Arkal, que viene de un hechicero; Ovre puede darte también la pista de Arkal.
 - **Uso inmediato:** volver al camino cortado de BosqueLobos 7-9 y **romper la gran roca** que bloquea el paso a Enterbill.
 - **Vuelta atrás sembrada:** mecanismos de sombra en la pirámide (puertas que reaccionan a la sombra, placas dobles) que no entendés todavía; se resuelven cuando la Sombra despierta en Arkal y abren salas secretas. Puede cambiar también en el Acto 2.
+- **Camino hasta la Pirámide (2026-12-22):** cinco salas nuevas en `Mapas/Desierto/` entre `CaminoDesierto1` y `CaminoDesierto` (DisenoNiveles §6o). La choza de Ovre tiene lugar en el Oasis; falta ponerla.
 - **Material existente:** sprite `Mapas/piramide.png`, pack de desierto GandalfHardcore (32x32), mapas `CaminoDesierto` y `CaminoDesierto1`.
 - **PENDIENTE:** ¿jefe guardando el núcleo? ¿El núcleo se ve antes de poder agarrarlo?
 

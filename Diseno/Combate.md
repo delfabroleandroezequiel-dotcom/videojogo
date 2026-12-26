@@ -1,6 +1,6 @@
 # Combate — guía del diseñador de combate y jefes
 
-Documento vivo. **Leerlo antes de diseñar o tocar un enemigo, un jefe, un ataque del jugador o una habilidad de combate**, y sumarle lo que se decida. Última actualización: 2026-12-15.
+Documento vivo. **Leerlo antes de diseñar o tocar un enemigo, un jefe, un ataque del jugador o una habilidad de combate**, y sumarle lo que se decida. Última actualización: 2026-12-22.
 
 Lo técnico de la IA (piezas compartidas, lecturas del jugador, patrón de código de un ataque, cómo medir y probar) vive en **`Diseno/IAEnemigos.md`**. Este documento es el criterio de diseño.
 
@@ -23,6 +23,7 @@ Cuando toque combate, trabajo como **diseñador de combate y jefes de juegos de 
 ## 2. El kit del jugador: cuatro pilares (cerrado el 2026-10-13)
 
 1. **Combate normal:** combo de espada, ataques arriba y abajo, rodar (barato, en el piso, te pasa a la espalda del enemigo) y dash (más caro, más largo, sirve en el aire), los dos con invulnerabilidad.
+   - **Patada** (2026-12-22): sale sola al atacar en el piso sin stamina para el golpe. No gasta stamina, hasta 3 seguidas. Pega poco (25 %), abre escudos y guardias 1.1 s y corta el ataque de un enemigo liviano. A un pesado (hiperarmadura) no lo mueve ni lo corta, y no se puede esquivar a mitad de la patada.
 2. **Parry:** la única defensa además de esquivar. **No hay guardia sostenida.** Ventana de 0.2 s; si no atrapa nada, el botón se traba 0.35 s. Refleja proyectiles, 2 parries seguidos aturden y un enemigo aturdido se puede ejecutar. Los que se pueden apuñalar, también por la espalda.
 3. **Sombra:** el kit de clones neón (básico, señuelo, eco, manipulable). Los hechizos futuros salen de los clones.
 4. **Invocaciones:** el Bastón revive enemigos muertos como sombras. **Apagado el 2026-11-04** por pedido del autor: los enemigos ya no sueltan esencia ni dan "usos", y no hay teclas ni HUD de invocación (`Player.BastonSummonsEnabled` y `Enemy.DropsShadowEssence` en `false`; el código queda guardado).
@@ -123,7 +124,7 @@ Diez lobos hechos con PixelLab sobre el diseño del perro (Perrito1), cada uno c
 - **Ecos** (de enemigos; jefes y secretos dan más) → se gastan en **vida, stamina o daño** a elección, en los puntos de descanso. Se pierden al morir y se recuperan llegando adonde moriste, al estilo souls.
 - **Árbol de Raíces** (no construido): 4 raíces = los 4 pilares. Moneda: **Fragmentos de Raíz**, escasos y nunca se pierden.
 - **Curación:** frascos tipo Estus. El autor rechazó una economía de curación.
-- **Resinas:** consumibles de 60 s para imbuir el arma, desde la barra rápida de 4 casillas.
+- **Resinas:** consumibles de 60 s para imbuir el arma, desde la casilla de acceso rápido.
 - **Pendiente que le gustó:** el parry como motor del resto. Una barra de Sombra que se llena con parries y ejecuciones y paga los clones, más mejoras de parry en el árbol (curar al hacer parry, Eco, Quebrar, Cosecha, Espejo).
 
 ---
@@ -189,3 +190,7 @@ Diez lobos hechos con PixelLab sobre el diseño del perro (Perrito1), cada uno c
 | 2026-12-16 | **Líder samurái, fase 2 de sombra** (reemplaza la idea bestial de Kenshin; `LiderSamuraiFase2.cs` + `SombraSamurai.cs`). Al llegar a 0 la primera vez: faseo con su sombra y risa, vuelve con 50 %. Suma a su kit **Clones** (dos sombras lo cruzan desde los dos lados), **Paso por la sombra** (se hunde, el charco te persigue, hierve blanco y sale con tajo ascendente) y **Apagón** (se apagan las luces y corta tres veces desde la oscuridad: blanco, blanco, rojo). Al 30 %: **trance** como el del capataz con **5 rombos** sobre la cabeza; es invencible, cada golpe rompe un rombo y sus sombras siguen cortando. Roto el trance: **coraza de sombra** (invulnerable 7 s, sigue atacando) y después queda **cansado** (de rodilla jadeando, PixelLab) = ventana para castigar. Al 10 %: **último esfuerzo**, inmortal, oleadas de **4 sombras en embestida** desde abajo y arriba de los dos lados con tres patrones; las blancas se paran y **cada parry a una sombra le saca vida**, las rojas se esquivan. Muere sin decir nada | Pedido del autor |
 
 - 2026-12-16 (autor): el combo de 3 golpes del líder samurái (Ráfaga) no convencía ni en estelas ni en sprite. Rehecho: cuadros nuevos de PixelLab (tajo horizontal a la cintura, latigazo ascendente que termina con la katana sobre la cabeza, corte vertical pesado que lo deja agachado), sin los cuadros con estela pintada; cada golpe barre su propia media luna procedural (`MedialunaSamurai.cs`), el tercero más gruesa y con temblor de cámara. Cualquier parry (perfecto o no) a una sombra blanca del último esfuerzo le quita vida. Casilla Instakill en el menú F2.
+- 2026-12-21 (autor): la barra de 4 casillas pasa a ser **una sola casilla** (abajo a la derecha) que rota entre la cura y hasta 5 items elegidos desde el inventario. Ruedita para ir adelante/atrás, Z para el siguiente, stick derecho ←/→ en el joystick; cruceta ↓ también cambia. **R/Y usa lo que esté marcado**, cura incluida (F ya no usa items). Los estus de arriba a la izquierda se sacaron del HUD: las cargas se ven en la casilla. Consumibles nuevos: hierba de resistencia (regeneración ×1.75 por 60 s) y piedra de vida (10% de la vida en 5 s).
+- 2026-12-21 (autor): araña de la arena, fase 2 "demasiado pasiva" y "se queda tiesa". Si te alejás golpea el suelo y caen 3 rocas del techo (avisan con polvo y piedritas: `SpiderBossArenaDerrumbe.cs`), el escupitajo llega a toda la arena y los charcos salen cada 2.8 s. Aturdida se tambalea en vez de clavarse en el último cuadro. Flotaba porque el código devolvía el dibujo a cero en vez de a su posición de la sala (`_visualRest`). El aviso de la explosión es un charco de veneno irregular (`CharcoVeneno.cs`), no un óvalo de neón.
+- 2026-12-21 (autor): los enemigos muertos en el aire quedaban flotando. Ahora todo cuerpo cae al piso (`CaidaCadaver.cs`, lo agrega `Enemy` al morir; `BodyFallsOnDeath` para apagarlo). Fantasma y archidemonio se desvanecen donde están.
+- 2026-12-22 (autor): **patada sin stamina**, máximo 3 seguidas (la cuenta vuelve a cero cuando la stamina alcanza para un golpe). Sin botón propio. Costuras: `Enemy.OpenGuard(segundos)` (cada enemigo con guardia suelta la suya) y `Enemy.ShrugsOffKick` (pesados). Los bandidos con escudo (2 y 7) pierden el escudo y el golpe que estaban por tirar. También corta a ratas, esqueletos y zombis (`Enemy.OnKicked`, a pedido del autor). No corta a los pesados: Bandido7, esqueleto élite, zombi gordo y los de hiperarmadura.

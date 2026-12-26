@@ -100,6 +100,13 @@ Títulos que le hablan al espectador ("te enseñó", "no te diste cuenta", "lo q
 
 Los dos del 19 nov siguen la regla del primer segundo: la frase se entiende sola, hay una cara con emoción y el subtítulo está desde el fotograma 0. La voz va sobre planos de otro momento del largo, porque debajo de la frase original había multitud real y carteles. Script: `Marketing/DonBozz/Shorts/build/mk.py`.
 
+### 4.6 Lote 7 de shorts A: Brian, Homero y Chavo (2026-12-25)
+
+Seis shorts de 9.0 a 9.9 s en `Marketing/DonBozz/Shorts/Verdades/`: `Short_A_Brian_ElUnicoQueLoConocia`, `_Brian_ElContenedor`, `_Homero_LosBolos`, `_Homero_SerNadie`, `_Chavo_ElRezo`, `_Chavo_ElPeso`. Textos en `Shorts/build7/textos.md`, script `Shorts/build7/mk7.py`.
+
+- **Regla del autor:** la reflexión tiene que ser la del video largo (su personaje, su escena, su tesis). La primera versión eran frases de vida que servían para cualquier serie, y la rechazó. Tampoco sirve contar la trama: es la idea que deja esa escena.
+- **Planos:** cada tramo de la frase muestra lo que dice la voz (el ladrón cabizbajo en "ladrón", las fotos de Maggie en "su casa").
+
 ## 5. Cómo se juzga la prueba
 
 Un canal nuevo se juzga con varios videos, no con uno: los primeros 3 o 4 pueden no despegar solo por falta de historial.
@@ -292,3 +299,23 @@ El usuario dudó de Debra, la recomendación del 8 dic. Medición: búsqueda de 
 - **Lección:** lo que rinde son **los villanos** y **"el que sabía que Dexter era un asesino"** (Doakes, Quinn, Masuka). Los personajes del lado afectivo (Debra, Rita, Hannah) casi no se buscan. El relevamiento del 8 dic confundió falta de ensayos con hueco: no hay ensayos porque no hay demanda.
 - **Corrección de §7.4:** Brian Moser no estaba "tomado": el video de 178K es en inglés.
 - **Decisión:** #7 = **Brian Moser**. Guion en `Marketing/DonBozz/BrianMoser/Guion_BrianMoser.md`. Doakes queda para el #8 o el #9, con un ángulo distinto al de Vurifa.
+- **Lectura pública (25 dic 2026, sin Studio; handle real `@DonBozz-i2q`, 189 suscriptores):** largos: Chavo 3,1K (2 semanas), Trinity 2,4K (11 días), Plankton 970, Brian Moser 697 (3 días), Patricio 419, Homero 386, Calamardo 343. Shorts: 3K a 33K. Con 189 suscriptores rinde más en largos que Bozz Killer con 11,9K (sus tres últimos: 390, 145 y 211).
+- **Studio, capturas del 25 dic 2026, 16:39 (horas / duración media / % visto / a los 0:30):** Chavo 173,9 h / 3:53 / 42% / 62,7% (19 días). Trinity 155,2 h / 7:01 / 51% / 74,6% (12 días, todavía subiendo). Brian Moser 33,9 h / 4:59 / 53% / 75,4% (4 días).
+  - **Lectura:** Dexter retiene mejor que el Chavo y cada vista de Trinity vale casi el doble de tiempo. A los ~4 días, Brian va por encima de lo que llevaban los otros dos (~20-25 h leídas a ojo en las curvas). Trinity y Chavo despegaron tarde: no juzgar un largo la primera semana.
+  - **Pendiente:** CTR, impresiones y fuentes de los tres.
+- **Regla de elección, dicha por el autor (25 dic 2026):** buscamos personajes y series **analizables en general** (contradicción, decisión con costo, relación que lo cambia, algo que se discute), no el personaje que más vistas trajo. El Chavo atrae de paso (sugeridos 85%, 42% visto, +4 subs en 3,1K vistas); Trinity atrae a quien busca análisis (51% visto, +5 subs en sus primeras 1,1K). Primero se pasa este filtro y después se mide demanda y competencia (§7.4).
+- **Subs del canal:** 50 (8 dic) -> 189 (25 dic): +139, a 11 del criterio 3 de §7.3.
+
+### 7.7 Personajes de otras series (medido el 25 dic 2026)
+
+Búsqueda "<personaje> <serie> análisis personaje", 30 resultados, títulos que nombran al personaje, de 3 min o más. Mezcla clips, traducidos y ensayos: orienta, no es un censo. ">100K" = cantidad de videos.
+
+| Personaje | >100K | Mejor análisis | Lectura |
+|---|---|---|---|
+| Dr. House | 15 | ZEPfilms 1,0M | **Primera opción**: mucha demanda; decisión con costo (fingir su muerte por Wilson) |
+| Shane (TWD) | 5 | Daniet 1,6M; Filosofía Geek 791K | Discusión armada: ¿tenía razón? |
+| Lois / Hal (Malcolm) | 10 / 8 | Cosmonéfilos 549K / 588K | Muy latino; es comedia, riesgo de público de paso |
+| Theon (GoT) | 0 | 90K | Poca competencia y menos demanda |
+| Chuck (BCS) | 5 | 962K y 537K | El ángulo moral ya está hecho |
+
+Descartados: Tommy Shelby y Jesse (Farid Dieck, 10M y 2,2M), T-Bag y Tony Soprano (poca demanda en español).
