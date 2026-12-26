@@ -7,7 +7,7 @@ ZONA = ""
 CUEVA7 = "res://scenes/world/Mapas/Cueva1/InteriorCueva7Esmeralda.tscn"
 # Arte de la cueva esmeralda (2026-12-16): fondo, escalera de raíces, estalactitas verdes y los colores
 # de las tapas, los mismos que las InteriorCueva*Esmeralda. Se visten con KIT=cueva vestir_sala.py.
-from salas_esmeralda import EXTRA as _EXTRA_ESM
+from salas_esmeralda import EXTRA as _EXTRA_ESM, LUZ
 from salas_esmeralda import (FONDO_RUTA, FONDO_ALTO, RES_EXTRA, ESCALERA_PROPS, ESCALERA_USA,
                              COLOR_TAPA, COLOR_PIEDRA_SECRETO)
 ARBOL = "res://scenes/world/Mapas/Arbol1/InteriorArbolBosqueLobos2_7.tscn"
@@ -91,6 +91,7 @@ def roja_pozo():
     s.roca(6, 5, 8, 7)                                       # overhang over the shelf
     # vault under the entry, behind a gate the Shadow opens
     s.aire(44, 25, 48, 27)                                   # one step down so the tunnel under the entry has headroom
+    s.tablon(45, 47, 26)                                    # step back up to the entry: 3 cells is out of a plain jump
     s.aire(49, 26, 58, 29); s.roca(49, 29, 50, 29)
     s.cosa("jugador", 68, 24)
     s.cosa("cubo", 41, 9, modo="vertical", en_piso=False)
@@ -130,7 +131,7 @@ def verde_campamento():
     s.tablon(71, 75, 16)
     s.tablon(66, 70, 14)
     s.tablon(71, 76, 12)
-    s.cosa("luz", 68, 17); s.cosa("luz", 73, 11)            # the east log climb has no lit deco
+    s.cosa("luz", 68, 17, props=LUZ); s.cosa("luz", 73, 11, props=LUZ)            # the east log climb has no lit deco
     s.piso(77, 89, 10, 6)                                    # corridor to the chimney (floor 10)
     s.cosa("jugador", 4, 21)
     s.cosa("cubo", 52, 9, modo="vertical", en_piso=False)    # over the walkway gap
@@ -161,7 +162,7 @@ def verde_chimenea():
     s.cosa("cubo", 12, 29, modo="lateral", en_piso=False)
     s.cosa("cubo", 33, 11, modo="lateral_agresivo", en_piso=False)
     s.cosa("llave", 13, 9, item="llave_sello_verde", nombre="LlaveVerde")
-    s.cosa("luz", 14, 9); s.cosa("luz", 24, 31); s.cosa("luz", 22, 19)  # key shelf and mid-shaft were near black
+    s.cosa("luz", 14, 9, props=LUZ); s.cosa("luz", 24, 31, props=LUZ); s.cosa("luz", 22, 19, props=LUZ)  # key shelf and mid-shaft were near black
     s.cosa("muro", 11, 25, nombre="MuroChimenea")
     s.cosa("cofre", 7, 25, oro=250, nombre="CofreChimenea", props=["SkinIndex = 2"])
     s.cosa("murcielago", 22, 30); s.cosa("murcielago", 26, 14)
@@ -189,7 +190,7 @@ def violeta_cubos():
     s.piso(14, 79, 13, 9)                                    # T3, floor 13
     s.aire(38, 5, 42, 8); s.aire(56, 5, 60, 8)               # ceiling niches for the dropping cubes
     s.roca(24, 12, 27, 12); s.roca(47, 12, 50, 12); s.roca(66, 12, 69, 12)  # mounds
-    s.cosa("luz", 64, 12); s.cosa("luz", 75, 12)            # T3's east end, toward the exit, was black
+    s.cosa("luz", 64, 12, props=LUZ); s.cosa("luz", 75, 12, props=LUZ)            # T3's east end, toward the exit, was black
     s.cosa("jugador", 8, 26)
     s.cosa("hoguera", 11, 26)
     s.cosa("cubo", 59, 26, modo="lateral")

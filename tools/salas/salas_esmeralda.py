@@ -37,6 +37,9 @@ EXTRA = {
     "canto": ("PackedScene", R + "Rehusables/CantoBandidosFogata.tscn", "CantoBandidos", 30, "Objetos"),
     "estalactita": ("PackedScene", R + "Rehusables/Estalactita.tscn", "Estalactita", 0, "Trampas"),
     "hongo": ("PackedScene", R + "MushroomEnemy.tscn", "Hongo", 40, "Enemigos"),
+    "pozo_lavas": ("PackedScene", R + "Rehusables/PozoHaciaLavas.tscn", "PozoHaciaLavas", 0, "Objetos"),
+    "pinchos_cueva": ("PackedScene", R + "Rehusables/PinchosCueva.tscn", "Pinchos", 10, "Trampas"),
+    "encerrona": ("PackedScene", R + "Rehusables/EncerronaEspiral.tscn", "Encerrona", 0, "."),
     "rayo": ("PackedScene", R + "Rehusables/RayoTrampa.tscn", "Rayo", 0, "Trampas"),
     "flechas": ("PackedScene", R + "Rehusables/ArrowTrap.tscn", "Flechas", 20, "Trampas"),
     "bandido3": ("PackedScene", R + "Enemys/Bandido3.tscn", "Bandido3_", 43, "Enemigos"),
@@ -54,7 +57,12 @@ EXTRA = {
     "liana": ("PackedScene", R + "Rehusables/Vine.tscn", "Liana", 0, "Objetos"),
     # cocodrilo acechador (Cocodrilo.cs): origen = fondo del agua; solo se le ven los ojos hasta que muerde
     "cocodrilo": ("PackedScene", R + "Enemigos/Cocodrilo.tscn", "Cocodrilo", 0, "Enemigos"),
+    # raíz que sube sola al pisarla (MovingPlatform, StartOnStep); en reposo queda al ras del piso de la celda
+    "raiz": ("PackedScene", R + "Rehusables/RaizElevadora.tscn", "RaizElevadora", -6, "Objetos"),
 }
+
+# Luz suelta más tenue que el prefab: la cueva se veía demasiado iluminada (2026-12-23).
+LUZ = ["energy = 0.45", "texture_scale = 4.25"]
 
 
 def liana(s, cx, fila_arriba, fila_abajo, une=(), **kw):
@@ -143,7 +151,7 @@ def pozo():
     s.cosa("cofre", 25, 21, oro=150, nombre="CofreGrieta", dy=2, props=["SkinIndex = 2"])
     s.cosa("jugador", 3, 10)
     # charco bajo el péndulo (32 px, no se nada ni lastima) con un cocodrilo que asoma y muerde
-    s.cosa("agua", 18, 0, techo=12, dx=-16, nombre="CharcoHoyo", props=["Width = 160", "Height = 32", "IsSwimmable = false", "Harmless = true", "WaveEdgeAmplitude = 1.5", "WaveEdgeFrequency = 2.0", "CrestColor = Color(0.6, 0.85, 0.75, 0.55)"])
+    s.cosa("agua", 18, 0, techo=12, dx=-16, nombre="CharcoHoyo", props=["Width = 160.0", "Height = 32.0", "IsSwimmable = false", "Harmless = true", "WaveEdgeAmplitude = 1.5", "WaveEdgeFrequency = 2.0", "CrestColor = Color(0.6, 0.85, 0.75, 0.55)"])
     s.cosa("cocodrilo", 20, 12, nombre="CocodriloHoyo")
     s.cosa("pendulo", 20, 10, nombre="PenduloHoyo", x_px=656, y_px=128,
            props=["ChainLength = 150.0", "BallDiameter = 48.0", "MaxAngleDegrees = 50.0", "StartPhase = 0.0"])
@@ -217,17 +225,19 @@ def nido():
     s.piso(0, 10, 8, 4)                                      # repisa de llegada, piso 8
     s.aire(11, 4, 44, 30)                                    # el nido, piso 31
     s.roca(9, 8, 10, 8)                                      # borde de la repisa de llegada
-    for x0, x1, fila in ((13, 17, 10), (20, 24, 12), (27, 31, 14), (34, 39, 16)):
+    for x0, x1, fila in ((13, 17, 10), (20, 24, 12), (27, 31, 14), (34, 38, 16)):
         s.roca(x0, fila, x1, fila)                           # repisas sueltas que bajan al este
     s.roca(41, 18, 44, 18); s.piso(45, 51, 18, 13)           # cornisa del este y túnel a InteriorCueva5
     s.piso(0, 10, 31, 27)                                    # túnel del fondo al campamento
     s.rampa(24, 31, 2, True); s.roca(28, 29, 30, 30); s.rampa(31, 31, 2, False)   # loma de huevos en el fondo
-    s.escalera(40, 16, 30)
+    s.escalera(40, 18, 30)                                   # enganchada a la cornisa del este (en la escena, x 1290)
     s.cosa("jugador", 3, 7)
     s.cosa("flechas", 40, 30, nombre="FlechaSubeLaEscalera",
            props=["Direction = Vector2(0, -1)", "FireInterval = 2.4", "MaxDistance = 700.0"])
     s.cosa("estalactita", 29, 0, techo=4, props=VERDE(1, 111), usa=["tx_estalactita1"])
-    s.cosa("arana", 36, 15)
+    s.cosa("estalactita", 15, 0, techo=4, dx=4, props=VERDE(2, 117), usa=["tx_estalactita2"])
+    s.cosa("estalactita", 21, 0, techo=4, dx=8, props=VERDE(1, 111), usa=["tx_estalactita1"])
+    s.cosa("arana", 46, 17)  # tras la telarana (Objetos/TelaranaBarrera, puesta a mano en la escena, x 1168)
     s.cosa("arana", 20, 30)
     s.cosa("aranaoscura", 33, 30)
     s.cosa("cofre", 43, 30, oro=150, nombre="CofreNido", dy=2, props=["SkinIndex = 2"])
@@ -250,7 +260,7 @@ def lago():
     s.tablon(9, 40, 19)                                      # puente de raíces
     s.roca(16, 27, 19, 30); s.roca(31, 25, 33, 30)           # rocas en el fondo del lago
     s.cosa("jugador", 3, 18)
-    s.cosa("agua", 9, 0, techo=21, dx=-16, nombre="Lago", props=["Width = 1024", "Height = 320"])
+    s.cosa("agua", 9, 0, techo=21, dx=-16, nombre="Lago", props=["Width = 1024.0", "Height = 320.0"])
     for i, (c, d) in enumerate(((19, 0.0), (30, 0.5))):
         s.cosa("pendulo", c, 18, nombre=f"PenduloPuente{i + 1}", x_px=c * 32 + 16, y_px=192,
                props=["ChainLength = 340.0", "BallDiameter = 48.0", "MaxAngleDegrees = 22.0", "SwingPeriod = 4.2", f"StartPhase = {d}"])
@@ -260,10 +270,92 @@ def lago():
     s.cosa("cofre", 25, 30, oro=200, nombre="CofreFondoLago", dy=2, props=["SkinIndex = 2"])
     s.cosa("hoguera", 46, 18)
     for c in (16, 25, 34, 45):
-        s.cosa("luz", c, 18)                                 # el puente y la orilla este no tienen deco con luz
+        s.cosa("luz", c, 18, props=LUZ)                                 # el puente y la orilla este no tienen deco con luz
     s.cosa("bandido6", 43, 18)
     s.salida("HaciaCueva4", "oeste", 0, 18, ruta("InteriorCueva4Esmeralda"), (49, 17))
-    s.salida("HaciaCueva6", "este", 49, 18, ruta("InteriorCueva6Esmeralda"), (2, 28))
+    s.salida("HaciaCueva6", "este", 49, 18, ruta("InteriorCuevaEspiralEsmeralda"), (4, 9))
+    return s
+
+
+# ───────────────────────────── InteriorCuevaEspiralEsmeralda ─────────────────────────────
+# Entre la 5 (hoguera) y la 6. Dos caminos: el recto al este está cerrado por una reja; el pozo baja a un
+# caracol que rodea la galería del medio y sale del otro lado de esa misma reja, que se abre sola al llegar
+# (ZonaFinEspiral) y queda abierta: al morir se vuelve de la hoguera por el atajo, sin repetir la espiral.
+# Recorrido: pozo (sur) -> pasillo del fondo (este): cocodrilo, loma del hongo, ácido con péndulo ->
+# subida (norte): tronquitos y raíz que sube sola, con ballesta -> se cae a la galería (sin vuelta atrás) ->
+# escalera del oeste -> pasillo de la sierra por encima de la galería (este) -> puente detrás de la reja.
+# En la galería, encerrona de cuatro oleadas (Rehusables/EncerronaEspiral.tscn): se cierra la reja del oeste.
+def espiral():
+    s = Sala("InteriorCuevaEspiralEsmeralda", 64, 42, 0)
+    # camino recto
+    s.aire(0, 5, 14, 9)                                      # boca desde la 5, piso 10
+    s.aire(15, 6, 63, 9)                                     # recto al este
+    s.aire(28, 3, 41, 5)                                     # techo alto donde sale la espiral
+    s.aire(48, 4, 63, 7); s.rampa(46, 10, 2, True); s.roca(50, 8, 63, 9)   # sube hacia la 6, piso 8
+    s.cosa("reja", 25, 9, alto=4, id="cueva_espiral_reja", nombre="RejaEspiral")
+    # 1) el pozo, al oeste
+    s.aire(12, 10, 14, 12); s.aire(6, 13, 14, 36)
+    POZO = ((10, 14, 20, 344), (6, 9, 24, 216), (10, 14, 28, 428), (6, 9, 32, 216))   # x0, x1, fila, x de los pinchos
+    # Sin escalera (pedido del autor): se baja saltando y no se vuelve; la salida es la reja del final. Las repisas
+    # se alternan de pared a pared (hueco de 4) para que no se pueda caer derecho. Las de la 28 y la 32 castigan caer corriendo: ahí no hay
+    # altura para saltar pinchos (32 px de techo libre).
+    for x0, x1, fila, px in POZO:
+        s.roca(x0, fila, x1, fila)
+        s.cosa("pinchos_cueva", x0, fila - 1, nombre=f"PinchosPozo{fila}", dx=px - (x0 * 32 + 16))
+    # 2) pasillo del fondo, piso 37
+    s.aire(6, 31, 59, 36)
+    s.roca(6, 32, 9, 32)                                     # la última repisa cuelga dentro del pasillo
+    s.aire(17, 37, 21, 37)                                   # charco del cocodrilo
+    s.rampa(25, 37, 2, True); s.roca(29, 35, 31, 36); s.rampa(32, 37, 2, False)   # loma del hongo
+    s.aire(37, 37, 47, 38); s.tablon(39, 45, 37)             # hoyo de ácido: los saltos quedan fuera del péndulo
+    # 3) la subida, al este
+    s.aire(52, 17, 59, 36)
+    s.tablon(56, 58, 35); s.tablon(52, 54, 33); s.roca(57, 31, 59, 31)
+    s.aire(46, 17, 51, 20)                                   # borde por donde se cae a la galería
+    # 4) la galería, en el corazón del caracol, piso 27
+    s.aire(23, 19, 48, 26)
+    s.rampa(29, 27, 2, True); s.roca(33, 25, 38, 26); s.rampa(39, 27, 2, False)   # loma del medio
+    s.tablon(26, 30, 23); s.tablon(41, 45, 23)               # balcones
+    s.roca(23, 19, 23, 22)                                   # dintel: la reja se esconde acá arriba
+    s.cosa("reja", 23, 26, alto=4, id="", nombre="RejaEncerrona", props=["StartsOpen = true"])
+    # desde el balcón este se llega saltando a la cornisa por donde se cae: también se cierra
+    s.cosa("reja", 49, 20, alto=4, id="", nombre="RejaEncerronaEste", props=["StartsOpen = true"])
+    s.cosa("encerrona", 35, 22, dx=0, nombre="Encerrona",
+           props=['Rejas = [NodePath("../RejaEncerrona"), NodePath("../RejaEncerronaEste")]', 'Id = "cueva_espiral_encerrona"'])
+    # 5) salida al oeste y 6) pasillo por encima de la galería, piso 16
+    s.aire(18, 12, 22, 26); s.escalera(22, 16, 26)
+    s.aire(23, 12, 36, 15)
+    s.aire(29, 10, 36, 11); s.tablon(29, 36, 10)             # puente detrás de la reja
+    s.tablon(31, 32, 14); s.tablon(34, 35, 12)
+    s.cosa("fin_reja", 32, 9, nombre="ZonaFinEspiral", ancho=12, alto=4, reja="RejaEspiral")
+
+    s.cosa("jugador", 4, 9)
+    s.cosa("murcielago", 8, 27, dormido=True, techo=13)
+    s.cosa("murcielago", 8, 27)
+    s.cosa("gota", 11, 0, techo=13, nombre="GotaPozo", props=["FallDistance = 210.0"])
+    s.cosa("flechas", 6, 27, nombre="BallestaPozo", props=["FireInterval = 2.4", "MaxDistance = 300.0"])
+    s.cosa("agua", 17, 0, techo=37, dx=-16, nombre="Charco", props=["Width = 160.0", "Height = 32.0", "IsSwimmable = false", "Harmless = true", "WaveEdgeAmplitude = 1.5", "WaveEdgeFrequency = 2.0", "CrestColor = Color(0.6, 0.85, 0.75, 0.55)"])
+    s.cosa("cocodrilo", 19, 37, nombre="CocodriloCharco")
+    s.cosa("hongo", 30, 34)
+    s.cosa("estalactita", 24, 0, techo=31, props=VERDE(1, 111), usa=["tx_estalactita1"])
+    s.cosa("acido", 37, 38, nombre="PozoAcido", hasta=47, hondo=1)
+    s.cosa("pendulo", 42, 36, nombre="PenduloAcido", x_px=1360, y_px=992,
+           props=["ChainLength = 126.0", "BallDiameter = 48.0", "MaxAngleDegrees = 50.0", "SwingPeriod = 3.4"])
+    s.cosa("arana", 50, 36)
+    s.cosa("raiz", 55, 30, dx=8, nombre="RaizSubida", props=["PointBOffset = Vector2(-80, -320)"],
+           une_ida=[((57, 30), (51, 20))])
+    s.cosa("flechas", 59, 23, nombre="BallestaRaiz", props=["Direction = Vector2(-1, 0)", "FireInterval = 2.6", "MaxDistance = 300.0"])
+    s.cosa("murcielago", 19, 20, dormido=True, techo=12)
+    s.cosa("sierra", 24, 15, nombre="SierraPasillo", x_px=816, y_px=518,   # medio enterrada, detrás del borde del piso
+           props=["z_index = -3", "TravelOffset = Vector2(336, 0)", "TravelSpeed = 150.0"])
+    # secreto al pie del pozo, del lado contrario a donde sigue el camino
+    s.aire(4, 34, 5, 36); s.aire(1, 34, 3, 36)
+    s.cosa("secreto", 4, 36, alto=3, ancho=2, cara=1, id="cueva_espiral_secreto", tapa=[(4, 34, 5, 36), (1, 34, 3, 36)])
+    s.cosa("cofre", 2, 36, oro=200, nombre="CofrePiePozo", dy=2, props=["SkinIndex = 2"])
+    for i, (cx, cy) in enumerate(((10, 15), (9, 27), (42, 36), (55, 24), (33, 9), (35, 24), (27, 24), (45, 24))):
+        s.cosa("luz", cx, cy, nombre=f"LuzEspiral{i + 1}", props=LUZ)
+    s.salida("HaciaCueva5", "oeste", 0, 9, ruta("InteriorCueva5Esmeralda"), (47, 18))
+    s.salida("HaciaCueva6", "este", 63, 7, ruta("InteriorCueva6Esmeralda"), (2, 28))
     return s
 
 
@@ -272,7 +364,7 @@ def lago():
 # sin nada para subir, y ahí abajo anda la araña grande (SpiderBoss, la versión simple que merodea,
 # escupe y embiste; no la de la SpiderBossArena): el susto es topársela en el piso. Pasándola, recién
 # en el medio arranca la subida: repisas en diagonal hacia la salida a InteriorCueva7, arriba al este,
-# mientras te corre y te escupe desde abajo. Si te caés, una escalera para volver a subir.
+# mientras te corre y te escupe desde abajo. Si te caés, se vuelve a subir por el primer tronquito.
 # Cerraduras a la vista:
 #  - soga: cuelga a la izquierda de la primera repisa, sobre la caída al piso de la araña; del otro
 #    lado, una plataforma alta con cofre a la que solo se llega balanceándose (guantes, más adelante).
@@ -288,17 +380,19 @@ def escape():
     for x0, x1, fila in ((44, 48, 27), (50, 54, 25), (56, 60, 23), (62, 66, 21), (68, 72, 19),
                          (74, 78, 17), (80, 85, 15)):
         s.tablon(x0, x1, fila)
-    s.escalera(61, 21, 28)                                   # para volver a subir si te caés
+    # sin escalera: si te caés, se vuelve a subir por el primer tronquito
+    s.aire(82, 29, 84, 31)                                   # pozo hacia Las Lavas, tapado: se abre con la picada
+    s.cosa("pozo_lavas", 83, 28, nombre="PozoHaciaLavas")
     s.tablon(34, 38, 19)                                     # plataforma de la soga (solo balanceándose)
     s.tablon(78, 81, 10)                                     # tronquito del doble salto (5 sobre el último)
     s.cosa("jugador", 2, 28)
     s.cosa("aranajefa", 26, 28)
     s.cosa("cuerdas", 43, 0, techo=6, nombre="SogaPlataforma", props=["Count = 1", "RopeLength = 544.0"])
     s.cosa("cofre", 36, 18, oro=300, nombre="CofreSoga", dy=2, props=["SkinIndex = 2"])
-    s.cosa("luz", 36, 18)                                    # que se vea el premio desde abajo
+    s.cosa("luz", 36, 18, props=LUZ)                                    # que se vea el premio desde abajo
     s.cosa("cofre", 80, 9, oro=400, nombre="CofreDobleSalto", dy=2, props=["SkinIndex = 2"])
     s.cosa("estalactita", 70, 0, techo=6, props=VERDE(2, 117), usa=["tx_estalactita2"])
-    s.salida("HaciaCueva5", "oeste", 0, 28, ruta("InteriorCueva5Esmeralda"), (47, 18))
+    s.salida("HaciaCueva5", "oeste", 0, 28, ruta("InteriorCuevaEspiralEsmeralda"), (58, 7))
     s.salida("HaciaCueva7", "este", 91, 13, ruta("InteriorCueva7Esmeralda"), (3, 7))
     return s
 
@@ -335,26 +429,31 @@ def cruce():
 # ───────────────────────────── CuevaCampamentoEsmeralda ─────────────────────────────
 # Reemplaza a CuevaCampamento (el greybox viejo no se toca). Callejón al oeste del fondo del nido:
 # se llega por la cornisa del este y se ve, del otro lado de un pozo de ácido, el anillo de Capulino
-# en la cornisa del oeste. Se cruza solo con las 4 sogas que se balancean alternadas (hacen falta los
-# guantes: candado visible, como en la sala vieja). Sin guantes no hay nada más que hacer acá.
+# en la cornisa del oeste. Se cruza solo con las 2 sogas que se balancean alternadas (hacen falta los
+# guantes: candado visible, como en la sala vieja). Sin guantes queda el cofre de la isla.
 def campamento():
     s = Sala("CuevaCampamentoEsmeralda", 45, 27, 0)
     s.aire(1, 1, 44, 9)                                      # caverna sobre las cornisas, piso 10
     s.roca(42, 1, 44, 4)                                     # boca del túnel al nido (techo bajo)
     s.aire(10, 10, 34, 24)                                   # el pozo, fondo en la fila 25
+    # isla en el medio del ácido, fuera de cuadro desde las cornisas: cofre para quien se tira a ciegas. Se sale por
+    # la RaizElevadora (Objetos/RaizIsla, puesta a mano en la escena, x 840): sube sola al pisarla y te deja a un
+    # salto de la cornisa del este, nunca de la del anillo.
+    s.roca(21, 22, 24, 24)
+    s.cosa("cofre", 22, 21, oro=250, nombre="CofreIsla", dy=2, props=["SkinIndex = 2"])
     s.cosa("jugador", 41, 9)
     s.cosa("acido", 10, 23, nombre="PozoAcido", hasta=34, hondo=2)
-    for i, (cx, dx) in enumerate(((15, -6), (20, 4), (25, 14), (31, -8))):   # x 490/660/830/1000, como la vieja
+    for i, (cx, dx) in enumerate(((17, -10), (27, 10))):   # x 550/890: solo dos, hay que esperar el balanceo en cada salto
         s.cosa("cuerda", cx, 1, techo=1, dx=dx, nombre=f"Cuerda{i + 1}",
                props=["Length = 220.0"] + (["PhaseOffset = 3.1416"] if i % 2 == 0 else []))
     s.cosa("llave", 3, 9, item="anillo_capulino", nombre="AnilloCapulino")
-    s.cosa("luz", 22, 9, nombre="LuzSogas")                  # el medio del pozo no tiene piso con deco
-    s.cosa("luz", 16, 22, nombre="LuzAcidoOeste"); s.cosa("luz", 29, 22, nombre="LuzAcidoEste")
+    s.cosa("luz", 22, 9, nombre="LuzSogas", props=LUZ)                  # el medio del pozo no tiene piso con deco
+    s.cosa("luz", 16, 22, nombre="LuzAcidoOeste", props=LUZ); s.cosa("luz", 29, 22, nombre="LuzAcidoEste", props=LUZ)
     s.salida("HaciaCueva4", "este", 44, 9, ruta("InteriorCueva4Esmeralda"), (2, 30))
     return s
 
 
-SALAS = [gruta, pozo, rayos, nido, lago, escape, cruce, campamento]
+SALAS = [gruta, pozo, rayos, nido, lago, espiral, escape, cruce, campamento]
 
 
 # La parte de arriba de cada escalera tiene que quedar al ras de un piso de al lado (o de una salida):

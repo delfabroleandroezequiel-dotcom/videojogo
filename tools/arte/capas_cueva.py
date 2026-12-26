@@ -54,7 +54,7 @@ capas = (
     'ParallaxFactor = Vector2(0.75, 1)\nFollowCamera = true\nFitViewHeightSource = 384.0\n\n'
     '[node name="Sprite" type="Sprite2D" parent="CapaSiluetasCueva"]\n'
     # escala 1.4 y oscurecidas: a 2 tapaban el fondo pintado entero
-    'texture_repeat = 3\nmodulate = Color(0.52, 0.46, 0.5, 1)\nposition = Vector2(-8000, -114)\nscale = Vector2(1.4, 1.4)\n'
+    'texture_repeat = 3\nmodulate = Color(0.36, 0.32, 0.35, 1)\nposition = Vector2(-8000, -114)\nscale = Vector2(1.4, 1.4)\n'
     'texture = ExtResource("tx_cueva_siluetas")\ncentered = false\nregion_enabled = true\n'
     'region_rect = Rect2(0, 0, 8448, 224)\n\n'
     '[node name="RocasFrenteCueva" type="Node2D" parent="."]\n'
@@ -74,7 +74,7 @@ m = list(re.finditer(r'\[node name="[^"]+"[^\]\n]*parent="(?:Fondos|FondoMina)[^
 txt = txt[:m.end()] + capas + txt[m.end():]
 # Tinte suave (2026-12-16, "el verde chilla"): el fondo y los bordes pintados tienen el doble de verde
 # que de rojo; se compensa multiplicando el verde a la baja para que queden musgo apagado.
-txt = re.sub(r'(\[node name="FondoMina"[^\n]*\]\n)modulate = Color\([^)]*\)', r'\1modulate = Color(0.82, 0.8, 0.86, 1)', txt)
+txt = re.sub(r'(\[node name="FondoMina"[^\n]*\]\n)modulate = Color\([^)]*\)', r'\1modulate = Color(0.49, 0.48, 0.52, 1)', txt)
 txt = re.sub(r'(\[node name="Arte" parent="\." instance=ExtResource\("arte"\)\]\n)(?:modulate = Color\([^)]*\)\n)?', r'\1modulate = Color(0.9, 0.8, 0.88, 1)\n', txt)
 open(src, "w", encoding="utf-8", newline="\n").write(txt)
 print(f"{src}: techo y={y_techo:.0f} suelo y={y_suelo:.0f} tiras {region}px")

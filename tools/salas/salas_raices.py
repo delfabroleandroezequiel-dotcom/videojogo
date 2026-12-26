@@ -400,7 +400,7 @@ def rastro():
     s.roca(71, 2, 79, 3); s.roca(0, 2, 20, 4)                          # techo irregular
     s.cosa("jugador", 76, 5)
     s.cosa("hoguera", 52, 8)
-    s.cosa("agua", 14, 0, techo=26, dy=-8, nombre="Estanque", props=["Width = 1504", "Height = 120"] + AGUA,
+    s.cosa("agua", 14, 0, techo=26, dy=-8, nombre="Estanque", props=["Width = 1504.0", "Height = 120.0"] + AGUA,
            sin_pie=[(x, y) for x in range(14, 61) for y in range(24, 30)])
     s.cosa("cofre", 66, 25, oro=400, nombre="CofreEstanque", dy=2, props=["SkinIndex = 2"])
     s.cosa("pendiente", 76, 25, nombre="ConexionPendiente_TunelNado")

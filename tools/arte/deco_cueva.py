@@ -57,7 +57,7 @@ for x, y in orden:
         luces += 1; con_luz.append((x, y))
         col = "Color(0.78, 0.92, 0.72, 1)" if tipo == "HongosLuz" else "Color(0.68, 0.9, 0.8, 1)"
         L.append(f'[node name="Luz" type="PointLight2D" parent="DecoCueva/{tipo}{n}"]\nposition = Vector2(0, {-h / 4:g})\n'
-                 f'color = {col}\nenergy = 0.7\ntexture = ExtResource("tx_luz")\ntexture_scale = 3.0\n\n')
+                 f'color = {col}\nenergy = 0.53\ntexture = ExtResource("tx_luz")\ntexture_scale = 2.55\n\n')
 orden = techos[:]; rng.shuffle(orden); colg = []
 for x, y in orden:
     if any(abs(x - cx) < 128 for cx in colg) or rng.random() < 0.35: continue

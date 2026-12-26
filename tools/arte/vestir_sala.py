@@ -12,7 +12,7 @@ src, out = sys.argv[1], sys.argv[2]
 import os
 KIT = os.environ.get("KIT", "mina")
 # KIT=raices (2026-12-20): bordes de raíces azul-violeta de RaicesBordes/, sin nada de mina; deco en deco_raices.py.
-DIR_BORDES = {"cueva": "CuevaBordes", "raices": "RaicesBordes"}.get(KIT, "MinaBordes")
+DIR_BORDES = {"cueva": "CuevaBordes", "raices": "RaicesBordes", "desierto": "DesiertoBordes"}.get(KIT, "MinaBordes")
 FLIP = len(sys.argv) > 3 and sys.argv[3] == "flip"
 txt = open(src, encoding="utf-8").read()
 C = 32
@@ -201,7 +201,7 @@ for lz in lazos:
     if len(cur) > 1: cadenas.append(cur)
 
 # Relleno: una sola imagen de color liso con la forma ya redondeada.
-FILL_RGB = {"cueva": (7, 23, 20), "raices": (12, 11, 23)}.get(KIT, (25, 28, 34))
+FILL_RGB = {"cueva": (7, 23, 20), "raices": (12, 11, 23), "desierto": (27, 16, 10)}.get(KIT, (25, 28, 34))
 dir_relleno = "assets/sprites/tiles/MinaBordes/Rellenos"
 os.makedirs(dir_relleno, exist_ok=True)
 ruta_relleno = f"{dir_relleno}/Relleno_{nombre}.png"
@@ -234,7 +234,8 @@ else:
 # Bordes: cada cadena se parte en tramos de suelo / pared / techo segun hacia donde mira el aire.
 # Cueva: BordeSuelo tiene 3 filas transparentes arriba (el musgo macizo empieza en la fila 6), por eso 6 y no 3 (2026-12-16, "todos apenas elevados del suelo").
 # Raíces: el suelo tiene la maraña maciza desde la fila ~10; las raicitas del techo cuelgan ~12 px.
-AIRE = {"cueva": {"suelo": 6, "pared": 3, "techo": 7}, "raices": {"suelo": 9, "pared": 8, "techo": 12}}.get(KIT, {"suelo": 3, "pared": 2, "techo": 9})
+AIRE = {"cueva": {"suelo": 6, "pared": 3, "techo": 7}, "raices": {"suelo": 9, "pared": 8, "techo": 12},
+        "desierto": {"suelo": 7, "pared": 6, "techo": 14}}.get(KIT, {"suelo": 3, "pared": 2, "techo": 9})
 W = 32
 TEX = {"suelo": "tx_suelo", "pared": "tx_pared", "techo": "tx_techo"}
 ORDEN = {"pared": 0, "techo": 1, "suelo": 2}
@@ -302,7 +303,7 @@ L.append('[gd_scene format=3]\n\n')
 for rid, path in (("tx_suelo", f"res://assets/sprites/tiles/{DIR_BORDES}/BordeSuelo.png"),
                   ("tx_pared", f"res://assets/sprites/tiles/{DIR_BORDES}/BordePared.png"),
                   ("tx_techo", f"res://assets/sprites/tiles/{DIR_BORDES}/BordeTecho.png"),
-                  ("tx_tablon", f"res://assets/sprites/tiles/{DIR_BORDES}/RaizPlataforma.png" if KIT != "mina" else "res://assets/sprites/tiles/MinaBordes/Tablon.png"),  # en cueva, raíz con musgo (2026-12-16)
+                  ("tx_tablon", f"res://assets/sprites/tiles/{DIR_BORDES}/{'LosaPlataforma' if KIT == 'desierto' else 'RaizPlataforma'}.png" if KIT != "mina" else "res://assets/sprites/tiles/MinaBordes/Tablon.png"),  # en cueva, raíz con musgo (2026-12-16)
                   *[("tx_relleno" if len(trozos) == 1 else f"tx_relleno{k}", "res://" + r) for k, (r, _) in enumerate(trozos, 1)]):
     L.append(f'[ext_resource type="Texture2D" path="{path}" id="{rid}"]\n')
 L.append('\n[node name="Arte" type="Node2D"]\n\n')

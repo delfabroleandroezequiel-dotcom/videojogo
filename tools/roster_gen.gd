@@ -57,7 +57,7 @@ var ENTRIES := [
 	["human", F + "FireWarriorSpriteFrames.tres"], ["human", F + "ProtagonistNuevoSpriteFrames.tres"],
 	["monster", S + "Enemigos/OrcEnemy.tscn"], ["monster", S + "Enemigos/BatEnemy.tscn"],
 	["monster", S + "Enemigos/SpiderEnemy.tscn"], ["monster", S + "Enemigos/SpiderEnemyDark.tscn"], ["monster", S + "MosquitoEnemy.tscn"],
-	["monster", S + "MushroomEnemy.tscn"], ["monster", S + "Enemigos/Hornet.tscn"], ["monster", S + "Enemigos/MurcielagoChico.tscn"],
+	["monster", S + "MushroomEnemy.tscn"], ["monster", S + "Enemigos/MurcielagoChico.tscn"],
 	["monster", F + "MonsterMimicSpriteFrames.tres"],
 	["monster", F + "MonsterRatSpriteFrames.tres"], ["monster", F + "MonsterSlimeSpriteFrames.tres"],
 	["monster", F + "MonsterBatSpriteFrames.tres"],

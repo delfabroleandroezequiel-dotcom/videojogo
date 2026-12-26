@@ -124,6 +124,13 @@ def f(v):
     return f"{v:g}"
 
 
+def dec(v):
+    # propiedad decimal: siempre con punto. El editor de Godot descarta "Length = 320" en un float de C# sin
+    # [Tool] y al guardar la escena vuelve al valor por defecto (pasó con las escaleras de la cueva 3).
+    r = f"{v:g}"
+    return r if "." in r or "e" in r else r + ".0"
+
+
 def exportar(s):
     nodos, conexiones, shapes = [], [], {}
     usados = {"bootstrap", "camara", "jugador", "transicion"} | (set() if FONDO == "cueva" else {"tx_fondo", "parallax"})
@@ -144,14 +151,14 @@ def exportar(s):
         nodo(f'[node name="Roca{i}" type="CollisionShape2D" parent="Colisiones"]',
              [f"position = Vector2({f(cx)}, {f(cy)})", f'shape = SubResource("{shape(w, h)}")'])
         nodo(f'[node name="Roca{i}" type="ColorRect" parent="Visible"]',
-             [f"offset_left = {f(x0 * T)}", f"offset_top = {f(Y(y0))}", f"offset_right = {f((x1 + 1) * T)}",
-              f"offset_bottom = {f(Y(y1 + 1))}", f"color = {ROCA}"])
+             [f"offset_left = {dec(x0 * T)}", f"offset_top = {dec(Y(y0))}", f"offset_right = {dec((x1 + 1) * T)}",
+              f"offset_bottom = {dec(Y(y1 + 1))}", f"color = {ROCA}"])
     # surface lips (rock with open air above): the detail lives on the edge
     lip = lambda x, y: y > 0 and s.g[y - 1][x] in ".="
     for i, (x0, x1, y) in enumerate(runs(s, '#', lip), 1):
         nodo(f'[node name="Borde{i}" type="ColorRect" parent="Visible"]',
-             [f"offset_left = {f(x0 * T)}", f"offset_top = {f(Y(y))}", f"offset_right = {f((x1 + 1) * T)}",
-              f"offset_bottom = {f(Y(y) + 4)}", f"color = {BORDE}"])
+             [f"offset_left = {dec(x0 * T)}", f"offset_top = {dec(Y(y))}", f"offset_right = {dec((x1 + 1) * T)}",
+              f"offset_bottom = {dec(Y(y) + 4)}", f"color = {BORDE}"])
     # ── ramps (one triangle each) ──
     for i, (x0, fb, n, sube) in enumerate(s.rampas, 1):
         xa, xb, yb, yt = x0 * T, (x0 + 2 * n) * T, Y(fb), Y(fb - n)
@@ -171,8 +178,8 @@ def exportar(s):
              [f"position = Vector2({f(x0 * T + w / 2)}, {f(Y(y) + 6)})", f'shape = SubResource("{shape(w, 12)}")',
               "one_way_collision = true"])
         nodo(f'[node name="Tablon{i}" type="ColorRect" parent="Visible"]',
-             [f"offset_left = {f(x0 * T)}", f"offset_top = {f(Y(y))}", f"offset_right = {f((x1 + 1) * T)}",
-              f"offset_bottom = {f(Y(y) + 8)}", f"color = {MADERA}"])
+             [f"offset_left = {dec(x0 * T)}", f"offset_top = {dec(Y(y))}", f"offset_right = {dec((x1 + 1) * T)}",
+              f"offset_bottom = {dec(Y(y) + 8)}", f"color = {MADERA}"])
     # ── things ──
     n_en = {}
     for c in s.cosas:
@@ -181,6 +188,14 @@ def exportar(s):
             continue
         if t == "pendiente":
             nodo(f'[node name="{c["nombre"]}" type="Marker2D" parent="."]', [f"position = Vector2({f(x)}, {f(piso - 40)})"])
+            continue
+        if t == "fin_reja":
+            # zona invisible: al tocarla el jugador se abre la reja (y con su PersistenceId queda abierta)
+            w, h = c["ancho"] * T, c["alto"] * T
+            nodo(f'[node name="{c["nombre"]}" type="Area2D" parent="."]',
+                 [f"position = Vector2({f(c['cx'] * T + T / 2)}, {f(piso - h / 2)})", "collision_layer = 0", "collision_mask = 2"])
+            nodo(f'[node name="CollisionShape2D" type="CollisionShape2D" parent="{c["nombre"]}"]', [f'shape = SubResource("{shape(w, h)}")'])
+            conexiones.append(f'[connection signal="body_entered" from="{c["nombre"]}" to="{c["reja"]}" method="Open" unbinds=1]')
             continue
         usados.add(t)
         if t in EXTRA:
@@ -214,9 +229,9 @@ def exportar(s):
             alto = c["alto"] * T
             nodo(f'[node name="{c.get("nombre", "RejaAtajo")}" parent="." instance=ExtResource("reja")]',
                  [f"position = Vector2({f(x)}, {f(piso - alto / 2)})", "RequiresLever = true", "Horizontal = false",
-                  f"SlideDistance = {f(alto)}", f"Width = {f(alto)}", f'PersistenceId = "{c["id"]}"']
+                  f"SlideDistance = {dec(alto)}", f"Width = {dec(alto)}", f'PersistenceId = "{c["id"]}"']
                  # mine gates get the iron portcullis (drawn for a 6-tile gate: shorter ones show its top)
-                 + (['Arte = ExtResource("tx_reja")'] if s.nombre.startswith("MinaN") or "tx_reja_zona" in RES else []))
+                 + (['Arte = ExtResource("tx_reja")'] if s.nombre.startswith("MinaN") or "tx_reja_zona" in RES else []) + c.get("props", []))
             if s.nombre.startswith("MinaN") or "tx_reja_zona" in RES:
                 usados.add("tx_reja")
         elif t == "palanca":
@@ -235,8 +250,8 @@ def exportar(s):
                 r -= 1
             techo = (r + 1 - s.R0) * T
             nodo('[node name="Malacate" parent="Objetos" instance=ExtResource("ascensor")]',
-                 [f"position = Vector2({f(s.wx(c['cx']) + T / 2)}, {f(base)})", f"TravelDistance = {f(dist)}",
-                  f"DrawnDistance = {f(base - techo - CADENA_ARRIBA)}", "PointStart = 0.0", "Speed = 90.0"])
+                 [f"position = Vector2({f(s.wx(c['cx']) + T / 2)}, {f(base)})", f"TravelDistance = {dec(dist)}",
+                  f"DrawnDistance = {dec(base - techo - CADENA_ARRIBA)}", "PointStart = 0.0", "Speed = 90.0"])
 
             def palanca_en_piso(cx, fila_piso, dx):
                 # walks away from the shaft until the lever stands on rock with air above, one cell in from the lip
@@ -261,27 +276,27 @@ def exportar(s):
                  [f"position = Vector2({f(x0 + w / 2)}, {f(top + 6)})", f'shape = SubResource("{shape(w, 12)}")',
                   "one_way_collision = true"])
             nodo('[node name="TablonPodridoTrampa" parent="Trampas" node_paths=PackedStringArray("AttachedCollision") instance=ExtResource("podrido")]',
-                 [f"position = Vector2({f(x0 + w / 2)}, {f(top - 8)})", f"Width = {f(w)}", "Height = 16.0",
+                 [f"position = Vector2({f(x0 + w / 2)}, {f(top - 8)})", f"Width = {dec(w)}", "Height = 16.0",
                   'AttachedCollision = NodePath("../../PlataformasOneWay/TablonPodrido")', "Persistent = false",
                   "RespawnDelay = 4.0"])
             # Arte propio del tablón: CrumbleFloor sacude/oculta el hijo "Arte" junto con la colisión.
             nodo('[node name="Arte" type="Node2D" parent="Trampas/TablonPodridoTrampa"]',
                  ["z_index = -1", "modulate = Color(0.72, 0.66, 0.55, 1)"])
             nodo('[node name="Tablon" type="NinePatchRect" parent="Trampas/TablonPodridoTrampa/Arte"]',
-                 ["texture_repeat = 2", f"offset_left = {f(-w / 2)}", "offset_top = 4.0", f"offset_right = {f(w / 2)}",
+                 ["texture_repeat = 2", f"offset_left = {dec(-w / 2)}", "offset_top = 4.0", f"offset_right = {dec(w / 2)}",
                   "offset_bottom = 34.0", "mouse_filter = 2", 'texture = ExtResource("tx_tablon")',
                   "patch_margin_left = 24", "patch_margin_right = 24", "axis_stretch_horizontal = 1"])
             usados.add("tx_tablon")
         elif t == "derrumbe":
             techo = Y(c["techo"]); drop = piso - techo
             nodo('[node name="DerrumbeEscalon" parent="Trampas" instance=ExtResource("derrumbe")]',
-                 [f"position = Vector2({f(x)}, {f(techo)})", f"Width = {f(c['ancho'] * T)}", f"Drop = {f(drop)}",
-                  f"RubbleHeight = {f(c['escombro'])}", f'PersistenceId = "{c["id"]}"'])
+                 [f"position = Vector2({f(x)}, {f(techo)})", f"Width = {dec(c['ancho'] * T)}", f"Drop = {dec(drop)}",
+                  f"RubbleHeight = {dec(c['escombro'])}", f'PersistenceId = "{c["id"]}"'])
         elif t == "grisu":
             w, h = c["ancho"] * T, c["alto"] * T
             nodo('[node name="GrisuDomo" parent="Trampas" instance=ExtResource("grisu")]',
                  [f"position = Vector2({f(x)}, {f(piso - h / 2)})", f"Size = Vector2({f(w)}, {f(h)})"]
-                 + (["Mode = 1", "StartsFull = true", f"BlastRadius = {f(c.get('radio', 260))}", "SparkOffset = Vector2(0, -2000)"] if c.get("lleno") else []))
+                 + (["Mode = 1", "StartsFull = true", f"BlastRadius = {dec(c.get('radio', 260))}", "SparkOffset = Vector2(0, -2000)"] if c.get("lleno") else []))
         elif t in ("via", "suelta"):
             pts = [(s.wx(px), Y(py)) for px, py in c["puntos"]]
             x0, y0 = pts[0]
@@ -294,12 +309,12 @@ def exportar(s):
                 props += c.get("extra", [])
                 nodo(f'[node name="{c["nombre"]}" parent="Objetos" instance=ExtResource("via")]', props)
             else:
-                props += ["Release = 2", f"RespawnDelay = {f(c.get('respawn', 3))}"]
+                props += ["Release = 2", f"RespawnDelay = {dec(c.get('respawn', 3))}"]
                 nodo(f'[node name="{c["nombre"]}" parent="Trampas" instance=ExtResource("suelta")]', props)
         elif t == "acido":
             nodo(f'[node name="{c["nombre"]}" parent="Trampas" instance=ExtResource("acido")]',
-                 [f"position = Vector2({f(c['cx'] * T)}, {f(Y(c['cy']) + 6)})", f"Width = {f((c['hasta'] - c['cx'] + 1) * T)}",
-                  f"Depth = {f(c['hondo'] * T - 6)}"] + list(c.get("props", [])))  # p.ej. barro de las Raíces
+                 [f"position = Vector2({f(c['cx'] * T)}, {f(Y(c['cy']) + 6)})", f"Width = {dec((c['hasta'] - c['cx'] + 1) * T)}",
+                  f"Depth = {dec(c['hondo'] * T - 6)}"] + list(c.get("props", [])))  # p.ej. barro de las Raíces
         elif t == "escombro":
             w, h = c.get("ancho", 2) * T, c["alto"] * T
             nodo(f'[node name="{c["nombre"]}" parent="Trampas" instance=ExtResource("escombro")]',
@@ -322,7 +337,7 @@ def exportar(s):
             xf = xw0 if cara < 0 else xw1          # la cara que ve el jugador
             w, h = xw1 - xw0, bot - top
             nodo(f'[node name="MuroSecreto{k}" parent="." node_paths=PackedStringArray("OverlayArte") instance=ExtResource("secreto")]',
-                 [f"position = Vector2({f(xw0 + w / 2)}, {f(top + h / 2)})", f"Width = {f(w)}", f"Height = {f(h)}",
+                 [f"position = Vector2({f(xw0 + w / 2)}, {f(top + h / 2)})", f"Width = {dec(w)}", f"Height = {dec(h)}",
                   f'CustomPersistenceId = "{c["id"]}"', f'OverlayArte = NodePath("../ArteSecreto{k}")'])
             nodo(f'[node name="ArteSecreto{k}" type="Node2D" parent="."]', ["z_index = 5"])
             for j, (a, b, cc, d) in enumerate(c["tapa"], 1):
@@ -359,24 +374,24 @@ def exportar(s):
             R = c.get("radio", 40); lado = c.get("lado", 1)
             yb, yt = s.wy_piso(c["cy"]), s.wy_piso(c["arriba"])
             nodo(f'[node name="{c["nombre"]}" parent="Trampas" instance=ExtResource("cangilones")]',
-                 ["z_index = -3", f"position = Vector2({f(x - lado * R)}, {f(yb)})", f"Largo = {f(yb - yt + 16)}",
-                  f"Radio = {f(R)}", f"LadoCarga = {lado}", f"Baldes = {c.get('baldes', 5)}",
-                  f"Velocidad = {f(c.get('vel', 50))}", f"StartOffset = {f(c.get('desfase', 0))}"])
+                 ["z_index = -3", f"position = Vector2({f(x - lado * R)}, {f(yb)})", f"Largo = {dec(yb - yt + 16)}",
+                  f"Radio = {dec(R)}", f"LadoCarga = {lado}", f"Baldes = {c.get('baldes', 5)}",
+                  f"Velocidad = {dec(c.get('vel', 50))}", f"StartOffset = {dec(c.get('desfase', 0))}"])
         elif t == "cangilonesH":
             # horizontal, carga por arriba: de la columna cx a la columna hasta, con el borde en la fila parada cy
             usados.discard("cangilonesH"); usados.add("cangilones")
             R = c.get("radio", 24); xa, xb = s.wx(c["cx"]), s.wx(c["hasta"])
             nodo(f'[node name="{c["nombre"]}" parent="Trampas" instance=ExtResource("cangilones")]',
-                 ["z_index = -3", f"position = Vector2({f(xa)}, {f(piso + R)})", "Horizontal = true", f"Largo = {f(xb - xa)}",
-                  f"Radio = {f(R)}", f"Sentido = {c.get('sentido', 1)}", f"Baldes = {c.get('baldes', 7)}",
-                  f"Velocidad = {f(c.get('vel', 55))}", "EscalaRueda = 0.5", f"StartOffset = {f(c.get('desfase', 0))}"])
+                 ["z_index = -3", f"position = Vector2({f(xa)}, {f(piso + R)})", "Horizontal = true", f"Largo = {dec(xb - xa)}",
+                  f"Radio = {dec(R)}", f"Sentido = {c.get('sentido', 1)}", f"Baldes = {c.get('baldes', 7)}",
+                  f"Velocidad = {dec(c.get('vel', 55))}", "EscalaRueda = 0.5", f"StartOffset = {dec(c.get('desfase', 0))}"])
         elif t == "contrapeso":
             # x_px = medio de la viga; fila = fila parada de las plataformas en reposo; techo = fila de la viga
             yv = Y(c["techo"])
             nodo(f'[node name="{c["nombre"]}" parent="Trampas" instance=ExtResource("contrapeso")]',
-                 [f"position = Vector2({f(c['x_px'])}, {f(yv)})", f"Separacion = {f(c['sep'])}",
-                  f"Cuerda = {f(piso - yv)}", f"Rango = {f(c.get('rango', 128))}", f"Equilibrio = {f(c.get('equilibrio', 0))}",
-                  f"VelocidadHundir = {f(c.get('vel', 120))}"])
+                 [f"position = Vector2({f(c['x_px'])}, {f(yv)})", f"Separacion = {dec(c['sep'])}",
+                  f"Cuerda = {dec(piso - yv)}", f"Rango = {dec(c.get('rango', 128))}", f"Equilibrio = {dec(c.get('equilibrio', 0))}",
+                  f"VelocidadHundir = {dec(c.get('vel', 120))}"])
         elif t in ("pendulo", "sierra", "aplastante", "roca_rodante", "veneno"):
             # trampas reutilizables: posición en px (x_px, y_px) y propiedades tal cual (props)
             nodo(f'[node name="{c["nombre"]}" parent="Trampas" instance=ExtResource("{t}")]',
@@ -386,12 +401,12 @@ def exportar(s):
                  [f"position = Vector2({f(x)}, {f(piso - 40)})", f'CustomPersistenceId = "{c["id"]}"'])
         elif t == "calavera":
             nodo(f'[node name="{c["nombre"]}" parent="Enemigos" instance=ExtResource("calavera")]',
-                 [f"position = Vector2({f(x)}, {f(piso - 250)})", f"AttackGroundY = {f(piso)}",
-                  f"MapMinX = {f(c['min_cx'] * T)}", f"MapMaxX = {f(c['max_cx'] * T)}", f'CustomPersistenceId = "{c["id"]}"'])
+                 [f"position = Vector2({f(x)}, {f(piso - 250)})", f"AttackGroundY = {dec(piso)}",
+                  f"MapMinX = {dec(c['min_cx'] * T)}", f"MapMaxX = {dec(c['max_cx'] * T)}", f'CustomPersistenceId = "{c["id"]}"'])
         elif t == "niebla_jefe":
             n_en["niebla"] = n_en.get("niebla", 0) + 1
             nodo(f'[node name="NieblaJefe{n_en["niebla"]}" parent="." instance=ExtResource("niebla_jefe")]',
-                 [f"position = Vector2({f(c['x_px'])}, {f(piso)})", "Width = 32.0", f"Height = {f(c['alto'] * T)}",
+                 [f"position = Vector2({f(c['x_px'])}, {f(piso)})", "Width = 32.0", f"Height = {dec(c['alto'] * T)}",
                   "Anchor = Vector2(0.5, 1)", f'BossPath = NodePath("../Enemigos/{c["jefe"]}")'])
         elif t == "alathea":
             usados.add("alathea_frames")
@@ -434,13 +449,13 @@ def exportar(s):
             llegada = f"Vector2({f(destino.wx(tx))}, {f(destino.wy_piso(ty) - 40)})"
         props = [f'TargetScenePath = "{e["destino"]}"', f"TargetSpawnPosition = {llegada}"]
         if e["lado"] == "este":
-            pos = (s.W * T - 15, piso); props += ["Width = 30", "Height = 200"]
+            pos = (s.W * T - 15, piso); props += ["Width = 30.0", "Height = 200.0"]
         elif e["lado"] == "oeste":
-            pos = (15, piso); props += ["Width = 30", "Height = 200"]
+            pos = (15, piso); props += ["Width = 30.0", "Height = 200.0"]
         elif e["lado"] == "arriba":
-            pos = (x, Y(0) + 47); props += ["Width = 96", "Height = 40"]
+            pos = (x, Y(0) + 47); props += ["Width = 96.0", "Height = 40.0"]
         else:
-            pos = (x, Y(s.H) - 20 + 47); props += ["Width = 96", "Height = 40"]
+            pos = (x, Y(s.H) - 20 + 47); props += ["Width = 96.0", "Height = 40.0"]
         if e.get("en_escalera"):
             props.append("SpawnOnLadder = true")
         nodo(f'[node name="{e["nombre"]}" parent="." instance=ExtResource("transicion")]',
@@ -465,10 +480,10 @@ def exportar(s):
     L += ['[node name="Fondo" type="ColorRect" parent="."]', "z_index = -50", f"offset_left = {left - 400}",
           f"offset_top = {top - 400}", f"offset_right = {right + 400}", f"offset_bottom = {bottom + 400}",
           f"color = {AIRE}", ""]
-    L2 = [] if FONDO == "cueva" else ['[node name="FondoMina" type="Node2D" parent="."]', "modulate = Color(0.55, 0.55, 0.62, 1)", "z_index = -20",
+    L2 = [] if FONDO == "cueva" else ['[node name="FondoMina" type="Node2D" parent="."]', f"position = Vector2({round(s.W * T * 0.05)}, 0)", "modulate = Color(0.55, 0.55, 0.62, 1)", "z_index = -20",
           'script = ExtResource("parallax")', "ParallaxFactor = Vector2(0.9, 1)", "FollowCamera = true",
           f"FitViewHeightSource = {getattr(MOD, 'FONDO_ALTO', 384)}.0", "FitOverscan = 1.35", "",
-          '[node name="Sprite" type="Sprite2D" parent="FondoMina"]', 'texture = ExtResource("tx_fondo")', ""]
+          '[node name="Sprite" type="Sprite2D" parent="FondoMina"]', 'texture = ExtResource("tx_fondo")'] + getattr(MOD, 'FONDO_EXTRA', {}).get(s.nombre, []) + [""]
     L += L2
     # Oscuridad de cueva: casi negro, los faroles del _Arte la atraviesan.
     L += ['[node name="Oscuridad" type="CanvasModulate" parent="."]', f"color = {getattr(MOD, 'OSCURIDAD', 'Color(0.05, 0.05, 0.08, 1)')}", ""]
