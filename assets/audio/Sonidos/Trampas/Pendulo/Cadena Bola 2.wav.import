@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://f7ujvq08quik"
+path="res://.godot/imported/Cadena Bola 2.wav-df3d24084c7baa3ebbf0a3a7f1f525f8.sample"
+
+[deps]
+
+source_file="res://assets/audio/Sonidos/Trampas/Pendulo/Cadena Bola 2.wav"
+dest_files=["res://.godot/imported/Cadena Bola 2.wav-df3d24084c7baa3ebbf0a3a7f1f525f8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

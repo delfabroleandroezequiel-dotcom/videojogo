@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bmt5w0fab1g3o"
+path="res://.godot/imported/Desgarro 1.wav-3babd29967477ee9746afe67ba0071af.sample"
+
+[deps]
+
+source_file="res://assets/audio/Sonidos/Voice/AranaChica/Desgarro 1.wav"
+dest_files=["res://.godot/imported/Desgarro 1.wav-3babd29967477ee9746afe67ba0071af.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

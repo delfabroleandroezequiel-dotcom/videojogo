@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://pd0sb4xe8lny"
+path="res://.godot/imported/Silbido Bola 2.wav-ca1fe89c61f833c8f0c5858fad76d88e.sample"
+
+[deps]
+
+source_file="res://assets/audio/Sonidos/Trampas/Pendulo/Silbido Bola 2.wav"
+dest_files=["res://.godot/imported/Silbido Bola 2.wav-ca1fe89c61f833c8f0c5858fad76d88e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

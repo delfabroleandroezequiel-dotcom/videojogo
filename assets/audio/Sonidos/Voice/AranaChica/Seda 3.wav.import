@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cj55o6jw2og3c"
+path="res://.godot/imported/Seda 3.wav-1b919a2909b96d844a7994e51152e6a9.sample"
+
+[deps]
+
+source_file="res://assets/audio/Sonidos/Voice/AranaChica/Seda 3.wav"
+dest_files=["res://.godot/imported/Seda 3.wav-1b919a2909b96d844a7994e51152e6a9.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

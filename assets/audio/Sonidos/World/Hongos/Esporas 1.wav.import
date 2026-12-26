@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dp26asvyqpiw3"
+path="res://.godot/imported/Esporas 1.wav-ecea77c5eeaab3175848d8305c44e77e.sample"
+
+[deps]
+
+source_file="res://assets/audio/Sonidos/World/Hongos/Esporas 1.wav"
+dest_files=["res://.godot/imported/Esporas 1.wav-ecea77c5eeaab3175848d8305c44e77e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

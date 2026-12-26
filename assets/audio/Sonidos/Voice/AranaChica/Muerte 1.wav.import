@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cgb6l4aofq0mw"
+path="res://.godot/imported/Muerte 1.wav-5c499d2cdc1b5b3c5b07dfac63aa1d8c.sample"
+
+[deps]
+
+source_file="res://assets/audio/Sonidos/Voice/AranaChica/Muerte 1.wav"
+dest_files=["res://.godot/imported/Muerte 1.wav-5c499d2cdc1b5b3c5b07dfac63aa1d8c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

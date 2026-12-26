@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://de60tlppm0nb7"
+path="res://.godot/imported/Liberarse 1.wav-935393fa722cf40784295c2606e74f56.sample"
+
+[deps]
+
+source_file="res://assets/audio/Sonidos/Voice/AranaChica/Liberarse 1.wav"
+dest_files=["res://.godot/imported/Liberarse 1.wav-935393fa722cf40784295c2606e74f56.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

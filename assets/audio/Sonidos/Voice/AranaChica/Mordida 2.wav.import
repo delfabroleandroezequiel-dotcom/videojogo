@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://kim13p1jfk6d"
+path="res://.godot/imported/Mordida 2.wav-c904e828945c5805ae134151e7dc6809.sample"
+
+[deps]
+
+source_file="res://assets/audio/Sonidos/Voice/AranaChica/Mordida 2.wav"
+dest_files=["res://.godot/imported/Mordida 2.wav-c904e828945c5805ae134151e7dc6809.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

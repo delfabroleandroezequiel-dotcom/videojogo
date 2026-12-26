@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dtv1gp2hv13g7"
+path="res://.godot/imported/Golpeado 2.wav-c5cd078c8edb4c4bb4faa6006e1e84c8.sample"
+
+[deps]
+
+source_file="res://assets/audio/Sonidos/Voice/HongoJefeChico/Golpeado 2.wav"
+dest_files=["res://.godot/imported/Golpeado 2.wav-c5cd078c8edb4c4bb4faa6006e1e84c8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

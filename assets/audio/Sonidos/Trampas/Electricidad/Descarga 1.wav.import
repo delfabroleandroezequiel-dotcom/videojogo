@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b3x1sgou3t0d"
+path="res://.godot/imported/Descarga 1.wav-4955235fdd115ecc9633b497151d80ac.sample"
+
+[deps]
+
+source_file="res://assets/audio/Sonidos/Trampas/Electricidad/Descarga 1.wav"
+dest_files=["res://.godot/imported/Descarga 1.wav-4955235fdd115ecc9633b497151d80ac.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

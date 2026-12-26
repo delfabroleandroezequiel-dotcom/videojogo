@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://drsbfsipcyus1"
+path="res://.godot/imported/Asoma 1.wav-7a26bf210f0e6b34287833de63e76341.sample"
+
+[deps]
+
+source_file="res://assets/audio/Sonidos/Voice/Cocodrilo/Asoma 1.wav"
+dest_files=["res://.godot/imported/Asoma 1.wav-7a26bf210f0e6b34287833de63e76341.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dn8ospsiqmpjw"
+path="res://.godot/imported/Salto 2.wav-28cb9e7b0d29d9a1b6a72aa1e7343702.sample"
+
+[deps]
+
+source_file="res://assets/audio/Sonidos/Voice/AranaChica/Salto 2.wav"
+dest_files=["res://.godot/imported/Salto 2.wav-28cb9e7b0d29d9a1b6a72aa1e7343702.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
