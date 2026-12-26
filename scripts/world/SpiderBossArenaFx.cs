@@ -151,36 +151,29 @@ public partial class SpiderBossArena
 
 	// ── Poison burst under the player ──────────────────────────────────────────────────────
 
-	// A flattened neon circle on the floor that blinks faster and faster, with a fill growing to
-	// the edge: the moment it's full, it goes off. Freed by the caller when the telegraph ends.
+	// Venom welling up from the floor under the marked spot (CharcoVeneno), spreading to the edge of
+	// the hit. With no floor within the blast (the player was marked mid-air) the orb alone is the
+	// tell. Freed by the caller when the telegraph ends.
 	private Node2D BurstWarning(Vector2 at, float duration)
 	{
 		PlaySoundAt(at, "Burbujeo");
-		var root = new Node2D { ZIndex = 4, Scale = new Vector2(1f, 0.35f) };
-		GetTree().CurrentScene.AddChild(root);
-		root.GlobalPosition = at;
-		var ring = TrapKit.Line(TrapKit.Circle(Vector2.Zero, ExplosionRadius, 36), 3f, NeonColor);
-		ring.Closed = true;
-		var fill = TrapKit.Poly(TrapKit.Circle(Vector2.Zero, ExplosionRadius, 36), NeonColor with { A = 0.35f });
-		fill.Material = TrapKit.Additive();
-		fill.Scale = Vector2.One * 0.05f;
-		root.AddChild(fill);
-		root.AddChild(ring);
-		root.CreateTween().TweenProperty(fill, "scale", Vector2.One, duration).SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
-
-		// Blinks: each one shorter than the last.
-		Tween blink = root.CreateTween();
-		float left = duration;
-		float step = duration * 0.28f;
-		while (left > 0.04f)
+		var query = PhysicsRayQueryParameters2D.Create(at + new Vector2(0f, -8f), at + new Vector2(0f, ExplosionRadius), 1);
+		var hit = GetWorld2D().DirectSpaceState.IntersectRay(query);
+		if (hit.Count == 0)
+			return null;
+		Vector2 floor = hit["position"].AsVector2();
+		// Reach of the blast circle where it cuts the floor.
+		float height = floor.Y - at.Y;
+		var puddle = new CharcoVeneno
 		{
-			float half = Mathf.Min(step, left) * 0.5f;
-			blink.TweenProperty(ring, "modulate:a", 0.25f, half);
-			blink.TweenProperty(ring, "modulate:a", 1f, half);
-			left -= half * 2f;
-			step = Mathf.Max(0.05f, step * 0.65f);
-		}
-		return root;
+			Radius = Mathf.Max(24f, Mathf.Sqrt(Mathf.Max(0f, ExplosionRadius * ExplosionRadius - height * height))),
+			Duration = duration,
+			Venom = NeonColor,
+			ZIndex = 4,
+		};
+		GetTree().CurrentScene.AddChild(puddle);
+		puddle.GlobalPosition = floor.Round();
+		return puddle;
 	}
 
 	private void BurstImpactFx(Vector2 at)

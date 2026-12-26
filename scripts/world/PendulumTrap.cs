@@ -1,4 +1,5 @@
 using Godot;
+using Metroidvania.Shared;
 
 namespace Metroidvania.World;
 
@@ -78,6 +79,16 @@ public partial class PendulumTrap : Node2D
 	[Export] public int Damage = 30;
 	[Export] public float KnockbackForce = 400f;
 
+	// Heavy whoosh through the bottom of each swing, chain clink at each end. Heard from the ball.
+	[ExportGroup("Sound")]
+	[Export] public float WhooshVolumeDb = -4f;
+	[Export] public float ChainVolumeDb = -10f;
+	[Export] public float SoundDistance = 520f;
+
+	private const string SoundFolder = "Trampas/Pendulo";
+	// How far into the clip the whoosh peaks: it starts this early so the peak lands on the bottom.
+	private const float WhooshLead = 0.45f;
+
 	private Node2D _pivot;
 	private Line2D _chain;
 	private Node2D _ball;
@@ -117,8 +128,25 @@ public partial class PendulumTrap : Node2D
 		if (Engine.IsEditorHint())
 			return;
 
+		float before = _time;
 		_time += (float)delta;
 		_pivot.Rotation = SwingAngle();
+		PlaySwingSounds(before);
+	}
+
+	// Half a period per pass: the ball crosses the bottom at every multiple of it and turns around
+	// halfway between.
+	private void PlaySwingSounds(float before)
+	{
+		float half = SwingPeriod * 0.5f;
+		if (half <= 0.05f)
+			return;
+
+		float lead = Mathf.Min(WhooshLead, half * 0.5f);
+		if (Mathf.FloorToInt((before + lead) / half) != Mathf.FloorToInt((_time + lead) / half))
+			Sfx.PlayAt(_ball, SoundFolder, "Silbido Bola", SoundDistance, WhooshVolumeDb);
+		if (Mathf.FloorToInt(before / half + 0.5f) != Mathf.FloorToInt(_time / half + 0.5f))
+			Sfx.PlayAt(_ball, SoundFolder, "Cadena Bola", SoundDistance, ChainVolumeDb);
 	}
 
 	// Sine swing: angle = amplitude * sin(2*pi * t / period).

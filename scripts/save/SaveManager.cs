@@ -35,12 +35,14 @@ public partial class SaveManager : Node
 	// ahí (CarreraReaparecer) en vez de en la hoguera; CarreraVagoneta lo consume y lo limpia al llegar.
 	public string CarreraEscena { get; set; }
 	public int CarreraPuntoControl { get; set; } = -1;
+	public bool CarreraSerpienteVista { get; set; } // el prota ya gritó al verla
 	public bool CarreraReaparecer { get; set; }
 
 	public void LimpiarCarrera()
 	{
 		CarreraEscena = null;
 		CarreraPuntoControl = -1;
+		CarreraSerpienteVista = false;
 		CarreraReaparecer = false;
 	}
 
@@ -179,19 +181,22 @@ public partial class SaveManager : Node
 		return true;
 	}
 
-	// Quick bar: QuickSlotCount slots the player fills from the inventory with consumables (resins
-	// and later others); one is selected, the quick-use key uses it, the quick-cycle key moves the
-	// selection to the next filled slot (see Player.UseQuickSlot / QuickSlotHud).
-	public const int QuickSlotCount = 4;
-	private readonly string[] _quickSlots = { "", "", "", "" };
-	public int SelectedQuickSlot { get; private set; }
+	// Quick slot: a single HUD square that rotates through the heal flask (always there, HealQuickSlot)
+	// and up to QuickSlotCount consumables the player adds from the inventory. The heal key uses
+	// whatever is selected; the wheel / quick-cycle key moves to the next filled one (see Player,
+	// QuickSlotHud).
+	public const int QuickSlotCount = 5;
+	public const int HealQuickSlot = -1;
+	private readonly string[] _quickSlots = { "", "", "", "", "" };
+	public int SelectedQuickSlot { get; private set; } = HealQuickSlot;
 	[Signal] public delegate void QuickSlotsChangedEventHandler();
 
 	public string GetQuickSlot(int index) => index >= 0 && index < QuickSlotCount ? _quickSlots[index] : "";
 	public int FindQuickSlot(string itemId) => System.Array.IndexOf(_quickSlots, itemId);
-	public string SelectedQuickItem => _quickSlots[SelectedQuickSlot];
+	public bool HealQuickSelected => SelectedQuickSlot == HealQuickSlot;
+	public string SelectedQuickItem => GetQuickSlot(SelectedQuickSlot);
 
-	// Into the first empty slot (selected if nothing was); false when the bar is full or it's already in.
+	// Into the first empty slot; false when all are taken or it's already in.
 	public bool AssignQuickSlot(string itemId)
 	{
 		if (FindQuickSlot(itemId) >= 0)
@@ -200,8 +205,6 @@ public partial class SaveManager : Node
 		if (free < 0)
 			return false;
 		_quickSlots[free] = itemId;
-		if (SelectedQuickItem == "")
-			SelectedQuickSlot = free;
 		EmitSignal(SignalName.QuickSlotsChanged);
 		return true;
 	}
@@ -212,20 +215,29 @@ public partial class SaveManager : Node
 		if (index < 0)
 			return;
 		_quickSlots[index] = "";
+		if (SelectedQuickSlot == index)
+			SelectedQuickSlot = HealQuickSlot;
 		EmitSignal(SignalName.QuickSlotsChanged);
 	}
 
-	public void CycleQuickSlot()
+	// The slot `direction` (1 or -1) steps away in the rotation, skipping empty ones. With no items
+	// it's the heal flask itself.
+	public int NextQuickSlot(int direction)
 	{
-		for (int step = 1; step <= QuickSlotCount; step++)
+		const int total = QuickSlotCount + 1;
+		int position = SelectedQuickSlot - HealQuickSlot;
+		for (int step = 1; step <= total; step++)
 		{
-			int index = (SelectedQuickSlot + step) % QuickSlotCount;
-			if (_quickSlots[index] != "")
-			{
-				SelectedQuickSlot = index;
-				break;
-			}
+			int slot = Mathf.PosMod(position + step * direction, total) + HealQuickSlot;
+			if (slot == HealQuickSlot || _quickSlots[slot] != "")
+				return slot;
 		}
+		return HealQuickSlot;
+	}
+
+	public void CycleQuickSlot(int direction = 1)
+	{
+		SelectedQuickSlot = NextQuickSlot(direction);
 		EmitSignal(SignalName.QuickSlotsChanged);
 	}
 
@@ -233,7 +245,7 @@ public partial class SaveManager : Node
 	{
 		for (int i = 0; i < QuickSlotCount; i++)
 			_quickSlots[i] = slots is not null && i < slots.Count ? slots[i] ?? "" : "";
-		SelectedQuickSlot = Mathf.Clamp(selected, 0, QuickSlotCount - 1);
+		SelectedQuickSlot = GetQuickSlot(selected) == "" ? HealQuickSlot : selected;
 		EmitSignal(SignalName.QuickSlotsChanged);
 	}
 

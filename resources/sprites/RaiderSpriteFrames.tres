@@ -150,17 +150,9 @@ region = Rect2(770, 0, 110, 80)
 atlas = ExtResource("1_sheet")
 region = Rect2(0, 240, 110, 80)
 
-[sub_resource type="AtlasTexture" id="AT_3_1"]
-atlas = ExtResource("1_sheet")
-region = Rect2(110, 240, 110, 80)
-
 [sub_resource type="AtlasTexture" id="AT_5_0"]
 atlas = ExtResource("1_sheet")
 region = Rect2(0, 400, 110, 80)
-
-[sub_resource type="AtlasTexture" id="AT_5_1"]
-atlas = ExtResource("1_sheet")
-region = Rect2(110, 400, 110, 80)
 
 [sub_resource type="AtlasTexture" id="AT_2_0"]
 atlas = ExtResource("1_sheet")
@@ -369,9 +361,6 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AT_3_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AT_3_1")
 }],
 "loop": 0,
 "name": &"jump",
@@ -380,9 +369,6 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AT_5_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AT_5_1")
 }],
 "loop": 0,
 "name": &"land",

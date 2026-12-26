@@ -12,6 +12,17 @@ namespace Metroidvania.Player;
 public partial class Player : CharacterBody2D
 {
 	[Export] public float Speed = 200f;
+	// Ground feel: seconds to go from still to Speed, from Speed to still, and from Speed one way to
+	// still when the stick points the other way (the turn then accelerates again). 0 = instant.
+	// Faster or slower gaits use the same rates. Steering in the air stays instant.
+	[Export] public float GroundAccelTime = 0.08f;
+	[Export] public float GroundBrakeTime = 0.1f;
+	[Export] public float GroundTurnTime = 0.06f;
+	// Seconds an air attack takes to eat Speed's worth of the jump's momentum. 0 = stops dead.
+	[Export] public float AirAttackBrakeTime = 0.35f;
+	// A turn started at this fraction of Speed or more kicks up dust, at most once per cooldown.
+	[Export] public float TurnDustSpeedRatio = 0.9f;
+	[Export] public float TurnDustCooldown = 0.25f;
 	// Off: horizontal velocity only updates from input while grounded — a jump commits to whatever
 	// velocity.X was the instant you left the floor, no steering mid-air. On (default) keeps the
 	// current behavior (direction always drives velocity.X, grounded or not).
@@ -229,6 +240,8 @@ public partial class Player : CharacterBody2D
 	// Brightness of the lunge's neon shockwave (see RunThrustEffects).
 	[Export] public float RunThrustNeonIntensity = 1.5f;
 	[Export] public float CrouchSpeedMultiplier = 0.5f;
+	// Playback speed of getting down into the crouch (the sheet's own pace is slow for a key press).
+	[Export] public float CrouchDownSpeed = 2.5f;
 	[Export] public float ParryWindowDuration = 0.3f;
 	// Lockout after a parry window that caught nothing (see UpdateBlock).
 	[Export] public float ParryMissRecovery = 0.35f;
@@ -584,6 +597,19 @@ public partial class Player : CharacterBody2D
 	[Export] public Color AuraColor = new(0.8f, 0.88f, 1f, 1f);
 	[Export] public float AuraEnergy = 0.9f;
 	[Export] public float AuraTextureScale = 2.4f;
+	// Mine and cave: a smaller, softer aura that leaves the backdrop black (anything drawn behind
+	// AuraBackdropZ). A map belongs here when its path starts with one of these.
+	[Export] public string[] SmallAuraMaps =
+	{
+		"res://scenes/world/Mapas/Cueva1/",
+		"res://scenes/world/Mapas/MinaNueva/",
+		"res://scenes/world/Mapas/AntesalaArana",
+		"res://scenes/world/Mapas/SpiderBossArena",
+		"res://scenes/world/Mapas/HabitacionRecompensaSpider",
+	};
+	[Export] public float SmallAuraEnergy = 0.55f;
+	[Export] public float SmallAuraTextureScale = 2.2f;
+	[Export] public int AuraBackdropZ = -4;
 	// Bottom HUD rows (clone picker, Bastón slots, quick bar) fade to this alpha while the player is
 	// behind them, since low floors sit right under them.
 	[Export] public float HudBehindAlpha = 0.3f;
@@ -676,6 +702,12 @@ public partial class Player : CharacterBody2D
 	[Export] public float WalkSwingAmplitudeDeg = 18f;
 	[Export] public float RunSwingAmplitudeDeg = 30f;
 	[Export] public float WalkCycleSpeed = 8f;
+	// The run clip plays in proportion to the actual run speed (1x at Speed), never slower than this.
+	[Export] public float RunAnimMinScale = 0.5f;
+	// Frames of "run" / "run_torch" where a foot lands: the step sounds there, and sprinting also
+	// kicks up a small puff ("step_dust") this far ahead of the body's centre.
+	[Export] public int[] RunStepFrames = { 2, 7 };
+	[Export] public float StepDustForward = 6f;
 	[Export] public float JumpLegAngleDeg = -15f;
 	[Export] public float JumpArmAngleDeg = 20f;
 	[Export] public float ClimbSpeed = 130f;
@@ -763,11 +795,20 @@ public partial class Player : CharacterBody2D
 	private Node2D _armLeft;
 	private Node2D _armRight;
 	private float _walkPhase;
-	private float _lastStepSin;
+	private int _lastRunFrame = -1;
 	private bool _wasAirborne;
 	private float _peakFallSpeed;
 	private bool _hitBlinking;
 	private float _landingLagTimer;
+	// Horizontal speed from input alone, eased by UpdateMoveSpeedX. Kept apart from Velocity so hit
+	// recoil and body pushes don't feed back into it.
+	private float _moveSpeedX;
+	private float _lastVelocityX;
+	private float _turnDustTimer;
+	// This frame's walk input after every lock (attack, heal, landing lag...), and whether a full-speed
+	// turn is still skidding the old way. Both pick the run_start / run_end / run_turn clips.
+	private float _moveDirection;
+	private bool _turnSkidding;
 	// True from a jump's launch until it starts falling (or gets cut) — only real jumps can be cut,
 	// not knockback/bounce/up-attack impulses.
 	private bool _jumpRising;
@@ -970,6 +1011,29 @@ public partial class Player : CharacterBody2D
 	private bool _isPounding;
 	private bool _poundHitLanded;
 	private float _knockbackTimer;
+	private bool _hurtAirborne;
+
+	// Knocked down: a big enough blow throws the player on their back (Air: flying or sliding), they
+	// hit the floor (Down) and get up (GettingUp). Small hits keep the plain "hurt" flinch.
+	private enum KnockdownPhase { None, Air, Down, GettingUp }
+	private KnockdownPhase _knockdown;
+	private float _knockdownDownTimer;
+	[ExportGroup("Derribo")]
+	[Export] public bool KnockdownEnabled = true;
+	// Knockback force (or flat Shove speed while airborne) from which a hit knocks down.
+	[Export] public float KnockdownMinForce = 480f;
+	// Nothing can hurt or shove the player from the blow until this long after they're up.
+	[Export] public bool KnockdownInvulnerable = true;
+	[Export] public float KnockdownWakeInvulnerability = 0.25f;
+	// Horizontal braking once the knockback itself is spent, in the air and sliding on the floor.
+	[Export] public float KnockdownBrake = 2200f;
+	// Least time on the floor before getting up, and when a roll can already cut it short.
+	[Export] public float KnockdownFloorTime = 0.3f;
+	[Export] public float KnockdownRollDelay = 0.12f;
+	[Export] public float KnockdownLandShake = 3f;
+	[ExportGroup("")]
+	// Standing still at or below this fraction of health uses the wounded idle.
+	[Export(PropertyHint.Range, "0,1")] public float WoundedHealthFraction = 0.25f;
 	private float _hitRecoilTimer;
 	private float _hitRecoilDirection;
 	private int _hitStopDepth;
@@ -987,6 +1051,16 @@ public partial class Player : CharacterBody2D
 	private Rope _ropeInZone;
 	private Rope _rope;
 	private bool _isSwinging;
+
+	// RopeSwing.png keeps the raised fist on this exact pixel in all its frames.
+	private static readonly Vector2 RopeFistPixel = new(100f, 31f);
+	// Frames 0..8 take the legs from trailing behind to thrown forward; the rest are the way back.
+	private const int RopeSwingLastFrame = 8;
+	// How far up from the tip the fist holds: about arm's length, so the body stays where it was.
+	[Export] public float RopeGripFromEnd = 40f;
+	// How much of the rope's own tilt the body follows. 0 = always upright, 1 = in line with it.
+	[Export(PropertyHint.Range, "0,1,0.05")] public float RopeBodyTilt = 0.7f;
+	private bool _ropePosed;
 	// The rope just jumped off of — refusing to re-grab specifically this one (rather than just
 	// waiting out a timer) means it doesn't matter how slow the release velocity happens to be at
 	// that point in the swing; you're only blocked from THIS rope, and only until you've actually
@@ -1087,6 +1161,11 @@ public partial class Player : CharacterBody2D
 		AddChild(new Metroidvania.World.ContactShadow { Width = ((RectangleShape2D)_standCollision.Shape).Size.X * 1.3f, FeetOffset = _standHalfHeight });
 		_camera = GetNode<Camera2D>("Camera2D");
 		_sprite = GetNode<AnimatedSprite2D>("Visual/CharacterSprite");
+		// Clips set their own pace after Play; this keeps the sprint's from leaking into one that doesn't
+		// (death, a cutscene pose...).
+		_sprite.AnimationChanged += () => _sprite.SpeedScale = 1f;
+		_sprite.AnimationChanged += OnClipChangedSword;
+		_sprite.FrameChanged += OnClipFrameSword;
 		var bodyPoints = CharacterFlair.LoadPoints(BodyPointsPath);
 		if (bodyPoints.Count > 0)
 		{
@@ -1126,6 +1205,7 @@ public partial class Player : CharacterBody2D
 		_iceMaterial = BuildBladeVariant(IceBladeColors, 0.08f);
 		_lightningMaterial = BuildBladeVariant(LightningBladeColors, 0.35f);
 		_stats.Died += OnDied;
+		WakeByFire();
 		_stats.IncomingHitInterceptor = TryBlockIncomingHit;
 		ApplyStatLevels();
 
@@ -1210,7 +1290,13 @@ public partial class Player : CharacterBody2D
 		_stats.HitTaken += (isProjectile) => EndSummonControl();
 		_stats.HitTaken += (isProjectile) => EndPuppetControl();
 		// No self-flash on hits dealt anymore — the impact reads on the enemy (white flash, sparks).
-		_hitbox.HitDealt += () => Sfx.Play(this, "Combat/Sword", "Sword Impact Hit");
+		_hitbox.HitDealt += () =>
+		{
+			if (_isKicking)
+				Sfx.PlayIfExistsAt(this, HurtImpactCategory, HurtImpactKey);
+			else
+				Sfx.Play(this, "Combat/Sword", "Sword Impact Hit");
+		};
 		_hitbox.KilledTarget += OnKillingBlow;
 		_hitbox.HitTarget += DetonateShadowMarks;
 		_hitbox.PoiseDamage = CurrentPoiseDamage;
@@ -1237,16 +1323,10 @@ public partial class Player : CharacterBody2D
 		};
 		_healFlask.ChargesChanged += (current, max) => UpdateHealChargesLabel(current, max);
 		UpdateHealChargesLabel(_healFlask.CurrentCharges, _healFlask.MaxCharges);
-		// Heal charges as the Jekyria red potion bar (one pip per charge) under the status bars; the old
-		// "Curas: x/y" label stays in the scene, hidden.
-		var potionBar = new JekyriaPotionBar { Name = "JekyriaPotionBar" };
-		hudBox.AddChild(potionBar);
-		hudBox.MoveChild(potionBar, 1);
-		// Essence sits right under the status bars, above the potions.
+		// Heal charges are shown by the quick slot (QuickSlotHud); the old "Curas: x/y" label stays in
+		// the scene, hidden. Essence sits right under the status bars.
 		hudBox.MoveChild(_essenceBar, 1);
 		_healChargesLabel.Visible = false;
-		_healFlask.ChargesChanged += (current, max) => potionBar.SetCharges(current, max);
-		potionBar.SetCharges(_healFlask.CurrentCharges, _healFlask.MaxCharges);
 		// One named handler (not lambdas) so _ExitTree can unsubscribe it from the autoload.
 		LocaleManager.Instance.LocaleChanged += OnLocaleChanged;
 
@@ -1261,7 +1341,7 @@ public partial class Player : CharacterBody2D
 		GetNode("HUD").AddChild(_ecosHud);
 		_ecosHud.SetEcos(SaveManager.Instance.Ecos);
 		SaveManager.Instance.EcosChanged += OnEcosChanged;
-		_quickSlotHud = new QuickSlotHud { Name = "QuickSlotHud" };
+		_quickSlotHud = new QuickSlotHud { Name = "QuickSlotHud", Flask = _healFlask };
 		GetNode("HUD").AddChild(_quickSlotHud);
 		CreateAura();
 		_goldLabel.Visible = false;
@@ -1325,8 +1405,15 @@ public partial class Player : CharacterBody2D
 		// Deferred: the map's CanvasModulate may come after the player in the tree.
 		Callable.From(() =>
 		{
-			if (IsInstanceValid(_aura))
-				_aura.Visible = AuraEnabled && SceneDarkness.IsDark(this);
+			if (!IsInstanceValid(_aura))
+				return;
+			_aura.Visible = AuraEnabled && SceneDarkness.IsDark(this);
+			string map = GetTree().CurrentScene?.SceneFilePath ?? "";
+			if (!System.Array.Exists(SmallAuraMaps, map.StartsWith))
+				return;
+			_aura.Energy = SmallAuraEnergy;
+			_aura.TextureScale = SmallAuraTextureScale;
+			_aura.RangeZMin = AuraBackdropZ;
 		}).CallDeferred();
 	}
 
@@ -1345,7 +1432,7 @@ public partial class Player : CharacterBody2D
 	{
 		if (!_hitBlinking)
 			return;
-		if (!_stats.IsInvulnerable || _isDead)
+		if (!_stats.IsInvulnerable || _isDead || _knockdown != KnockdownPhase.None)
 		{
 			_hitBlinking = false;
 			_sprite.Modulate = _sprite.Modulate with { A = 1f };
@@ -1557,10 +1644,13 @@ public partial class Player : CharacterBody2D
 	public void ApplyKnockbackThroughBlock(Vector2 direction, float force)
 	{
 		// Inside the wind shield nothing reaches the player — not even the shove.
-		if (_windShieldActive)
+		if (_windShieldActive || (_knockdown != KnockdownPhase.None && KnockdownInvulnerable))
 			return;
+		_hurtAirborne = !IsOnFloor();
 		_knockbackVelocity = new Vector2(direction.X * force, -KnockbackUpwardVelocity);
 		_knockbackTimer = KnockbackDuration;
+		if (force >= KnockdownMinForce)
+			StartKnockdown(_knockbackVelocity.X);
 		ReleaseGrip(Vector2.Zero);
 
 		if (_isLedgeHanging || _isLedgeClimbing)
@@ -1611,6 +1701,8 @@ public partial class Player : CharacterBody2D
 	// 0 for now: the roll barks exist (young Delfrad) but are muted until they're judged in play.
 	[Export(PropertyHint.Range, "0,1")] public float RollVoiceChance = 0f;
 	[Export(PropertyHint.Range, "0,1")] public float ParryVoiceChance = 0.6f;
+	// Loudness of the parry clang (1 = the clip as recorded).
+	[Export] public float ParryVolume = 1.1f;
 
 	public void VoiceBark(string key, float chance = 1f)
 	{
@@ -1660,6 +1752,11 @@ public partial class Player : CharacterBody2D
 	{
 		SetHudHiddenForCutscene(hold);
 		_cutsceneHold = hold;
+		if (hold)
+		{
+			EndKnockdown();
+			EndRest();
+		}
 		_cutscenePushX = 0f;
 		_cutsceneWalkX = 0f;
 		if (!hold)
@@ -1743,6 +1840,30 @@ public partial class Player : CharacterBody2D
 		_letterboxTween.TweenProperty(_letterboxBottom, "anchor_top", show ? 1f - LetterboxHeight : 1f, LetterboxSlideTime);
 	}
 
+	// Leaving the map along a path drawn in depth (LevelTransition.Camino): input is over and the
+	// drawing alone walks to `destination`, shrinking and darkening into the background or growing
+	// toward the camera. Nothing to undo: the scene change that follows replaces this player.
+	public void WalkIntoDepth(Vector2 destination, bool away, float seconds)
+	{
+		if (_cutsceneHold || _isDead)
+			return;
+		EndKnockdown();
+		EndRest();
+		_cutsceneHold = true;
+		Velocity = new Vector2(0f, Velocity.Y);
+		_stats.ExternalInvulnerable = true;
+		CutsceneWalk(0f);
+		_sprite.Play(TorchAnim("run"));
+		_visual.ZIndex = away ? _visual.ZIndex : 5;
+		if (GetNodeOrNull<CharacterFlair>("CharacterFlair") is { } flair)
+			flair.InDepth = true;
+		float size = away ? 0.5f : 1.3f;
+		Tween walk = CreateTween().SetParallel().SetProcessMode(Tween.TweenProcessMode.Physics);
+		walk.TweenProperty(_visual, "global_position", destination, seconds);
+		walk.TweenProperty(_visual, "scale", new Vector2(_facingRight ? size : -size, size), seconds);
+		walk.TweenProperty(_visual, "modulate", new Color(0.25f, 0.28f, 0.35f), seconds);
+	}
+
 	public void CutscenePush(float velocityX) => _cutscenePushX = velocityX;
 
 	// A cinematic walking the held player (StepMove with an empty Actor): a steady horizontal
@@ -1768,10 +1889,264 @@ public partial class Player : CharacterBody2D
 	// A horizontal shove with no hop (e.g. a boss roar's blast of air): rides the knockback slot.
 	public void Shove(float velocityX, float duration)
 	{
-		if (_windShieldActive)
+		if (_windShieldActive || (_knockdown > KnockdownPhase.Air && KnockdownInvulnerable))
 			return;
+		_hurtAirborne = !IsOnFloor();
 		_knockbackVelocity = new Vector2(velocityX, 0f);
 		_knockbackTimer = duration;
+		if (_hurtAirborne && Mathf.Abs(velocityX) >= KnockdownMinForce)
+			StartKnockdown(velocityX);
+	}
+
+	private void StartKnockdown(float velocityX)
+	{
+		if (!KnockdownEnabled || _isDead || _cutsceneHold || _water != null || !_sprite.SpriteFrames.HasAnimation("knockdown_start")
+			|| !_sprite.SpriteFrames.HasAnimation("knockdown_loop") || !_sprite.SpriteFrames.HasAnimation("knockdown_land")
+			|| !_sprite.SpriteFrames.HasAnimation("knockdown_getup"))
+			return;
+		bool alreadyFlying = _knockdown == KnockdownPhase.Air;
+		_knockdown = KnockdownPhase.Air;
+		EndPound();
+		_jumpSquatTimer = 0f;
+		// The clips fall backwards, so the body faces against the throw.
+		if (Mathf.Abs(velocityX) > 1f)
+			_facingRight = velocityX < 0f;
+		_visual.Scale = new Vector2(_facingRight ? 1 : -1, 1f);
+		if (KnockdownInvulnerable)
+			_stats.ExternalInvulnerable = true;
+		if (!alreadyFlying)
+		{
+			_sprite.Stop();
+			_sprite.Play("knockdown_start");
+		}
+	}
+
+	private void EndKnockdown()
+	{
+		if (_knockdown == KnockdownPhase.None)
+			return;
+		_knockdown = KnockdownPhase.None;
+		if (!KnockdownInvulnerable)
+			return;
+		_stats.ExternalInvulnerable = _windShieldActive || _dodgeIframesActive;
+		_stats.SetInvulnerability(KnockdownWakeInvulnerability);
+	}
+
+	// Runs the knockdown once the knockback's own flight is over. True while it owns the player.
+	private bool UpdateKnockdown(double delta)
+	{
+		if (_knockdown == KnockdownPhase.None)
+			return false;
+		if (_water != null)
+		{
+			EndKnockdown();
+			return false;
+		}
+		// A dodge's trailing window could have switched it off.
+		if (KnockdownInvulnerable)
+			_stats.ExternalInvulnerable = true;
+
+		float dt = (float)delta;
+		if (_knockdown == KnockdownPhase.Air && IsOnFloor())
+		{
+			_knockdown = KnockdownPhase.Down;
+			_knockdownDownTimer = 0f;
+			ShakeCamera(KnockdownLandShake, 0.15f);
+			Sfx.Play(this, "Footsteps/Dirt", "Dirt Land");
+		}
+		else if (_knockdown != KnockdownPhase.Air)
+		{
+			_knockdownDownTimer += dt;
+			// Rolling out of it: the buffered press is picked up by the normal roll this same frame.
+			if (_knockdownDownTimer >= KnockdownRollDelay && _rollBufferTimer > 0f && _canRoll && IsOnFloor()
+				&& _abilities.Has(PlayerAbilities.Roll) && _stats.CurrentStamina >= RollStaminaCost)
+			{
+				EndKnockdown();
+				return false;
+			}
+			if (_knockdown == KnockdownPhase.Down && _knockdownDownTimer >= KnockdownFloorTime
+				&& Mathf.Abs(Velocity.X) < 1f && _sprite.Animation == "knockdown_land" && !_sprite.IsPlaying())
+			{
+				_knockdown = KnockdownPhase.GettingUp;
+				_sprite.Play("knockdown_getup");
+			}
+			else if (_knockdown == KnockdownPhase.GettingUp && !_sprite.IsPlaying())
+			{
+				// Presses made on the floor don't fire on standing up.
+				_jumpBufferTimer = _attackBufferTimer = _dashBufferTimer = _rollBufferTimer = 0f;
+				EndKnockdown();
+				return false;
+			}
+		}
+
+		Velocity = new Vector2(Mathf.MoveToward(Velocity.X, 0f, KnockdownBrake * dt),
+			IsOnFloor() ? 0f : Mathf.Min(Velocity.Y + Gravity * dt, MaxFallSpeed));
+		MoveAndSlide();
+		UpdateCameraLook(delta);
+		UpdateAnimation(delta, false);
+		return true;
+	}
+
+	// Resting at a hoguera (SavePoint): walk to the seat, sit facing the fire, cook or drink something,
+	// then the caller fades out and reloads the level, where the player wakes up lying by the fire
+	// (WakeByFireToward) and gets up. Any action button cuts straight to the fade, and any
+	// input while getting up gives control back.
+	private enum RestPhase { None, Walk, Sit, Reach, Fire, Fading, Asleep, Rising }
+	private RestPhase _rest;
+	private float _restTimer;
+	private float _restSeatX;
+	private float _restFireX;
+	private string _restClip;
+	private System.Action _onRested;
+	// What the player does at the fire, one after the other from one rest to the next.
+	private static readonly string[] RestClips = { "rest_pan", "rest_drink", "rest_meat" };
+	private static int _restClipIndex;
+	// Side the fire is on (-1/1) for the player of the level about to load; 0 = a normal arrival.
+	public static int WakeByFireToward;
+	[ExportGroup("Hoguera")]
+	[Export] public float RestWalkSpeed = 120f;
+	// How long the food stays over the fire before the screen fades.
+	[Export] public float RestFireTime = 1.4f;
+	[Export] public float RestSleepTime = 0.35f;
+	[Export] public float RestWakeInvulnerability = 0.5f;
+	[ExportGroup("")]
+
+	public bool CanRest => _rest == RestPhase.None && IsOnFloor() && !_isDead && !_cutsceneHold && !_attacking && !_healing
+		&& !_isDashing && !_isRolling && !_isBlocking && !_isTransforming && !_isBackstabbing && !_isShooting && !_isCastingSpell2
+		&& !_crouching && !_isClimbing && _knockbackTimer <= 0f && _knockdown == KnockdownPhase.None
+		&& _controlledSummon is null && _controlledPuppet is null && _sprite.SpriteFrames.HasAnimation("rest_sit");
+
+	public void StartRest(float seatX, float fireX, System.Action onRested)
+	{
+		_restSeatX = seatX;
+		_restFireX = fireX;
+		_onRested = onRested;
+		_restClip = RestClips[_restClipIndex++ % RestClips.Length];
+		_jumpSquatTimer = 0f;
+		_moveSpeedX = 0f;
+		SetRestPhase(RestPhase.Walk);
+	}
+
+	// Called from _Ready when the level was reloaded by a rest: the fade-in already shows the player
+	// asleep (the tree is still paused then).
+	private void WakeByFire()
+	{
+		if (WakeByFireToward == 0)
+			return;
+		CutsceneFace(WakeByFireToward);
+		WakeByFireToward = 0;
+		if (_sprite.SpriteFrames.HasAnimation("rest_sleep"))
+			SetRestPhase(RestPhase.Asleep);
+	}
+
+	private void SetRestPhase(RestPhase phase)
+	{
+		_rest = phase;
+		_restTimer = 0f;
+		// RestScreen pauses the tree while it fades: the food keeps cooking behind it.
+		_sprite.ProcessMode = ProcessModeEnum.Always;
+		string clip = phase switch
+		{
+			RestPhase.Walk => "run",
+			RestPhase.Sit => "rest_sit",
+			RestPhase.Reach => "rest_reach",
+			RestPhase.Fire => _restClip,
+			RestPhase.Asleep => "rest_sleep",
+			RestPhase.Rising => "rest_rise",
+			_ => null,
+		};
+		if (clip is not null)
+			_sprite.Play(clip);
+	}
+
+	private void EndRest()
+	{
+		if (_rest == RestPhase.None)
+			return;
+		_rest = RestPhase.None;
+		_onRested = null;
+		_sprite.ProcessMode = ProcessModeEnum.Inherit;
+		_stats.ExternalInvulnerable = _windShieldActive || _dodgeIframesActive;
+		_stats.SetInvulnerability(RestWakeInvulnerability);
+	}
+
+	private static bool RestSkipPressed() => Input.IsActionJustPressed("attack") || Input.IsActionJustPressed("jump")
+		|| Input.IsActionJustPressed("roll") || Input.IsActionJustPressed("interact");
+
+	private void UpdateRest(float dt)
+	{
+		_stats.ExternalInvulnerable = true;
+		_restTimer += dt;
+		float velocityX = 0f;
+		bool skip = _restTimer > 0.1f && RestSkipPressed();
+		switch (_rest)
+		{
+			case RestPhase.Walk:
+				float left = _restSeatX - GlobalPosition.X;
+				// Never stuck on the way: sits wherever it got to.
+				if (Mathf.Abs(left) <= 2f || _restTimer > 1.2f || (_restTimer > 0.1f && IsOnWall()))
+				{
+					CutsceneFace(_restFireX - GlobalPosition.X);
+					SetRestPhase(RestPhase.Sit);
+					break;
+				}
+				CutsceneFace(left);
+				velocityX = Mathf.Sign(left) * Mathf.Min(RestWalkSpeed, Mathf.Abs(left) / dt);
+				_sprite.SpeedScale = RestWalkSpeed / Speed;
+				break;
+			case RestPhase.Sit when skip:
+			case RestPhase.Reach when skip:
+			case RestPhase.Fire when skip:
+				FinishRest();
+				break;
+			case RestPhase.Sit when !_sprite.IsPlaying():
+				SetRestPhase(_restClip == "rest_drink" ? RestPhase.Fire : RestPhase.Reach);
+				break;
+			case RestPhase.Reach when !_sprite.IsPlaying():
+				SetRestPhase(RestPhase.Fire);
+				break;
+			case RestPhase.Fire when _restClip == "rest_drink" ? !_sprite.IsPlaying() : _restTimer >= RestFireTime:
+				FinishRest();
+				break;
+			// The fade reloads the level; this only runs if it never did.
+			case RestPhase.Fading when _restTimer > 0.5f:
+				EndRest();
+				return;
+			case RestPhase.Asleep when _restTimer >= RestSleepTime:
+				SetRestPhase(RestPhase.Rising);
+				break;
+			case RestPhase.Rising when !_sprite.IsPlaying() || skip || Mathf.Abs(Input.GetAxis("move_left", "move_right")) > 0.3f:
+				EndRest();
+				return;
+		}
+		Velocity = new Vector2(velocityX, IsOnFloor() ? 0f : Mathf.Min(Velocity.Y + Gravity * dt, MaxFallSpeed));
+		MoveAndSlide();
+		UpdateCameraLook(dt);
+	}
+
+	private void FinishRest()
+	{
+		System.Action rested = _onRested;
+		_onRested = null;
+		SetRestPhase(RestPhase.Fading);
+		rested?.Invoke();
+	}
+
+	private void PlayKnockdownClip(bool onFloor)
+	{
+		string current = _sprite.Animation;
+		if (_knockdown == KnockdownPhase.GettingUp)
+			return;
+		if (_knockdown == KnockdownPhase.Down || (onFloor && _knockbackVelocity.Y >= 0f))
+		{
+			// Also a long throw that is already scraping along the floor.
+			if (current != "knockdown_land")
+				_sprite.Play("knockdown_land");
+		}
+		else if (current != "knockdown_loop" && (current != "knockdown_start" || !_sprite.IsPlaying()))
+		{
+			_sprite.Play("knockdown_loop");
+		}
 	}
 
 	// While held, the camera pans `weight` of the way toward this world point (null = off; default
@@ -2027,6 +2402,35 @@ public partial class Player : CharacterBody2D
 			_lastReleasedRope = null;
 	}
 
+	// Visual only: pins the raised fist to the rope, leans the body with it and lets the legs lag
+	// behind the swing. The body itself stays on the rope's tip, so jumps off it don't change.
+	private void ApplyRopePose()
+	{
+		_ropePosed = true;
+		if (_sprite.Animation != "rope_swing" || _sprite.IsPlaying())
+		{
+			_sprite.Play("rope_swing");
+			_sprite.Pause();
+		}
+		float facing = _facingRight ? 1f : -1f;
+		float forward = _rope.SwingRatio * facing;
+		_sprite.Frame = Mathf.RoundToInt((1f - forward) * 0.5f * RopeSwingLastFrame);
+
+		Vector2 grip = _rope.PointFromEnd(RopeGripFromEnd, out Vector2 down);
+		Vector2 frameSize = _sprite.SpriteFrames.GetFrameTexture("rope_swing", 0).GetSize();
+		Vector2 fist = _sprite.Position + (RopeFistPixel - frameSize / 2f + _sprite.Offset) * _sprite.Scale;
+		_visual.Scale = new Vector2(facing, 1f);
+		_visual.Rotation = (down.Angle() - Mathf.Pi / 2f) * RopeBodyTilt;
+		_visual.Position = ToLocal(grip) - (fist * _visual.Scale).Rotated(_visual.Rotation);
+	}
+
+	private void ClearRopePose()
+	{
+		_ropePosed = false;
+		_visual.Rotation = 0f;
+		_visual.Position = Vector2.Zero;
+	}
+
 	// True while hanging off something: a swinging rope, a hand-over-hand rope, a ladder or vine.
 	public bool EstaAgarrado => _isSwinging || _isHanging || _isClimbing;
 
@@ -2218,6 +2622,8 @@ public partial class Player : CharacterBody2D
 	public override void _PhysicsProcess(double delta)
 	{
 		UpdateLightningBolts((float)delta);
+		if (_ropePosed && !_isSwinging)
+			ClearRopePose();
 		if (_isDead)
 			return;
 
@@ -2255,6 +2661,7 @@ public partial class Player : CharacterBody2D
 
 		RecordEchoFrame();
 		TickImbue((float)delta);
+		TickConsumibles((float)delta);
 		if (IsOnFloor())
 			_lastFloorPosition = GlobalPosition;
 
@@ -2291,6 +2698,12 @@ public partial class Player : CharacterBody2D
 		if (_cutsceneHold)
 		{
 			UpdateCutsceneHold(delta);
+			return;
+		}
+
+		if (_rest != RestPhase.None)
+		{
+			UpdateRest((float)delta);
 			return;
 		}
 
@@ -2372,6 +2785,9 @@ public partial class Player : CharacterBody2D
 			}
 			return;
 		}
+
+		if (UpdateKnockdown(delta))
+			return;
 
 		// Water has no solid collision, so a dash that reaches it would otherwise force
 		// velocity.Y = 0 for the whole dash duration without ever reaching the swim check
@@ -2699,13 +3115,7 @@ public partial class Player : CharacterBody2D
 			GlobalPosition = _rope.EndPosition;
 			Velocity = Vector2.Zero;
 
-			_visual.Scale = new Vector2(_facingRight ? 1 : -1, 1f);
-			_visual.Position = Vector2.Zero;
-
-			// No dedicated swing art yet — the wall-hang pose reads fine for "hanging from
-			// something", same stopgap Wall Climb uses until its own animation exists.
-			if (_sprite.Animation != "wall_hang")
-				_sprite.Play("wall_hang");
+			ApplyRopePose();
 
 			if (Input.IsActionJustPressed("jump"))
 			{
@@ -2718,6 +3128,7 @@ public partial class Player : CharacterBody2D
 				_isSwinging = false;
 				_lastReleasedRope = _rope;
 				_rope = null;
+				ClearRopePose();
 				_jumpCount = 1;
 				_jumpBufferTimer = 0f;
 			}
@@ -2937,7 +3348,7 @@ public partial class Player : CharacterBody2D
 			&& !_crouching && direction != 0;
 		float speed = _crouching ? Speed * CrouchSpeedMultiplier : sprinting ? Speed * SprintSpeedMultiplier : Speed;
 		if (AirControl || IsOnFloor())
-			velocity.X = direction != 0 ? direction * speed : Mathf.MoveToward(velocity.X, 0, speed);
+			velocity.X = UpdateMoveSpeedX(velocity.X, direction, speed, (float)delta);
 		if (_hitRecoilTimer > 0f)
 		{
 			_hitRecoilTimer -= (float)delta;
@@ -2966,6 +3377,8 @@ public partial class Player : CharacterBody2D
 			StartRoll();
 		}
 
+		if (_stats.CurrentStamina >= AttackStaminaCost)
+			_kicksInARow = 0;
 		if (_attackBufferTimer > 0f && !_attacking && !_isRolling && !_healing && !_isBlocking && !_isTransforming && !_windShieldActive)
 		{
 			_attackBufferTimer = 0f;
@@ -2975,6 +3388,11 @@ public partial class Player : CharacterBody2D
 			bool wantsUpAttack = Input.IsActionPressed("move_up") && _abilities.Has(PlayerAbilities.UpAttack);
 			if (wantsPound)
 				StartPound();
+			else if (IsOnFloor() && !_crouching && _stats.CurrentStamina < (wantsRunThrust ? RunThrustStaminaCost : AttackStaminaCost))
+			{
+				if (!TryBackstab())
+					Kick();
+			}
 			else if (wantsRunThrust)
 				RunThrust();
 			else if (wantsUpAttack)
@@ -3061,12 +3479,26 @@ public partial class Player : CharacterBody2D
 			&& !_isDashing && !_isRolling && !_isRunThrusting && !_isCharging)
 			CastShadowSummon();
 
-		if (Input.IsActionJustPressed("heal") && !Atrapado && !_attacking && !_healing && !_isDashing && !_isRolling)
-			UseHealFlask();
+		// One button uses whatever the quick slot shows: the heal flask or a consumable. Maps that hide
+		// the slot (LevelBootstrap.HideQuickBar) always heal.
+		if (Input.IsActionJustPressed("heal") && !_attacking && !_healing && !_isDashing && !_isRolling)
+		{
+			if (SaveManager.Instance.HealQuickSelected || !_quickSlotHud.Visible)
+			{
+				if (!Atrapado)
+					UseHealFlask();
+			}
+			else if (!_isRunThrusting && !_isTransforming
+				&& ItemDatabase.Instance.Get(SaveManager.Instance.SelectedQuickItem) is { } quickItem)
+				UseConsumable(quickItem);
+		}
 
 		if (Input.IsActionJustPressed("quick_cycle"))
-			SaveManager.Instance.CycleQuickSlot();
+			SaveManager.Instance.CycleQuickSlot(1);
+		else if (Input.IsActionJustPressed("quick_cycle_prev"))
+			SaveManager.Instance.CycleQuickSlot(-1);
 
+		// F only cycles the element on maps with FreeElementCycle.
 		// Debounced on release rather than IsActionJustPressed: OS key-repeat while the button is
 		// held sends repeated keydown events that Godot treats as fresh presses, which used to
 		// re-trigger an element change mid-transform and corrupt the sprite state.
@@ -3080,8 +3512,6 @@ public partial class Player : CharacterBody2D
 			_quickUseKeyReleased = false;
 			if (FreeElementCycle)
 				CycleElementFree();
-			else if (ItemDatabase.Instance.Get(SaveManager.Instance.SelectedQuickItem) is { } quickItem)
-				UseConsumable(quickItem);
 		}
 
 		bool equipTorchPressed = Input.IsActionPressed("equip_torch");
@@ -3104,12 +3534,185 @@ public partial class Player : CharacterBody2D
 		velocity.X += BodyPushX((float)delta);
 		Velocity = velocity;
 		MoveAndSlide();
+		_lastVelocityX = Velocity.X;
 		UpdateAnimation(delta, sprinting, velocity.X);
+	}
+
+	private float UpdateMoveSpeedX(float currentX, float direction, float speed, float delta)
+	{
+		_turnDustTimer = Mathf.Max(0f, _turnDustTimer - delta);
+		_moveDirection = direction;
+		bool wasSkidding = _turnSkidding;
+		_turnSkidding = false;
+
+		// Something else moved the player since the last frame here (dash, roll, knockback, rope...):
+		// pick up from that speed, capped so none of it outlasts its own state.
+		if (!Mathf.IsEqualApprox(currentX, _lastVelocityX))
+			_moveSpeedX = Mathf.Clamp(currentX, -speed, speed);
+		// Leaving a wall starts from still instead of first braking the speed it was blocking.
+		if (IsOnWall() && _moveSpeedX * GetWallNormal().X < 0f && direction * GetWallNormal().X >= 0f)
+			_moveSpeedX = 0f;
+
+		if (_isBackstabbing || IsSnared)
+			return _moveSpeedX = 0f;
+
+		float target = direction * speed;
+		float easeTime;
+		if (!IsOnFloor())
+		{
+			easeTime = _attacking && !_isCharging ? AirAttackBrakeTime : 0f;
+		}
+		else if (direction == 0f)
+		{
+			easeTime = GroundBrakeTime;
+		}
+		else if (_moveSpeedX * direction < 0f)
+		{
+			easeTime = GroundTurnTime;
+			bool fullSpeedTurn = Mathf.Abs(_moveSpeedX) >= Speed * TurnDustSpeedRatio;
+			_turnSkidding = wasSkidding || fullSpeedTurn;
+			if (fullSpeedTurn && _turnDustTimer <= 0f)
+			{
+				_turnDustTimer = TurnDustCooldown;
+				SpawnDust("jump_dust");
+			}
+		}
+		else
+		{
+			easeTime = GroundAccelTime;
+		}
+
+		_moveSpeedX = easeTime <= 0f ? target : Mathf.MoveToward(_moveSpeedX, target, Speed / easeTime * delta);
+		if (_moveSpeedX * direction >= 0f)
+			_turnSkidding = false;
+		return _moveSpeedX;
+	}
+
+	// The clips between standing and running: push-off, brake and the heel-plant of a turn. Returns
+	// true while one of them owns the sprite. Frame sets without them (torch, fire) go straight to run.
+	private bool PlayRunTransition(bool justLanded)
+	{
+		if (_attacking || TorchAnim("run") != "run" || !_sprite.SpriteFrames.HasAnimation("run_start")
+			|| !_sprite.SpriteFrames.HasAnimation("run_end") || !_sprite.SpriteFrames.HasAnimation("run_turn"))
+			return false;
+
+		if (justLanded && _moveDirection == 0f && _sprite.SpriteFrames.HasAnimation("landing"))
+			_sprite.Play("landing");
+		string current = _sprite.Animation;
+		// A landing squat isn't run over by the leftover slide, nor by input while the lag holds.
+		if (current == "landing" && _sprite.IsPlaying() && (_moveDirection == 0f || _landingLagTimer > 0f))
+			return true;
+
+		if (_turnSkidding)
+		{
+			// Drawn mirrored on the sheet: the player already faces the new way while skidding the old.
+			if (current != "run_turn")
+				_sprite.Play("run_turn");
+			return true;
+		}
+
+		if (_moveDirection == 0f)
+		{
+			bool braking = Mathf.Abs(_moveSpeedX) > 0.01f;
+			if (braking && current != "run_end")
+				_sprite.Play("run_end");
+			return braking || (current == "run_end" && _sprite.IsPlaying());
+		}
+
+		if (current is "run_start" or "sword_draw_run")
+			return _sprite.IsPlaying();
+		// Setting off with the sword on the back: drawn on the move, in the time run_start would take.
+		if (IsSheathedClip(current) && _sprite.SpriteFrames.HasAnimation("sword_draw_run"))
+		{
+			_sprite.Play("sword_draw_run");
+			return true;
+		}
+		if (current is "idle" or "sword_draw" or "idle_wounded" or "knockdown_getup" or "run_end" or "run_turn" or "landing" or "block_end" && Mathf.Abs(_moveSpeedX) < Speed * 0.95f)
+		{
+			_sprite.Play("run_start");
+			return true;
+		}
+		return false;
 	}
 
 	// Only idle/run/jump have a "_torch" sprite variant today (the rest of the moveset needs
 	// both hands, so the torch is treated as dropped rather than drawn for those animations).
 	private string TorchAnim(string baseAnim) => _torchEquipped && !_isFireImbued ? $"{baseAnim}_torch" : baseAnim;
+
+	// Left alone for a while, the player puts the sword on their back; any input draws it again. It's
+	// only a look: running draws it on the move and attacks or jumps cut straight in.
+	[ExportGroup("Espada en la espalda")]
+	// Seconds without touching anything. 0 = never.
+	[Export] public float SheatheDelay = 12f;
+	// Not put away with an enemy closer than this, and drawn if one comes within SheatheDrawRange.
+	[Export] public float SheatheSafeRange = 450f;
+	[Export] public float SheatheDrawRange = 280f;
+	[ExportGroup("")]
+	private float _stillTimer;
+	private ulong _stillPhysicsFrame;
+	private string _lastSwordClip = "";
+
+	private static bool IsSheathedClip(string clip) => clip is "sword_sheathe" or "idle_sheathed";
+
+	// Runs only while standing idle. True while it owns the sprite.
+	private bool PlaySheathed(float delta)
+	{
+		string current = _sprite.Animation;
+		// Anything else that took over the sprite since the last call restarts the wait.
+		ulong frame = Engine.GetPhysicsFrames();
+		if (frame - _stillPhysicsFrame > 1)
+			_stillTimer = 0f;
+		_stillPhysicsFrame = frame;
+
+		// Not with the torch, a wounded stance or the fire blade's own sheet.
+		if (SheatheDelay <= 0f || IdleAnim() != "idle" || !_sprite.SpriteFrames.HasAnimation("sword_sheathe")
+			|| !_sprite.SpriteFrames.HasAnimation("idle_sheathed") || !_sprite.SpriteFrames.HasAnimation("sword_draw"))
+			return false;
+
+		bool touched = Input.IsAnythingPressed();
+		_stillTimer = touched ? 0f : _stillTimer + delta;
+		if (current == "sword_draw")
+			return _sprite.IsPlaying();
+		if (IsSheathedClip(current))
+		{
+			if (touched || NearestEnemyWithin(SheatheDrawRange) is not null)
+				_sprite.Play("sword_draw");
+			else if (current == "sword_sheathe" && !_sprite.IsPlaying())
+				_sprite.Play("idle_sheathed");
+			return true;
+		}
+		if (_stillTimer < SheatheDelay)
+			return false;
+		if (NearestEnemyWithin(SheatheSafeRange) is not null)
+		{
+			_stillTimer = Mathf.Max(SheatheDelay - 2f, 0f);
+			return false;
+		}
+		_sprite.Play("sword_sheathe");
+		return true;
+	}
+
+	// The unsheathing sound goes with whatever takes the sword off the back, not only its own clip.
+	private void OnClipChangedSword()
+	{
+		string clip = _sprite.Animation;
+		if (IsSheathedClip(_lastSwordClip) && !IsSheathedClip(clip) && !_isDead)
+			Sfx.PlayIfExistsAt(this, "Combat/Sword", "Sword Unsheath");
+		_lastSwordClip = clip;
+	}
+
+	private void OnClipFrameSword()
+	{
+		if (_sprite.Animation == "sword_sheathe" && _sprite.Frame == 6)
+			Sfx.PlayIfExistsAt(this, "Combat/Sword", "Sword Sheath");
+	}
+
+	private string IdleAnim()
+	{
+		string idle = TorchAnim("idle");
+		bool wounded = idle == "idle" && _stats.CurrentHealth <= _stats.MaxHealth * WoundedHealthFraction;
+		return wounded && _sprite.SpriteFrames.HasAnimation("idle_wounded") ? "idle_wounded" : idle;
+	}
 
 	private void UpdateAnimation(double delta, bool sprinting, float velocityX = 0f, bool isLadderClimbing = false, bool isWallClimbing = false)
 	{
@@ -3144,9 +3747,15 @@ public partial class Player : CharacterBody2D
 			return;
 		}
 
+		if (_knockdown != KnockdownPhase.None)
+		{
+			PlayKnockdownClip(onFloor);
+			return;
+		}
+
 		if (_knockbackTimer > 0f)
 		{
-			_sprite.Play("hurt");
+			_sprite.Play(_hurtAirborne && _sprite.SpriteFrames.HasAnimation("air_hurt") ? "air_hurt" : "hurt");
 			return;
 		}
 
@@ -3293,18 +3902,19 @@ public partial class Player : CharacterBody2D
 		}
 		else if (_crouching)
 		{
-			// Crouching is Sigilo: the sneak walk while moving, frozen on its low pose while still
-			// (frame 0 is that pose, so stopping and starting never pops). Older frame sets keep "crouch".
-			string crouchAnim = _sprite.SpriteFrames.HasAnimation("sigilo") ? "sigilo" : "crouch";
+			// Crouching is Sigilo: the sneak walk while moving, the sheet's own compact crouch while
+			// still (the walk's first frame is a wide lunge that read as deformed when held).
+			bool sneaking = Mathf.Abs(velocityX) > 0.01f && _sprite.SpriteFrames.HasAnimation("sigilo");
+			string crouchAnim = sneaking ? "sigilo" : "crouch";
 			if (_sprite.Animation != crouchAnim)
-				_sprite.Play(crouchAnim);
-			if (crouchAnim == "sigilo")
 			{
-				bool sneaking = Mathf.Abs(velocityX) > 0.01f;
-				_sprite.SpeedScale = sneaking ? 1f : 0f;
-				if (!sneaking)
-					_sprite.Frame = 0;
+				// Already low (stopping, or after a crouched swing): skip getting down again.
+				bool alreadyLow = _sprite.Animation == "sigilo" || _sprite.Animation == "crouch_attack";
+				_sprite.Play(crouchAnim, sneaking ? 1f : CrouchDownSpeed);
+				if (!sneaking && alreadyLow)
+					_sprite.Frame = _sprite.SpriteFrames.GetFrameCount("crouch") - 1;
 			}
+			_sprite.SpeedScale = 1f;
 			return;
 		}
 		else if (_isBlocking)
@@ -3325,6 +3935,9 @@ public partial class Player : CharacterBody2D
 			return;
 		}
 
+		if (PlayRunTransition(justLanded))
+			return;
+
 		float speedRatio = Mathf.Abs(velocityX) / Speed;
 
 		// Lowering the guard: block_end plays once when standing still; moving or attacking cuts it.
@@ -3343,8 +3956,8 @@ public partial class Player : CharacterBody2D
 				// or attacking cuts it. Skipped for sheets without a "landing" clip.
 				if (justLanded && TorchAnim("idle") == "idle" && _sprite.SpriteFrames.HasAnimation("landing"))
 					_sprite.Play("landing");
-				if (_sprite.Animation != "landing" || !_sprite.IsPlaying())
-					_sprite.Play(TorchAnim("idle"));
+				if ((_sprite.Animation != "landing" || !_sprite.IsPlaying()) && !PlaySheathed((float)delta))
+					_sprite.Play(IdleAnim());
 			}
 
 			float t = (float)delta * 10f;
@@ -3353,12 +3966,15 @@ public partial class Player : CharacterBody2D
 			_armLeft.RotationDegrees = Mathf.Lerp(_armLeft.RotationDegrees, 0f, t);
 			_armRight.RotationDegrees = Mathf.Lerp(_armRight.RotationDegrees, 0f, t);
 			_walkPhase = 0f;
-			_lastStepSin = 0f;
 			return;
 		}
 
 		if (!_attacking)
+		{
 			_sprite.Play(TorchAnim("run"));
+			_sprite.SpeedScale = Mathf.Max(Mathf.Abs(_moveSpeedX) / Speed, RunAnimMinScale);
+			UpdateRunSteps(sprinting);
+		}
 
 		float amplitude = sprinting ? RunSwingAmplitudeDeg : WalkSwingAmplitudeDeg;
 		float cycleSpeed = WalkCycleSpeed * (sprinting ? 1.6f : 1f) * Mathf.Max(speedRatio, 0.3f);
@@ -3369,13 +3985,19 @@ public partial class Player : CharacterBody2D
 		_legRight.RotationDegrees = -swing;
 		_armLeft.RotationDegrees = -swing * 0.7f;
 		_armRight.RotationDegrees = swing * 0.7f;
+	}
 
-		float stepSin = Mathf.Sin(_walkPhase);
-		if (Mathf.Sign(stepSin) != 0f && Mathf.Sign(stepSin) != Mathf.Sign(_lastStepSin))
-		{
-			Sfx.Play(this, "Footsteps/Dirt", "Dirt Walk");
-		}
-		_lastStepSin = stepSin;
+	private void UpdateRunSteps(bool sprinting)
+	{
+		int frame = _sprite.Frame;
+		if (frame == _lastRunFrame)
+			return;
+		_lastRunFrame = frame;
+		if (System.Array.IndexOf(RunStepFrames, frame) < 0)
+			return;
+		Sfx.Play(this, "Footsteps/Dirt", "Dirt Walk");
+		if (sprinting)
+			SpawnDust("step_dust", StepDustForward);
 	}
 
 	private void UpdateCrouch()
@@ -3487,7 +4109,7 @@ public partial class Player : CharacterBody2D
 		VoiceBark("Parry", ParryVoiceChance);
 		// Dry, sharp "ting + crack" (ElevenLabs takes picked by ear, 2026-12-15). Artemisa keeps the
 		// old "Sword Parry" for her own deflects, so the player's parry stays the one that stands out.
-		Sfx.Play(this, "Combat/Parry", "Parry");
+		Sfx.Play(this, "Combat/Parry", "Parry", Mathf.LinearToDb(ParryVolume));
 		_parryWindowTimer = Mathf.Max(_parryWindowTimer, ParryChainExtension);
 		AddShadowEssence(perfect ? PerfectParryEssenceGain : ParryEssenceGain);
 		// A parry pays for itself: stamina back, more for a perfect one.
@@ -3588,7 +4210,7 @@ public partial class Player : CharacterBody2D
 		// frame without that jitter itself getting lerped-toward next frame (which would just
 		// smooth the shake away to nothing).
 		_lookOffset = _lookOffset.Lerp(targetOffset, (float)delta * LookSmoothSpeed);
-		_camera.Offset = ClampOffsetToLimits(_lookOffset + GetShakeOffset(delta));
+		_camera.Offset = ClampOffsetToLimits(_lookOffset + GetShakeOffset(delta) + GetMareoOffset(delta));
 
 		float targetHeadAngle = lookingUp ? HeadLookUpAngle : 0f;
 		_head.RotationDegrees = Mathf.Lerp(_head.RotationDegrees, targetHeadAngle, (float)delta * LookSmoothSpeed);
@@ -3689,6 +4311,67 @@ public partial class Player : CharacterBody2D
 		_shakeStrength = strength;
 		_shakeDuration = Mathf.Max(0.0001f, duration);
 		_shakeTimer = duration;
+	}
+
+	// Mareo (the trance mushroom): for a while the camera drifts in a slow lazy loop and tilts side
+	// to side, fading in and out. Eating another one restarts it.
+	[ExportGroup("Mareo")]
+	[Export] public float MareoAmplitud = 12f;
+	[Export] public float MareoInclinacion = 0.04f;
+	[Export] public float MareoVelocidad = 1.4f;
+	[Export] public float MareoFundido = 1.2f;
+	// The screen's colours cycle in rainbow bands on top of the sway (MareoHongo.gdshader), under
+	// the HUD. 0 = no colours.
+	[Export(PropertyHint.Range, "0,1")] public float MareoColores = 0.85f;
+	[ExportGroup("")]
+	private float _mareoTotal;
+	private float _mareoRestante;
+	private float _mareoFase;
+	private CanvasLayer _mareoCapa;
+	private ShaderMaterial _mareoMaterial;
+
+	public void Marear(float segundos)
+	{
+		_mareoTotal = Mathf.Max(segundos, 0.01f);
+		_mareoRestante = segundos;
+		_camera.IgnoreRotation = false;
+		if (MareoColores <= 0f || _mareoCapa is not null)
+			return;
+		_mareoMaterial = new ShaderMaterial { Shader = GD.Load<Shader>("res://resources/shaders/MareoHongo.gdshader") };
+		_mareoCapa = new CanvasLayer { Name = "MareoColores", Layer = 2 };
+		var rect = new ColorRect { Material = _mareoMaterial, MouseFilter = Control.MouseFilterEnum.Ignore };
+		rect.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+		_mareoCapa.AddChild(rect);
+		AddChild(_mareoCapa);
+	}
+
+	private void FijarColoresMareo(float fuerza)
+	{
+		if (_mareoCapa is null)
+			return;
+		_mareoMaterial.SetShaderParameter("fuerza", fuerza * MareoColores);
+		_mareoCapa.Visible = fuerza > 0f;
+	}
+
+	private Vector2 GetMareoOffset(double delta)
+	{
+		if (_mareoRestante <= 0f)
+			return Vector2.Zero;
+		float dt = (float)delta;
+		_mareoRestante -= dt;
+		_mareoFase += dt * MareoVelocidad * Mathf.Tau;
+		float transcurrido = _mareoTotal - _mareoRestante;
+		float fuerza = Mathf.Clamp(Mathf.Min(transcurrido, _mareoRestante) / MareoFundido, 0f, 1f);
+		if (_mareoRestante <= 0f)
+		{
+			_camera.Rotation = 0f;
+			_camera.IgnoreRotation = true;
+			FijarColoresMareo(0f);
+			return Vector2.Zero;
+		}
+		FijarColoresMareo(fuerza);
+		_camera.Rotation = Mathf.Sin(_mareoFase * 0.5f) * MareoInclinacion * fuerza;
+		return new Vector2(Mathf.Sin(_mareoFase * 0.5f), Mathf.Sin(_mareoFase)) * MareoAmplitud * fuerza;
 	}
 
 	private Vector2 GetShakeOffset(double delta)
@@ -3902,7 +4585,7 @@ public partial class Player : CharacterBody2D
 
 	// One-shot dust at the feet, left in the world (not parented to the player) so it stays put
 	// while the player moves off. Sized like the character sprite so the pixel scale matches.
-	private void SpawnDust(string animation)
+	private void SpawnDust(string animation, float forward = 0f)
 	{
 		if (DustFrames is null || !DustFrames.HasAnimation(animation) || GetTree().CurrentScene is not Node scene)
 			return;
@@ -3917,7 +4600,7 @@ public partial class Player : CharacterBody2D
 			ZIndex = ZIndex,
 		};
 		scene.AddChild(dust);
-		dust.GlobalPosition = GlobalPosition + new Vector2(0f, _standHalfHeight);
+		dust.GlobalPosition = GlobalPosition + new Vector2(_facingRight ? forward : -forward, _standHalfHeight);
 		dust.AnimationFinished += dust.QueueFree;
 		dust.Play(animation);
 	}
@@ -4216,6 +4899,7 @@ public partial class Player : CharacterBody2D
 		bool hitLanded = false;
 		void OnHitLanded() => hitLanded = true;
 		_hitbox.HitDealt += OnHitLanded;
+		PlaySwingSound();
 		bool impactPlayed = false;
 		void OnChargedTarget(Node2D target)
 		{
@@ -4237,8 +4921,6 @@ public partial class Player : CharacterBody2D
 		_hitbox.Deactivate();
 		_hitbox.HitDealt -= OnHitLanded;
 		_hitbox.HitTarget -= OnChargedTarget;
-		if (!hitLanded)
-			Sfx.Play(this, "Combat/Sword", "Sword Attack");
 
 		// Sō Ryū Sen: the draw missed (whiffed or dodged) → a second, wider spin follows at once and
 		// catches whoever slipped the first one. Replaces the charged clip's recovery.
@@ -4513,9 +5195,7 @@ public partial class Player : CharacterBody2D
 		bool sheetUpSlash = _sprite.SpriteFrames.HasAnimation("air_attack1") && AirAttack1TrailPath.Length >= 2;
 		_currentAttackAnimation = sheetUpSlash ? "air_attack1" : "attack1";
 
-		bool hitLanded = false;
-		void OnHitLanded() => hitLanded = true;
-		_hitbox.HitDealt += OnHitLanded;
+		PlaySwingSound();
 
 		if (sheetUpSlash)
 		{
@@ -4549,9 +5229,6 @@ public partial class Player : CharacterBody2D
 		await ToSignal(GetTree().CreateTimer(AttackDuration), SceneTreeTimer.SignalName.Timeout);
 		_hitbox.Deactivate();
 		_isUpAttacking = false;
-		_hitbox.HitDealt -= OnHitLanded;
-		if (!hitLanded)
-			Sfx.Play(this, "Combat/Sword", "Sword Attack");
 
 		_weaponTrail.Rotation = 0f;
 
@@ -5536,9 +6213,7 @@ public partial class Player : CharacterBody2D
 			_currentAttackAnimation = _sprite.SpriteFrames.HasAnimation("run_thrust") ? "run_thrust" : "attack3";
 		_runThrustDirection = _facingRight ? 1f : -1f;
 
-		bool hitLanded = false;
-		void OnHitLanded() => hitLanded = true;
-		_hitbox.HitDealt += OnHitLanded;
+		PlaySwingSound();
 
 		RunThrustEffects(RunThrustDuration);
 
@@ -5565,9 +6240,6 @@ public partial class Player : CharacterBody2D
 		_hitbox.Activate(_stats, element: _currentElement);
 		await ToSignal(GetTree().CreateTimer(secondPulseTime), SceneTreeTimer.SignalName.Timeout);
 		_hitbox.Deactivate();
-		_hitbox.HitDealt -= OnHitLanded;
-		if (!hitLanded)
-			Sfx.Play(this, "Combat/Sword", "Sword Attack");
 
 		_isRunThrusting = false;
 		_attacking = false;
@@ -5646,9 +6318,7 @@ public partial class Player : CharacterBody2D
 			VoiceBark("Ataque", AttackVoiceChance);
 		_comboResetTimer = 0f;
 
-		bool hitLanded = false;
-		void OnHitLanded() => hitLanded = true;
-		_hitbox.HitDealt += OnHitLanded;
+		PlaySwingSound();
 
 		_weaponPivot.RotationDegrees = WeaponSwingStartAngle;
 		Tween swingTween = GetTree().CreateTween();
@@ -5717,9 +6387,6 @@ public partial class Player : CharacterBody2D
 			_hitbox.Deactivate();
 		}
 
-		_hitbox.HitDealt -= OnHitLanded;
-		if (!hitLanded)
-			Sfx.Play(this, "Combat/Sword", "Sword Attack");
 
 		Tween returnTween = GetTree().CreateTween();
 		returnTween.TweenProperty(_weaponPivot, "rotation_degrees", WeaponRestAngle, 0.1f);
@@ -5734,6 +6401,86 @@ public partial class Player : CharacterBody2D
 		_attacking = false;
 		_comboResetTimer = ComboResetWindow;
 	}
+
+	// Attacking on the ground without stamina for the swing kicks instead: free, short and weak, but
+	// it opens guards and knocks light enemies out of a windup. KickMaxInARow until there's stamina
+	// for a swing again. It can't be dodged out of, so a whiff or a heavy enemy leaves the player open.
+	[ExportGroup("Patada")]
+	[Export] public int KickMaxInARow = 3;
+	[Export] public float KickDamageMultiplier = 0.25f;
+	[Export] public float KickPoiseDamage = 8f;
+	// Seconds a guard stays open after being kicked.
+	[Export] public float KickGuardOpenTime = 1.1f;
+	// The "kick" clip runs at 16 fps with the leg out on frames 4-7.
+	[Export] public float KickHitboxDelay = 0.25f;
+	[Export] public float KickActiveTime = 0.12f;
+	[Export] public float KickDuration = 0.66f;
+	[Export] public Vector2 KickHitboxCenter = new(27f, -2f);
+	[Export] public Vector2 KickHitboxSize = new(48f, 40f);
+	[ExportGroup("")]
+	private bool _isKicking;
+	private int _kicksInARow;
+
+	private async void Kick()
+	{
+		if (_kicksInARow >= KickMaxInARow || !_sprite.SpriteFrames.HasAnimation("kick"))
+			return;
+
+		_kicksInARow++;
+		_attacking = true;
+		_attackRecovering = false;
+		_inNormalSwing = true;
+		_isKicking = true;
+		_attackRunId++;
+		_comboStep = 0;
+		_comboResetTimer = 0f;
+		_currentAttackAnimation = "kick";
+		// Chained kicks never leave the clip, so it has to be restarted by hand.
+		_sprite.Play("kick");
+		_sprite.SetFrameAndProgress(0, 0f);
+		VoiceBark("Ataque", AttackVoiceChance);
+
+		await ToSignal(GetTree().CreateTimer(KickHitboxDelay), SceneTreeTimer.SignalName.Timeout);
+		_hitboxShape.Size = KickHitboxSize;
+		_hitbox.Position = new Vector2(_facingRight ? KickHitboxCenter.X : -KickHitboxCenter.X, KickHitboxCenter.Y);
+		_hitbox.BeforeHit = OnKickLanding;
+		_hitbox.HitTarget += OnKickTarget;
+		_hitbox.KnockbackFilter = body => body is not Metroidvania.World.Enemy { ShrugsOffKick: true };
+		_hitbox.Activate(_stats, customImpactEffect: SpawnComboImpact, damageMultiplier: KickDamageMultiplier);
+		await ToSignal(GetTree().CreateTimer(KickActiveTime), SceneTreeTimer.SignalName.Timeout);
+		_hitbox.Deactivate();
+		_hitbox.BeforeHit = null;
+		_hitbox.HitTarget -= OnKickTarget;
+		_hitbox.KnockbackFilter = null;
+		_hitboxShape.Size = _hitboxBaseSize;
+
+		await ToSignal(GetTree().CreateTimer(Mathf.Max(0f, KickDuration - KickHitboxDelay - KickActiveTime)), SceneTreeTimer.SignalName.Timeout);
+		_isKicking = false;
+		_inNormalSwing = false;
+		_attacking = false;
+	}
+
+	private void OnKickLanding(Node2D body)
+	{
+		if (body is not Metroidvania.World.Enemy enemy || !enemy.OpenGuard(KickGuardOpenTime))
+			return;
+		Sfx.PlayAt(enemy, "Combat/Sword", "Sword Blocked");
+		OnPoiseBroken();
+	}
+
+	// The kick's own poise damage, whatever sword is equipped (the wooden one doesn't break poise).
+	private void OnKickTarget(Node2D body)
+	{
+		if (body is not Metroidvania.World.Enemy { ShrugsOffKick: false } enemy || enemy.Stats.CurrentHealth <= 0)
+			return;
+		enemy.OnKicked();
+		if (enemy.TakePoiseDamage(KickPoiseDamage))
+			OnPoiseBroken();
+	}
+
+	// Started with the swing, hit or miss: the recordings open with about 0.15 s of near silence, the
+	// same as AttackHitboxDelay, so the whoosh itself lands on the cut.
+	private void PlaySwingSound() => Sfx.Play(this, "Combat/Sword", "Sword Attack");
 
 	// A roll or dash started in a swing's recovery ends it on the spot. Rolling out also drops the
 	// combo, so the next swing opens with attack1.
@@ -5786,9 +6533,7 @@ public partial class Player : CharacterBody2D
 		_sprite.Play("ladder_attack");
 		RunPathNeonTrail("ladder_attack", LadderAttackTrailPath, LadderAttackTrailTiming.Y, LadderAttackTrailTiming.X, 1.5f, 14);
 
-		bool hitLanded = false;
-		void OnHitLanded() => hitLanded = true;
-		_hitbox.HitDealt += OnHitLanded;
+		PlaySwingSound();
 
 		if (LadderAttackHitDelay > 0f)
 			await ToSignal(GetTree().CreateTimer(LadderAttackHitDelay), SceneTreeTimer.SignalName.Timeout);
@@ -5798,9 +6543,6 @@ public partial class Player : CharacterBody2D
 		_hitbox.Activate(_stats, element: _currentElement);
 		await ToSignal(GetTree().CreateTimer(AttackDuration), SceneTreeTimer.SignalName.Timeout);
 		_hitbox.Deactivate();
-		_hitbox.HitDealt -= OnHitLanded;
-		if (!hitLanded)
-			Sfx.Play(this, "Combat/Sword", "Sword Attack");
 
 		float clipLength = _sprite.SpriteFrames.GetFrameCount("ladder_attack") / (float)_sprite.SpriteFrames.GetAnimationSpeed("ladder_attack");
 		float remaining = Mathf.Max(0f, clipLength - LadderAttackHitDelay - AttackDuration);
@@ -5825,9 +6567,7 @@ public partial class Player : CharacterBody2D
 		int runId = ++_attackRunId;
 		_currentAttackAnimation = animationName;
 
-		bool hitLanded = false;
-		void OnHitLanded() => hitLanded = true;
-		_hitbox.HitDealt += OnHitLanded;
+		PlaySwingSound();
 
 		if (AttackHitboxDelay > 0f)
 			await ToSignal(GetTree().CreateTimer(AttackHitboxDelay), SceneTreeTimer.SignalName.Timeout);
@@ -5853,9 +6593,6 @@ public partial class Player : CharacterBody2D
 
 		await ToSignal(GetTree().CreateTimer(AttackDuration), SceneTreeTimer.SignalName.Timeout);
 		_hitbox.Deactivate();
-		_hitbox.HitDealt -= OnHitLanded;
-		if (!hitLanded)
-			Sfx.Play(this, "Combat/Sword", "Sword Attack");
 
 		_attackRecovering = true;
 		float remainingAnimTime = Mathf.Max(0f, AttackAnimDuration - AttackHitboxDelay - AttackDuration);
@@ -6253,6 +6990,9 @@ public partial class Player : CharacterBody2D
 
 	private float CurrentPoiseDamage()
 	{
+		// See OnKickTarget.
+		if (_isKicking)
+			return 0f;
 		if (_isPounding)
 			return PoundPoiseDamage;
 		return PoiseDamageByAttack.TryGetValue(_currentAttackAnimation, out float poise) ? poise : DefaultPoiseDamage;
@@ -6371,11 +7111,78 @@ public partial class Player : CharacterBody2D
 			Sfx.PlayAt(this, "World/Cuerno", "Cuerno", 1600f);
 			return Metroidvania.World.PuntoAlathea.TryCall(this);
 		}
+		if (item.MareoDuracion > 0f)
+		{
+			SaveManager.Instance.ConsumeItem(item.Id);
+			Sfx.PlayIfExistsAt(this, "Voice/Capataz", "Mordisco", 600f);
+			Marear(item.MareoDuracion);
+			SayThought(item.MareoPensamientos, ignoreCooldown: true);
+			return true;
+		}
+		if (item.CuraFraccion > 0f)
+		{
+			SaveManager.Instance.ConsumeItem(item.Id);
+			_curaRestante = item.CuraDuracion;
+			_curaPorSegundo = _stats.MaxHealth * item.CuraFraccion / Mathf.Max(item.CuraDuracion, 0.01f);
+			_curaAcumulada = 0f;
+			_curaPendiente = Mathf.RoundToInt(_stats.MaxHealth * item.CuraFraccion);
+			return true;
+		}
+		if (item.ResistenciaMultiplicador > 1f)
+		{
+			SaveManager.Instance.ConsumeItem(item.Id);
+			Sfx.PlayIfExistsAt(this, "Voice/Capataz", "Mordisco", 600f);
+			_resistenciaRestante = item.ResistenciaDuracion;
+			_resistenciaMultiplicador = item.ResistenciaMultiplicador;
+			_stats.RegenRateMultiplier = _resistenciaMultiplicador;
+			return true;
+		}
 		if (item.ImbueElement == DamageElement.Normal)
 			return false;
 		SaveManager.Instance.ConsumeItem(item.Id);
 		StartImbue(item.ImbueElement, item.ImbueDuration);
 		return true;
+	}
+
+	// Timed consumable effects (life stone, stamina herb), counted down in TickConsumibles.
+	private float _curaRestante;
+	private float _curaPorSegundo;
+	private float _curaAcumulada;
+	private int _curaPendiente;
+	private float _resistenciaRestante;
+	private float _resistenciaMultiplicador = 1f;
+
+	private void TickConsumibles(float dt)
+	{
+		if (_curaRestante > 0f)
+		{
+			float paso = Mathf.Min(dt, _curaRestante);
+			_curaRestante -= dt;
+			if (_isDead)
+				_curaRestante = 0f;
+			else
+			{
+				_curaAcumulada += _curaPorSegundo * paso;
+				// The last tick hands over whatever rounding left, so it always restores the full amount.
+				int entero = _curaRestante <= 0f ? _curaPendiente : Mathf.Min(Mathf.FloorToInt(_curaAcumulada), _curaPendiente);
+				if (entero > 0)
+				{
+					_curaAcumulada -= entero;
+					_curaPendiente -= entero;
+					_stats.Heal(entero);
+				}
+			}
+		}
+		if (_resistenciaRestante > 0f)
+		{
+			_resistenciaRestante -= dt;
+			if (_resistenciaRestante <= 0f || _isDead)
+			{
+				_resistenciaRestante = 0f;
+				_resistenciaMultiplicador = 1f;
+				_stats.RegenRateMultiplier = 1f;
+			}
+		}
 	}
 
 	// Resin: coats the blade in `element` for `duration` seconds (a fresh resin restarts the timer;

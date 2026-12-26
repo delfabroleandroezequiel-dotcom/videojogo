@@ -174,6 +174,18 @@ public partial class ViejoProta : Enemy
 		return true;
 	}
 
+	// Kicked out of the guard: it ends there, with no riposte and a longer wait before the next cut.
+	public override bool OpenGuard(float seconds)
+	{
+		if (!_guarding || PlayerReads.Find(this) is not { } player || !PlayerInFront(player))
+			return false;
+		_guarding = false;
+		_parried = false;
+		_guardTime = GuardDuration;
+		_attackCooldownTimer = Mathf.Max(_attackCooldownTimer, seconds);
+		return true;
+	}
+
 	public override void _PhysicsProcess(double delta)
 	{
 		if (IsQueuedForRemoval)

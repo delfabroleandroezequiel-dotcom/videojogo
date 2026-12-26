@@ -244,6 +244,18 @@ public partial class GraveNecro : Enemy
 		}
 	}
 
+	// Kicked in the middle of an attack: it reels now and the attack ends at its next wait.
+	private bool _kickedOut;
+
+	public override void OnKicked()
+	{
+		if (!HoldingAttackSlot)
+			return;
+		_kickedOut = true;
+		ClearFlash();
+		Sprite.Play("hurt");
+	}
+
 	private bool Begin()
 	{
 		if (!EnemyCombatCoordinator.TryAcquireAttackSlot())
@@ -273,12 +285,19 @@ public partial class GraveNecro : Enemy
 			EnemyCombatCoordinator.ReleaseAttackSlot();
 			HoldingAttackSlot = false;
 		}
+		if (_kickedOut)
+		{
+			_kickedOut = false;
+			_summonCooldownTimer = Mathf.Max(_summonCooldownTimer, 0.6f);
+			_swipeCooldownTimer = Mathf.Max(_swipeCooldownTimer, 0.6f);
+			_ = Flinch();
+		}
 	}
 
 	private async Task<bool> Wait(float seconds)
 	{
 		await ToSignal(GetTree().CreateTimer(seconds), SceneTreeTimer.SignalName.Timeout);
-		return IsInstanceValid(this) && !IsQueuedForRemoval;
+		return IsInstanceValid(this) && !IsQueuedForRemoval && !_kickedOut;
 	}
 
 	private void FlashBody(Color tint, float duration)

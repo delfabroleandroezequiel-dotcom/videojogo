@@ -77,6 +77,21 @@ public partial class Chest : Area2D
 	[Export] public int GoldReward;
 	[Export] public Item ItemReward;
 
+	// Drops onto whatever is below, so a chest doesn't have to be placed to the pixel. On entering
+	// the room it is already settled; it only falls in view if its floor goes away later. Turn off
+	// for one that rests on something without collision (a prop, a background).
+	[Export] public bool Gravedad = true;
+
+	private const uint CapasDePiso = 1 | 32; // World + OneWayPlatforms
+	private const float GravedadAceleracion = 900f;
+	private const float CaidaMaxima = 700f;
+	private const float AlcanceDelPiso = 2000f;
+	private const float MargenHundido = 12f; // sunk this much into the floor, it comes back up
+	private const float ApoyoLateral = 8f;
+
+	private float _velocidadCaida;
+	private bool _apoyado;
+
 	private float _visualScale = 2f;
 
 	// The pack's native 32x32 cell reads as a tiny prop next to this game's character art (a much
@@ -141,6 +156,56 @@ public partial class Chest : Area2D
 
 		BodyEntered += OnBodyEntered;
 		BodyExited += OnBodyExited;
+	}
+
+	public override void _PhysicsProcess(double delta)
+	{
+		if (Engine.IsEditorHint() || !Gravedad)
+			return;
+
+		// Nothing underneath at all: stay where it was placed rather than fall out of the map.
+		if (BuscarPiso() is not float piso)
+			return;
+
+		float distancia = piso - GlobalPosition.Y;
+		if (!_apoyado || distancia <= 0.5f)
+		{
+			_apoyado = true;
+			_velocidadCaida = 0f;
+			if (Mathf.Abs(distancia) > 0.01f)
+				GlobalPosition = new Vector2(GlobalPosition.X, piso);
+			return;
+		}
+
+		_velocidadCaida = Mathf.Min(_velocidadCaida + GravedadAceleracion * (float)delta, CaidaMaxima);
+		float paso = _velocidadCaida * (float)delta;
+		GlobalPosition += new Vector2(0f, Mathf.Min(paso, distancia));
+		if (paso >= distancia)
+		{
+			_velocidadCaida = 0f;
+			Sfx.PlayAt(this, "Footsteps/Wood", "Wood Land", 700f);
+		}
+	}
+
+	// Highest floor under the chest, probed at the centre and both sides so half of it over an edge
+	// still counts as resting.
+	private float? BuscarPiso()
+	{
+		PhysicsDirectSpaceState2D espacio = GetWorld2D().DirectSpaceState;
+		float? mejor = null;
+		for (int lado = -1; lado <= 1; lado++)
+		{
+			Vector2 desde = GlobalPosition + new Vector2(lado * ApoyoLateral * _visualScale, -MargenHundido);
+			var rayo = PhysicsRayQueryParameters2D.Create(desde, desde + new Vector2(0f, AlcanceDelPiso), CapasDePiso);
+			var toque = espacio.IntersectRay(rayo);
+			// A flat ray from inside a wall reports a zero normal: not a floor.
+			if (toque.Count == 0 || ((Vector2)toque["normal"]).Y > -0.5f)
+				continue;
+			float y = ((Vector2)toque["position"]).Y;
+			if (mejor is null || y < mejor)
+				mejor = y;
+		}
+		return mejor;
 	}
 
 	public override void _UnhandledInput(InputEvent @event)

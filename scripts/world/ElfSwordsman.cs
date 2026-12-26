@@ -82,6 +82,7 @@ public partial class ElfSwordsman : Enemy
 	private bool _cancel;
 	private bool _guarding;
 	private bool _parried;
+	private float _guardOpenedFor;
 	private bool _lunging;
 	private float _lungeTimer;
 	private float _hurtTimer;
@@ -137,6 +138,17 @@ public partial class ElfSwordsman : Enemy
 		_parried = true;
 		ParryFlash();
 		Sfx.PlayAt(this, "Combat/Sword", "Sword Blocked");
+		return true;
+	}
+
+	// Kicked out of the guard: no riposte, and Guard() leaves it reeling for `seconds`.
+	public override bool OpenGuard(float seconds)
+	{
+		if (!_guarding || PlayerReads.Find(this) is not { } player || !PlayerInFront(player))
+			return false;
+		_guarding = false;
+		_parried = false;
+		_guardOpenedFor = seconds;
 		return true;
 	}
 
@@ -351,6 +363,7 @@ public partial class ElfSwordsman : Enemy
 		_uncancellable = true;
 		_guarding = true;
 		_parried = false;
+		_guardOpenedFor = 0f;
 		_guardCooldownTimer = GuardCooldown;
 		var player = PlayerReads.Find(this);
 		if (player is not null)
@@ -362,7 +375,7 @@ public partial class ElfSwordsman : Enemy
 		GuardGlint();
 
 		float t = 0f;
-		while (t < GuardDuration && !_parried)
+		while (t < GuardDuration && !_parried && _guarding)
 		{
 			await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
 			if (!IsInstanceValid(this) || IsQueuedForRemoval)
@@ -370,6 +383,12 @@ public partial class ElfSwordsman : Enemy
 			t += (float)GetPhysicsProcessDeltaTime();
 		}
 		_guarding = false;
+		if (_guardOpenedFor > 0f)
+		{
+			Sprite.Play("hit");
+			if (!await Wait(_guardOpenedFor))
+				return;
+		}
 		_uncancellable = false;
 		_busy = false;
 

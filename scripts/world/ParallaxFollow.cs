@@ -28,6 +28,7 @@ public partial class ParallaxFollow : Node2D
 
 	private Node2D _player;
 	private Vector2 _basePosition;
+	private bool _enPausa;
 
 	public override void _Ready()
 	{
@@ -37,9 +38,36 @@ public partial class ParallaxFollow : Node2D
 		// colour at the top/bottom edge on fast jumps and falls.
 		if (FollowCamera)
 			ProcessPriority = 1000;
+		// Resting at a fire reloads the room with the tree paused, and _Process doesn't run then: the
+		// layers stayed at the map's origin and the plain backdrop showed through the whole fade.
+		// Not ProcessMode.Always: the children (platforms hung off a background) would inherit it.
+		if (GetTree().Paused)
+		{
+			_enPausa = true;
+			GetTree().ProcessFrame += ColocarEnPausa;
+		}
 	}
 
-	public override void _Process(double delta)
+	public override void _ExitTree() => SoltarPausa();
+
+	private void SoltarPausa()
+	{
+		if (!_enPausa)
+			return;
+		_enPausa = false;
+		GetTree().ProcessFrame -= ColocarEnPausa;
+	}
+
+	private void ColocarEnPausa()
+	{
+		Colocar();
+		if (!GetTree().Paused)
+			SoltarPausa();
+	}
+
+	public override void _Process(double delta) => Colocar();
+
+	private void Colocar()
 	{
 		Camera2D camera = FollowCamera || FitViewHeightSource > 0f ? GetViewport().GetCamera2D() : null;
 		if (FitViewHeightSource > 0f && camera is not null)

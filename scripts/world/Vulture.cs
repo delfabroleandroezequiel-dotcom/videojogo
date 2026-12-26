@@ -273,6 +273,9 @@ public partial class Vulture : Enemy
 
 	// ── Shot down ───────────────────────────────────────────────────────────────────────────
 
+	// FallDead below does it, with its own falling and landing clips.
+	protected override bool BodyFallsOnDeath => false;
+
 	protected override void OnDefeated()
 	{
 		ClearFlash();

@@ -74,6 +74,77 @@
 [ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/death_6.png" id="t72"]
 [ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/death_7.png" id="t73"]
 [ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/death_8.png" id="t74"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_0.png" id="s_sentada_0"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_1.png" id="s_sentada_1"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_2.png" id="s_sentada_2"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_3.png" id="s_sentada_3"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_4.png" id="s_sentada_4"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_5.png" id="s_sentada_5"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_cuerda_0.png" id="s_sentada_cuerda_0"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_cuerda_1.png" id="s_sentada_cuerda_1"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_cuerda_2.png" id="s_sentada_cuerda_2"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_cuerda_3.png" id="s_sentada_cuerda_3"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_cuerda_4.png" id="s_sentada_cuerda_4"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_cuerda_5.png" id="s_sentada_cuerda_5"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_cuerda_6.png" id="s_sentada_cuerda_6"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_cuerda_7.png" id="s_sentada_cuerda_7"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_cuerda_8.png" id="s_sentada_cuerda_8"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_cuerda_9.png" id="s_sentada_cuerda_9"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_cuerda_10.png" id="s_sentada_cuerda_10"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_cuerda_11.png" id="s_sentada_cuerda_11"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_cuerda_12.png" id="s_sentada_cuerda_12"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_flecha_0.png" id="s_sentada_flecha_0"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_flecha_1.png" id="s_sentada_flecha_1"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_flecha_2.png" id="s_sentada_flecha_2"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_flecha_3.png" id="s_sentada_flecha_3"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_flecha_4.png" id="s_sentada_flecha_4"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_flecha_5.png" id="s_sentada_flecha_5"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_flecha_6.png" id="s_sentada_flecha_6"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_flecha_7.png" id="s_sentada_flecha_7"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_flecha_8.png" id="s_sentada_flecha_8"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_flecha_9.png" id="s_sentada_flecha_9"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_flecha_10.png" id="s_sentada_flecha_10"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_flecha_11.png" id="s_sentada_flecha_11"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_flecha_12.png" id="s_sentada_flecha_12"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_flecha_13.png" id="s_sentada_flecha_13"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_flecha_14.png" id="s_sentada_flecha_14"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_flecha_15.png" id="s_sentada_flecha_15"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_flecha_16.png" id="s_sentada_flecha_16"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_mirar_0.png" id="s_sentada_mirar_0"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_mirar_1.png" id="s_sentada_mirar_1"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_mirar_2.png" id="s_sentada_mirar_2"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_mirar_3.png" id="s_sentada_mirar_3"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_mirar_4.png" id="s_sentada_mirar_4"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_mirar_5.png" id="s_sentada_mirar_5"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_mirar_6.png" id="s_sentada_mirar_6"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_mirar_7.png" id="s_sentada_mirar_7"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_mirar_8.png" id="s_sentada_mirar_8"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_mirar_9.png" id="s_sentada_mirar_9"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_mirar_10.png" id="s_sentada_mirar_10"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_bostezo_0.png" id="s_sentada_bostezo_0"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_bostezo_1.png" id="s_sentada_bostezo_1"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_bostezo_2.png" id="s_sentada_bostezo_2"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_bostezo_3.png" id="s_sentada_bostezo_3"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_bostezo_4.png" id="s_sentada_bostezo_4"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_bostezo_5.png" id="s_sentada_bostezo_5"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_bostezo_6.png" id="s_sentada_bostezo_6"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_bostezo_7.png" id="s_sentada_bostezo_7"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_bostezo_8.png" id="s_sentada_bostezo_8"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_bostezo_9.png" id="s_sentada_bostezo_9"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_bostezo_10.png" id="s_sentada_bostezo_10"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_bostezo_11.png" id="s_sentada_bostezo_11"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_bostezo_12.png" id="s_sentada_bostezo_12"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_arco_0.png" id="s_sentada_arco_0"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_arco_1.png" id="s_sentada_arco_1"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_arco_2.png" id="s_sentada_arco_2"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/sentada_arco_3.png" id="s_sentada_arco_3"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/levantarse_0.png" id="s_levantarse_0"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/levantarse_1.png" id="s_levantarse_1"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/levantarse_2.png" id="s_levantarse_2"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/levantarse_3.png" id="s_levantarse_3"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/levantarse_4.png" id="s_levantarse_4"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/levantarse_5.png" id="s_levantarse_5"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/AlatheaPixelLab/levantarse_6.png" id="s_levantarse_6"]
 
 [resource]
 animations = [{
@@ -343,4 +414,261 @@ animations = [{
 "loop": false,
 "name": &"death",
 "speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("s_sentada_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_5")
+}],
+"loop": true,
+"name": &"sentada",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("s_sentada_cuerda_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_cuerda_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_cuerda_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_cuerda_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_cuerda_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_cuerda_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_cuerda_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_cuerda_7")
+}, {
+"duration": 2.0,
+"texture": ExtResource("s_sentada_cuerda_8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_cuerda_9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_cuerda_10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_cuerda_11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_cuerda_12")
+}],
+"loop": false,
+"name": &"sentada_cuerda",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("s_sentada_flecha_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_flecha_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_flecha_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_flecha_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_flecha_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_flecha_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_flecha_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_flecha_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_flecha_8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_flecha_9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_flecha_10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_flecha_11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_flecha_12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_flecha_13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_flecha_14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_flecha_15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_flecha_16")
+}],
+"loop": false,
+"name": &"sentada_flecha",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("s_sentada_mirar_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_mirar_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_mirar_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_mirar_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_mirar_4")
+}, {
+"duration": 4.0,
+"texture": ExtResource("s_sentada_mirar_5")
+}, {
+"duration": 3.0,
+"texture": ExtResource("s_sentada_mirar_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_mirar_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_mirar_8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_mirar_9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_mirar_10")
+}],
+"loop": false,
+"name": &"sentada_mirar",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("s_sentada_bostezo_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_bostezo_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_bostezo_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_bostezo_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_bostezo_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_bostezo_5")
+}, {
+"duration": 2.0,
+"texture": ExtResource("s_sentada_bostezo_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_bostezo_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_bostezo_8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_bostezo_9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_bostezo_10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_bostezo_11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_bostezo_12")
+}],
+"loop": false,
+"name": &"sentada_bostezo",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("s_sentada_arco_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_arco_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_arco_2")
+}, {
+"duration": 4.0,
+"texture": ExtResource("s_sentada_arco_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_arco_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_arco_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_sentada_arco_0")
+}],
+"loop": false,
+"name": &"sentada_arco",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("s_levantarse_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_levantarse_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_levantarse_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_levantarse_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_levantarse_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_levantarse_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("s_levantarse_6")
+}],
+"loop": false,
+"name": &"levantarse",
+"speed": 12.0
 }]

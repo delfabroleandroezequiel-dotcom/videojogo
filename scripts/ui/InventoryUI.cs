@@ -383,17 +383,22 @@ public partial class InventoryUI : CanvasLayer
 		{
 			AddAction("UI_INVENTORY_USE", () =>
 			{
+				// Using something always closes the inventory, so its effect is seen in play.
+				if (_isOpen)
+					Toggle();
 				if (GetTree().GetFirstNodeInGroup("player") is Metroidvania.Player.Player player)
 					player.UseConsumable(item);
 			});
 			bool inBar = SaveManager.Instance.FindQuickSlot(item.Id) >= 0;
-			AddAction(inBar ? "UI_INVENTORY_UNASSIGN" : "UI_INVENTORY_ASSIGN", () =>
+			bool full = !inBar && SaveManager.Instance.FindQuickSlot("") < 0;
+			Button assign = AddAction(inBar ? "UI_INVENTORY_UNASSIGN" : full ? "UI_INVENTORY_BAR_FULL" : "UI_INVENTORY_ASSIGN", () =>
 			{
 				if (inBar)
 					SaveManager.Instance.ClearQuickSlot(item.Id);
 				else
 					SaveManager.Instance.AssignQuickSlot(item.Id);
 			});
+			assign.Disabled = full;
 		}
 	}
 
@@ -407,7 +412,7 @@ public partial class InventoryUI : CanvasLayer
 	}
 
 	// Detail-panel action; afterwards the grid rebuilds and the same item stays selected.
-	private void AddAction(string textKey, System.Action action)
+	private Button AddAction(string textKey, System.Action action)
 	{
 		var button = new Button
 		{
@@ -423,6 +428,7 @@ public partial class InventoryUI : CanvasLayer
 			Refresh();
 		};
 		_detailButtons.AddChild(button);
+		return button;
 	}
 
 	private static string TagKey(ItemType type) => type switch

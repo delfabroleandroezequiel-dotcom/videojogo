@@ -14,6 +14,12 @@ public partial class MusicCrossfader : Node
 	// Pitch of the playing track (a boss's last phase plays its theme a touch faster and higher).
 	public float PitchScale { get; set; } = 1f;
 
+	// Who is playing fight music right now, so the zone's background track can step aside (ZoneMusic).
+	public const string FightMusicGroup = "musica_pelea";
+	protected virtual bool IsFightMusic => true;
+	// Extra attenuation on top of the voice duck (ZoneMusic lowers itself near street musicians).
+	protected virtual float ExtraDb => 0f;
+
 	private const float SilentDb = -60f;
 
 	private AudioStreamPlayer _current;
@@ -29,6 +35,8 @@ public partial class MusicCrossfader : Node
 	{
 		if (stream is null || _current?.Stream == stream)
 			return;
+		if (IsFightMusic)
+			AddToGroup(FightMusicGroup);
 		FadeOutCurrent(fadeSeconds);
 		var player = new AudioStreamPlayer { Stream = stream, VolumeDb = SilentDb, ProcessMode = ProcessModeEnum.Always };
 		// Loops whatever the import setting says: a phase lasts as long as the player takes.
@@ -42,6 +50,8 @@ public partial class MusicCrossfader : Node
 
 	public void Stop(float fadeSeconds = 2f)
 	{
+		if (IsInGroup(FightMusicGroup))
+			RemoveFromGroup(FightMusicGroup);
 		FadeOutCurrent(fadeSeconds);
 		_current = null;
 	}
@@ -58,7 +68,7 @@ public partial class MusicCrossfader : Node
 		float target = Sfx.IsVoicePlaying ? 1f : 0f;
 		_duck = Mathf.MoveToward(_duck, target, (float)delta * DuckSpeedDb / Mathf.Max(-DuckDb, 1f));
 		if (IsInstanceValid(_current))
-			_current.VolumeDb = GainToDb(_fadeGain) + VolumeDb + DuckDb * _duck;
+			_current.VolumeDb = GainToDb(_fadeGain) + VolumeDb + DuckDb * _duck + ExtraDb;
 		if (IsInstanceValid(_current) && !Mathf.IsEqualApprox(_current.PitchScale, PitchScale))
 			_current.PitchScale = PitchScale;
 	}

@@ -51,6 +51,15 @@ public partial class Door : Node2D
 	// flat colour. Empty = the old greybox look, so existing doors don't change.
 	[Export] public Texture2D Arte;
 
+	// Played when it slides open (folder + key, like every Sfx). Empty = silent.
+	[Export] public string OpenSoundCategory = "World/Doors";
+	[Export] public string OpenSound = "Gate Open";
+	[Export] public float SoundDistance = 700f;
+
+	// Behind the room art's rock (its "Roca" node sits at z -2), so a gate with art disappears into
+	// the wall as it slides instead of being drawn over it.
+	private const int BehindRockZ = -3;
+
 	private const float BodyThickness = 32f;
 	private const float DetectorThickness = 64f;
 
@@ -74,6 +83,9 @@ public partial class Door : Node2D
 
 		if (Engine.IsEditorHint())
 			return;
+
+		if (Arte is not null && ZIndex == 0)
+			ZIndex = BehindRockZ;
 
 		_detector.BodyEntered += OnBodyEntered;
 
@@ -180,6 +192,8 @@ public partial class Door : Node2D
 		if (!string.IsNullOrEmpty(PersistenceId))
 			Metroidvania.Save.SaveManager.Instance.MarkGateOpened(PersistenceId);
 		_collision.SetDeferred(CollisionShape2D.PropertyName.Disabled, true);
+		if (!string.IsNullOrEmpty(OpenSound))
+			Metroidvania.Shared.Sfx.PlayAt(this, OpenSoundCategory, OpenSound, SoundDistance);
 
 		string axis = Horizontal ? "position:x" : "position:y";
 		float target = Horizontal ? _body.Position.X + SlideDistance : _body.Position.Y - SlideDistance;

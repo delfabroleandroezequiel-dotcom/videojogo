@@ -1,4 +1,5 @@
 using Godot;
+using Metroidvania.Shared;
 
 namespace Metroidvania.World;
 
@@ -26,6 +27,15 @@ public partial class SpikeTrap : StaticBody2D
 	// Last stretch of the retracted phase where the tips poke out of the slots as a warning.
 	[Export] public float WarningDuration = 0.3f;
 	[Export(PropertyHint.Range, "0,0.5,0.01")] public float WarningExtension = 0.12f;
+
+	// Metal scrape as they shoot out, and a softer one as they slide back in. Empty folder = silent.
+	[Export] public string SoundFolder = "Trampas/Pinchos";
+	[Export] public float SoundDistance = 420f;
+	[Export] public float OutVolumeDb = -6f;
+	[Export] public float InVolumeDb = -12f;
+	// A row of traps firing together plays the sound once, not once per piece.
+	private const ulong SoundGapMsec = 60;
+	private static ulong _lastSoundMsec;
 
 	private PinchosFila _visual;
 	private CollisionShape2D _hazardShape;
@@ -86,6 +96,24 @@ public partial class SpikeTrap : StaticBody2D
 		// Only deadly once the spikes are fully out — matches the read-and-time trap pattern
 		// (full extension is the only pose where the silhouette actually blocks the safe path).
 		_hazardShape.Disabled = _state != SpikeState.Extended;
+
+		if (_state == SpikeState.Extending)
+			PlaySound("Pinchos Salen", OutVolumeDb);
+		else if (_state == SpikeState.Retracting)
+			PlaySound("Pinchos Entran", InVolumeDb);
+	}
+
+	private void PlaySound(string key, float volumeDb)
+	{
+		if (string.IsNullOrEmpty(SoundFolder)
+			|| GetTree().GetFirstNodeInGroup("player") is not Node2D player
+			|| player.GlobalPosition.DistanceTo(GlobalPosition) > SoundDistance)
+			return;
+		ulong now = Time.GetTicksMsec();
+		if (now - _lastSoundMsec < SoundGapMsec)
+			return;
+		_lastSoundMsec = now;
+		Sfx.PlayAt(this, SoundFolder, key, SoundDistance, volumeDb);
 	}
 
 	private float GetExtension(float progress, float duration)

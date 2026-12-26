@@ -25,9 +25,9 @@ public static class Sfx
 
 	// category: subfolder under Sonidos/, e.g. "Combat/Sword". key: base file name without the
 	// trailing " N" variant number or extension, e.g. "Sword Attack" for "Sword Attack 1.wav".
-	public static void Play(Node context, string category, string key)
+	public static void Play(Node context, string category, string key, float volumeDb = 0f)
 	{
-		PlayStream(context, LoadVariant(category, key));
+		PlayStream(context, LoadVariant(category, key), volumeDb);
 	}
 
 	// Positional variant for world-space sound sources (traps, enemies) that can be far from the
@@ -252,7 +252,7 @@ public static class Sfx
 		return result;
 	}
 
-	private static void PlayStream(Node context, AudioStream stream)
+	private static void PlayStream(Node context, AudioStream stream, float volumeDb = 0f)
 	{
 		if (stream is null)
 			return;
@@ -260,6 +260,7 @@ public static class Sfx
 		var player = new AudioStreamPlayer
 		{
 			Stream = stream,
+			VolumeDb = volumeDb,
 			PitchScale = RandomPitch(),
 			ProcessMode = Node.ProcessModeEnum.Always,
 		};

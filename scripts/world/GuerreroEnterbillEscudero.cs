@@ -58,13 +58,13 @@ public partial class GuerreroEnterbillEscudero : GuerreroReino
 		return ok;
 	}
 
-	private bool HitFromFront => Target is not null && TargetInFront && !Attacking;
+	private bool HitFromFront => Target is not null && TargetInFront && !Attacking && !ShieldKnockedAside;
 
 	protected override bool ShieldUp => HitFromFront;
 
 	public override void ApplyKnockback(Vector2 direction, float force)
 	{
-		if (Mathf.Sign(direction.X) == -Forward)
+		if (Mathf.Sign(direction.X) == -Forward && !ShieldKnockedAside)
 			return;
 		base.ApplyKnockback(direction, force);
 	}

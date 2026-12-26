@@ -1,70 +1,70 @@
-[gd_resource type="SpriteFrames" format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cbh7np3wf1ux2"]
 
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/AirAttack_1.png" id="1_npegd"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/AirAttack_1_Recover.png" id="2_rrof5"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/AirAttack_2.png" id="3_vdbqp"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/AirAttack_2_Recover.png" id="4_nbbck"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/AirAttack_3.png" id="5_fh3ak"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/AirAttack_3_Recover.png" id="6_5losk"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Dash_Start.png" id="7_7j782"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Dash_Loop.png" id="8_ew3to"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/Hacha_PixelLab/Attack1_Hacha.png" id="9_rqmxn"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/Hacha_PixelLab/Attack1_Recover_Hacha.png" id="10_0n0cs"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Block_Block.png" id="11_loyap"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Block_End.png" id="12_o03ry"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Block_Start.png" id="13_mifgm"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Block_Alta_PixelLab.png" id="14_n80v0"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Block_Baja_PixelLab.png" id="15_qwvlh"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/ChargeAttack_Charge.png" id="16_qh43w"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/ChargeAttack_Attack.png" id="17_ageuo"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_SideClimb_StaticStand.png" id="18_duhaq"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_SideClimb.png" id="19_8emrc"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_SideClimb_UpwardClimb.png" id="20_jm5a7"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Crouch_GetDown.png" id="21_5s6k4"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Crouch_Attack.png" id="22_0ofon"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Dash_End.png" id="23_ibxpl"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Death.png" id="24_7pkcg"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Death_SinEspada.png" id="25_kgl10"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Desenvainar_PixelLab.png" id="26_pfi67"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_FrontRoll.png" id="27_440fb"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Air_Jump.png" id="28_yb60g"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Air_DownAttack_Landing.png" id="29_70efk"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Air_DownAttack_Loop.png" id="30_h2plr"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Air_DownAttack_Start.png" id="31_bxsg6"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Air_Fall.png" id="32_bgxdv"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_SpecialAttack_FlyingSword_End.png" id="33_cnhyu"]
-[ext_resource type="Texture2D" path="res://assets/sprites/protagonist_main/flying_sword_loop_clean.png" id="34_bvq4v"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_SpecialAttack_FlyingSword_Start.png" id="35_fcw3j"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_DrinkHealthPotion.png" id="36_k4mna"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Hit.png" id="37_fenkv"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/Hacha_PixelLab/Idle_Hacha.png" id="38_kvsrl"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Block_StaticPose.png" id="39_laq8f"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v2)/MainChar - Torch(Idle).png" id="40_ve3es"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Air_Jump_PixelLab.png" id="41_ee40e"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Air_Transition.png" id="42_1xs53"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_SideClimb_Attack.png" id="43_mpooi"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/LadderClimb_UpwardClimb.png" id="44_d0blf"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Air_Landing.png" id="45_7x1hx"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/LedgeGrab_Climb.png" id="46_ibcf8"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/LedgeGrab_Contact.png" id="47_6b0qd"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/SlowRun_Loop.png" id="48_grx4h"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_RunAttack.png" id="49_e2k7s"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/PierceAttack_Start.png" id="50_wmuy3"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/PierceAttack_End.png" id="51_2xouw"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v2)/MainChar_TorchWalk.png" id="52_gnh23"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_Throwing.png" id="53_7gb8j"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Sigilo_PixelLab.png" id="54_rpase"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Slide_Start.png" id="55_p8m05"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Slide_Loop.png" id="56_ja4ha"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Slide_End.png" id="57_rfyk4"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_Buff_StrengthBuff.png" id="58_xmb1q"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v2)/MainChar - Swimming(SlowSwim).png" id="59_76w6l"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v2)/MainChar - Swimming(Hit).png" id="60_hd3a8"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v2)/MainChar - Swimming(idle).png" id="61_ujw4h"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_Buff_SeppukuCritBuff.png" id="62_6jqc6"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/TreparCostado_PixelLab.png" id="63_fseyg"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Walk.png" id="64_ydq04"]
-[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/WallSlide_Loop.png" id="65_tly07"]
+[ext_resource type="Texture2D" uid="uid://cdq1lh8tyr7lq" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/AirAttack_1.png" id="1_npegd"]
+[ext_resource type="Texture2D" uid="uid://vvqd1bpiwht" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/AirAttack_1_Recover.png" id="2_rrof5"]
+[ext_resource type="Texture2D" uid="uid://bfc0rbybfolfd" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/AirAttack_2.png" id="3_vdbqp"]
+[ext_resource type="Texture2D" uid="uid://oiwfarpbl01m" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/AirAttack_2_Recover.png" id="4_nbbck"]
+[ext_resource type="Texture2D" uid="uid://bj5kl7an6kjjs" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/AirAttack_3.png" id="5_fh3ak"]
+[ext_resource type="Texture2D" uid="uid://be1chjnv642hb" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/AirAttack_3_Recover.png" id="6_5losk"]
+[ext_resource type="Texture2D" uid="uid://bbebsi82fiq80" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Dash_Start.png" id="7_7j782"]
+[ext_resource type="Texture2D" uid="uid://cx885b1irie4" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Dash_Loop.png" id="8_ew3to"]
+[ext_resource type="Texture2D" uid="uid://bcrhgqsmqjb3w" path="res://assets/external/Chars/MainCharacter(FullPack)/Hacha_Forjada/Attack1_Hacha.png" id="9_rqmxn"]
+[ext_resource type="Texture2D" uid="uid://bh2y6a8krxjwy" path="res://assets/external/Chars/MainCharacter(FullPack)/Hacha_Forjada/Attack1_Recover_Hacha.png" id="10_0n0cs"]
+[ext_resource type="Texture2D" uid="uid://u1pdaegxh6ss" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Block_Block.png" id="11_loyap"]
+[ext_resource type="Texture2D" uid="uid://wk5adw04df11" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Block_End.png" id="12_o03ry"]
+[ext_resource type="Texture2D" uid="uid://dmuus0cpca1aa" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Block_Start.png" id="13_mifgm"]
+[ext_resource type="Texture2D" uid="uid://dbu77aapbjwoc" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Block_Alta_PixelLab.png" id="14_n80v0"]
+[ext_resource type="Texture2D" uid="uid://cw1tsnkpuyp45" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Block_Baja_PixelLab.png" id="15_qwvlh"]
+[ext_resource type="Texture2D" uid="uid://c8dnytva2u22l" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/ChargeAttack_Charge.png" id="16_qh43w"]
+[ext_resource type="Texture2D" uid="uid://ctkdtk2swqaed" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/ChargeAttack_Attack.png" id="17_ageuo"]
+[ext_resource type="Texture2D" uid="uid://djvo87gao7gkj" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_SideClimb_StaticStand.png" id="18_duhaq"]
+[ext_resource type="Texture2D" uid="uid://kr3hxwd5d5oe" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_SideClimb.png" id="19_8emrc"]
+[ext_resource type="Texture2D" uid="uid://cqgr21wf4tmc6" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_SideClimb_UpwardClimb.png" id="20_jm5a7"]
+[ext_resource type="Texture2D" uid="uid://bg2q0otk34l7o" path="res://assets/external/Chars/MainCharacter(FullPack)/Hacha_Forjada/Crouch_GetDown_Hacha.png" id="21_5s6k4"]
+[ext_resource type="Texture2D" uid="uid://deett10umrhux" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Crouch_Attack.png" id="22_0ofon"]
+[ext_resource type="Texture2D" uid="uid://t61tlvt56fbp" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Dash_End.png" id="23_ibxpl"]
+[ext_resource type="Texture2D" uid="uid://dvu57e8nqe0y1" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Death.png" id="24_7pkcg"]
+[ext_resource type="Texture2D" uid="uid://f1ajijg7xqf8" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Death_SinEspada.png" id="25_kgl10"]
+[ext_resource type="Texture2D" uid="uid://2wf8htla7bbf" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Desenvainar_PixelLab.png" id="26_pfi67"]
+[ext_resource type="Texture2D" uid="uid://bxs1padfagfko" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_FrontRoll.png" id="27_440fb"]
+[ext_resource type="Texture2D" uid="uid://bqa3lwlnw42er" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Air_Jump.png" id="28_yb60g"]
+[ext_resource type="Texture2D" uid="uid://coqsghfxopmss" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Air_DownAttack_Landing.png" id="29_70efk"]
+[ext_resource type="Texture2D" uid="uid://ds70y35brbj5k" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Air_DownAttack_Loop.png" id="30_h2plr"]
+[ext_resource type="Texture2D" uid="uid://c303auesggb1x" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Air_DownAttack_Start.png" id="31_bxsg6"]
+[ext_resource type="Texture2D" uid="uid://c2klipxbqmth8" path="res://assets/external/Chars/MainCharacter(FullPack)/Hacha_Forjada/Air_Fall_Hacha.png" id="32_bgxdv"]
+[ext_resource type="Texture2D" uid="uid://dwp8p21h5edma" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_SpecialAttack_FlyingSword_End.png" id="33_cnhyu"]
+[ext_resource type="Texture2D" uid="uid://bc7n4chpfngb8" path="res://assets/sprites/protagonist_main/flying_sword_loop_clean.png" id="34_bvq4v"]
+[ext_resource type="Texture2D" uid="uid://bjljif7ksuodv" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_SpecialAttack_FlyingSword_Start.png" id="35_fcw3j"]
+[ext_resource type="Texture2D" uid="uid://brwpmssefwtla" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_DrinkHealthPotion.png" id="36_k4mna"]
+[ext_resource type="Texture2D" uid="uid://bpyush8jext0e" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Hit.png" id="37_fenkv"]
+[ext_resource type="Texture2D" uid="uid://cw35w41sgr4ax" path="res://assets/external/Chars/MainCharacter(FullPack)/Hacha_Forjada/Idle_Hacha.png" id="38_kvsrl"]
+[ext_resource type="Texture2D" uid="uid://c81m3wh8h0m5n" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Block_StaticPose.png" id="39_laq8f"]
+[ext_resource type="Texture2D" uid="uid://mnb1g0dmsjr2" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v2)/MainChar - Torch(Idle).png" id="40_ve3es"]
+[ext_resource type="Texture2D" uid="uid://bvruox8svlnpo" path="res://assets/external/Chars/MainCharacter(FullPack)/Hacha_Forjada/Air_Jump_PixelLab_Hacha.png" id="41_ee40e"]
+[ext_resource type="Texture2D" uid="uid://dybssovbspeth" path="res://assets/external/Chars/MainCharacter(FullPack)/Hacha_Forjada/Air_Transition_Hacha.png" id="42_1xs53"]
+[ext_resource type="Texture2D" uid="uid://calcmpvkvql0y" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_SideClimb_Attack.png" id="43_mpooi"]
+[ext_resource type="Texture2D" uid="uid://77tqb8u4teyc" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/LadderClimb_UpwardClimb.png" id="44_d0blf"]
+[ext_resource type="Texture2D" uid="uid://qjxssa3ukd4i" path="res://assets/external/Chars/MainCharacter(FullPack)/Hacha_Forjada/Air_Landing_Hacha.png" id="45_7x1hx"]
+[ext_resource type="Texture2D" uid="uid://bj1b75ph3l6o8" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/LedgeGrab_Climb.png" id="46_ibcf8"]
+[ext_resource type="Texture2D" uid="uid://c36u5vu074py6" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/LedgeGrab_Contact.png" id="47_6b0qd"]
+[ext_resource type="Texture2D" uid="uid://66ah343payyp" path="res://assets/external/Chars/MainCharacter(FullPack)/Hacha_Forjada/SlowRun_Loop_Hacha.png" id="48_grx4h"]
+[ext_resource type="Texture2D" uid="uid://do3js2ybhe5jb" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_RunAttack.png" id="49_e2k7s"]
+[ext_resource type="Texture2D" uid="uid://borhsgxgtgu6b" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/PierceAttack_Start.png" id="50_wmuy3"]
+[ext_resource type="Texture2D" uid="uid://bdrlhjiyyvgw2" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/PierceAttack_End.png" id="51_2xouw"]
+[ext_resource type="Texture2D" uid="uid://c3teiof2l1ddp" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v2)/MainChar_TorchWalk.png" id="52_gnh23"]
+[ext_resource type="Texture2D" uid="uid://cawi4ra6wti2r" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_Throwing.png" id="53_7gb8j"]
+[ext_resource type="Texture2D" uid="uid://ccs5dx8ahbd1v" path="res://assets/external/Chars/MainCharacter(FullPack)/Hacha_Forjada/Crouch_Walk_Hacha.png" id="54_rpase"]
+[ext_resource type="Texture2D" uid="uid://betlxk8d1udbb" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Slide_Start.png" id="55_p8m05"]
+[ext_resource type="Texture2D" uid="uid://et2po377554g" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Slide_Loop.png" id="56_ja4ha"]
+[ext_resource type="Texture2D" uid="uid://d2sfb63levque" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/Slide_End.png" id="57_rfyk4"]
+[ext_resource type="Texture2D" uid="uid://cp6gy5788n41r" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_Buff_StrengthBuff.png" id="58_xmb1q"]
+[ext_resource type="Texture2D" uid="uid://drixkx8usyasq" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v2)/MainChar - Swimming(SlowSwim).png" id="59_76w6l"]
+[ext_resource type="Texture2D" uid="uid://ds4wfre57ob58" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v2)/MainChar - Swimming(Hit).png" id="60_hd3a8"]
+[ext_resource type="Texture2D" uid="uid://mkj0gol43ahy" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v2)/MainChar - Swimming(idle).png" id="61_ujw4h"]
+[ext_resource type="Texture2D" uid="uid://cnit7y11bnckc" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v3)/MainChar_Buff_SeppukuCritBuff.png" id="62_6jqc6"]
+[ext_resource type="Texture2D" uid="uid://djqg6oojomys0" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/TreparCostado_PixelLab.png" id="63_fseyg"]
+[ext_resource type="Texture2D" uid="uid://bri7vre3t03pm" path="res://assets/external/Chars/MainCharacter(FullPack)/Hacha_Forjada/Walk_Hacha.png" id="64_ydq04"]
+[ext_resource type="Texture2D" uid="uid://cv2jp1nhwm6mq" path="res://assets/external/Chars/MainCharacter(FullPack)/MainCharacter(FullPack-v1)/WallSlide_Loop.png" id="65_tly07"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r7783"]
 atlas = ExtResource("1_npegd")
@@ -1122,25 +1122,45 @@ region = Rect2(576, 0, 192, 128)
 atlas = ExtResource("37_fenkv")
 region = Rect2(768, 0, 192, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ymgd0"]
+[sub_resource type="AtlasTexture" id="hf_idle0"]
 atlas = ExtResource("38_kvsrl")
 region = Rect2(0, 0, 192, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4ojo6"]
+[sub_resource type="AtlasTexture" id="hf_idle1"]
 atlas = ExtResource("38_kvsrl")
 region = Rect2(192, 0, 192, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_n31kn"]
+[sub_resource type="AtlasTexture" id="hf_idle2"]
 atlas = ExtResource("38_kvsrl")
 region = Rect2(384, 0, 192, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_chakk"]
+[sub_resource type="AtlasTexture" id="hf_idle3"]
 atlas = ExtResource("38_kvsrl")
 region = Rect2(576, 0, 192, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_f58r5"]
+[sub_resource type="AtlasTexture" id="hf_idle4"]
 atlas = ExtResource("38_kvsrl")
 region = Rect2(768, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="hf_idle5"]
+atlas = ExtResource("38_kvsrl")
+region = Rect2(960, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="hf_idle6"]
+atlas = ExtResource("38_kvsrl")
+region = Rect2(1152, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="hf_idle7"]
+atlas = ExtResource("38_kvsrl")
+region = Rect2(1344, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="hf_idle8"]
+atlas = ExtResource("38_kvsrl")
+region = Rect2(1536, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="hf_idle9"]
+atlas = ExtResource("38_kvsrl")
+region = Rect2(1728, 0, 192, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l0vjq"]
 atlas = ExtResource("39_laq8f")
@@ -1706,37 +1726,45 @@ region = Rect2(1344, 0, 192, 128)
 atlas = ExtResource("53_7gb8j")
 region = Rect2(1536, 0, 192, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_uunb0"]
+[sub_resource type="AtlasTexture" id="hf_sigilo0"]
 atlas = ExtResource("54_rpase")
 region = Rect2(0, 0, 192, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kj54c"]
+[sub_resource type="AtlasTexture" id="hf_sigilo1"]
 atlas = ExtResource("54_rpase")
 region = Rect2(192, 0, 192, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_c8hhe"]
+[sub_resource type="AtlasTexture" id="hf_sigilo2"]
 atlas = ExtResource("54_rpase")
 region = Rect2(384, 0, 192, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8awdu"]
+[sub_resource type="AtlasTexture" id="hf_sigilo3"]
 atlas = ExtResource("54_rpase")
 region = Rect2(576, 0, 192, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_k27gj"]
+[sub_resource type="AtlasTexture" id="hf_sigilo4"]
 atlas = ExtResource("54_rpase")
 region = Rect2(768, 0, 192, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_2rcc5"]
+[sub_resource type="AtlasTexture" id="hf_sigilo5"]
 atlas = ExtResource("54_rpase")
 region = Rect2(960, 0, 192, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_rlt5f"]
+[sub_resource type="AtlasTexture" id="hf_sigilo6"]
 atlas = ExtResource("54_rpase")
 region = Rect2(1152, 0, 192, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_d8uhw"]
+[sub_resource type="AtlasTexture" id="hf_sigilo7"]
 atlas = ExtResource("54_rpase")
 region = Rect2(1344, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="hf_sigilo8"]
+atlas = ExtResource("54_rpase")
+region = Rect2(1536, 0, 192, 128)
+
+[sub_resource type="AtlasTexture" id="hf_sigilo9"]
+atlas = ExtResource("54_rpase")
+region = Rect2(1728, 0, 192, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2vjws"]
 atlas = ExtResource("55_p8m05")
@@ -3204,23 +3232,38 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ymgd0")
+"texture": SubResource("hf_idle0")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4ojo6")
+"texture": SubResource("hf_idle1")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_n31kn")
+"texture": SubResource("hf_idle2")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_chakk")
+"texture": SubResource("hf_idle3")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_f58r5")
+"texture": SubResource("hf_idle4")
+}, {
+"duration": 1.0,
+"texture": SubResource("hf_idle5")
+}, {
+"duration": 1.0,
+"texture": SubResource("hf_idle6")
+}, {
+"duration": 1.0,
+"texture": SubResource("hf_idle7")
+}, {
+"duration": 1.0,
+"texture": SubResource("hf_idle8")
+}, {
+"duration": 1.0,
+"texture": SubResource("hf_idle9")
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 5.0
+"speed": 7.5
 }, {
 "frames": [{
 "duration": 1.0,
@@ -3742,32 +3785,38 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_uunb0")
+"texture": SubResource("hf_sigilo0")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_kj54c")
+"texture": SubResource("hf_sigilo1")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_c8hhe")
+"texture": SubResource("hf_sigilo2")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8awdu")
+"texture": SubResource("hf_sigilo3")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_k27gj")
+"texture": SubResource("hf_sigilo4")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_2rcc5")
+"texture": SubResource("hf_sigilo5")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_rlt5f")
+"texture": SubResource("hf_sigilo6")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_d8uhw")
+"texture": SubResource("hf_sigilo7")
+}, {
+"duration": 1.0,
+"texture": SubResource("hf_sigilo8")
+}, {
+"duration": 1.0,
+"texture": SubResource("hf_sigilo9")
 }],
 "loop": 1,
 "name": &"sigilo",
-"speed": 8.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,

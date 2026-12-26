@@ -67,6 +67,9 @@ public partial class SpiderBossArena : SpiderBoss
 
 	private int _currentPhase = 1;
 	private bool _explosionLoopStarted;
+	// Where the scene places the drawing so its feet touch the floor; every leap, dive or stun puts
+	// it back here (never at zero: that left the spider floating).
+	private Vector2 _visualRest;
 	private readonly List<Node2D> _activeFallingSpiders = new();
 	// GD only exposes RandRange (float); RandiRange lives on RandomNumberGenerator itself, and
 	// Boss.cs's own _rng is private, so this needs its own instance rather than reusing that one.
@@ -93,6 +96,8 @@ public partial class SpiderBossArena : SpiderBoss
 			return;
 
 		_rng.Randomize();
+		_visualRest = Visual.Position;
+		_baseSpitRange = WebSpitRange;
 		LockFacingLeft();
 		SetupWeight();
 		Stats.HitTaken += _ => OnHitForPoise();
@@ -156,7 +161,7 @@ public partial class SpiderBossArena : SpiderBoss
 		EndStun();
 		_moveTween?.Kill();
 		if (Visual is not null)
-			Visual.Position = Vector2.Zero;
+			Visual.Position = _visualRest;
 		DisableForDeath();
 		Waking = false;
 		Sprite.SelfModulate = Colors.White;
@@ -214,6 +219,7 @@ public partial class SpiderBossArena : SpiderBoss
 			return;
 
 		_currentPhase = newPhase;
+		WebSpitRange = _currentPhase == 2 ? Mathf.Max(_baseSpitRange, Phase2SpitRange) : _baseSpitRange;
 		PhaseFx();
 		TopUpFallingSpiders();
 		if (_currentPhase >= 3 && !_free)
@@ -261,6 +267,7 @@ public partial class SpiderBossArena : SpiderBoss
 		{
 			spiderling.PoisonSpitScene = null;
 			spiderling.SpitChance = 0f;
+			spiderling.TiraSeda = false; // the web is the boss's in this fight
 		}
 		GetTree().CurrentScene.AddChild(instance);
 		if (instance is not Node2D spider2D)

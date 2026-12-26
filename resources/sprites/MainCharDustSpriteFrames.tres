@@ -55,6 +55,26 @@ region = Rect2(256, 0, 64, 64)
 atlas = ExtResource("t2")
 region = Rect2(320, 0, 64, 64)
 
+[sub_resource type="AtlasTexture" id="step_1"]
+atlas = ExtResource("t1")
+region = Rect2(82, 0, 12, 64)
+
+[sub_resource type="AtlasTexture" id="step_2"]
+atlas = ExtResource("t1")
+region = Rect2(146, 0, 12, 64)
+
+[sub_resource type="AtlasTexture" id="step_3"]
+atlas = ExtResource("t1")
+region = Rect2(210, 0, 12, 64)
+
+[sub_resource type="AtlasTexture" id="step_4"]
+atlas = ExtResource("t1")
+region = Rect2(274, 0, 12, 64)
+
+[sub_resource type="AtlasTexture" id="step_5"]
+atlas = ExtResource("t1")
+region = Rect2(338, 0, 12, 64)
+
 [resource]
 animations = [{
 "frames": [{
@@ -104,5 +124,25 @@ animations = [{
 }],
 "loop": 0,
 "name": &"land_dust",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("step_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("step_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("step_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("step_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("step_5")
+}],
+"loop": 0,
+"name": &"step_dust",
 "speed": 16.0
 }]

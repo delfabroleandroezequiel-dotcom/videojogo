@@ -38,6 +38,9 @@ public partial class FlyingEnemy : Enemy
 		Sprite?.Play("fly");
 	}
 
+	// Shot down: it flies without gravity, but its body doesn't stay up there.
+	protected override bool BodyFallsOnDeath => true;
+
 	public override void _PhysicsProcess(double delta)
 	{
 		if (IsQueuedForRemoval)

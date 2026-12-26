@@ -104,11 +104,32 @@ public partial class SkeletonGuard : Enemy
 	// The shield wall: frontal hits clang off unless the shield is swung aside mid-attack.
 	private bool TryBlock()
 	{
-		if (_shieldDown || PlayerReads.Find(this) is not { } player || !PlayerInFront(player))
+		if (_shieldDown || Time.GetTicksMsec() < _wallOpenUntilMsec || PlayerReads.Find(this) is not { } player || !PlayerInFront(player))
 			return false;
 		ImpactEffect.SpawnAt(this, GlobalPosition + new Vector2(FacingRight ? 20f : -20f, -10f));
 		Sfx.PlayAt(this, "Combat/Sword", "Sword Blocked");
 		return true;
+	}
+
+	// Kicked: the wall drops and it reels for `seconds`. Mid-windup the shield just stops covering it.
+	private ulong _wallOpenUntilMsec;
+
+	public override bool OpenGuard(float seconds)
+	{
+		if (_shieldDown || PlayerReads.Find(this) is not { } player || !PlayerInFront(player))
+			return false;
+		_wallOpenUntilMsec = Time.GetTicksMsec() + (ulong)(seconds * 1000f);
+		if (!_busy)
+			_ = Reel(seconds);
+		return true;
+	}
+
+	private async Task Reel(float seconds)
+	{
+		_busy = true;
+		Sprite.Play("hit");
+		if (await Wait(seconds))
+			_busy = false;
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -293,6 +314,19 @@ public partial class SkeletonGuard : Enemy
 		return true;
 	}
 
+	// Kicked in the middle of an attack: it reels now and the attack ends at its next wait.
+	private bool _kickedOut;
+	private const float KickedReelTime = 0.3f;
+
+	public override void OnKicked()
+	{
+		if (!HoldingAttackSlot)
+			return;
+		_kickedOut = true;
+		ClearFlash();
+		Sprite.Play("hit");
+	}
+
 	private bool Begin()
 	{
 		if (!EnemyCombatCoordinator.TryAcquireAttackSlot())
@@ -320,6 +354,12 @@ public partial class SkeletonGuard : Enemy
 		{
 			EnemyCombatCoordinator.ReleaseAttackSlot();
 			HoldingAttackSlot = false;
+		}
+		if (_kickedOut)
+		{
+			_kickedOut = false;
+			_attackCooldownTimer = Mathf.Max(_attackCooldownTimer, 0.6f);
+			_ = Reel(KickedReelTime);
 		}
 	}
 
@@ -354,7 +394,7 @@ public partial class SkeletonGuard : Enemy
 	private async Task<bool> Wait(float seconds)
 	{
 		await ToSignal(GetTree().CreateTimer(seconds), SceneTreeTimer.SignalName.Timeout);
-		return IsInstanceValid(this) && !IsQueuedForRemoval;
+		return IsInstanceValid(this) && !IsQueuedForRemoval && !_kickedOut;
 	}
 
 	private void Shake(float strength, float duration)

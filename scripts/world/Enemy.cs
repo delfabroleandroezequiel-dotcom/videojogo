@@ -248,6 +248,18 @@ public partial class Enemy : CharacterBody2D
 	// A hit that chipped poise without breaking it. Default: no reaction (the enemy keeps doing
 	// whatever its own attack coroutine is doing — interrupting that safely is per enemy type).
 	protected virtual void OnPoiseHit() { }
+
+	// The player's kick, called right before its damage. An enemy covering itself toward the player
+	// drops that cover for `seconds`, so the kick and what follows land. True if it opened something.
+	public virtual bool OpenGuard(float seconds) => false;
+
+	// Too heavy for the kick: it takes the damage but isn't moved nor knocked out of anything.
+	public virtual bool ShrugsOffKick => false;
+
+	// The kick landed (never called on one that shrugs it off). Enemies that run their attacks in
+	// their own coroutines cut the one in progress here; the rest already react through poise.
+	public virtual void OnKicked() { }
+
 	// Robo de sombra just tore the shadow out (see Hollow): drop whatever attack was in progress.
 	protected virtual void OnHollowed() { }
 
@@ -384,8 +396,16 @@ public partial class Enemy : CharacterBody2D
 	[Export] public StringName AnimPasatiempo = "";
 	[Export] public StringName AnimSusto = "";
 	[Export(PropertyHint.Range, "0,1")] public float PasatiempoDetectionFactor = 0.5f;
+	// Of that reduced range, how much is left when the player comes from behind.
+	[Export(PropertyHint.Range, "0,1")] public float PasatiempoEspaldaFactor = 0.25f;
+	// Height difference beyond which a distracted enemy ignores the player: detection only looks at
+	// horizontal distance, so without this someone walking on the floor above (or below) woke it up.
+	[Export] public float PasatiempoAlturaMax = 120f;
 	[Export] public AudioStream SonidoPasatiempo;
 	[Export] public float SonidoPasatiempoVolumenDb = -4f;
+	// Degrees it rocks side to side while in its pastime (a bandit in a mushroom trance). 0 = still.
+	[Export] public float PasatiempoBalanceo = 0f;
+	[Export] public float PasatiempoBalanceoVelocidad = 0.7f;
 	[ExportGroup("")]
 	private bool _distraido;
 	private float _sustoTimer;
@@ -417,6 +437,8 @@ public partial class Enemy : CharacterBody2D
 			return;
 		_distraido = false;
 		_engaged = true;
+		if (PasatiempoBalanceo != 0f && Visual is not null)
+			Visual.Rotation = 0f;
 		_pasatiempoPlayer?.Stop();
 		if (AnimSusto != null && !AnimSusto.IsEmpty && Sprite?.SpriteFrames?.HasAnimation(AnimSusto) == true)
 		{
@@ -617,8 +639,20 @@ public partial class Enemy : CharacterBody2D
 	private void PlayDeathAnimation()
 	{
 		DisableForDeath();
+		DropBody();
 		// Non-looping, so it holds on its last frame — the corpse stays until the scene unloads.
 		Sprite.Play("death");
+	}
+
+	// Whether the dead body drops to the floor. Hovering ghosts and demons (Gravity 0, or that
+	// go through walls) fade where they are; FlyingEnemy turns it on, Vulture has its own fall.
+	protected virtual bool BodyFallsOnDeath => Gravity > 0f && (CollisionMask & 1u) != 0;
+	private const float CorpseGravity = 900f;
+
+	protected void DropBody()
+	{
+		if (BodyFallsOnDeath)
+			AddChild(new CaidaCadaver { Name = "CaidaCadaver", Gravedad = Gravity > 0f ? Gravity : CorpseGravity });
 	}
 
 	// Shared by every non-exploding death: stops AI/attacks, collisions, contact damage, the attack
@@ -642,6 +676,7 @@ public partial class Enemy : CharacterBody2D
 	private async void DissolveAway()
 	{
 		DisableForDeath();
+		DropBody();
 		Sprite.Pause();
 
 		Texture2D frame = Sprite.SpriteFrames.GetFrameTexture(Sprite.Animation, Sprite.Frame);
@@ -896,9 +931,10 @@ public partial class Enemy : CharacterBody2D
 			{
 				bool sneaking = player is Metroidvania.Player.Player { IsSneaking: true };
 				bool behind = (distanceX >= 0f) != FacingRight;
-				rango *= PasatiempoDetectionFactor * (behind ? (sneaking ? 0f : 0.25f) : (sneaking ? 0.5f : 1f));
+				rango *= PasatiempoDetectionFactor * (behind ? (sneaking ? 0f : PasatiempoEspaldaFactor) : (sneaking ? 0.5f : 1f));
 			}
-			PlayerDetected = absDistance <= rango || (alerted && absDistance <= AlertRange);
+			bool otroPiso = _distraido && Mathf.Abs(player.GlobalPosition.Y - GlobalPosition.Y) > PasatiempoAlturaMax;
+			PlayerDetected = (absDistance <= rango && !otroPiso) || (alerted && absDistance <= AlertRange);
 			if (PlayerDetected && !_engaged && !alerted && SneakingBehindUnseen(player, distanceX))
 				PlayerDetected = false;
 			// Once it has seen him it keeps him: crouching mid-fight doesn't make him vanish. It
@@ -956,6 +992,8 @@ public partial class Enemy : CharacterBody2D
 		// against a wall the enemy wasn't actually moving through.
 		if (!_distraido)
 			UpdateAnimation(Velocity);
+		else if (PasatiempoBalanceo != 0f && Visual is not null)
+			Visual.Rotation = Mathf.DegToRad(PasatiempoBalanceo) * Mathf.Sin(Time.GetTicksMsec() / 1000f * PasatiempoBalanceoVelocidad * Mathf.Tau);
 		UpdateFootsteps(Velocity, delta);
 		if (ContactDamageEnabled)
 			ApplyContactDamage();
@@ -1116,9 +1154,12 @@ public partial class Enemy : CharacterBody2D
 		if (_footstepTimer > 0f)
 			return;
 
-		Sfx.PlayAt(this, "Footsteps/Dirt", "Dirt Walk");
+		SonidoPaso();
 		_footstepTimer = FootstepInterval;
 	}
+
+	// For bodies that don't sound like boots (the spiders).
+	protected virtual void SonidoPaso() => Sfx.PlayAt(this, "Footsteps/Dirt", "Dirt Walk");
 
 	// False for enemies with a real attack hitbox (see MeleeEnemy) — otherwise just walking into
 	// their body chips contact damage on top of whatever their actual attack swing already does.

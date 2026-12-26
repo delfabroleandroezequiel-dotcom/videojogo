@@ -330,6 +330,9 @@ public partial class GraveElite : Enemy
 		}
 	}
 
+	// Heavy: never knocked out of an attack, the kick included.
+	public override bool ShrugsOffKick => true;
+
 	private bool Begin()
 	{
 		if (!EnemyCombatCoordinator.TryAcquireAttackSlot())

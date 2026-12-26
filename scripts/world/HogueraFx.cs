@@ -53,7 +53,7 @@ public static class HogueraFx
 		rt.TweenProperty(ring, "modulate:a", 0f, 0.45f);
 
 		// Sparks: a one-shot burst, mostly upward, green and blue.
-		root.AddChild(Burst(Green, 70, 260f));
+		root.AddChild(Burst(Green, 70, 340f));
 		root.AddChild(Burst(Blue, 40, 180f));
 
 		TrapKit.Shake(at, 5f, 0.35f);
@@ -63,6 +63,19 @@ public static class HogueraFx
 		Tween cleanup = root.CreateTween();
 		cleanup.TweenInterval(2.5f);
 		cleanup.TweenCallback(Callable.From(root.QueueFree));
+	}
+
+	// The flame climbs out of the logs instead of popping in at full height.
+	public static void CrecerLlama(CanvasItem llama)
+	{
+		if (llama is null)
+			return;
+		var material = new ShaderMaterial { Shader = GD.Load<Shader>("res://resources/shaders/HogueraCrecer.gdshader") };
+		material.SetShaderParameter("alto", 0.2f);
+		llama.Material = material;
+		Tween tween = llama.CreateTween();
+		tween.TweenProperty(material, "shader_parameter/alto", 1.1f, 0.7f).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Back);
+		tween.TweenCallback(Callable.From(() => llama.Material = null));
 	}
 
 	private static CpuParticles2D Burst(Color color, int amount, float speed)

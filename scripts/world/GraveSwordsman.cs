@@ -305,6 +305,19 @@ public partial class GraveSwordsman : Enemy
 		}
 	}
 
+	// Kicked in the middle of an attack: it reels now and the attack ends at its next wait.
+	private bool _kickedOut;
+
+	public override void OnKicked()
+	{
+		if (!HoldingAttackSlot || _grave.Busy)
+			return;
+		_kickedOut = true;
+		_moveOverride = 0f;
+		ClearFlash();
+		Sprite.Play("hurt");
+	}
+
 	private bool Begin()
 	{
 		if (!EnemyCombatCoordinator.TryAcquireAttackSlot())
@@ -335,13 +348,20 @@ public partial class GraveSwordsman : Enemy
 			EnemyCombatCoordinator.ReleaseAttackSlot();
 			HoldingAttackSlot = false;
 		}
+		if (_kickedOut)
+		{
+			_kickedOut = false;
+			_attackCooldownTimer = Mathf.Max(_attackCooldownTimer, 0.6f);
+			if (!_grave.Busy)
+				_ = Flinch();
+		}
 	}
 
 	// Also bails when a grave dive took the sprite over mid-attack.
 	private async Task<bool> Wait(float seconds)
 	{
 		await ToSignal(GetTree().CreateTimer(seconds), SceneTreeTimer.SignalName.Timeout);
-		return IsInstanceValid(this) && !IsQueuedForRemoval && !_grave.Busy;
+		return IsInstanceValid(this) && !IsQueuedForRemoval && !_kickedOut && !_grave.Busy;
 	}
 
 	private void FlashBody(float duration)

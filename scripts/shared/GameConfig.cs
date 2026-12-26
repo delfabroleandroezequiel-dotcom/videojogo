@@ -27,7 +27,7 @@ public partial class GameConfig : Node
 	{
 		"move_left", "move_right", "move_up", "move_down", "jump", "attack", "dash", "sprint", "interact", "quest_log",
 		"inventory", "heal", "companion_stance", "block", "charged_attack", "roll", "run_thrust", "spell", "spell_tornado",
-		"spell_poison", "spell_fireball", "throw_sword", "quick_use", "quick_cycle", "equip_torch", "summon_cycle", "summon_cast", "summon_discard",
+		"spell_poison", "spell_fireball", "throw_sword", "quick_cycle", "equip_torch", "summon_cycle", "summon_cast", "summon_discard",
 		"tornado_cycle", "wind_shield", "wind_hurricane",
 	};
 
@@ -55,8 +55,7 @@ public partial class GameConfig : Node
 		{ "spell_poison", Key.Key2 },
 		{ "spell_fireball", Key.Key3 },
 		{ "throw_sword", Key.G },
-		{ "quick_use", Key.F },
-		{ "quick_cycle", Key.T },
+		{ "quick_cycle", Key.Z },
 		{ "equip_torch", Key.V },
 		{ "summon_cycle", Key.Key4 },
 		{ "summon_cast", Key.Key5 },
@@ -135,6 +134,7 @@ public partial class GameConfig : Node
 		Instance = this;
 		Achievements = GetNode<AchievementTracker>("Achievements");
 		EnsureRemappableActionsExist();
+		AddQuickSlotCycling();
 		LoadBindings();
 		LoadDisplaySettings();
 	}
@@ -271,6 +271,20 @@ public partial class GameConfig : Node
 			InputMap.AddAction(action);
 			ApplyBinding(action, DefaultBindings[action]);
 		}
+	}
+
+	// The quick slot turns with the mouse wheel, d-pad down and the right stick (left / right), on top
+	// of the remappable quick_cycle key.
+	private static void AddQuickSlotCycling()
+	{
+		if (!InputMap.HasAction("quick_cycle_prev"))
+			InputMap.AddAction("quick_cycle_prev", 0.5f);
+		InputMap.ActionSetDeadzone("quick_cycle", 0.5f);
+		InputMap.ActionAddEvent("quick_cycle", new InputEventMouseButton { ButtonIndex = MouseButton.WheelDown, Device = -1 });
+		InputMap.ActionAddEvent("quick_cycle_prev", new InputEventMouseButton { ButtonIndex = MouseButton.WheelUp, Device = -1 });
+		InputMap.ActionAddEvent("quick_cycle", new InputEventJoypadButton { ButtonIndex = JoyButton.DpadDown, Device = -1 });
+		InputMap.ActionAddEvent("quick_cycle", new InputEventJoypadMotion { Axis = JoyAxis.RightX, AxisValue = 1f, Device = -1 });
+		InputMap.ActionAddEvent("quick_cycle_prev", new InputEventJoypadMotion { Axis = JoyAxis.RightX, AxisValue = -1f, Device = -1 });
 	}
 
 	private void LoadBindings()

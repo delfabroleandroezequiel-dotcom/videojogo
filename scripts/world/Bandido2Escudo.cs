@@ -43,9 +43,24 @@ public partial class Bandido2Escudo : MeleeEnemy
 	public override void ApplyKnockback(Vector2 direction, float force)
 	{
 		bool fromFront = Mathf.Sign(direction.X) == (FacingRight ? -1f : 1f);
-		if (fromFront)
+		if (fromFront && Time.GetTicksMsec() >= _shieldOpenUntilMsec)
 			return;
 		base.ApplyKnockback(direction, force);
+	}
+
+	// What makes it immovable is the shield: a kick from the front knocks it aside, and with it the
+	// swing it was winding up.
+	private ulong _shieldOpenUntilMsec;
+
+	public override bool ShrugsOffKick => false;
+
+	public override bool OpenGuard(float seconds)
+	{
+		if (CurrentTarget() is not { } player || (player.GlobalPosition.X >= GlobalPosition.X) != FacingRight)
+			return false;
+		_shieldOpenUntilMsec = Time.GetTicksMsec() + (ulong)(seconds * 1000f);
+		KnockOutOfSwing();
+		return true;
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -80,7 +95,7 @@ public partial class Bandido2Escudo : MeleeEnemy
 		float windup = WindupDuration * WindupScale;
 		WindupScale = 1f;
 		await ToSignal(GetTree().CreateTimer(windup), SceneTreeTimer.SignalName.Timeout);
-		if (!IsInstanceValid(this) || IsQueuedForRemoval)
+		if (!IsInstanceValid(this) || IsQueuedForRemoval || AttackWasInterrupted)
 			return;
 
 		Sprite.Play("attack");

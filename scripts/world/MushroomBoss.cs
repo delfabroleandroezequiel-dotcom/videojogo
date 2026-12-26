@@ -343,13 +343,29 @@ public partial class MushroomBoss : Enemy
 	private readonly System.Collections.Generic.List<Enemy> _sprouts = new();
 	private Hitbox _slamHitbox;
 
+	// Off for the small version that shows up as a regular enemy: no boss bar, and it comes back like
+	// any other one instead of staying dead.
+	[Export] public bool EsJefe = true;
+	// Attack sounds of the phase 1 moves (its voice goes through VoiceCategory, like any enemy).
+	[Export] public bool SonidoAtaques;
+
+	private void Sonar(string categoria, string clave, float volumenDb = 0f, bool grito = false)
+	{
+		if (!SonidoAtaques)
+			return;
+		Sfx.PlayAt(this, categoria, clave, 900f, volumenDb);
+		if (grito && !string.IsNullOrEmpty(VoiceCategory))
+			Sfx.PlayIfExistsAt(this, VoiceCategory, "Ataque", maxSeconds: 0.8f);
+	}
+
 	public override void _Ready()
 	{
 		base._Ready();
 		if (IsQueuedForRemoval)
 			return;
 
-		AddToGroup("boss");
+		if (EsJefe)
+			AddToGroup("boss");
 		_rng.Randomize();
 		_baseGravity = Gravity;
 
@@ -410,15 +426,21 @@ public partial class MushroomBoss : Enemy
 
 	// ── Boss plumbing ───────────────────────────────────────────────────────────────────────
 
-	protected override bool IsDefeated() => SaveManager.Instance.IsBossDefeated(PersistenceId);
+	protected override bool IsDefeated() =>
+		EsJefe ? SaveManager.Instance.IsBossDefeated(PersistenceId) : base.IsDefeated();
 
 	protected override void OnDefeated()
 	{
-		SaveManager.Instance.MarkBossDefeated(PersistenceId);
+		if (EsJefe)
+			SaveManager.Instance.MarkBossDefeated(PersistenceId);
+		else
+			SaveManager.Instance.MarkCommonEnemyDefeated(PersistenceId);
 		WitherSprouts();
 		CallDeferred(MethodName.SpawnLoot);
 		IsQueuedForRemoval = true;
-		RemoveFromGroup("boss");
+		if (EsJefe)
+			RemoveFromGroup("boss");
+		RemoveFromGroup("enemy");
 		Gravity = _baseGravity;
 		SetDeferred(CollisionObject2D.PropertyName.CollisionLayer, 0);
 		_danceHitbox.CallDeferred(Hitbox.MethodName.Deactivate);
@@ -891,6 +913,7 @@ public partial class MushroomBoss : Enemy
 		if (!await Wait(StoneCastDelay))
 			return;
 
+		Sonar("Magic", "Rock Wall", -4f);
 		float feetY = GlobalPosition.Y + BodyBottom;
 		PhysicsDirectSpaceState2D space = GetWorld2D().DirectSpaceState;
 		var exclude = new Godot.Collections.Array<Rid> { GetRid() };
@@ -2255,6 +2278,7 @@ public partial class MushroomBoss : Enemy
 		Sprite.Frame = 3;
 		SetNeonLight(new Color(0.3f, 1f, 0.45f), NeonLightEnergy);
 		_spinHitbox.Activate(Stats);
+		Sonar("Trampas/Pendulo", "Silbido Bola", -2f, grito: true);
 		if (!await Wait(SpinActive))
 			return;
 		_spinHitbox.Deactivate();
@@ -2315,6 +2339,7 @@ public partial class MushroomBoss : Enemy
 				mark.QueueFree();
 		foreach (Vector2 spot in spots)
 			SpawnSprout(scene, spot);
+		Sonar("World/Hongos", "Esporas", 4f);
 
 		EndMove(SproutRecovery);
 	}
@@ -2401,6 +2426,7 @@ public partial class MushroomBoss : Enemy
 		Sprite.Play("jump");
 		Sprite.Frame = 3;
 		Velocity = new Vector2((targetX - GlobalPosition.X) / airTime, -Gravity * airTime * 0.5f);
+		Sonar("Footsteps/Dirt", "Dirt Jump", grito: true);
 		if (!await Wait(0.1f))
 			return;
 		if (!await WaitUntilLanded(airTime + 0.6f))
@@ -2409,6 +2435,7 @@ public partial class MushroomBoss : Enemy
 		Velocity = Vector2.Zero;
 		SpawnShockwave(HealPunishColor, HealPunishSlamRadius);
 		_slamHitbox.Activate(Stats);
+		Sonar("World/Mining", "mine", -2f);
 		if (!await Wait(HealPunishSlamActive))
 			return;
 		_slamHitbox.Deactivate();

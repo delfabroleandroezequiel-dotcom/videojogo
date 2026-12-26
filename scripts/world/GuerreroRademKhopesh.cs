@@ -89,18 +89,18 @@ public partial class GuerreroRademKhopesh : GuerreroReino
 			trail: new TrailArc(new Vector2(2f, -10f), 52f, -110f, 50f, 0.09f, 44f));
 	}
 
-	protected override bool ShieldUp => !Attacking && TargetInFront;
+	protected override bool ShieldUp => !Attacking && TargetInFront && !ShieldKnockedAside;
 
 	public override void ApplyKnockback(Vector2 direction, float force)
 	{
-		if (Mathf.Sign(direction.X) == -Forward && !Attacking)
+		if (Mathf.Sign(direction.X) == -Forward && !Attacking && !ShieldKnockedAside)
 			return;
 		base.ApplyKnockback(direction, force);
 	}
 
 	protected override void OnPoiseHit()
 	{
-		if (!Attacking && TargetInFront)
+		if (!Attacking && TargetInFront && !ShieldKnockedAside)
 		{
 			HitSparks.SpawnAt(this, GlobalPosition + new Vector2(Forward * 12f, -4f), new Vector2(Forward, -0.3f));
 			if (Roll() < CounterChance && CanAttack)

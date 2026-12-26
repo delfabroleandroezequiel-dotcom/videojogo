@@ -174,6 +174,16 @@ public partial class SkeletonWarrior : Enemy
 			_ = Collapse();
 	}
 
+	// A kick cracks the guard all the way at once: Guard() takes it from there, as when it's beaten down.
+	public override bool OpenGuard(float seconds)
+	{
+		if (!_guarding || PlayerReads.Find(this) is not { } player || !PlayerInFront(player))
+			return false;
+		_guarding = false;
+		_guardCracks = GuardBreakBlocks;
+		return true;
+	}
+
 	public override void _PhysicsProcess(double delta)
 	{
 		if (IsQueuedForRemoval)
@@ -389,7 +399,7 @@ public partial class SkeletonWarrior : Enemy
 			while (t < BashMaxTime && !hit)
 			{
 				await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
-				if (!IsInstanceValid(this) || IsQueuedForRemoval || _collapsed)
+				if (!IsInstanceValid(this) || IsQueuedForRemoval || _kickedOut || _collapsed)
 					return;
 				t += (float)GetPhysicsProcessDeltaTime();
 				hit = Strike(BashHitboxCenter, BashHitboxSize, BashDamageMultiplier, BashKnockback, shoveThroughBlock: true);
@@ -471,6 +481,28 @@ public partial class SkeletonWarrior : Enemy
 
 	// ── Shared ──────────────────────────────────────────────────────────────────────────────
 
+	// Kicked in the middle of an attack: it reels now and the attack ends at its next wait.
+	private bool _kickedOut;
+	private const float KickedReelTime = 0.3f;
+
+	public override void OnKicked()
+	{
+		if (!HoldingAttackSlot)
+			return;
+		_kickedOut = true;
+		_moveOverride = 0f;
+		ClearFlash();
+		Sprite.Play("hit");
+	}
+
+	private async Task Reel(float seconds)
+	{
+		_busy = true;
+		Sprite.Play("hit");
+		if (await Wait(seconds))
+			_busy = false;
+	}
+
 	private bool Begin()
 	{
 		if (!EnemyCombatCoordinator.TryAcquireAttackSlot())
@@ -495,6 +527,13 @@ public partial class SkeletonWarrior : Enemy
 		{
 			EnemyCombatCoordinator.ReleaseAttackSlot();
 			HoldingAttackSlot = false;
+		}
+		if (_kickedOut)
+		{
+			_kickedOut = false;
+			_attackCooldownTimer = Mathf.Max(_attackCooldownTimer, 0.6f);
+			if (!_collapsed)
+				_ = Reel(KickedReelTime);
 		}
 	}
 
@@ -535,7 +574,7 @@ public partial class SkeletonWarrior : Enemy
 	private async Task<bool> Wait(float seconds)
 	{
 		await ToSignal(GetTree().CreateTimer(seconds), SceneTreeTimer.SignalName.Timeout);
-		return IsInstanceValid(this) && !IsQueuedForRemoval && !_collapsed;
+		return IsInstanceValid(this) && !IsQueuedForRemoval && !_kickedOut && !_collapsed;
 	}
 
 	private void Shake(float strength, float duration)

@@ -52,6 +52,35 @@ public partial class Rope : Node2D
 	public Vector2 EndPosition => _points[PointCount - 1];
 	public Vector2 EndVelocity => (_points[PointCount - 1] - _oldPoints[PointCount - 1]) / FixedDelta;
 
+	// How fast the tip is sweeping sideways, -1..1 of its top speed (reached at the bottom of the arc).
+	public float SwingRatio
+	{
+		get
+		{
+			float top = Length * Mathf.DegToRad(MaxSwingAngleDegrees) * SwingFrequency;
+			return top > 0.01f ? Mathf.Clamp(EndVelocity.X / top, -1f, 1f) : 0f;
+		}
+	}
+
+	// The spot `distance` px up the rope from its tip, and which way the rope runs down through it.
+	// Follows the simulated curve, so whoever hangs there really is on the drawn rope.
+	public Vector2 PointFromEnd(float distance, out Vector2 down)
+	{
+		for (int i = PointCount - 1; i > 0; i--)
+		{
+			Vector2 segment = _points[i] - _points[i - 1];
+			float length = segment.Length();
+			if (distance <= length || i == 1)
+			{
+				down = length > 0.0001f ? segment / length : Vector2.Down;
+				return _points[i] - down * Mathf.Min(distance, length);
+			}
+			distance -= length;
+		}
+		down = Vector2.Down;
+		return EndPosition;
+	}
+
 	private static float FixedDelta => 1f / Engine.PhysicsTicksPerSecond;
 
 	private Area2D _grabZone;

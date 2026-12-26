@@ -22,6 +22,7 @@ public partial class MusicaBardo : Node2D
 	public override void _Ready()
 	{
 		_rng.Randomize();
+		AddToGroup(Shared.ZoneMusic.MusicianGroup);
 		_player = new AudioStreamPlayer2D
 		{
 			VolumeDb = VolumeDb, MaxDistance = MaxDistance, Attenuation = Attenuation, PanningStrength = 0.6f,

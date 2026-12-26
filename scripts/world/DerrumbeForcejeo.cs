@@ -61,6 +61,8 @@ public partial class DerrumbeForcejeo : Node2D
 	private bool _bigRockDone;
 	private bool _sagged;
 	private bool _busy;
+	private Tween _jolt;
+	private Vector2 _bodyRest;
 
 	public override void _Ready()
 	{
@@ -201,8 +203,14 @@ public partial class DerrumbeForcejeo : Node2D
 	{
 		if (_released || !IsInstanceValid(_boss) || pixels <= 0f || _boss.GetNodeOrNull<Node2D>("Visual") is not Node2D visual)
 			return;
-		Vector2 rest = visual.Position;
-		Tween tween = visual.CreateTween();
+		// The rest position is read once: a pull that starts halfway through another one would
+		// otherwise take the shifted body as its resting place.
+		if (_jolt is not null && _jolt.IsRunning())
+			_jolt.Kill();
+		else
+			_bodyRest = visual.Position;
+		Vector2 rest = _bodyRest;
+		Tween tween = _jolt = visual.CreateTween();
 		tween.TweenProperty(visual, "position", rest + new Vector2(-pixels, 0f), outTime).SetEase(Tween.EaseType.Out);
 		tween.TweenProperty(visual, "position", rest, backTime).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
 	}

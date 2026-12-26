@@ -365,10 +365,18 @@ public partial class MeleeEnemy : Enemy
 	{
 		if (Attacking && HyperArmorWhileAttacking)
 			return;
+		KnockOutOfSwing();
+	}
+
+	// Cancels the swing in progress, if any, and reels.
+	protected void KnockOutOfSwing()
+	{
 		if (Attacking)
 			InterruptAttack();
 		Flinch();
 	}
+
+	public override bool ShrugsOffKick => HyperArmorWhileAttacking;
 
 	protected override void OnHollowed()
 	{

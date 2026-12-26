@@ -71,6 +71,7 @@ public partial class ShieldKnight : Enemy
 	private bool _busy;
 	private bool _guarding;
 	private bool _blocked;
+	private float _guardOpenedFor;
 	private bool _rolling;
 	private float[] _drift;
 	private float _appliedDrift;
@@ -159,6 +160,17 @@ public partial class ShieldKnight : Enemy
 		return true;
 	}
 
+	// Kicked out of the guard: no counter, and Guard() leaves him open for `seconds`.
+	public override bool OpenGuard(float seconds)
+	{
+		if (_rolling || !_guarding || PlayerReads.Find(this) is not { } player || !PlayerInFront(player))
+			return false;
+		_guarding = false;
+		_blocked = false;
+		_guardOpenedFor = seconds;
+		return true;
+	}
+
 	public override void _PhysicsProcess(double delta)
 	{
 		if (IsQueuedForRemoval)
@@ -216,6 +228,7 @@ public partial class ShieldKnight : Enemy
 		_busy = true;
 		_guarding = true;
 		_blocked = false;
+		_guardOpenedFor = 0f;
 		_guardCooldownTimer = GuardCooldown;
 		FacePlayer();
 		try
@@ -229,12 +242,19 @@ public partial class ShieldKnight : Enemy
 					return;
 			}
 			float t = 0f;
-			while (t < GuardDuration && !_blocked)
+			while (t < GuardDuration && !_blocked && _guarding)
 			{
 				await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
 				if (!IsInstanceValid(this) || IsQueuedForRemoval)
 					return;
 				t += (float)GetPhysicsProcessDeltaTime();
+			}
+			if (_guardOpenedFor > 0f)
+			{
+				// The sheet has no hurt clip: the shield drops back to its first frame.
+				Sprite.Frame = 0;
+				if (!await Wait(_guardOpenedFor))
+					return;
 			}
 		}
 		finally

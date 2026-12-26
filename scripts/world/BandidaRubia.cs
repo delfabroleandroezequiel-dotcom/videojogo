@@ -60,6 +60,10 @@ public partial class BandidaRubia : MeleeEnemy
 	[Export(PropertyHint.Range, "0,1")] public float BurlaChance = 0.35f;
 	[Export] public float BurlaCooldown = 4f;
 
+	// Shouted (with subtitle) the first time she notices the player, once per visit. Empty = nothing.
+	[Export] public string FraseAlVerte = "";
+
+	private bool _fraseDicha;
 	private Hitbox _patada;
 	private int _tirosDesdeLluvia;
 	private float _pogoTimer;
@@ -94,7 +98,10 @@ public partial class BandidaRubia : MeleeEnemy
 		if (PlayerDetected && !_vioJugador)
 		{
 			_vioJugador = true;
-			Burla(force: true);
+			if (!_fraseDicha && FraseAlVerte.Length > 0)
+				DecirFrase();
+			else
+				Burla(force: true);
 		}
 		else if (!PlayerDetected && !Attacking)
 		{
@@ -170,7 +177,10 @@ public partial class BandidaRubia : MeleeEnemy
 
 		bool lluvia = TirosPorLluvia > 0 && _tirosDesdeLluvia >= TirosPorLluvia;
 		if (lluvia)
+		{
 			_tirosDesdeLluvia = 0;
+			Grito();
+		}
 		else
 		{
 			_tirosDesdeLluvia++;
@@ -237,6 +247,7 @@ public partial class BandidaRubia : MeleeEnemy
 		{
 			_patada.Position = new Vector2(FacingRight ? PatadaAlcance : -PatadaAlcance, -4f);
 			_patada.Activate(Stats);
+			Grito();
 			await ToSignal(GetTree().CreateTimer(PatadaActiva), SceneTreeTimer.SignalName.Timeout);
 			if (IsInstanceValid(_patada))
 				_patada.Deactivate();
@@ -290,6 +301,24 @@ public partial class BandidaRubia : MeleeEnemy
 		glow?.Kill();
 		if (Sprite is not null)
 			Sprite.Modulate = Colors.White;
+	}
+
+	private void DecirFrase()
+	{
+		_fraseDicha = true;
+		AudioStream voz = Sfx.LoadVoice(FraseAlVerte);
+		float dura = voz is null ? 2.5f : (float)voz.GetLength();
+		_nextBurlaMsec = Time.GetTicksMsec() + (ulong)((dura + BurlaCooldown) * 1000f);
+		if (voz is not null)
+			Sfx.PlayVoice(this, FraseAlVerte, this);
+		FloatingSubtitle.Show(this, FraseAlVerte, dura, 95f);
+	}
+
+	// Only on the kick and the arrow rain; the plain lobs keep just the bow.
+	private void Grito()
+	{
+		if (!string.IsNullOrEmpty(VoiceCategory))
+			Sfx.PlayIfExistsAt(this, VoiceCategory, "Ataque", 1200f, 0.8f);
 	}
 
 	private void Burla(bool force)

@@ -111,6 +111,20 @@ public abstract partial class GuerreroReino : MeleeEnemy
 	// Shield bearers: true while the shield covers the player's side (not mid-swing).
 	protected virtual bool ShieldUp => false;
 
+	// A kick from the front knocked the shield aside for a while: bearers count as uncovered.
+	private ulong _shieldOpenUntilMsec;
+	protected bool ShieldKnockedAside => Time.GetTicksMsec() < _shieldOpenUntilMsec;
+
+	public override bool OpenGuard(float seconds)
+	{
+		if (!ShieldUp)
+			return false;
+		_shieldOpenUntilMsec = Time.GetTicksMsec() + (ulong)(seconds * 1000f);
+		// The rest of this frame's hit already lands without the shield's defense.
+		Stats.Defense = _baseDefense;
+		return true;
+	}
+
 	public override void _PhysicsProcess(double delta)
 	{
 		base._PhysicsProcess(delta);

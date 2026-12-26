@@ -211,6 +211,18 @@ public partial class ZombieSpitter : Enemy
 		}
 	}
 
+	// Kicked in the middle of an attack: it reels now and the attack ends at its next wait.
+	private bool _kickedOut;
+
+	public override void OnKicked()
+	{
+		if (!HoldingAttackSlot)
+			return;
+		_kickedOut = true;
+		ClearFlash();
+		Sprite.Play("hurt");
+	}
+
 	private bool Begin()
 	{
 		if (!EnemyCombatCoordinator.TryAcquireAttackSlot())
@@ -239,12 +251,18 @@ public partial class ZombieSpitter : Enemy
 			EnemyCombatCoordinator.ReleaseAttackSlot();
 			HoldingAttackSlot = false;
 		}
+		if (_kickedOut)
+		{
+			_kickedOut = false;
+			_attackCooldownTimer = Mathf.Max(_attackCooldownTimer, 0.6f);
+			_ = Flinch();
+		}
 	}
 
 	private async Task<bool> Wait(float seconds)
 	{
 		await ToSignal(GetTree().CreateTimer(seconds), SceneTreeTimer.SignalName.Timeout);
-		return IsInstanceValid(this) && !IsQueuedForRemoval;
+		return IsInstanceValid(this) && !IsQueuedForRemoval && !_kickedOut;
 	}
 
 	private void FlashBody(float duration)

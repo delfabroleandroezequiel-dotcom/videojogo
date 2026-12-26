@@ -63,7 +63,7 @@ UI_ACTION_SPRINT,Correr,Sprint,Correr
 UI_ACTION_INTERACT,Interactuar,Interact,Interagir
 UI_ACTION_QUEST_LOG,Diario de Misiones,Quest Log,Diário de Missões
 UI_ACTION_INVENTORY,Inventario,Inventory,Inventário
-UI_ACTION_HEAL,Curarse,Heal,Curar-se
+UI_ACTION_HEAL,Usar cura u objeto,Use heal or item,Usar cura ou item
 UI_ACTION_COMPANION_STANCE,Modo Compañero,Companion Stance,Modo Companheiro
 UI_ACTION_BLOCK,Bloquear,Block,Bloquear
 UI_ACTION_CHARGED_ATTACK,Ataque Cargado,Charged Attack,Ataque Carregado
@@ -323,8 +323,8 @@ ITEM_RESIN_LIGHTNING_NAME,"Resina de tormenta","Storm Resin","Resina de tempesta
 ITEM_RESIN_LIGHTNING_DESC,"Cubre la espada de rayos durante 60 segundos.","Coats your sword in lightning for 60 seconds.","Cobre a espada de raios por 60 segundos."
 UI_INVENTORY_TAG_CONSUMABLE,"[Consumible]","[Consumable]","[Consumível]"
 UI_INVENTORY_USE,"Usar","Use","Usar"
-UI_INVENTORY_ASSIGN,"A la barra","To quick bar","Na barra"
-UI_INVENTORY_UNASSIGN,"Quitar de la barra","Remove from bar","Tirar da barra"
+UI_INVENTORY_ASSIGN,"Acceso rápido","Quick slot","Acesso rápido"
+UI_INVENTORY_UNASSIGN,"Quitar del acceso rápido","Remove from quick slot","Tirar do acesso rápido"
 UI_ACTION_QUICK_USE,"Usar objeto rápido","Use quick item","Usar item rápido"
 UI_ACTION_QUICK_CYCLE,"Cambiar objeto rápido","Cycle quick item","Trocar item rápido"
 ITEM_KEY_SEAL_RED_NAME,"Llave del Sello Rojo","Red Seal Key","Chave do Selo Vermelho"
@@ -572,6 +572,7 @@ MINA_ZONA_NOMBRE,La Mina,The Mine,A Mina
 MINA_ITEM_GUANTES_NAME,Guantes de minero,Miner's Gloves,Luvas de mineiro
 MINA_ITEM_GUANTES_DESC,"Cuero curtido con resina. Con ellos podés agarrarte de las cuerdas colgantes y balancearte.","Resin-tanned leather. With them you can grab hanging ropes and swing from them.","Couro curtido com resina. Com elas você pode agarrar cordas penduradas e se balançar."
 PENSAR_SOGA_SIN_GUANTES_1,"Si me cuelgo sin guantes, me voy a resbalar.","If I grab that rope bare-handed, I'll just slip off.","Se eu me pendurar sem luvas, vou escorregar."
+PENSAR_TELARANA_LADO,"De este lado está tirante. Los nudos están del otro.","It's pulled taut on this side. The knots are on the other.","Deste lado está esticada. Os nós estão do outro."
 PENSAR_SOGA_SIN_GUANTES_2,"Esta cuerda me pelaría las manos... Necesito algo para agarrarla bien.","This rope would tear my hands raw... I need something to grip it with.","Essa corda ia esfolar minhas mãos... Preciso de algo pra segurar firme."
 PENSAR_CUEVA_ENTRADA_1,"Hay olor a muerte en este lugar.","There's a smell of death in this place.","Há cheiro de morte neste lugar."
 UI_PAUSE_MAP,Mapa,Map,Mapa
@@ -585,6 +586,8 @@ MAPA_REGION_CRIPTA,La Cripta,The Crypt,A Cripta
 MAPA_REGION_QUEBRADA,La Quebrada,The Ravine,A Ravina
 MAPA_REGION_MINA,La Mina,The Mine,A Mina
 MAPA_REGION_SIMA,La Sima,The Chasm,O Abismo
+MAPA_REGION_DESIERTO,Camino del Desierto,Desert Road,Caminho do Deserto
+MAPA_REGION_MUELLENIX,Muelle de Nix,Nix Harbor,Cais de Nix
 NPC_ESFIANER_NAME,"Esfianer","Esfianer","Esfianer"
 NPC_ESFIANER_L1,"¡Un rostro amable! Ven, siéntate. Me llamo Esfianer, escolta de caravanas.","A friendly face! Come, sit. I'm Esfianer, caravan escort.","Um rosto amigo! Venha, sente-se. Sou Esfianer, escolta de caravanas."
 NPC_ESFIANER_L2,"¿La armadura? Rosa, sí. Que me vean venir de lejos: así nadie se pierde.","The armor? Pink, yes. Let them see me coming from afar. Nobody gets lost.","A armadura? Rosa, sim. Que me vejam chegar de longe: assim ninguém se perde."
@@ -873,3 +876,33 @@ BARK_SAMURAI_F2_HERIDO_1,¡NO! ¡ESTO ES MÍO!,NO! THIS IS MINE!,NÃO! ISSO É M
 BARK_SAMURAI_F2_HERIDO_2,"¡¿ESO ES TODO, NIX?!","IS THAT ALL, NIX?!","ISSO É TUDO, NIX?!"
 BARK_SAMURAI_F2_TRANCE,¡YA NO SOY CARNE! ¡NO ME PUEDES TOCAR!,I'M NOT FLESH ANYMORE! YOU CAN'T TOUCH ME!,NÃO SOU MAIS CARNE! VOCÊ NÃO PODE ME TOCAR!
 BARK_SAMURAI_F2_ULTIMO,¡MÁS! ¡DAME MÁS! ¡CÓMETELO TODO!,MORE! GIVE ME MORE! DEVOUR IT ALL!,MAIS! ME DÁ MAIS! DEVORA TUDO!
+AMB_BANDIDO_HONGOS_IDIOTA,"Ese idiota y sus estúpidos hongos... se ha vuelto loco.","That idiot and his stupid mushrooms... he's lost his mind.","Aquele idiota e os cogumelos estúpidos dele... ficou maluco."
+AMB_BANDIDO_TRANCE,"Veo sonidos, oigo colores... ¡y soy invencible!","I see sounds, I hear colours... and I'm invincible!","Vejo sons, ouço cores... e sou invencível!"
+PENSAR_HONGO_1,"Veo sonidos, oigo colores... ¡y soy invencible!","I see sounds, I hear colours... and I'm invincible!","Vejo sons, ouço cores... e sou invencível!"
+ITEM_HONGO_TRANCE_NAME,Hongo del trance,Trance Mushroom,Cogumelo do transe
+ITEM_HONGO_TRANCE_DESC,"Un hongo pálido con manchas que parecen moverse. El bandido que lo llevaba juraba que veía sonidos.","A pale mushroom with spots that seem to move. The bandit who carried it swore he could see sounds.","Um cogumelo pálido com manchas que parecem se mexer. O bandido que o carregava jurava que via sons."
+ITEM_HIERBA_RESISTENCIA_NAME,"Hierba de resistencia","Stamina Herb","Erva de resistência"
+ITEM_HIERBA_RESISTENCIA_DESC,"Hojas amargas que mascan los mineros. Durante 60 segundos la resistencia se recupera mucho más rápido.","Bitter leaves the miners chew. For 60 seconds your stamina recovers much faster.","Folhas amargas que os mineiros mascam. Durante 60 segundos a resistência se recupera muito mais rápido."
+ITEM_PIEDRA_VIDA_NAME,"Piedra de vida","Life Stone","Pedra da vida"
+ITEM_PIEDRA_VIDA_DESC,"Una piedra tibia que late como un corazón. Al romperla devuelve poco a poco una parte de la vida.","A warm stone that beats like a heart. Crushing it slowly restores a little of your health.","Uma pedra morna que pulsa como um coração. Ao quebrá-la, devolve aos poucos uma parte da vida."
+UI_HUD_QUICK_HEAL,"Cura","Heal","Cura"
+UI_INVENTORY_BAR_FULL,"Acceso rápido lleno","Quick slot full","Acesso rápido cheio"
+AMB_ARQUERA_LOCA_1,"No me mires así. Tú empezaste.","Don't look at me like that. You started it.","Não me olhe assim. Você começou."
+AMB_ARQUERA_LOCA_2,"Shhh... viene alguien. Ponte guapo.","Shhh... someone's coming. Look handsome.","Shhh... vem alguém. Fica bonito."
+AMB_ARQUERA_LOCA_3,"¡Mira, amor! ¡Te traje un amigo!","Look, love! I brought you a friend!","Olha, amor! Eu te trouxe um amigo!"
+AMB_BANDIDA_MURCIELAGO,"La carne de murciélago es horrible.","Bat meat is horrible.","Carne de morcego é horrível."
+AMB_MINERO_VIA_1,"¡No subas! ¡Por favor... no subas a esa vía!","Don't get on! Please... please, don't get on those rails!","Não suba! Por favor... não suba nesses trilhos!"
+AMB_MINERO_VIA_2,"Mis piernas... ¡me arrancó las piernas! Está ahí abajo... ¡en el veneno!","My legs... it took my legs! It's down there... in the poison!","Minhas pernas... arrancou minhas pernas! Está lá embaixo... no veneno!"
+AMB_MINERO_VIA_3,"¡Éramos nueve! ¡Nueve! Los oí gritar a todos...","There were nine of us! Nine! I heard them all scream...","Éramos nove! Nove! Ouvi todos gritarem..."
+AMB_MINERO_VIA_GRITO,"¡No! ¡No, no, no! ¡Te va a oír!","No! No, no, no! It'll hear you!","Não! Não, não, não! Ele vai te ouvir!"
+PENSAR_SERPIENTE_DIOS,"¡Oh, Dios mío!","Oh my God!","Ai, meu Deus!"
+PENSAR_HONGO_OJOS,¡¡¡Tiene ojos!!!,It has eyes?!,Tem olhos!!!
+NPC_VERDUGO_NAME,Verdugo,Executioner,Carrasco
+CIN_VERDUGO_1,Déjame quemarlos. Ya no se puede respirar.,Let me burn them. You can't even breathe in here anymore.,Me deixa queimar eles. Já não dá pra respirar aqui.
+CIN_VERDUGO_2,No. Lo de abajo no come ceniza.,No. What's down there doesn't eat ash.,Não. O que está lá embaixo não come cinza.
+CIN_VERDUGO_3,¿Y cuando se acaben?,And when they run out?,E quando acabarem?
+CIN_VERDUGO_4,Baja el que pregunta.,Whoever asks goes down next.,Desce quem pergunta.
+BARK_VERDUGO_VISTO,Este le gustará más.,It'll like this one better.,Desse ele vai gostar mais.
+PENSAR_CADAVERES,Algunos son de Nix... Yo los conocía.,Some of them are from Nix... I knew them.,Alguns são de Nix... Eu os conhecia.
+PENSAR_OSCURIDAD,¿Por qué está tan oscuro?,Why is it so dark in here?,Por que está tão escuro?
+AMB_ALATHEA_ARANA_LLEGADA,¿La has visto? ¡Es enorme! Ya tengo la flecha lista.,"Have you seen her? She's huge! I've already got an arrow ready!",Você viu ela? É enorme! Já estou com a flecha pronta.

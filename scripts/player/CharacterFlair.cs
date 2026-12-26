@@ -45,6 +45,16 @@ public partial class CharacterFlair : Node2D
 	private Polygon2D _capeBody;
 	private Line2D _capeOutline;
 	private bool _capeReady;
+	// The ground under the feet as a line (slopes included), so the cloth rests on it instead of
+	// sinking through: crouched, the cape is longer than the drop from the neck to the floor.
+	private bool _capeOnFloor;
+	private Vector2 _capeFloorPoint;
+	private float _capeFloorSlope;
+	private const float FootRowPx = 96f; // row of the sheet where the soles are
+
+	// Walking a path drawn in depth (Player.WalkIntoDepth): up/down the screen is near/far there, not
+	// falling, so the cape travels with the body instead of trailing, and shrinks or grows with it.
+	public bool InDepth;
 	private float _time;
 
 	private Polygon2D _eyeCore;
@@ -168,12 +178,32 @@ public partial class CharacterFlair : Node2D
 		if (!CapeEnabled)
 			return;
 
+		float size = InDepth ? Mathf.Abs(_visual.Scale.Y) : 1f;
+		float segment = CapeSegmentLength * size;
 		Vector2 anchor = ToWorld(neckPx + CapeShoulderOffset);
 		if (!_capeReady || anchor.DistanceTo(_capePos[0]) > 120f)
 		{
 			for (int i = 0; i <= CapeSegments; i++)
 				_capePos[i] = _capePrev[i] = anchor + new Vector2(0f, i * CapeSegmentLength);
 			_capeReady = true;
+		}
+		if (InDepth)
+		{
+			_capeShade.ZIndex = _capeBody.ZIndex = _capeOutline.ZIndex = _visual.ZIndex;
+			Vector2 step = anchor - _capePos[0];
+			for (int i = 0; i <= CapeSegments; i++)
+			{
+				_capePos[i] += step;
+				_capePrev[i] += step;
+			}
+		}
+
+		_capeOnFloor = !InDepth && _body is Player { IsSneaking: true };
+		if (_capeOnFloor)
+		{
+			Vector2 normal = _body.GetFloorNormal();
+			_capeFloorPoint = ToWorld(new Vector2(neckPx.X, FootRowPx));
+			_capeFloorSlope = Mathf.Abs(normal.Y) > 0.1f ? -normal.X / normal.Y : 0f;
 		}
 
 		float facing = _visual.Scale.X >= 0f ? 1f : -1f;
@@ -198,7 +228,7 @@ public partial class CharacterFlair : Node2D
 				float length = d.Length();
 				if (length < 0.0001f)
 					continue;
-				Vector2 correction = d * (1f - CapeSegmentLength / length);
+				Vector2 correction = d * (1f - segment / length);
 				if (i == 1)
 				{
 					_capePos[i] -= correction;
@@ -208,6 +238,14 @@ public partial class CharacterFlair : Node2D
 					_capePos[i] -= correction * 0.5f;
 					_capePos[i - 1] += correction * 0.5f;
 				}
+			}
+			for (int i = 1; _capeOnFloor && i <= CapeSegments; i++)
+			{
+				float floor = CapeFloorY(_capePos[i].X) - 1f;
+				if (_capePos[i].Y <= floor)
+					continue;
+				// Spare cloth spreads behind the heels rather than piling up in a vertical stack.
+				_capePos[i] = new Vector2(_capePos[i].X - facing * 0.8f, floor);
 			}
 		}
 		_capePos[0] = anchor;
@@ -223,6 +261,11 @@ public partial class CharacterFlair : Node2D
 		_capeShade.Modulate = _capeBody.Modulate = _capeOutline.Modulate = modulate;
 	}
 
+	private float CapeFloorY(float x) => _capeFloorPoint.Y + (x - _capeFloorPoint.X) * _capeFloorSlope;
+
+	private Vector2 AboveFloor(Vector2 point) =>
+		_capeOnFloor ? new Vector2(point.X, Mathf.Min(point.Y, Mathf.Round(CapeFloorY(point.X)))) : point;
+
 	// The cloth as a closed polygon around the rope: half-width grows from top to bottom.
 	private Vector2[] CapeOutline(float widthScale, float shift)
 	{
@@ -233,9 +276,9 @@ public partial class CharacterFlair : Node2D
 		{
 			Vector2 tangent = (_capePos[Mathf.Min(i + 1, count - 1)] - _capePos[Mathf.Max(i - 1, 0)]).Normalized();
 			Vector2 normal = new(-tangent.Y, tangent.X);
-			float half = Mathf.Lerp(CapeWidthTop, CapeWidthBottom, (float)i / (count - 1)) * widthScale;
-			left[i] = (_capePos[i] + normal * (half + shift)).Round();
-			right[i] = (_capePos[i] - normal * (half - shift)).Round();
+			float half = Mathf.Lerp(CapeWidthTop, CapeWidthBottom, (float)i / (count - 1)) * widthScale * (InDepth ? Mathf.Abs(_visual.Scale.Y) : 1f);
+			left[i] = AboveFloor((_capePos[i] + normal * (half + shift)).Round());
+			right[i] = AboveFloor((_capePos[i] - normal * (half - shift)).Round());
 		}
 		var polygon = new Vector2[count * 2];
 		for (int i = 0; i < count; i++)

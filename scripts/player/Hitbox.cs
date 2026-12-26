@@ -95,6 +95,13 @@ public partial class Hitbox : Area2D
 	// kingdom's soldiers once its mask also covers enemies). Null = anything on its mask.
 	public System.Predicate<Node2D> TargetFilter;
 
+	// Optional: runs right before the damage of a hit that is going to land, while the target can still
+	// block it (the player's kick opens guards here).
+	public System.Action<Node2D> BeforeHit;
+
+	// Optional: which targets this hitbox pushes back. Null = all of them.
+	public System.Predicate<Node2D> KnockbackFilter;
+
 	private void OnBodyEntered(Node2D body)
 	{
 		if (TargetFilter is not null && !TargetFilter(body))
@@ -108,6 +115,7 @@ public partial class Hitbox : Area2D
 		if (targetStats.IsInvulnerable && !pierce)
 			return;
 
+		BeforeHit?.Invoke(body);
 		int damage = Mathf.RoundToInt(_attackerStats.AttackPower * _damageMultiplier);
 
 		if (_attackerStats.WeaponDamageCap > 0)
@@ -117,7 +125,8 @@ public partial class Hitbox : Area2D
 		LastImpactPoint = impactPoint;
 		if (AppliesShadowMark && body is Enemy markedEnemy)
 			markedEnemy.AddShadowMark(ShadowMarksPerHit);
-		BloodEffect.SpawnAt(this, body.GlobalPosition);
+		if (body is not TelaranaBarrera) // a web doesn't bleed
+			BloodEffect.SpawnAt(this, body.GlobalPosition);
 		if (_customImpactEffect is not null)
 		{
 			_customImpactEffect(impactPoint);
@@ -136,7 +145,7 @@ public partial class Hitbox : Area2D
 		else if (_attackerStats.WeaponBreaksPoise && PoiseDamage is not null && body is Enemy enemy && enemy.TakePoiseDamage(PoiseDamage()))
 			EmitSignal(SignalName.PoiseBroken);
 
-		if (body.HasMethod("ApplyKnockback"))
+		if (body.HasMethod("ApplyKnockback") && (KnockbackFilter is null || KnockbackFilter(body)))
 		{
 			Vector2 knockDirection = (body.GlobalPosition - GlobalPosition);
 			knockDirection = knockDirection == Vector2.Zero ? Vector2.Right : knockDirection.Normalized();

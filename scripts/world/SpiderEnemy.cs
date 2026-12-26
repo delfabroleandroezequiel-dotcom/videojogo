@@ -59,8 +59,16 @@ public partial class SpiderEnemy : MeleeEnemy
 	[Export] public float SpitChance = 0.5f;
 	[Export] public float DecisionInterval = 0.4f;
 	[Export] public float SkitterChance = 0.5f;
-	[Export] public float EvadeChance = 0.35f;
+	// Dodging: it reads the swing as it starts (once per swing) and springs back out of the sword's
+	// reach. EvadeCooldown is the player's opening: bait the dodge, then hit.
+	[Export] public float EvadeChance = 0.75f;
+	[Export] public float EvadeRange = 135f;
+	[Export] public float EvadeCooldown = 1.5f;
+	[Export] public Vector2 EvadeHop = new(520f, -150f);
 	[Export] public Vector2 SkitterHop = new(170f, -200f);
+	// While it can't attack it waits outside the sword's reach (~115 px) instead of standing next to him.
+	[Export] public float EsperaMin = 125f;
+	[Export] public float EsperaMax = 155f;
 
 	private bool _poisonSpitFiredThisAttack;
 	private Sprite2D _telegraphGlow;
@@ -69,7 +77,11 @@ public partial class SpiderEnemy : MeleeEnemy
 	private float _pounceCooldownTimer;
 	private float _spitCooldownTimer;
 	private float _decisionTimer;
-	private bool _wasAttacking;	private static readonly RandomNumberGenerator SpiderJitterRng = new();
+	private bool _wasAttacking;
+	private float _evadeTimer;
+	private bool _golpeLeido;
+	private const string SonidoCategoria = "Voice/AranaChica";
+	private static readonly RandomNumberGenerator SpiderJitterRng = new();
 
 	static SpiderEnemy()
 	{
@@ -92,10 +104,13 @@ public partial class SpiderEnemy : MeleeEnemy
 		};
 		Visual.AddChild(_telegraphGlow);
 		_pounceCooldownTimer = SpiderJitterRng.RandfRange(0.5f, 1.5f);
+		_sedaTimer = SpiderJitterRng.RandfRange(1f, 3.5f);
 	}
 
 	// Blinks the neon telegraph TelegraphBlinks times across duration.
-	private void Telegraph(float duration)
+	private void Telegraph(float duration) => Telegraph(duration, TelegraphTint);
+
+	private void Telegraph(float duration, Color tint)
 	{
 		if (Sprite is null || duration <= 0f)
 			return;
@@ -104,7 +119,7 @@ public partial class SpiderEnemy : MeleeEnemy
 		float half = duration / Mathf.Max(1, TelegraphBlinks) * 0.5f;
 		for (int i = 0; i < TelegraphBlinks; i++)
 		{
-			_telegraphTween.TweenProperty(Sprite, "self_modulate", TelegraphTint, half);
+			_telegraphTween.TweenProperty(Sprite, "self_modulate", tint, half);
 			_telegraphTween.Parallel().TweenProperty(_telegraphGlow, "modulate:a", TelegraphGlowColor.A, half);
 			_telegraphTween.TweenProperty(Sprite, "self_modulate", Colors.White, half);
 			_telegraphTween.Parallel().TweenProperty(_telegraphGlow, "modulate:a", 0f, half);
@@ -133,12 +148,16 @@ public partial class SpiderEnemy : MeleeEnemy
 		_pounceCooldownTimer -= dt;
 		_spitCooldownTimer -= dt;
 		_decisionTimer -= dt;
+		_sedaTimer -= dt;
+		_evadeTimer -= dt;
 		bool justFinishedAttack = _wasAttacking && !Attacking;
 		_wasAttacking = Attacking;
 
 		var player = PlayerRef;
 		if (player is null || !PlayerDetected)
 			return;
+		if (!player.IsAttacking)
+			_golpeLeido = false;
 
 		float distanceX = player.GlobalPosition.X - GlobalPosition.X;
 		float absDistance = Mathf.Abs(distanceX);
@@ -147,18 +166,16 @@ public partial class SpiderEnemy : MeleeEnemy
 		if (justFinishedAttack && SpiderJitterRng.Randf() < SkitterChance)
 			TryHop(new Vector2(away * SkitterHop.X, SkitterHop.Y));
 
-		if (Attacking || Hopping || !IsOnFloor())
+		if (Attacking || Hopping || IsFlinching || !IsOnFloor())
 			return;
 
-		// Skitter out of an incoming swing.
-		if (Whiff.PlayerStartedSwing && absDistance <= AttackRange * 1.6f && SpiderJitterRng.Randf() < EvadeChance)
-		{
-			TryHop(new Vector2(away * SkitterHop.X, SkitterHop.Y));
+		if (LeerGolpe(player, absDistance) && Esquivar(player, away, absDistance))
 			return;
-		}
 
-		bool opening = Whiff.JustWhiffed || Dash.SinceDashEnded < 0.1f;
-		bool pounceRange = absDistance >= PounceMinDistance && absDistance <= PounceMaxDistance && player.IsOnFloor();
+		// He whiffed, just came out of a dash or is wrapped in silk: jump on him.
+		bool opening = Whiff.JustWhiffed || Dash.SinceDashEnded < 0.1f || player.Atrapado;
+		float pounceMax = opening ? Mathf.Max(PounceMaxDistance, 215f) : PounceMaxDistance;
+		bool pounceRange = absDistance >= PounceMinDistance && absDistance <= pounceMax && player.IsOnFloor();
 		if (pounceRange && _pounceCooldownTimer <= 0f && (opening || (_decisionTimer <= 0f && SpiderJitterRng.Randf() < PounceChance)))
 		{
 			Whiff.Consume();
@@ -169,12 +186,49 @@ public partial class SpiderEnemy : MeleeEnemy
 		if (_decisionTimer <= 0f)
 		{
 			_decisionTimer = DecisionInterval;
+			if (PuedeTirarSeda(player, absDistance) && SpiderJitterRng.Randf() < SedaChance)
+			{
+				IntentarSeda(player);
+				return;
+			}
 			// Ranged spit: the full attack clip still ends in the spit even if the bite is out of reach.
 			if (absDistance >= SpitMinDistance && absDistance <= SpitMaxDistance && _spitCooldownTimer <= 0f
 				&& SpiderJitterRng.Randf() < SpitChance && TryAttackNow())
 				_spitCooldownTimer = SpitCooldown;
 		}
 	}
+
+	// True once per swing (or pound from above) that could reach it, if it decides to react.
+	private bool LeerGolpe(Metroidvania.Player.Player player, float absDistance)
+	{
+		if (Mathf.Abs(player.GlobalPosition.Y - GlobalPosition.Y) > 90f)
+			return false;
+		bool mirandome = player.IsFacingRight == (GlobalPosition.X > player.GlobalPosition.X);
+		bool amenaza = player.IsPounding ? absDistance < 90f : player.IsAttacking && mirandome && absDistance < EvadeRange;
+		if (!amenaza || _golpeLeido)
+			return false;
+		_golpeLeido = true;
+		return _evadeTimer <= 0f && SpiderJitterRng.Randf() < EvadeChance;
+	}
+
+	// Springs away; cornered (wall or ledge behind), it jumps over him instead.
+	private bool Esquivar(Metroidvania.Player.Player player, float away, float absDistance)
+	{
+		float airTime = 2f * 330f / Mathf.Max(1f, Gravity);
+		bool salto = TryHop(new Vector2(away * EvadeHop.X, EvadeHop.Y))
+			|| TryHop(new Vector2(away * EvadeHop.X * 0.6f, EvadeHop.Y))
+			|| TryHop(new Vector2(-away * (absDistance + 110f) / airTime, -330f));
+		if (!salto)
+			return false;
+		_evadeTimer = EvadeCooldown;
+		_pounceCooldownTimer = Mathf.Min(_pounceCooldownTimer, 0.2f);
+		Sonar("Patas");
+		return true;
+	}
+
+	private void Sonar(string clave) => Metroidvania.Shared.Sfx.PlayIfExistsAt(this, SonidoCategoria, clave, 700f);
+
+	protected override void SonidoPaso() => Sonar("Patas");
 
 	private void TryPounce(Metroidvania.Player.Player player)
 	{
@@ -211,6 +265,7 @@ public partial class SpiderEnemy : MeleeEnemy
 			// No safe landing (pit/ledge) → the pounce just fizzles; cooldowns below still run.
 			if (TryAttackHop(launch))
 			{
+				Sonar("Salto");
 				Sprite.Play("lunge");
 				AttackHitbox.Position = new Vector2(FacingRight ? AttackHitboxReach * 0.6f : -AttackHitboxReach * 0.6f, 0);
 				AttackHitbox.Activate(Stats);
@@ -248,12 +303,17 @@ public partial class SpiderEnemy : MeleeEnemy
 			CanAttack = true;
 	}
 
-	protected override float ComputeMoveX(Node2D player, float distanceX, float currentVelocityX, double delta) =>
-		SpacingMoveX(distanceX, currentVelocityX, StopDistance, 0f);
+	protected override float ComputeMoveX(Node2D player, float distanceX, float currentVelocityX, double delta)
+	{
+		bool espera = PlayerRef is { Atrapado: false } p && p == player && (!CanAttack || p.IsAttacking);
+		return espera
+			? SpacingMoveX(distanceX, currentVelocityX, EsperaMax, EsperaMin, 1.6f)
+			: SpacingMoveX(distanceX, currentVelocityX, StopDistance, 0f);
+	}
 
 	protected override void UpdateAnimation(Vector2 velocity)
 	{
-		if (_pouncing)
+		if (_pouncing || _tirandoSeda)
 			return;
 		base.UpdateAnimation(velocity);
 	}
@@ -292,6 +352,7 @@ public partial class SpiderEnemy : MeleeEnemy
 
 			AttackHitbox.Position = new Vector2(FacingRight ? AttackHitboxReach : -AttackHitboxReach, 0);
 			AttackHitbox.Activate(Stats);
+			Sonar("Mordida");
 
 			await ToSignal(GetTree().CreateTimer(AttackDuration), SceneTreeTimer.SignalName.Timeout);
 			if (!IsInstanceValid(this) || IsQueuedForRemoval)
@@ -345,5 +406,6 @@ public partial class SpiderEnemy : MeleeEnemy
 		// fixed arc that only happens to look right at one specific range.
 		float vy = (to.Y - 0.5f * spit.ArcGravity * time * time) / time;
 		spit.Launch(new Vector2(vx, vy), Stats);
+		Sonar("Escupitajo");
 	}
 }

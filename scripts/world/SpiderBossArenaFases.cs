@@ -6,7 +6,9 @@ namespace Metroidvania.World;
 // The arena spider's phases, tied to the rockslide it's buried under (user, 2026-11-10):
 //  1 (100-66%) buried: spit, poison bursts under the player, one falling spiderling.
 //  2 (66-33%)  the big rock falls and a front leg comes free: a telegraphed stomp in front of it,
-//              so standing at its face is no longer free.
+//              so standing at its face is no longer free. Keep away and the slam shakes rocks off
+//              the ceiling onto the player instead (SpiderBossArenaDerrumbe), and the spit reaches
+//              the whole arena: nowhere to rest.
 //  3 (33-0%)   it tears out of the pile and the fight changes: no more poison bursts; it climbs out
 //              of view and drops on the player (its eyes glow above, dust pours down first) and shoots webs
 //              that snare unless rolled or parried. The spit and spiderlings stay.
@@ -94,10 +96,12 @@ public partial class SpiderBossArena
 	private bool PhasesOwnFrame(float dt)
 	{
 		_stompCooldownTimer -= dt;
+		_ceilingCooldownTimer -= dt;
 		TickPoise(dt);
 		if (Stunned)
 		{
 			_stunTimer -= dt;
+			ReelWhileStunned();
 			if (_stunTimer <= 0f)
 				EndStun();
 			return true;
@@ -116,6 +120,8 @@ public partial class SpiderBossArena
 			return;
 		if (!_free && _currentPhase >= 2 && _stompCooldownTimer <= 0f && PlayerInStompRange())
 			Stomp();
+		else if (ShouldShakeCeiling())
+			ShakeCeiling();
 	}
 
 	private void FacePlayer()
@@ -193,6 +199,7 @@ public partial class SpiderBossArena
 		if (Sprite is not null)
 			Sprite.SpeedScale = 1f;
 		_stunTimer = duration;
+		_reelBack = false;
 		PlayAnim("hurt");
 		return true;
 	}
@@ -247,8 +254,31 @@ public partial class SpiderBossArena
 		}
 	}
 
+	// "hurt" is four frames: left alone it froze on the last one for the rest of the stun. It rocks
+	// back and forth through the clip instead, slower as it comes round, with the body swaying.
+	private bool _reelBack;
+	private void ReelWhileStunned()
+	{
+		if (Sprite is null || Sprite.Animation != "hurt")
+			return;
+		if (!Sprite.IsPlaying())
+		{
+			_reelBack = !_reelBack;
+			if (_reelBack)
+				Sprite.PlayBackwards("hurt");
+			else
+				Sprite.Play("hurt");
+			Sprite.SpeedScale = 0.75f;
+		}
+		Visual.Position = _visualRest + new Vector2(Mathf.Sin(_stunTimer * 9f) * 2.5f, 0f);
+	}
+
 	private void EndStun()
 	{
+		_reelBack = false;
+		if (Sprite is not null)
+			Sprite.SpeedScale = 1f;
+		Visual.Position = _visualRest;
 		_stunTimer = 0f;
 		_stunStars?.QueueFree();
 		_stunStars = null;
@@ -378,11 +408,11 @@ public partial class SpiderBossArena
 		leap.TweenMethod(Callable.From<float>(t =>
 		{
 			GlobalPosition = new Vector2(Mathf.Lerp(startX, landX, t), GlobalPosition.Y);
-			Visual.Position = new Vector2(0f, -Mathf.Sin(t * Mathf.Pi) * 170f);
+			Visual.Position = new Vector2(0f, _visualRest.Y - Mathf.Sin(t * Mathf.Pi) * 170f);
 		}), 0f, 1f, 0.65f);
 		if (!await Wait(0.65f, id))
 			return;
-		Visual.Position = Vector2.Zero;
+		Visual.Position = _visualRest;
 		Land(1.6f);
 		RunSpikeWave(GlobalPosition.X, 1f);
 		RunSpikeWave(GlobalPosition.X, -1f);
@@ -600,10 +630,10 @@ public partial class SpiderBossArena
 		GlobalPosition = new Vector2(targetX, GlobalPosition.Y);
 		FacePlayer();
 		Tween fall = _moveTween = CreateTween();
-		fall.TweenProperty(Visual, "position:y", 0f, DiveFallTime).SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
+		fall.TweenProperty(Visual, "position:y", _visualRest.Y, DiveFallTime).SetEase(Tween.EaseType.In).SetTrans(Tween.TransitionType.Quad);
 		if (!await Wait(DiveFallTime, id))
 			return;
-		Visual.Position = Vector2.Zero;
+		Visual.Position = _visualRest;
 		SetDeferred(CollisionObject2D.PropertyName.CollisionLayer, 4);
 		var hazard = Hazard.CreateArea(GetTree().CurrentScene, instantKill: false, damage: DiveDamage, knockbackForce: 480f);
 		hazard.GlobalPosition = new Vector2(targetX, GroundY - 50f);
@@ -628,7 +658,7 @@ public partial class SpiderBossArena
 	{
 		_moveTween?.Kill();
 		if (Visual is not null)
-			Visual.Position = Vector2.Zero;
+			Visual.Position = _visualRest;
 		if (!IsQueuedForRemoval)
 			SetDeferred(CollisionObject2D.PropertyName.CollisionLayer, 4);
 	}

@@ -51,6 +51,10 @@ public partial class LightningBeamTrap : Node2D
 	// Sfx category/key played when the bolt fires (empty key = silent).
 	[Export] public string SoundCategory = "Magic";
 	[Export] public string SoundKey = "Spell Impact";
+	// Optional art for the emitter and receiver, drawn tip-down (the receiver uses it flipped).
+	// Empty = the default dark housing. CapTipInset = px of the tip that overlap the beam's end.
+	[Export] public Texture2D CapTexture;
+	[Export] public float CapTipInset = 4f;
 
 	private enum Phase { Off, Warning, On }
 
@@ -240,6 +244,21 @@ public partial class LightningBeamTrap : Node2D
 	private Node2D MakeCap(Vector2 at, bool flip, Texture2D dot, Material additive)
 	{
 		var cap = new Node2D { Position = at, Scale = new Vector2(1f, flip ? -1f : 1f) };
+		if (CapTexture is not null)
+		{
+			// Hangs from the surface into the room, drawn over the beam so the bolt seems to leave
+			// from its tip; CapTipInset sinks the base into the rock.
+			float h = CapTexture.GetHeight();
+			cap.ZIndex = 1;
+			cap.AddChild(new Sprite2D
+			{
+				Texture = CapTexture,
+				TextureFilter = TextureFilterEnum.Nearest,
+				Position = new Vector2(0f, h / 2f - CapTipInset),
+			});
+			cap.AddChild(new Sprite2D { Texture = dot, Material = additive, Modulate = BeamColor with { A = 0.8f }, Scale = Vector2.One * 0.12f, Position = new Vector2(0f, h - CapTipInset - 2f) });
+			return cap;
+		}
 		cap.AddChild(new Polygon2D
 		{
 			Color = new Color(0.12f, 0.13f, 0.17f, 1f),

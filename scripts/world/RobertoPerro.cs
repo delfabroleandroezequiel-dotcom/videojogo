@@ -188,6 +188,7 @@ public partial class RobertoPerro : Enemy
 		Visual.Position = Vector2.Zero;
 		_bite.CallDeferred(Hitbox.MethodName.Deactivate);
 		DisableForDeath();
+		DropBody();
 		EmitSignal(SignalName.Muerto);
 		if (Sprite is null)
 			return;

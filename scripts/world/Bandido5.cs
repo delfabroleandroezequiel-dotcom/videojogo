@@ -184,7 +184,8 @@ public partial class Bandido5 : MeleeEnemy
 	{
 		if (IsQueuedForRemoval)
 		{
-			FallAsCorpse((float)delta);
+			if (_rageAura is not null && _rageAura.Emitting)
+				_rageAura.Emitting = false;
 			return;
 		}
 		base._PhysicsProcess(delta);
@@ -192,19 +193,6 @@ public partial class Bandido5 : MeleeEnemy
 			return;
 		Think((float)delta);
 		UpdateAfterimages((float)delta);
-	}
-
-	// Dead with the "death" animation (ExplodeOnDeath off): the base stops all physics, which would
-	// leave a body killed mid-leap hanging in the air — so it drops to the floor first. The rage
-	// aura stops smoldering on the corpse.
-	private void FallAsCorpse(float dt)
-	{
-		if (_rageAura is not null && _rageAura.Emitting)
-			_rageAura.Emitting = false;
-		if (IsOnFloor())
-			return;
-		Velocity = new Vector2(0f, Velocity.Y + Gravity * dt);
-		MoveAndSlide();
 	}
 
 	// ── Decisions ───────────────────────────────────────────────────────────────────────────────

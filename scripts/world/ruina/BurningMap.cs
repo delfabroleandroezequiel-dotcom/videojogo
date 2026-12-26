@@ -37,7 +37,7 @@ public partial class BurningMap : Node
 		"res://scenes/world/Rehusables/Akita.tscn", "res://scenes/world/Rehusables/GoldenRetriever.tscn",
 		"res://scenes/world/Rehusables/Schnauzer.tscn", "res://scenes/world/Rehusables/SiberianHusky.tscn",
 		"res://scenes/world/Rehusables/CatOrange.tscn", "res://scenes/world/WeatherOverlay.tscn",
-		"res://scenes/world/MosquitoEnemy.tscn",
+		"res://scenes/world/MosquitoEnemy.tscn", "res://scenes/world/NpcAmbiente/PuebloNix.tscn",
 	};
 
 	[ExportGroup("Look")]
@@ -65,6 +65,14 @@ public partial class BurningMap : Node
 	[Export] public float RumbleIntervalMax = 5.5f;
 	[Export] public bool GrantFutureKit = true;
 
+	[ExportGroup("Fire wall")]
+	// The wall of smoke and fire that chases the player to the left. Empty = no wall.
+	[Export] public PackedScene FireWallScene = GD.Load<PackedScene>("res://scenes/world/Rehusables/MuroDeFuego.tscn");
+	// How far to the right of the arrival point it starts (half the view is 384).
+	[Export] public float FireWallStartDistance = 520f;
+	// It stops this far short of the way out, so the door or edge can always be reached.
+	[Export] public float FireWallExitClearance = 130f;
+
 	private static readonly RandomNumberGenerator Rng = new();
 	private Metroidvania.Player.Player _player;
 	private float _meteorTimer = 2f;
@@ -73,6 +81,7 @@ public partial class BurningMap : Node
 	// Where the player entered this map: deaths send them back here, not to the scene's authored spot.
 	private Vector2 _arrival;
 	private readonly System.Collections.Generic.List<(Vector2 Position, bool Wall)> _closedExits = new();
+	private readonly System.Collections.Generic.List<float> _openExits = new();
 
 	static BurningMap() => Rng.Randomize();
 
@@ -147,6 +156,7 @@ public partial class BurningMap : Node
 		foreach (Node npc in GetTree().GetNodesInGroup("npc"))
 			npc.QueueFree();
 		RewireExits(Map);
+		RaiseFireWall();
 
 		// Recursive: some maps keep it inside a shared atmosphere scene (AtmosferaBosqueLobos).
 		if (Map.FindChild("CanvasModulate", true, false) is CanvasModulate modulate)
@@ -184,13 +194,30 @@ public partial class BurningMap : Node
 		}
 	}
 
+	private void RaiseFireWall()
+	{
+		if (_player is null || FireWallScene?.Instantiate() is not MuroDeFuego wall)
+			return;
+		// The way out is the nearest open exit to the left of where the player came in.
+		float exitX = float.MinValue;
+		foreach (float x in _openExits)
+			if (x < _arrival.X)
+				exitX = Mathf.Max(exitX, x);
+		if (exitX > float.MinValue)
+			wall.LimiteX = exitX + FireWallExitClearance;
+		wall.Position = _arrival + new Vector2(FireWallStartDistance, 0f);
+		Map.AddChild(wall);
+	}
+
 	private void EmptyTheMap(Node node)
 	{
 		foreach (Node child in node.GetChildren())
 		{
 			if (child == this)
 				continue;
-			if (System.Array.IndexOf(RemoveScenes, child.SceneFilePath) >= 0)
+			// Townsfolk and their voices by type too: new ones get added to the living map all the time.
+			if (System.Array.IndexOf(RemoveScenes, child.SceneFilePath) >= 0
+				|| child is Paseante or CharlaAldeano or VozAmbiente or MusicaBardo)
 			{
 				child.QueueFree();
 				continue;
@@ -206,7 +233,10 @@ public partial class BurningMap : Node
 			if (child is LevelTransition exit)
 			{
 				if (ExitRemap.TryGetValue(exit.TargetScenePath, out string burning))
+				{
 					exit.TargetScenePath = burning;
+					_openExits.Add(exit.GlobalPosition.X);
+				}
 				else if (System.Array.IndexOf(KeepExits, exit.TargetScenePath) < 0)
 				{
 					// Edge exits get a wall too; a door you'd press Interact on just disappears.

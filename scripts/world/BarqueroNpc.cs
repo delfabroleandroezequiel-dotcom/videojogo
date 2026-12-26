@@ -23,17 +23,22 @@ public partial class BarqueroNpc : Npc
 	// samurai asking whether to train uses the same flow to take you to his arena.
 	[Export] public string QuestionKey = "";
 
+	// Once the player holds AfterItemId the offer is over: fall back to the regular Npc talk
+	// (AfterItemDialogueLines), e.g. the samurai after handing over the boots.
+	private bool SinOferta => string.IsNullOrEmpty(DestinationScenePath)
+		|| (!string.IsNullOrEmpty(AfterItemId) && SaveManager.Instance.HasItem(AfterItemId));
+
+	protected override TipoSigno SignoActual() => SinOferta ? base.SignoActual() : SignoDeCharla(GreetingLines);
+
 	protected override void Interact()
 	{
-		// Once the player holds AfterItemId the offer is over: fall back to the regular Npc talk
-		// (AfterItemDialogueLines), e.g. the samurai after handing over the boots.
-		bool offerDone = !string.IsNullOrEmpty(AfterItemId) && SaveManager.Instance.HasItem(AfterItemId);
-		if (string.IsNullOrEmpty(DestinationScenePath) || offerDone)
+		if (SinOferta)
 		{
 			base.Interact();
 			return;
 		}
 
+		MarcarOida(GreetingLines);
 		if (GreetingLines.Length > 0)
 			DialogueBox.Instance.Show(NpcName, GreetingLines, AskToSail, this);
 		else

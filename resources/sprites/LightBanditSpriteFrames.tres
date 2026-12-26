@@ -41,6 +41,31 @@
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("recover_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("recover_4")
+}],
+"loop": true,
+"name": &"descanso",
+"speed": 1.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("recover_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("recover_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("recover_7")
+}],
+"loop": false,
+"name": &"levantarse",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("attack_0")
 }, {
 "duration": 1.0,

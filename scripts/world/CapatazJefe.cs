@@ -1694,7 +1694,10 @@ public partial class CapatazJefe : Enemy, IJefeConCompanero
 		if (perro is not null)
 		{
 			float lado = FacingRight ? 1f : -1f;
-			perro.Echarse(GlobalPosition + new Vector2(lado * PerroEchadoDistancia, 0f), GlobalPosition.X);
+			// Beaten mid-jump, his body is about to drop: the dog lies down where he'll land.
+			var caida = new KinematicCollision2D();
+			Vector2 donde = TestMove(GlobalTransform, new Vector2(0f, 600f), caida) ? GlobalPosition + caida.GetTravel() : GlobalPosition;
+			perro.Echarse(donde + new Vector2(lado * PerroEchadoDistancia, 0f), donde.X);
 			Decir(LineaDerrota);
 		}
 		else
@@ -1703,6 +1706,7 @@ public partial class CapatazJefe : Enemy, IJefeConCompanero
 		RemoveFromGroup("boss");
 		_slam.CallDeferred(Hitbox.MethodName.Deactivate);
 		DisableForDeath();
+		DropBody();
 		CallDeferred(MethodName.SpawnLoot);
 		CallDeferred(MethodName.SoltarCoraza);
 		_music?.Stop(3f);

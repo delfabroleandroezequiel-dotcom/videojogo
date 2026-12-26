@@ -91,6 +91,8 @@ public partial class Bandido4 : MeleeEnemy
 	[Export] public float EmberSize = 0.32f;
 	[Export] public Color EmberColor = new(1f, 0.55f, 0.1f, 1f);
 
+	private const float TorchSoundDistance = 700f;
+
 	private EnemySlashTrail _fireTrail;
 	private float _retreatTimer;
 	private float _settleTimer;
@@ -147,6 +149,7 @@ public partial class Bandido4 : MeleeEnemy
 			return;
 
 		_fireTrail.Play(FireTrailCenter, FireTrailRadius, FireTrailStartAngle, FireTrailEndAngle, FireTrailDuration, FireTrailRadiusY);
+		Sfx.PlayAt(this, "World/Torch", "Torch Attack Strike", TorchSoundDistance);
 
 		// The fire only lands once the torch's own hit window (HitFrameDelay + AttackDuration from
 		// the swing's start) has closed — spawned any earlier, its first tick would reach the player
@@ -189,6 +192,7 @@ public partial class Bandido4 : MeleeEnemy
 			var fire = fireScene.Instantiate<Node2D>();
 			currentScene.AddChild(fire);
 			fire.GlobalPosition = groundPoint;
+			Sfx.PlayAt(fire, "World/Torch", "Torch Impact", TorchSoundDistance, -4f);
 		}).CallDeferred();
 		return true;
 	}
@@ -330,6 +334,7 @@ public partial class Bandido4 : MeleeEnemy
 			if (!IsInstanceValid(this) || IsQueuedForRemoval)
 				return;
 			_fireTrail.Play(FireTrailCenter, FireTrailRadius, FireTrailStartAngle, FireTrailEndAngle, FireTrailDuration, FireTrailRadiusY);
+			Sfx.PlayAt(this, "World/Torch", "Torch Attack Strike", TorchSoundDistance);
 
 			// Release on the frame the torch comes over the top (same hit frame as the melee swing).
 			await ToSignal(GetTree().CreateTimer(Mathf.Max(0f, HitFrameDelay - FireTrailStartDelay)), SceneTreeTimer.SignalName.Timeout);

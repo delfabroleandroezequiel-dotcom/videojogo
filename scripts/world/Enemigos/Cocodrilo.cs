@@ -82,6 +82,7 @@ public partial class Cocodrilo : Enemy
 					_timer = TellDuration;
 					CollisionLayer = _capaCuerpo;
 					MoverSprite(SurfaceY, TellDuration);
+					Sfx.PlayAt(this, "Footsteps/Water", "Water Jump", 700f);
 					Sfx.PlayIfExistsAt(this, VoiceCategory, "Asoma");
 				}
 				break;
@@ -131,6 +132,7 @@ public partial class Cocodrilo : Enemy
 		{
 			_mordida.Position = new Vector2(_mirandoDerecha ? BiteOffset.X : -BiteOffset.X, Sprite.Position.Y + BiteOffset.Y);
 			_mordida.Activate(Stats);
+			Sfx.PlayAt(this, "Combat/Mordida", "Mordida", 800f);
 		}
 		else if (f == BiteHitFrameEnd + 1)
 		{
@@ -146,6 +148,7 @@ public partial class Cocodrilo : Enemy
 		_mordida.Deactivate();
 		_estado = Estado.Hundiendose;
 		_timer = SinkDuration;
+		Sfx.PlayAt(this, "Footsteps/Water", "Water Land", 700f);
 		Sprite.Play("idle");
 		MoverSprite(HiddenY, SinkDuration);
 	}

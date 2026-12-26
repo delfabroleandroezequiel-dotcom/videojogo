@@ -60,13 +60,13 @@ public partial class ObstaculoCarrera : Node2D
 		: new Rect2(-AnchoEscombro / 2f, -AltoEscombro, AnchoEscombro, AltoEscombro);
 
 	// Arte (2026-12-19): piezas del kit de la mina en vez de rectángulos. La viga es VigaMadera
-	// atravesada colgando de un PuntalMadera; el escombro, un tramo de Escombros. Una luz cálida chica
+	// atravesada colgando de un PuntalMadera; el escombro, EscombroVia (tools/arte/escombro_via.py). Una luz cálida chica
 	// encima de cada uno, para que se lean en lo oscuro a toda velocidad.
 	private const string Kit = "res://assets/sprites/deco/MinaKit/";
 	private static Texture2D _txViga, _txPuntal, _txEscombros;
 	private static Texture2D TxViga => _txViga ??= GD.Load<Texture2D>(Kit + "VigaMadera.png");
 	private static Texture2D TxPuntal => _txPuntal ??= GD.Load<Texture2D>(Kit + "PuntalMadera.png");
-	private static Texture2D TxEscombros => _txEscombros ??= GD.Load<Texture2D>(Kit + "Escombros.png");
+	private static Texture2D TxEscombros => _txEscombros ??= GD.Load<Texture2D>(Kit + "EscombroVia.png");
 
 	public override void _EnterTree()
 	{
@@ -77,7 +77,7 @@ public partial class ObstaculoCarrera : Node2D
 			Name = "Luz",
 			Texture = GD.Load<Texture2D>("res://resources/lighting/PointLightGradient.tres"),
 			Color = new Color(1f, 0.7f, 0.4f),
-			Energy = 0.55f,
+			Energy = _tipo == TipoObstaculo.VigaBaja ? 0.95f : 0.9f,
 			TextureScale = 1.6f,
 			Position = _tipo == TipoObstaculo.VigaBaja ? new Vector2(0f, BordeViga - GrosorViga / 2f) : new Vector2(0f, -AltoEscombro * 0.6f),
 		});
@@ -94,7 +94,6 @@ public partial class ObstaculoCarrera : Node2D
 				new Rect2(120f, 6f, 150f, 52f));
 		}
 		else
-			DrawTextureRectRegion(TxEscombros, new Rect2(-AnchoEscombro / 2f - 14f, -AltoEscombro - 2f, AnchoEscombro + 28f, AltoEscombro + 4f),
-				new Rect2(92f, 0f, 76f, 48f));
+			DrawTexture(TxEscombros, new Vector2(-TxEscombros.GetWidth() / 2f, -54f)); // tan alto como lo que pega
 	}
 }

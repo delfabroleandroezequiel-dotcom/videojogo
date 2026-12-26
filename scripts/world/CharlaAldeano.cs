@@ -1,4 +1,5 @@
 using Godot;
+using Metroidvania.Save;
 using Metroidvania.UI;
 
 namespace Metroidvania.World;
@@ -15,6 +16,7 @@ public partial class CharlaAldeano : Node2D
 	[Export] public float AlturaPrompt = 75f;
 
 	private Label _prompt;
+	private SignoNpc _signo;
 	private readonly RandomNumberGenerator _rng = new();
 	private int _ultima = -1;
 	private bool _cerca;
@@ -31,14 +33,20 @@ public partial class CharlaAldeano : Node2D
 			Visible = false,
 		};
 		AddChild(_prompt);
+
+		_signo = SignoNpc.Poner(this, GetParent()?.GetNodeOrNull<AnimatedSprite2D>("Sprite"),
+			() => SaveManager.Instance.IsPickupCollected(ClaveOida) ? TipoSigno.Ninguno : TipoSigno.Charla, () => false);
 	}
+
+	// One chat is enough to turn the sign off: the rest are extras for whoever keeps asking.
+	private string ClaveOida => $"oido:{GetPath()}";
 
 	public override void _Process(double delta)
 	{
 		_cerca = GetTree().GetFirstNodeInGroup("player") is Node2D player
 			&& Mathf.Abs(player.GlobalPosition.X - GlobalPosition.X) <= Distancia
 			&& Mathf.Abs(player.GlobalPosition.Y - GlobalPosition.Y) <= 90f;
-		_prompt.Visible = _cerca && DialogueBox.Instance?.IsOpen != true;
+		_prompt.Visible = _cerca && _signo.Tipo == TipoSigno.Ninguno && DialogueBox.Instance?.IsOpen != true;
 	}
 
 	public override void _UnhandledInput(InputEvent @event)
@@ -52,6 +60,7 @@ public partial class CharlaAldeano : Node2D
 		string[] lineas = ElegirCharla();
 		if (lineas.Length == 0)
 			return;
+		SaveManager.Instance.MarkPickupCollected(ClaveOida);
 		if (GetTree().GetFirstNodeInGroup("player") is Node2D player)
 			GetParentOrNull<Paseante>()?.Atender(player.GlobalPosition);
 		DialogueBox.Instance.Show(NombreKey, lineas, null, GetParent() as Node2D ?? this);

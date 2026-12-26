@@ -208,6 +208,9 @@ public partial class ZombieBrute : Enemy
 		return false;
 	}
 
+	// Too big for the kick.
+	public override bool ShrugsOffKick => true;
+
 	private bool Begin()
 	{
 		if (!EnemyCombatCoordinator.TryAcquireAttackSlot())

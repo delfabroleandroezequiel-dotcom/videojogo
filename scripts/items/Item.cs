@@ -46,6 +46,21 @@ public partial class Item : Resource
 	// boss arena (the hunting horn). Held as a count of 1 so it lives in the quick bar.
 	[Export] public bool CallsAlly;
 
+	// Consumable that makes the screen sway for MareoDuracion seconds (the trance mushroom), with an
+	// optional thought line from the player (localization keys, one picked in turn).
+	[Export] public float MareoDuracion;
+	[Export] public string[] MareoPensamientos = { };
+
+	// Consumable that heals over time (the life stone, after Dark Souls II's lifegems): restores
+	// CuraFraccion of max health, spread evenly over CuraDuracion seconds. Another one restarts it.
+	[Export(PropertyHint.Range, "0,1")] public float CuraFraccion;
+	[Export] public float CuraDuracion = 5f;
+
+	// Consumable that speeds up stamina recovery (the stamina herb): regen is multiplied by
+	// ResistenciaMultiplicador for ResistenciaDuracion seconds. Another one restarts the timer.
+	[Export] public float ResistenciaMultiplicador = 1f;
+	[Export] public float ResistenciaDuracion = 60f;
+
 	// Weapons: the most a single hit can deal (0 = no limit, the player's own AttackPower) and whether
 	// its hits wear down an enemy's poise.
 	[Export] public int WeaponDamageCap;

@@ -17,8 +17,11 @@ public partial class MerchantNpc : Npc
 
 	private bool _greeted;
 
+	protected override TipoSigno SignoActual() => SignoDeCharla(GreetingLines);
+
 	protected override void Interact()
 	{
+		MarcarOida(GreetingLines);
 		if (!_greeted && GreetingLines.Length > 0)
 		{
 			_greeted = true;

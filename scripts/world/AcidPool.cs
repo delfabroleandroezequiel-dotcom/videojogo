@@ -33,6 +33,9 @@ public partial class AcidPool : Node2D
 
 	[Export] public int Damage = 25;
 	[Export] public bool InstantKill;
+	// Plain water (a harbour): whoever has the swim ability swims in it, everyone else is just put back
+	// on the dock. Draws nothing: the visible water is a ProceduralWater in the map.
+	[Export] public bool IsWater;
 	[Export] public Color AcidColor = new(0.45f, 1f, 0.25f, 1f);
 
 	// Last safe standing spot, shared by every pool in the scene (static: one player).
@@ -54,7 +57,10 @@ public partial class AcidPool : Node2D
 		if (Engine.IsEditorHint())
 			return;
 		_lastSafe = null;
-		BuildVisual();
+		if (IsWater)
+			Water.CreateArea(this, new Vector2(_width, _depth));
+		else
+			BuildVisual();
 
 		var area = new Area2D { Name = "Acido", CollisionLayer = 0, CollisionMask = 2 | 4, Monitorable = false };
 		// The hurt line sits a few px under the surface so skimming the edge of a pit doesn't count.
@@ -112,6 +118,8 @@ public partial class AcidPool : Node2D
 		if (!body.IsInGroup("player") || body.GetNodeOrNull<Stats>("Stats") is not { } stats)
 			return;
 
+		if (IsWater && body.GetNodeOrNull<Player.PlayerAbilities>("Abilities")?.Has(Player.PlayerAbilities.Swim) == true)
+			return;
 		Splash(body.GlobalPosition);
 		if (InstantKill || _lastSafe == null)
 		{
@@ -123,7 +131,8 @@ public partial class AcidPool : Node2D
 		stats.IncomingHitInterceptor = null;
 		try
 		{
-			stats.TakeDamage(Damage);
+			if (Damage > 0)
+				stats.TakeDamage(Damage);
 		}
 		finally
 		{
@@ -196,6 +205,11 @@ public partial class AcidPool : Node2D
 
 	private void Splash(Vector2 at)
 	{
+		if (IsWater)
+		{
+			WaterSplash.SpawnAt(this, new Vector2(at.X, GlobalPosition.Y));
+			return;
+		}
 		var splash = new CpuParticles2D
 		{
 			Texture = Dot,

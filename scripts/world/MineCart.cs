@@ -122,6 +122,8 @@ public partial class MineCart : AnimatableBody2D
 	public float Speed { get; private set; }
 	public int Direction { get; private set; } = 1;
 	public bool IsRolling => _state == State.Rolling;
+	// Viaje terminado (la carrera, al llegar): queda en la estación aunque la vuelvan a pisar.
+	public bool Clavada { get; set; }
 	public Vector2 RailVelocity { get; private set; }
 	public float Distance => _distance;
 	public float RailLength => _railLength;
@@ -177,6 +179,12 @@ public partial class MineCart : AnimatableBody2D
 	private Sprite2D _lampGlow;
 	private PointLight2D _lampLight;
 	private CpuParticles2D _sparks;
+	// Traqueteo mientras rueda (2026-12-25, autor: "aunque sea leve"): más fuerte y agudo cuanto más
+	// rápido va, y se calla en el aire (saltos y caídas), que las ruedas no tocan el riel.
+	[Export] public float RuidoDb = -10f;
+	private const string RuidoPath = "res://assets/audio/Sonidos/World/Vagoneta/Rodar.ogg";
+	private const float RuidoMudo = -50f;
+	private AudioStreamPlayer2D _ruido;
 	private Area2D _deckZone;
 	private CharacterBody2D _rider;
 	private bool _riderAttached;
@@ -359,6 +367,14 @@ public partial class MineCart : AnimatableBody2D
 		return total;
 	}
 
+	// Altura global de la vía en esa x (en una bajada, la de la parábola): lo que corre detrás de la
+	// vagoneta sigue la vía por donde está, no por donde va la vagoneta.
+	public float AlturaViaEn(float xGlobal)
+	{
+		Vector2 p = _origin + PuntoVia(DistanciaEnX(xGlobal), out _);
+		return GetParent() is Node2D padre ? padre.ToGlobal(p).Y : p.Y;
+	}
+
 	// Punto de control de la carrera: la vagoneta aparece en `distancia`, ya andando hacia adelante.
 	public void ArrancarEn(float distancia)
 	{
@@ -411,11 +427,14 @@ public partial class MineCart : AnimatableBody2D
 		Vector2 before = _railPos;
 
 		UpdateRider();
+		ActualizarRuido(dt);
 
 		switch (_state)
 		{
 			case State.Parked:
 				RailVelocity = Vector2.Zero;
+				if (Clavada)
+					break;
 				// Companion cart: sets off the moment the leader draws level with it (or at once if it
 				// starts behind, to chase it down).
 				if (_leader != null && !_leaderStarted && IsInstanceValid(_leader) && _leader.IsRolling
@@ -524,7 +543,8 @@ public partial class MineCart : AnimatableBody2D
 		// Airborne rider above the deck: carry them along with the cart's own frame.
 		if (_riderAttached && _rider != null && IsInstanceValid(_rider) && !_rider.IsOnFloor() && moved != Vector2.Zero)
 			_rider.MoveAndCollide(moved);
-		if (JineteFijo && _riderAttached && _rider != null && IsInstanceValid(_rider))
+		// Solo andando: al llegar a la estación tiene que poder bajarse (2026-12-24).
+		if (JineteFijo && _state == State.Rolling && _riderAttached && _rider != null && IsInstanceValid(_rider))
 		{
 			float margen = Width / 2f - 18f;
 			float dx = _rider.GlobalPosition.X - GlobalPosition.X;
@@ -548,7 +568,11 @@ public partial class MineCart : AnimatableBody2D
 		if (_tilt == null || !RiderStandingOnDeck())
 			return;
 		float tan = Mathf.Abs(Mathf.Tan(_tilt.Rotation));
-		float allowed = tan < 0.0001f ? Width / 2f : Mathf.Min(Width / 2f, TiltSlack / tan);
+		// En lo plano (o casi) no hay nada que corregir, y tirar para adentro no dejaba bajarse caminando
+		// por el borde (2026-12-24).
+		if (tan * Width / 2f <= TiltSlack)
+			return;
+		float allowed = TiltSlack / tan;
 		float offset = _rider.GlobalPosition.X - GlobalPosition.X;
 		if (Mathf.Abs(offset) <= allowed)
 			return;
@@ -889,6 +913,26 @@ public partial class MineCart : AnimatableBody2D
 			};
 			_visual.AddChild(_sparks);
 		}
+	}
+
+	private void ActualizarRuido(float dt)
+	{
+		bool rueda = _state == State.Rolling && !_airborne && !_enCaida && Speed > 5f;
+		if (_ruido == null)
+		{
+			if (!rueda || !ResourceLoader.Exists(RuidoPath))
+				return;
+			AddChild(_ruido = new AudioStreamPlayer2D { Name = "Ruido", Stream = GD.Load<AudioStream>(RuidoPath), VolumeDb = RuidoMudo, MaxDistance = 1300f, PanningStrength = 0.5f });
+		}
+		// 560 px/s (la carrera) es el tope; una vagoneta común va a unos 100-300.
+		float k = Mathf.Clamp(Speed / 560f, 0f, 1f);
+		float meta = rueda ? RuidoDb - 9f * (1f - k) : RuidoMudo;
+		_ruido.VolumeDb = Mathf.MoveToward(_ruido.VolumeDb, meta, (rueda ? 220f : 160f) * dt);
+		_ruido.PitchScale = Mathf.Lerp(0.75f, 1.08f, k);
+		if (rueda && !_ruido.Playing)
+			_ruido.Play((float)GD.RandRange(0.0, 3.0)); // dos vagonetas juntas no suenan calcadas
+		else if (!rueda && _ruido.Playing && _ruido.VolumeDb <= RuidoMudo + 1f)
+			_ruido.Stop();
 	}
 
 	private void UpdateVisual(float dt, Vector2 moved)

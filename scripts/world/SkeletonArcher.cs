@@ -295,7 +295,7 @@ public partial class SkeletonArcher : Enemy
 			while (_hopping && t < 1.2f)
 			{
 				await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
-				if (!IsInstanceValid(this) || IsQueuedForRemoval || _collapsed)
+				if (!IsInstanceValid(this) || IsQueuedForRemoval || _collapsed || _kickedOut)
 					return;
 				t += (float)GetPhysicsProcessDeltaTime();
 				Sprite.Frame = t < 0.08f ? 1 : t < 0.16f ? 2 : 3;
@@ -370,6 +370,27 @@ public partial class SkeletonArcher : Enemy
 
 	// ── Shared ──────────────────────────────────────────────────────────────────────────────
 
+	// Kicked in the middle of an attack: it reels now and the attack ends at its next wait.
+	private bool _kickedOut;
+	private const float KickedReelTime = 0.3f;
+
+	public override void OnKicked()
+	{
+		if (!HoldingAttackSlot)
+			return;
+		_kickedOut = true;
+		ClearFlash();
+		Sprite.Play("hit");
+	}
+
+	private async Task Reel(float seconds)
+	{
+		_busy = true;
+		Sprite.Play("hit");
+		if (await Wait(seconds))
+			_busy = false;
+	}
+
 	private bool Begin()
 	{
 		if (!EnemyCombatCoordinator.TryAcquireAttackSlot())
@@ -395,6 +416,13 @@ public partial class SkeletonArcher : Enemy
 			EnemyCombatCoordinator.ReleaseAttackSlot();
 			HoldingAttackSlot = false;
 		}
+		if (_kickedOut)
+		{
+			_kickedOut = false;
+			_attackCooldownTimer = Mathf.Max(_attackCooldownTimer, 0.6f);
+			if (!_collapsed)
+				_ = Reel(KickedReelTime);
+		}
 	}
 
 	// False once it's gone or collapsed, so an interrupted shot stops instead of driving frames
@@ -402,7 +430,7 @@ public partial class SkeletonArcher : Enemy
 	private async Task<bool> Wait(float seconds)
 	{
 		await ToSignal(GetTree().CreateTimer(seconds), SceneTreeTimer.SignalName.Timeout);
-		return IsInstanceValid(this) && !IsQueuedForRemoval && !_collapsed;
+		return IsInstanceValid(this) && !IsQueuedForRemoval && !_kickedOut && !_collapsed;
 	}
 
 	private void FacePlayer()

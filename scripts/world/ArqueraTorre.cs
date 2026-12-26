@@ -35,6 +35,21 @@ public partial class ArqueraTorre : Node2D
 	// Empty = she just fades, as before.
 	[Export] public string DespedidaKey = "";
 	[Export] public float DespedidaSubtitleHeight = 50f;
+	// Line she says when the player arrives and the boss is still asleep, once per save. While it
+	// sleeps her fight barks (VozAmbiente children) are silent, with or without this line.
+	[Export] public string LlegadaKey = "";
+	[Export] public float LlegadaDistancia = 460f;
+	[Export] public float LlegadaDemora = 1.5f;
+
+	// Waiting seated while the boss sleeps: SentadaAnimation loops, and every PausaGestos seconds one
+	// of GestosSentada plays, in order. She gets up (LevantarseAnimation) when the boss stirs.
+	// The seated art is drawn larger than the standing one: EscalaSentada evens them out.
+	[ExportGroup("Espera sentada")]
+	[Export] public string SentadaAnimation = "sentada";
+	[Export] public string LevantarseAnimation = "levantarse";
+	[Export] public string[] GestosSentada = { "sentada_cuerda", "sentada_arco", "sentada_mirar", "sentada_flecha", "sentada_bostezo" };
+	[Export] public float PausaGestos = 1.8f;
+	[Export] public float EscalaSentada = 0.76f;
 
 	// Dinámica (Alathea en la guarida de la araña, 2026-12-16): con 2+ puestos (posiciones globales
 	// del nodo, con el mismo alto sobre el piso que la de inicio) no se queda quieta. Cada
@@ -59,6 +74,14 @@ public partial class ArqueraTorre : Node2D
 	private int _puesto = -1;
 	private int _tirosAqui;
 	private readonly RandomNumberGenerator _rng = new();
+	private bool _callada;
+	private bool _sentada;
+	private bool _levantandose;
+	private int _gesto;
+	private float _pausaGesto;
+	private float _demoraLlegada;
+	private AudioStreamPlayer2D _vozLlegada;
+	private Label _subtituloLlegada;
 
 	public override void _Ready()
 	{
@@ -87,12 +110,23 @@ public partial class ArqueraTorre : Node2D
 				_shooting = false;
 				_sprite.Play(IdleAnimation);
 			}
+			else if (_levantandose)
+			{
+				_levantandose = false;
+				_sprite.Play(IdleAnimation);
+			}
+			else if (_sentada)
+			{
+				_pausaGesto = PausaGestos;
+				_sprite.Play(SentadaAnimation);
+			}
 		};
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		if (_sprite == null || _shooting || _leaving)
+		AntesDeLaPelea((float)delta);
+		if (_sprite == null || _shooting || _leaving || _sentada || _levantandose)
 			return;
 		if ((MaxShots > 0 && _shotsFired >= MaxShots)
 			|| (!string.IsNullOrEmpty(BossAliveId) && Metroidvania.Save.SaveManager.Instance.IsBossDefeated(BossAliveId)))
@@ -122,6 +156,117 @@ public partial class ArqueraTorre : Node2D
 		_shooting = true;
 		_sprite.FlipH = _target.GlobalPosition.X < GlobalPosition.X;
 		_sprite.Play(ShootAnimation);
+	}
+
+	// The boss is asleep: no fight barks yet, only the arrival line. The entrance cinematic cuts it short.
+	private void AntesDeLaPelea(float delta)
+	{
+		bool dormida = false, quieta = false;
+		foreach (Node n in GetTree().GetNodesInGroup("enemy"))
+		{
+			if (n is not SpiderBossArena { Dormant: true } jefa)
+				continue;
+			dormida = true;
+			quieta |= !jefa.Waking;
+		}
+		Esperar(quieta && !Cinematic.Playing, delta);
+		bool callar = dormida || (_callada && Cinematic.Playing);
+		if (callar != _callada)
+		{
+			_callada = callar;
+			foreach (Node child in GetChildren())
+				if (child is VozAmbiente voz)
+					voz.SetProcess(!callar);
+		}
+		if (Cinematic.Playing)
+		{
+			if (IsInstanceValid(_vozLlegada))
+				_vozLlegada.QueueFree();
+			if (IsInstanceValid(_subtituloLlegada))
+				_subtituloLlegada.QueueFree();
+			return;
+		}
+		_demoraLlegada += delta;
+		if (_demoraLlegada < LlegadaDemora || !dormida || string.IsNullOrEmpty(LlegadaKey) || Sfx.IsVoicePlaying
+			|| Metroidvania.Save.SaveManager.Instance.IsCutscenePlayed(LlegadaKey)
+			|| GetTree().GetFirstNodeInGroup("player") is not Node2D jugador
+			|| jugador.GlobalPosition.DistanceTo(GlobalPosition) > LlegadaDistancia)
+			return;
+		Metroidvania.Save.SaveManager.Instance.MarkCutscenePlayed(LlegadaKey);
+		if (_sprite != null)
+			_sprite.FlipH = jugador.GlobalPosition.X < GlobalPosition.X;
+		Decir(LlegadaKey, out _vozLlegada, out _subtituloLlegada);
+	}
+
+	private void Esperar(bool sentarse, float delta)
+	{
+		if (_sprite == null || !Frames.HasAnimation(SentadaAnimation))
+			return;
+		if (sentarse != _sentada)
+		{
+			// Up for good once she has stood up: she only sits when the room starts.
+			if (sentarse && (_levantandose || _shotsFired > 0 || _moving || _shooting))
+				return;
+			_sentada = sentarse;
+			if (sentarse)
+			{
+				_pausaGesto = PausaGestos;
+				_sprite.Play(SentadaAnimation);
+				PonerEscala(EscalaSentada);
+			}
+			else
+			{
+				_levantandose = true;
+				_sprite.Play(LevantarseAnimation);
+				float dura = Frames.GetFrameCount(LevantarseAnimation) / (float)Frames.GetAnimationSpeed(LevantarseAnimation);
+				CreateTween().TweenMethod(Callable.From<float>(PonerEscala), EscalaSentada, 1f, dura);
+			}
+			return;
+		}
+		if (!_sentada || _sprite.Animation != SentadaAnimation || GestosSentada.Length == 0)
+			return;
+		_pausaGesto -= delta;
+		if (_pausaGesto > 0f)
+			return;
+		// Done talking to the player: back to watching the boss.
+		if (!IsInstanceValid(_vozLlegada) && NodoJefa() is { } jefa)
+			_sprite.FlipH = jefa.GlobalPosition.X < GlobalPosition.X;
+		_sprite.Play(GestosSentada[_gesto]);
+		_gesto = (_gesto + 1) % GestosSentada.Length;
+	}
+
+	private SpiderBossArena NodoJefa()
+	{
+		foreach (Node n in GetTree().GetNodesInGroup("enemy"))
+			if (n is SpiderBossArena jefa)
+				return jefa;
+		return null;
+	}
+
+	// Scales the art without lifting it off the floor.
+	private void PonerEscala(float escala)
+	{
+		_sprite.Scale = SpriteScale * escala;
+		float alto = Frames.GetFrameTexture(IdleAnimation, 0).GetHeight() * SpriteScale.Y;
+		_sprite.Position = new Vector2(0f, alto * 0.5f * (1f - escala));
+	}
+
+	// Says a line from where she stands (voice + subtitle); returns how long it lasts.
+	private float Decir(string clave, out AudioStreamPlayer2D voz, out Label subtitulo)
+	{
+		voz = null;
+		AudioStream stream = Sfx.LoadVoice(clave);
+		float length = stream is null ? 2.5f : (float)stream.GetLength();
+		if (stream is not null)
+		{
+			voz = new AudioStreamPlayer2D { Stream = stream, MaxDistance = 1400f, Attenuation = 1.2f, PanningStrength = 0.5f, VolumeDb = -4f };
+			AddChild(voz);
+			voz.Position = new Vector2(0f, -40f);
+			voz.Finished += voz.QueueFree;
+			voz.Play();
+		}
+		subtitulo = FloatingSubtitle.Show(this, clave, length, DespedidaSubtitleHeight);
+		return length;
 	}
 
 	private Node2D NearestEnemy()
@@ -267,17 +412,7 @@ public partial class ArqueraTorre : Node2D
 			foreach (Node child in GetChildren())
 				if (child is VozAmbiente voz)
 					voz.LineKeys = System.Array.Empty<string>();
-			AudioStream stream = Sfx.LoadVoice(DespedidaKey);
-			float length = stream is null ? 2.5f : (float)stream.GetLength();
-			if (stream is not null)
-			{
-				var player = new AudioStreamPlayer2D { Stream = stream, MaxDistance = 1400f, Attenuation = 1.2f, PanningStrength = 0.5f, VolumeDb = -4f };
-				AddChild(player);
-				player.Position = new Vector2(0f, -40f);
-				player.Play();
-			}
-			FloatingSubtitle.Show(this, DespedidaKey, length, DespedidaSubtitleHeight);
-			wait = length + 0.3f;
+			wait = Decir(DespedidaKey, out _, out _) + 0.3f;
 		}
 		Tween tween = CreateTween();
 		tween.TweenInterval(wait);

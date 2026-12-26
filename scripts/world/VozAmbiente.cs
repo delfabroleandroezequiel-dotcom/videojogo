@@ -31,11 +31,26 @@ public partial class VozAmbiente : Node2D
 	[Export] public float VolumeDb = -4f;
 	[Export] public bool ShowSubtitles = true;
 	[Export] public float SubtitleHeight = 95f;
+	// Speakers that are enemies keep quiet while they're fighting the player (a bandit muttering by
+	// the fire stops once he has spotted you).
+	[Export] public bool CallaEnCombate = false;
+	// Only talks while the first speaker is on screen, and starts right as it comes into view
+	// (after AlVerloDemora seconds) instead of waiting out the interval — so the line is heard,
+	// not muttered off-camera.
+	[Export] public bool SoloEnPantalla = false;
+	[Export] public float AlVerloDemora = 0.5f;
+	// Pixels trimmed off each screen edge before counting the speaker as "seen".
+	[Export] public float MargenPantalla = 60f;
 
 	private readonly RandomNumberGenerator _rng = new();
 	private float _cooldown;
 	private bool _busy;
 	private int _lastBark = -1;
+	private bool _enPantalla;
+	// The line being said right now, so it can be cut when its speaker spots the player.
+	private Enemy _hablando;
+	private AudioStreamPlayer2D _vozActual;
+	private Label _subtituloActual;
 
 	public override void _Ready()
 	{
@@ -46,15 +61,43 @@ public partial class VozAmbiente : Node2D
 
 	public override void _Process(double delta)
 	{
+		if (_hablando is not null && (!IsInstanceValid(_hablando) || !CanSpeak(_hablando)))
+			CortarLinea();
 		if (_busy || LineKeys.Length == 0)
 			return;
+		if (SoloEnPantalla)
+		{
+			bool visible = SpeakerOnScreen();
+			if (visible && !_enPantalla)
+				_cooldown = Mathf.Min(_cooldown, AlVerloDemora);
+			_enPantalla = visible;
+			if (!visible)
+			{
+				_cooldown = Mathf.Max(_cooldown - (float)delta, 0f);
+				return;
+			}
+		}
 		_cooldown -= (float)delta;
 		if (_cooldown > 0f)
 			return;
 		_cooldown = _rng.RandfRange(MinInterval, MaxInterval);
-		if (!PlayerIsNear() || DialogueBox.Instance?.IsOpen == true)
+		if (!PlayerIsNear() || DialogueBox.Instance?.IsOpen == true || Sfx.IsVoicePlaying)
+		{
+			// Said on sight: if something else was talking, try again soon instead of losing the turn.
+			if (SoloEnPantalla)
+				_cooldown = 1f;
 			return;
+		}
 		_ = Talk();
+	}
+
+	private bool SpeakerOnScreen()
+	{
+		Node2D speaker = SpeakerFor(0);
+		if (!IsInstanceValid(speaker) || !speaker.IsInsideTree())
+			return false;
+		Vector2 onScreen = speaker.GetGlobalTransformWithCanvas().Origin;
+		return GetViewport().GetVisibleRect().Grow(-MargenPantalla).HasPoint(onScreen);
 	}
 
 	private bool PlayerIsNear() =>
@@ -117,11 +160,22 @@ public partial class VozAmbiente : Node2D
 
 	// Freed, out of the tree, or a character whose Stats say it's dead (enemies leave their body
 	// in the scene after the death animation).
-	private static bool CanSpeak(Node2D speaker)
+	private bool CanSpeak(Node2D speaker)
 	{
 		if (!IsInstanceValid(speaker) || !speaker.IsInsideTree())
 			return false;
+		if (CallaEnCombate && speaker is Enemy enemy && enemy.PlayerDetected)
+			return false;
 		return speaker.GetNodeOrNull<Stats>("Stats") is not Stats stats || stats.CurrentHealth > 0;
+	}
+
+	private void CortarLinea()
+	{
+		_hablando = null;
+		if (IsInstanceValid(_vozActual))
+			_vozActual.QueueFree();
+		if (IsInstanceValid(_subtituloActual))
+			_subtituloActual.QueueFree();
 	}
 
 	private async Task SayLine(int index)
@@ -142,10 +196,14 @@ public partial class VozAmbiente : Node2D
 			player.Position = new Vector2(0f, -40f);
 			player.Finished += player.QueueFree;
 			player.Play();
+			_vozActual = player;
 		}
 		if (ShowSubtitles)
-			FloatingSubtitle.Show(speaker, LineKeys[index], length, SubtitleHeight);
+			_subtituloActual = FloatingSubtitle.Show(speaker, LineKeys[index], length, SubtitleHeight);
+		if (CallaEnCombate)
+			_hablando = speaker as Enemy;
 
 		await ToSignal(GetTree().CreateTimer(length), SceneTreeTimer.SignalName.Timeout);
+		_hablando = null;
 	}
 }

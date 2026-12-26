@@ -1,4 +1,5 @@
 using Godot;
+using Metroidvania.Shared;
 
 namespace Metroidvania.World;
 
@@ -24,6 +25,8 @@ public enum PlatformSwitches
 // Point A summons the platform to A, a switch at Point B summons it to B, so a player standing
 // at either end can call it over. Spawned as siblings (children of this platform's parent, not
 // of the platform itself) so they stay put at their point instead of riding along.
+// StartOnStep is the third behavior: parked at A until the player stands on it, rides to B, and
+// comes back to A by itself once left alone, so whoever drops down again always finds it there.
 // AnimatableBody2D + sync_to_physics (see the .tscn) carries the player automatically, same
 // setup as Elevator.
 public partial class MovingPlatform : AnimatableBody2D
@@ -54,6 +57,31 @@ public partial class MovingPlatform : AnimatableBody2D
 	// while the next is pulling away, instead of every platform moving in lockstep.
 	[Export] public float StartOffset;
 
+	// Overrides AutoPatrol: StepDelay is how long the player has to stand on it before it leaves,
+	// ReturnDelay how long it waits empty before going back to A.
+	[ExportGroup("Start on step")]
+	[Export] public bool StartOnStep;
+	[Export] public float StepDelay = 0.3f;
+	[Export] public float ReturnDelay = 1.5f;
+
+	// A soft knock when it sets off and when it stops or turns around. Quiet and short-ranged on
+	// purpose: patrolling platforms repeat it all the time. Empty category = silent.
+	[ExportGroup("Sonido")]
+	[Export] public string SonidoCategoria = "Footsteps/Wood";
+	[Export] public string SonidoArranque = "Wood Jump";
+	[Export] public string SonidoFrenado = "Wood Land";
+	[Export] public float SonidoDistancia = 380f;
+	[Export] public float SonidoVolumenDb = -12f;
+	private bool _enViaje;
+
+	private const uint PlayerLayer = 2;
+	private const float StepZoneHeight = 12f;
+
+	private Area2D _stepZone;
+	private float _steppedTime;
+	private float _emptyTime;
+	private bool _sentToB;
+
 	private Vector2 _pointA;
 	private Vector2 _pointB;
 	private float _legDistance;
@@ -72,6 +100,11 @@ public partial class MovingPlatform : AnimatableBody2D
 		_legDistance = _pointA.DistanceTo(_pointB);
 
 		_movingToB = true;
+		if (StartOnStep)
+		{
+			AutoPatrol = false;
+			CreateStepZone();
+		}
 		_moving = AutoPatrol;
 
 		if (AutoPatrol && StartOffset > 0f)
@@ -132,6 +165,54 @@ public partial class MovingPlatform : AnimatableBody2D
 			LeverSpawner.SpawnAt(parent, _pointB + SwitchOffset, CallToB);
 	}
 
+	private void SonarViaje()
+	{
+		bool enViaje = _progress < 1f;
+		if (enViaje == _enViaje)
+			return;
+		_enViaje = enViaje;
+		// Turning around without a pause: the stop knock alone is enough.
+		if (enViaje && AutoPatrol && WaitTimeAtPoints <= 0f)
+			return;
+		if (_legDistance > 0f && !string.IsNullOrEmpty(SonidoCategoria))
+			Sfx.PlayAt(this, SonidoCategoria, enViaje ? SonidoArranque : SonidoFrenado, SonidoDistancia, SonidoVolumenDb);
+	}
+
+	// A thin strip over the platform's own shape, so it fits whatever size the piece has.
+	private void CreateStepZone()
+	{
+		var shape = GetNode<CollisionShape2D>("CollisionShape2D");
+		Rect2 rect = shape.Shape.GetRect();
+		_stepZone = new Area2D { Name = "StepZone", CollisionLayer = 0, CollisionMask = PlayerLayer, Monitorable = false };
+		_stepZone.AddChild(new CollisionShape2D
+		{
+			Shape = new RectangleShape2D { Size = new Vector2(rect.Size.X, StepZoneHeight) },
+			Position = shape.Position + new Vector2(0f, rect.Position.Y - StepZoneHeight / 2f),
+		});
+		AddChild(_stepZone);
+	}
+
+	private void UpdateStep(float dt)
+	{
+		bool stepped = false;
+		foreach (Node2D body in _stepZone.GetOverlappingBodies())
+			stepped |= body.IsInGroup("player") && body is CharacterBody2D player && (_sentToB || player.IsOnFloor());
+
+		_steppedTime = stepped ? _steppedTime + dt : 0f;
+		_emptyTime = stepped ? 0f : _emptyTime + dt;
+
+		if (!_sentToB && _steppedTime >= StepDelay)
+		{
+			_sentToB = true;
+			CallToB();
+		}
+		else if (_sentToB && _emptyTime >= ReturnDelay)
+		{
+			_sentToB = false;
+			CallToA();
+		}
+	}
+
 	public void CallToA()
 	{
 		if (_movingToB)
@@ -160,10 +241,12 @@ public partial class MovingPlatform : AnimatableBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		float dt = (float)delta;
+		if (StartOnStep)
+			UpdateStep(dt);
+
 		if (!_moving)
 			return;
-
-		float dt = (float)delta;
 
 		if (_waiting)
 		{
@@ -181,6 +264,7 @@ public partial class MovingPlatform : AnimatableBody2D
 		_progress = _legDistance > 0f
 			? Mathf.Min(_progress + Speed * dt / _legDistance, 1f)
 			: 1f;
+		SonarViaje();
 
 		Vector2 from = _movingToB ? _pointA : _pointB;
 		Vector2 to = _movingToB ? _pointB : _pointA;

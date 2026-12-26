@@ -163,7 +163,7 @@ public partial class GraveArbalist : Enemy
 			while (t < aimTime)
 			{
 				await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
-				if (!IsInstanceValid(this) || IsQueuedForRemoval)
+				if (!IsInstanceValid(this) || IsQueuedForRemoval || _kickedOut)
 					return;
 				t += (float)GetPhysicsProcessDeltaTime();
 				// Tracks, then locks for the last AimLockTime (the sight line brightens).
@@ -291,6 +291,18 @@ public partial class GraveArbalist : Enemy
 		}
 	}
 
+	// Kicked in the middle of an attack: it reels now and the attack ends at its next wait.
+	private bool _kickedOut;
+
+	public override void OnKicked()
+	{
+		if (!HoldingAttackSlot)
+			return;
+		_kickedOut = true;
+		ClearFlash();
+		Sprite.Play("hurt");
+	}
+
 	private bool Begin()
 	{
 		if (!EnemyCombatCoordinator.TryAcquireAttackSlot())
@@ -319,12 +331,18 @@ public partial class GraveArbalist : Enemy
 			EnemyCombatCoordinator.ReleaseAttackSlot();
 			HoldingAttackSlot = false;
 		}
+		if (_kickedOut)
+		{
+			_kickedOut = false;
+			_shotCooldownTimer = Mathf.Max(_shotCooldownTimer, 0.6f);
+			_ = Flinch();
+		}
 	}
 
 	private async Task<bool> Wait(float seconds)
 	{
 		await ToSignal(GetTree().CreateTimer(seconds), SceneTreeTimer.SignalName.Timeout);
-		return IsInstanceValid(this) && !IsQueuedForRemoval;
+		return IsInstanceValid(this) && !IsQueuedForRemoval && !_kickedOut;
 	}
 
 	private void FlashBody(float duration)

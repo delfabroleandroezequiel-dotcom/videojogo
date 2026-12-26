@@ -153,7 +153,7 @@ public partial class SecretWall : StaticBody2D
 		}
 	}
 
-	private void Break()
+	protected void Break()
 	{
 		SaveManager.Instance.MarkWallBroken(_persistenceId);
 
@@ -162,16 +162,21 @@ public partial class SecretWall : StaticBody2D
 		if (GetNodeOrNull<CollisionShape2D>("CollisionShape2D") is CollisionShape2D collision)
 			collision.SetDeferred(CollisionShape2D.PropertyName.Disabled, true);
 
+		PlayBreakEffect();
 		Visible = false;
-
-		PackedScene explosionScene = GD.Load<PackedScene>(ExplosionScenePath);
-		var explosion = explosionScene.Instantiate<Node2D>();
-		GetTree().CurrentScene.AddChild(explosion);
-		explosion.GlobalPosition = GlobalPosition;
 
 		RevealBehindOverlay();
 
 		QueueFree();
+	}
+
+	// What breaking looks like. Default: the shared explosion at the wall's origin.
+	protected virtual void PlayBreakEffect()
+	{
+		PackedScene explosionScene = GD.Load<PackedScene>(ExplosionScenePath);
+		var explosion = explosionScene.Instantiate<Node2D>();
+		GetTree().CurrentScene.AddChild(explosion);
+		explosion.GlobalPosition = GlobalPosition;
 	}
 
 	private void RevealBehindOverlay()

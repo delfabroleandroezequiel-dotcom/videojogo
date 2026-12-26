@@ -31,6 +31,14 @@ public partial class PisoAgrietado : StaticBody2D
 	[Export] public string CustomPersistenceId = "";
 	[Export] public Color CrackColor = new(1f, 0.5f, 0.15f, 1f);
 
+	// Ground edge strip of the zone (moss, snow...). Set = the slab passes for the room's own floor,
+	// split in loose chunks with the glow showing through; empty = the bare basalt slab.
+	[Export] public Texture2D Borde;
+	[Export] public Color RocaColor = new(0.02f, 0.035f, 0.04f, 1f);
+
+	private const float ChunkWidth = 24f;
+	private const float EdgeOverhang = 6f;
+
 	private Area2D _top;
 	private CollisionShape2D _shape;
 	private bool _broken;
@@ -114,8 +122,43 @@ public partial class PisoAgrietado : StaticBody2D
 			_crack[i] = new Vector2(_width * i / n, _height * 0.45f + rng.RandfRange(-_height * 0.3f, _height * 0.3f));
 	}
 
+	// Chunks of the zone's own ground: jagged seams, each one sunk a little differently.
+	private void DrawChunks()
+	{
+		var rng = new RandomNumberGenerator { Seed = (ulong)(_width * 13f + _height) };
+		int n = Mathf.Max(2, Mathf.RoundToInt(_width / ChunkWidth));
+		DrawRect(new Rect2(2f, 5f, _width - 4f, _height - 7f), CrackColor);
+
+		float top = 0f, mid = 0f, bottom = 0f;
+		for (int i = 0; i < n; i++)
+		{
+			bool last = i == n - 1;
+			float seam = _width * (i + 1) / n;
+			float nextTop = last ? _width : seam + rng.RandfRange(-6f, 6f);
+			float nextMid = last ? _width : seam + rng.RandfRange(-8f, 8f);
+			float nextBottom = last ? _width : seam + rng.RandfRange(-6f, 6f);
+			float sunk = Mathf.Round(rng.RandfRange(0f, 4f));
+			float gap = last ? 0f : 4f;
+
+			DrawColoredPolygon([
+				new Vector2(top, 4f + sunk), new Vector2(nextTop - gap, 4f + sunk),
+				new Vector2(nextMid - gap, _height * 0.55f), new Vector2(nextBottom - gap, _height - rng.RandfRange(0f, 6f)),
+				new Vector2(bottom, _height - rng.RandfRange(0f, 6f)), new Vector2(mid, _height * 0.55f),
+			], RocaColor);
+			var strip = new Rect2(top, sunk - EdgeOverhang, nextTop - gap - top, Borde.GetHeight());
+			DrawTextureRectRegion(Borde, strip, new Rect2(top, 0f, strip.Size));
+			(top, mid, bottom) = (nextTop, nextMid, nextBottom);
+		}
+	}
+
 	public override void _Draw()
 	{
+		if (Borde is not null)
+		{
+			DrawChunks();
+			return;
+		}
+
 		DrawRect(new Rect2(0f, 0f, _width, _height), new Color(0.16f, 0.12f, 0.11f, 1f));
 		DrawRect(new Rect2(0f, 0f, _width, 4f), new Color(0.3f, 0.22f, 0.19f, 1f));
 		if (_crack is null)

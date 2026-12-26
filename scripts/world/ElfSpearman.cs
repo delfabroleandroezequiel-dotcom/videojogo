@@ -130,10 +130,18 @@ public partial class ElfSpearman : Enemy
 		return true;
 	}
 
-	private void BreakGuard()
+	public override bool OpenGuard(float seconds)
+	{
+		if (_state != State.Guarding || PlayerReads.Find(this) is not { } player || !PlayerInFront(player))
+			return false;
+		BreakGuard(seconds);
+		return true;
+	}
+
+	private void BreakGuard(float stun = -1f)
 	{
 		_state = State.Stunned;
-		_stunTimer = GuardBreakStun;
+		_stunTimer = stun > 0f ? stun : GuardBreakStun;
 		_counterQueued = false;
 		Sprite?.Play("hit");
 		Tween flash = CreateTween();

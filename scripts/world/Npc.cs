@@ -91,6 +91,7 @@ public partial class Npc : CharacterBody2D
 	private Node2D _visual;
 	private AnimatedSprite2D _characterSprite;
 	private Label _interactPrompt;
+	private SignoNpc _signo;
 	private bool _playerInRange;
 	private bool _isDead;
 	private string _persistenceId;
@@ -172,12 +173,58 @@ public partial class Npc : CharacterBody2D
 
 		if (Quest is not null)
 			QuestManager.Instance.RegisterQuest(Quest);
+
+		_signo = SignoNpc.Poner(this, _characterSprite, SignoActual, () => _isDead);
+	}
+
+	// What the sign over the head should say. Follows the same order as Interact, so the sign never
+	// promises something other than what talking would do.
+	protected virtual TipoSigno SignoActual()
+	{
+		if (!string.IsNullOrEmpty(BossAliveDialogueBossId) && BossAliveDialogueLines.Length > 0
+			&& !SaveManager.Instance.IsBossDefeated(BossAliveDialogueBossId))
+			return SignoDeCharla(BossAliveDialogueLines);
+		if (QuestStepPending() && (QuestStepTakesItem is null || SaveManager.Instance.HasItem(QuestStepTakesItem.Id)))
+			return TipoSigno.Mision;
+		if (GiftItem is not null && !SaveManager.Instance.IsPickupCollected(GiftKey))
+			return TipoSigno.Mision;
+
+		bool completed = Quest is not null && QuestManager.Instance.IsCompleted(Quest.Id);
+		bool running = Quest is not null && !completed && QuestManager.Instance.IsActive(Quest.Id);
+		if (running)
+			return QuestManager.Instance.IsObjectiveMet(Quest) ? TipoSigno.Mision : TipoSigno.Ninguno;
+		if (!string.IsNullOrEmpty(AfterItemId) && AfterItemDialogueLines.Length > 0 && SaveManager.Instance.HasItem(AfterItemId))
+			return SignoDeCharla(AfterItemDialogueLines);
+		if (Quest is null)
+			return SignoDeCharla(GetCurrentDialogueLines());
+		return completed ? TipoSigno.Ninguno : TipoSigno.Mision;
+	}
+
+	// Comments are only flagged until heard; new lines (story moves on) light the sign again.
+	protected TipoSigno SignoDeCharla(string[] lines) =>
+		lines.Length == 0 || SaveManager.Instance.IsPickupCollected(HeardKey(lines)) ? TipoSigno.Ninguno : TipoSigno.Charla;
+
+	protected void MarcarOida(string[] lines)
+	{
+		if (lines.Length > 0)
+			SaveManager.Instance.MarkPickupCollected(HeardKey(lines));
+	}
+
+	private string HeardKey(string[] lines) => $"oido:{_persistenceId}:{lines[0]}";
+
+	private void Decir(string[] lines)
+	{
+		MarcarOida(lines);
+		DialogueBox.Instance.Show(NpcName, lines, null, this);
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
 		if (_isDead)
 			return;
+
+		// The sign over the head already says "talk to me": the key prompt is only for those without one.
+		_interactPrompt.Visible = _playerInRange && _signo.Tipo == TipoSigno.Ninguno && !DialogueBox.Instance.IsOpen;
 
 		Vector2 velocity = Velocity;
 
@@ -235,7 +282,6 @@ public partial class Npc : CharacterBody2D
 			return;
 
 		_playerInRange = true;
-		_interactPrompt.Visible = !_isDead;
 	}
 
 	private void OnInteractAreaExited(Node2D body)
@@ -252,7 +298,7 @@ public partial class Npc : CharacterBody2D
 		if (!string.IsNullOrEmpty(BossAliveDialogueBossId) && BossAliveDialogueLines.Length > 0
 			&& !SaveManager.Instance.IsBossDefeated(BossAliveDialogueBossId))
 		{
-			DialogueBox.Instance.Show(NpcName, BossAliveDialogueLines, null, this);
+			Decir(BossAliveDialogueLines);
 			return;
 		}
 
@@ -267,20 +313,19 @@ public partial class Npc : CharacterBody2D
 		if (!questRunning && !string.IsNullOrEmpty(AfterItemId) && AfterItemDialogueLines.Length > 0
 			&& SaveManager.Instance.HasItem(AfterItemId))
 		{
-			DialogueBox.Instance.Show(NpcName, AfterItemDialogueLines, null, this);
+			Decir(AfterItemDialogueLines);
 			return;
 		}
 
 		if (Quest is null)
 		{
-			DialogueBox.Instance.Show(NpcName, GetCurrentDialogueLines(), null, this);
+			Decir(GetCurrentDialogueLines());
 			return;
 		}
 
 		if (QuestManager.Instance.IsCompleted(Quest.Id))
 		{
-			DialogueBox.Instance.Show(NpcName,
-				AfterCompletedDialogueLines.Length > 0 ? AfterCompletedDialogueLines : CompletedDialogueLines, null, this);
+			Decir(AfterCompletedDialogueLines.Length > 0 ? AfterCompletedDialogueLines : CompletedDialogueLines);
 			return;
 		}
 
@@ -289,11 +334,11 @@ public partial class Npc : CharacterBody2D
 			if (QuestManager.Instance.IsObjectiveMet(Quest))
 			{
 				CompleteOwnQuest();
-				DialogueBox.Instance.Show(NpcName, CompletedDialogueLines, null, this);
+				Decir(CompletedDialogueLines);
 			}
 			else
 			{
-				DialogueBox.Instance.Show(NpcName, InProgressDialogueLines, null, this);
+				Decir(InProgressDialogueLines);
 			}
 
 			return;
@@ -308,11 +353,11 @@ public partial class Npc : CharacterBody2D
 		if (QuestManager.Instance.IsObjectiveMet(Quest))
 		{
 			CompleteOwnQuest();
-			DialogueBox.Instance.Show(NpcName, CompletedDialogueLines, null, this);
+			Decir(CompletedDialogueLines);
 		}
 		else
 		{
-			DialogueBox.Instance.Show(NpcName, DialogueLines, null, this);
+			Decir(DialogueLines);
 		}
 	}
 
@@ -329,26 +374,28 @@ public partial class Npc : CharacterBody2D
 	{
 		if (GiftItem is null)
 			return false;
-		string doneKey = $"gift:{GiftItem.Id}:{_persistenceId}";
-		if (SaveManager.Instance.IsPickupCollected(doneKey))
+		if (SaveManager.Instance.IsPickupCollected(GiftKey))
 			return false;
 		GetPlayerInventory()?.CollectItem(GiftItem);
-		SaveManager.Instance.MarkPickupCollected(doneKey);
+		SaveManager.Instance.MarkPickupCollected(GiftKey);
 		if (GiftItem.Type == Metroidvania.Items.ItemType.Consumable)
 			SaveManager.Instance.AssignQuickSlot(GiftItem.Id);
-		DialogueBox.Instance.Show(NpcName, GiftLines, null, this);
+		Decir(GiftLines);
 		return true;
 	}
 
 	private Metroidvania.Items.PlayerInventory GetPlayerInventory() =>
 		(GetTree().GetFirstNodeInGroup("player") as Node)?.GetNodeOrNull<Metroidvania.Items.PlayerInventory>("Inventory");
 
+	private string GiftKey => $"gift:{GiftItem.Id}:{_persistenceId}";
+	private string QuestStepKey => $"queststep:{QuestStepQuestId}:{_persistenceId}";
+
+	private bool QuestStepPending() => !string.IsNullOrEmpty(QuestStepQuestId)
+		&& QuestManager.Instance.IsActive(QuestStepQuestId) && !SaveManager.Instance.IsPickupCollected(QuestStepKey);
+
 	private bool TryQuestStep()
 	{
-		if (string.IsNullOrEmpty(QuestStepQuestId) || !QuestManager.Instance.IsActive(QuestStepQuestId))
-			return false;
-		string doneKey = $"queststep:{QuestStepQuestId}:{_persistenceId}";
-		if (SaveManager.Instance.IsPickupCollected(doneKey))
+		if (!QuestStepPending())
 			return false;
 		if (QuestStepTakesItem is not null && !TakeQuestStepItem(QuestStepTakesItem))
 			return false;
@@ -357,9 +404,9 @@ public partial class Npc : CharacterBody2D
 			GetPlayerInventory()?.CollectItem(QuestStepGivesItem);
 		if (QuestStepGold > 0)
 			SaveManager.Instance.AddGold(QuestStepGold);
-		SaveManager.Instance.MarkPickupCollected(doneKey);
+		SaveManager.Instance.MarkPickupCollected(QuestStepKey);
 		QuestManager.Instance.AddProgress(QuestStepQuestId);
-		DialogueBox.Instance.Show(NpcName, QuestStepLines, null, this);
+		Decir(QuestStepLines);
 		return true;
 	}
 

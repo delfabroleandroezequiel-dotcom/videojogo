@@ -45,6 +45,15 @@
 [ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/BandidaRubia/death/frame_06.png" id="43"]
 [ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/BandidaRubia/death/frame_07.png" id="44"]
 [ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/BandidaRubia/death/frame_08.png" id="45"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/BandidaRubia/sentarse/frame_00.png" id="sent0"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/BandidaRubia/sentarse/frame_01.png" id="sent1"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/BandidaRubia/sentarse/frame_02.png" id="sent2"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/BandidaRubia/sentarse/frame_03.png" id="sent3"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/BandidaRubia/sentarse/frame_04.png" id="sent4"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/BandidaRubia/sentarse/frame_05.png" id="sent5"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/BandidaRubia/sentarse/frame_06.png" id="sent6"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/BandidaRubia/sentarse/frame_07.png" id="sent7"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/BandidaRubia/sentarse/frame_08.png" id="sent8"]
 
 [resource]
 animations = [{
@@ -212,4 +221,44 @@ animations = [{
 "loop": false,
 "name": &"death",
 "speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("sent7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("sent8")
+}],
+"loop": true,
+"name": &"sentada",
+"speed": 1.6
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("sent7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("sent6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("sent5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("sent4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("sent3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("sent2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("sent1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("sent0")
+}],
+"loop": false,
+"name": &"levantarse",
+"speed": 14.0
 }]

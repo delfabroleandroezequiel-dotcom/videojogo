@@ -17,6 +17,15 @@ public partial class LevelTransition : Area2D
 	// that ladder's zone) instead of falling off it until the player presses up.
 	[Export] public bool SpawnOnLadder = false;
 
+	// A path drawn in depth: AlFondo walks into the background (up), ALaCamara walks out of the
+	// screen toward the viewer (down). Shows an arrow instead of the interact key, answers to that
+	// direction too, and the player walks the path before the fade. Needs RequireInteract.
+	public enum Profundidad { Ninguna, AlFondo, ALaCamara }
+	[Export] public Profundidad Camino = Profundidad.Ninguna;
+	// Where the walk ends, from this node: along the drawn path.
+	[Export] public Vector2 CaminoDestino = Vector2.Zero;
+	[Export] public float CaminoSegundos = 0.75f;
+
 	private float _width = 32f;
 	private float _height = 106f;
 
@@ -72,6 +81,33 @@ public partial class LevelTransition : Area2D
 		_interactPrompt = GetNodeOrNull<Label>("InteractPrompt");
 		if (_interactPrompt is not null)
 			_interactPrompt.Visible = false;
+		if (Camino != Profundidad.Ninguna)
+			CreateArrow();
+	}
+
+	private Node2D _arrow;
+
+	// Drawn, not a font glyph: a chevron nudging the way the path goes.
+	private void CreateArrow()
+	{
+		float way = Camino == Profundidad.AlFondo ? -1f : 1f;
+		_arrow = new Node2D { Position = new Vector2(0f, -96f), Visible = false, ZIndex = 20 };
+		Vector2[] shape = { new(-8f, -4f * way), new(0f, 4f * way), new(8f, -4f * way) };
+		var chevron = new Node2D();
+		foreach ((Color color, float width) in new[] { (new Color(0f, 0f, 0f, 0.7f), 6f), (new Color(1f, 0.94f, 0.75f), 3f) })
+			chevron.AddChild(new Line2D { Points = shape, Width = width, DefaultColor = color });
+		_arrow.AddChild(chevron);
+		AddChild(_arrow);
+		Tween nudge = chevron.CreateTween().SetLoops();
+		nudge.TweenProperty(chevron, "position:y", 5f * way, 0.4f).SetTrans(Tween.TransitionType.Sine);
+		nudge.TweenProperty(chevron, "position:y", 0f, 0.4f).SetTrans(Tween.TransitionType.Sine);
+	}
+
+	private void ShowPrompt(bool show)
+	{
+		CanvasItem prompt = _arrow is not null ? _arrow : _interactPrompt;
+		if (prompt is not null)
+			prompt.Visible = show;
 	}
 
 	// New RectangleShape2D/polygon each call, never mutating the existing Shape2D in place — that
@@ -98,11 +134,25 @@ public partial class LevelTransition : Area2D
 		if (!RequireInteract || !_playerInRange || _triggered)
 			return;
 
-		if (@event.IsActionPressed("interact"))
+		string way = Camino switch
 		{
+			Profundidad.AlFondo => "move_up",
+			Profundidad.ALaCamara => "move_down",
+			_ => null,
+		};
+		bool alongPath = way is not null && @event.IsActionPressed(way) && !Input.IsActionPressed("attack");
+		if (!alongPath && !@event.IsActionPressed("interact"))
+			return;
+		if (way is not null && _playerBody is Metroidvania.Player.Player player)
+		{
+			if (!player.IsOnFloor() || player.IsAttacking)
+				return;
 			GetViewport().SetInputAsHandled();
-			Trigger(_playerBody);
+			WalkPath(player);
+			return;
 		}
+		GetViewport().SetInputAsHandled();
+		Trigger(_playerBody);
 	}
 
 	private void OnBodyEntered(Node2D body)
@@ -114,8 +164,7 @@ public partial class LevelTransition : Area2D
 		{
 			_playerInRange = true;
 			_playerBody = body;
-			if (_interactPrompt is not null)
-				_interactPrompt.Visible = true;
+			ShowPrompt(true);
 			return;
 		}
 
@@ -129,8 +178,19 @@ public partial class LevelTransition : Area2D
 
 		_playerInRange = false;
 		_playerBody = null;
-		if (_interactPrompt is not null)
-			_interactPrompt.Visible = false;
+		ShowPrompt(false);
+	}
+
+	// Only the drawing walks off: the body stays on the ground, held, until the scene changes.
+	private async void WalkPath(Metroidvania.Player.Player player)
+	{
+		_triggered = true;
+		ShowPrompt(false);
+		player.WalkIntoDepth(ToGlobal(CaminoDestino), Camino == Profundidad.AlFondo, CaminoSegundos);
+		// The fade starts over the last steps.
+		await ToSignal(GetTree().CreateTimer(CaminoSegundos * 0.6f), SceneTreeTimer.SignalName.Timeout);
+		if (IsInstanceValid(this) && IsInstanceValid(player))
+			Trigger(player);
 	}
 
 	private void Trigger(Node2D body)
