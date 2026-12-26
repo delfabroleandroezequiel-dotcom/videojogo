@@ -279,7 +279,7 @@ Length = 210.0
 [node name="Cuerda2" parent="Objetos" unique_id=2097231850 instance=ExtResource("8_smrow")]
 position = Vector2(360, 272)
 Length = 210.0
-PhaseOffset = 0
+PhaseOffset = 0.0
 
 [node name="MejoraFrascoGaleria" parent="Objetos" unique_id=559761193 instance=ExtResource("9_rmc6g")]
 position = Vector2(80, 478)

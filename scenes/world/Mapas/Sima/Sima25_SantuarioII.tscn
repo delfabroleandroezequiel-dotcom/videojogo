@@ -88,7 +88,7 @@ shape = SubResource("R_1080x40")
 
 [node name="Escalera" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(96, 105)
-Length = 430
+Length = 430.0
 
 [node name="Santuario" parent="." instance=ExtResource("savepoint")]
 position = Vector2(500, 320)
@@ -115,7 +115,7 @@ shape = SubResource("R_1080x40")
 
 [node name="Escalera2" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(1104, 600)
-Length = 640
+Length = 640.0
 
 [node name="RampaFoso" type="CollisionPolygon2D" parent="Colisiones"]
 polygon = PackedVector2Array(1004, 920, 876, 856, 876, 920, 1004, 920)
@@ -145,38 +145,38 @@ one_way_collision = true
 
 [node name="Pinchos" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(448, 920)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Pinchos2" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(512, 920)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Pinchos3" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(576, 920)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Pinchos4" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(640, 920)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Pinchos5" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(704, 920)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Pinchos6" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(768, 920)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Intermitente" parent="Trampas" instance=ExtResource("blink")]

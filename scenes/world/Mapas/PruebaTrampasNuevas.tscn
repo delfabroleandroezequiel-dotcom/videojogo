@@ -114,12 +114,12 @@ shape = SubResource("R_140x20")
 
 [node name="FarolImplosivo" parent="Trampas" instance=ExtResource("e0")]
 position = Vector2(380, -190)
-ChainLength = 230
+ChainLength = 230.0
 
 [node name="OndaElectrica" parent="Trampas" instance=ExtResource("e1")]
 position = Vector2(1350, 0)
 Direction = -1
-Length = 560
+Length = 560.0
 
 [node name="BloqueFurioso" parent="Trampas" instance=ExtResource("e2")]
 position = Vector2(1920, -37)
@@ -149,7 +149,7 @@ position = Vector2(3760, -50)
 
 [node name="Rebotador2" parent="Trampas" instance=ExtResource("e5")]
 position = Vector2(4000, -220)
-OrbitRadius = 70
+OrbitRadius = 70.0
 
 [node name="Rafaga" parent="Trampas" instance=ExtResource("e6")]
 position = Vector2(4200, -260)
@@ -162,22 +162,22 @@ Size = Vector2(700, 420)
 
 [node name="ArenasMovedizas" parent="Trampas" instance=ExtResource("e8")]
 position = Vector2(5800, 0)
-Width = 260
+Width = 260.0
 
 [node name="CintaTransportadora" parent="Trampas" instance=ExtResource("e9")]
 position = Vector2(6450, -24)
-Width = 400
-Speed = -140
+Width = 400.0
+Speed = -140.0
 
 [node name="ChispaSaltarina" parent="Trampas" instance=ExtResource("e10")]
 position = Vector2(7350, 110)
-JumpHeight = 300
+JumpHeight = 300.0
 
 [node name="OndaExpansiva" parent="Trampas" instance=ExtResource("e11")]
 position = Vector2(7720, -90)
 Direction = 1
-Range = 680
-BandHeight = 180
+Range = 680.0
+BandHeight = 180.0
 
 [node name="Cobertura" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(7975, -60)
@@ -192,7 +192,7 @@ position = Vector2(9000, -300)
 
 [node name="GarrasDelSuelo" parent="Trampas" instance=ExtResource("e13")]
 position = Vector2(9150, 0)
-Width = 600
+Width = 600.0
 
 [node name="MiniMidir" parent="Enemigos" instance=ExtResource("e14")]
 position = Vector2(10500, -40)

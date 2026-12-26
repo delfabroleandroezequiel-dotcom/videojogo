@@ -111,7 +111,7 @@ StaggerStep = 0.0
 
 [node name="EscaleraPozo" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(855, 260)
-Length = 200
+Length = 200.0
 
 [node name="Santuario" parent="." instance=ExtResource("savepoint")]
 position = Vector2(1900, 0)

@@ -137,7 +137,7 @@ shape = SubResource("R_160x20")
 
 [node name="Escalera" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(560, 65)
-Length = 390
+Length = 390.0
 
 [node name="Repisa" type="CollisionShape2D" parent="PlataformasOneWay"]
 position = Vector2(520, 266)
@@ -173,7 +173,7 @@ StartProgress = 0
 
 [node name="Escalera2" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(600, 815)
-Length = 1170
+Length = 1170.0
 
 [node name="PuertaSuelo" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(740, 1420)

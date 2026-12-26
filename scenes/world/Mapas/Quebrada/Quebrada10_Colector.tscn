@@ -171,7 +171,7 @@ z_index = -5
 
 [node name="EscaleraAlCruce" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(300, -280)
-Length = 560
+Length = 560.0
 
 [node name="Santuario" parent="." instance=ExtResource("savepoint")]
 position = Vector2(550, 0)

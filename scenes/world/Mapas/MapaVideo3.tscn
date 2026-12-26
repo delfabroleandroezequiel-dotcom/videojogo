@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://dwgsommb60mbk" path="res://scenes/world/LevelTransition.tscn" id="4_transition"]
 [ext_resource type="Resource" path="res://resources/camera/VideoMapCamera.tres" id="5_camera"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/AscensorNeon.tscn" id="6_83qbs"]
-[ext_resource type="PackedScene" path="res://scenes/world/Enemigos/Hornet.tscn" id="7_hot2b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1672, 64)
@@ -69,6 +68,3 @@ Height = 300.0
 
 [node name="AscensorNeon" parent="." unique_id=1132015157 instance=ExtResource("6_83qbs")]
 position = Vector2(498, 729)
-
-[node name="Hornet" parent="." unique_id=1474765946 instance=ExtResource("7_hot2b")]
-position = Vector2(639, 704)

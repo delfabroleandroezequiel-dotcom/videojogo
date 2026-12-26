@@ -165,7 +165,7 @@ StartProgress = 0.0
 [node name="PlataformaPozo2" parent="Trampas" instance=ExtResource("10_moving")]
 position = Vector2(1360, -2)
 PointBOffset = Vector2(280, 0)
-Speed = 70
+Speed = 70.0
 WaitTimeAtPoints = 0.5
 
 [node name="PenduloPozo2" parent="Trampas" instance=ExtResource("8_pendulum")]

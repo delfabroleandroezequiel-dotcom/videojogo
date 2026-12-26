@@ -210,7 +210,6 @@
 [ext_resource type="PackedScene" path="res://scenes/world/Enemigos/OrcEnemy.tscn" id="r204"]
 [ext_resource type="PackedScene" path="res://scenes/world/Enemigos/SpiderEnemy.tscn" id="r205"]
 [ext_resource type="PackedScene" path="res://scenes/world/Enemigos/SpiderEnemyDark.tscn" id="r206"]
-[ext_resource type="PackedScene" path="res://scenes/world/Enemigos/Hornet.tscn" id="r207"]
 [ext_resource type="SpriteFrames" path="res://resources/sprites/MonstruoFantasia1ASpriteFrames.tres" id="r208"]
 [ext_resource type="SpriteFrames" path="res://resources/sprites/MonstruoFantasia4ASpriteFrames.tres" id="r209"]
 [ext_resource type="SpriteFrames" path="res://resources/sprites/MonstruoFantasia5ASpriteFrames.tres" id="r210"]
@@ -1720,12 +1719,6 @@ FigureScale = 1.4800
 position = Vector2(1250.8, 1382.0)
 script = ExtResource("slot")
 Source = ExtResource("r206")
-FigureScale = 1.4800
-
-[node name="Hornet" type="Node2D" parent="Figures/Row5Atras"]
-position = Vector2(1356.7, 1382.0)
-script = ExtResource("slot")
-Source = ExtResource("r207")
 FigureScale = 1.4800
 
 [node name="MonstruoFantasia1A" type="Node2D" parent="Figures/Row5Atras"]

@@ -117,7 +117,7 @@ shape = SubResource("R_160x20")
 
 [node name="Escalera" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(150, 135)
-Length = 530
+Length = 530.0
 
 [node name="Santuario" parent="." instance=ExtResource("savepoint")]
 position = Vector2(320, 400)

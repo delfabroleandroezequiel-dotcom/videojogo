@@ -233,14 +233,14 @@ ShowFill = true
 
 [node name="EscaleraFosa" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(720, 280)
-Length = 280
+Length = 280.0
 
 [node name="DardosOsario" parent="Trampas" instance=ExtResource("arrow")]
 position = Vector2(402, 136)
 Direction = Vector2(1, 0)
 FireInterval = 2.4
-StartOffset = 0
-MaxDistance = 800
+StartOffset = 0.0
+MaxDistance = 800.0
 
 [node name="ZombiEscupidor" parent="Enemigos" instance=ExtResource("zombi_escupidor")]
 position = Vector2(2050, -40)

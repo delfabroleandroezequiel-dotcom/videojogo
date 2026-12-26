@@ -117,18 +117,18 @@ z_index = -5
 
 [node name="Escalera1" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(400, -170)
-Length = 340
+Length = 340.0
 
 [node name="Escalera2" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(350, -810)
-Length = 340
+Length = 340.0
 
 [node name="FlechaPiso1" parent="Trampas" instance=ExtResource("arrow")]
 position = Vector2(10, -344)
 Direction = Vector2(1, 0)
 FireInterval = 2.2
-StartOffset = 0
-MaxDistance = 900
+StartOffset = 0.0
+MaxDistance = 900.0
 
 [node name="BandidoAntorchaPiso2" parent="Enemigos" instance=ExtResource("bandido4")]
 position = Vector2(600, -680)

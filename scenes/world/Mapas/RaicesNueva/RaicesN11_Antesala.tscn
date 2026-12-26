@@ -353,7 +353,7 @@ SkinIndex = 2
 
 [node name="Escalera1" parent="Objetos" instance=ExtResource("escalera")]
 position = Vector2(784, 80)
-Length = 160
+Length = 160.0
 
 [node name="HaciaRastro" parent="." instance=ExtResource("transicion")]
 position = Vector2(1777, -64)

@@ -159,7 +159,7 @@ position = Vector2(-1530, -505)
 Direction = Vector2(0.894, 0.447)
 FireInterval = 2.0
 StartOffset = 0.0
-MaxDistance = 620
+MaxDistance = 620.0
 
 [node name="AplastadorDescanso2" parent="Trampas" instance=ExtResource("7_crusher")]
 position = Vector2(-1650, -584)

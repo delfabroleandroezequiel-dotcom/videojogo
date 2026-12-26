@@ -163,7 +163,7 @@ one_way_collision = true
 
 [node name="Escalera" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(260, 935)
-Length = 1330
+Length = 1330.0
 
 [node name="Rayo" parent="Trampas" instance=ExtResource("rayo")]
 position = Vector2(0, 470)

@@ -15234,15 +15234,15 @@ shape = SubResource("RectangleShape2D_wall")
 
 [node name="ToMarNixTransitionLower" parent="." unique_id=1798845279 instance=ExtResource("17_transition")]
 position = Vector2(-1600, 440)
-TargetScenePath = "res://scenes/world/Mapas/MarNix.tscn"
-TargetSpawnPosition = Vector2(1550, 150)
+TargetScenePath = "res://scenes/world/Mapas/MuelleNix/Muelle01_Mercado.tscn"
+TargetSpawnPosition = Vector2(2224, -40)
 RememberOriginForReturn = true
 Height = 70.0
 
 [node name="ToMarNixTransitionUpper" parent="." unique_id=156119006 instance=ExtResource("17_transition")]
 position = Vector2(-1600, 340)
-TargetScenePath = "res://scenes/world/Mapas/MarNix.tscn"
-TargetSpawnPosition = Vector2(1550, -26)
+TargetScenePath = "res://scenes/world/Mapas/MuelleNix/Muelle01_Mercado.tscn"
+TargetSpawnPosition = Vector2(2224, -200)
 RememberOriginForReturn = true
 Height = 70.0
 

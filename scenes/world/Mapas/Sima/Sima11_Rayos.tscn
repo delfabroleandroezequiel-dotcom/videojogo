@@ -81,7 +81,7 @@ shape = SubResource("R_1080x40")
 
 [node name="Escalera" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(96, 105)
-Length = 430
+Length = 430.0
 
 [node name="Rayo" parent="Trampas" instance=ExtResource("rayo")]
 position = Vector2(360, 0)
@@ -112,7 +112,7 @@ shape = SubResource("R_1080x40")
 
 [node name="Escalera2" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(1104, 480)
-Length = 400
+Length = 400.0
 
 [node name="RampaFoso" type="CollisionPolygon2D" parent="Colisiones"]
 polygon = PackedVector2Array(1048, 680, 920, 616, 920, 680, 1048, 680)
@@ -130,32 +130,32 @@ polygon = PackedVector2Array(400, 616, 272, 680, 272, 680, 400, 680)
 
 [node name="Pinchos" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(512, 680)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Pinchos2" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(576, 680)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Pinchos3" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(640, 680)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Pinchos4" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(704, 680)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Pinchos5" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(768, 680)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Intermitente" parent="Trampas" instance=ExtResource("blink")]
@@ -193,7 +193,7 @@ shape = SubResource("R_1080x40")
 
 [node name="Escalera3" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(96, 840)
-Length = 400
+Length = 400.0
 
 [node name="Estalactita" parent="Trampas" instance=ExtResource("estalactita")]
 position = Vector2(300, 720)

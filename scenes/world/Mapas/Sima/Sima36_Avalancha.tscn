@@ -138,7 +138,7 @@ shape = SubResource("R_160x20")
 
 [node name="Escalera" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(150, 85)
-Length = 430
+Length = 430.0
 
 [node name="Cima" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(150, 600)
@@ -184,7 +184,7 @@ position = Vector2(1560, 740)
 Targets = Array[NodePath]([NodePath("../Roca")])
 DisarmWith = NodePath("../MuroCargado")
 Pulses = 1
-PulseInterval = 1
+PulseInterval = 1.0
 
 [node name="Placa" parent="Trampas" instance=ExtResource("plate")]
 position = Vector2(1560, 800)

@@ -106,9 +106,9 @@ StoneColor = Color(0.42, 0.43, 0.48, 1)
 [node name="FlechasEmboscada" parent="Trampas" instance=ExtResource("arrow")]
 position = Vector2(2985, -36)
 Direction = Vector2(-1, 0)
-FireInterval = 2
-StartOffset = 0
-MaxDistance = 2600
+FireInterval = 2.0
+StartOffset = 0.0
+MaxDistance = 2600.0
 OnlyWhenActivated = true
 VolleyCount = 4
 VolleySpacing = 0.32

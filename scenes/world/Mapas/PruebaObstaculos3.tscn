@@ -86,70 +86,70 @@ position = Vector2(420, -315)
 Direction = Vector2(0, 1)
 FireInterval = 1.6
 StartOffset = 0.0
-MaxDistance = 330
+MaxDistance = 330.0
 
 [node name="Lluvia1b" parent="Trampas" instance=ExtResource("10_arrowtrap")]
 position = Vector2(520, -315)
 Direction = Vector2(0, 1)
 FireInterval = 1.6
 StartOffset = 0.8
-MaxDistance = 330
+MaxDistance = 330.0
 
 [node name="Lluvia2a" parent="Trampas" instance=ExtResource("10_arrowtrap")]
 position = Vector2(1150, -315)
 Direction = Vector2(0, 1)
 FireInterval = 1.4
 StartOffset = 0.0
-MaxDistance = 330
+MaxDistance = 330.0
 
 [node name="Lluvia2b" parent="Trampas" instance=ExtResource("10_arrowtrap")]
 position = Vector2(1250, -315)
 Direction = Vector2(0, 1)
 FireInterval = 1.4
 StartOffset = 0.47
-MaxDistance = 330
+MaxDistance = 330.0
 
 [node name="Lluvia2c" parent="Trampas" instance=ExtResource("10_arrowtrap")]
 position = Vector2(1350, -315)
 Direction = Vector2(0, 1)
 FireInterval = 1.4
 StartOffset = 0.93
-MaxDistance = 330
+MaxDistance = 330.0
 
 [node name="Lluvia3a" parent="Trampas" instance=ExtResource("10_arrowtrap")]
 position = Vector2(1850, -315)
 Direction = Vector2(0, 1)
 FireInterval = 1.2
 StartOffset = 0.0
-MaxDistance = 330
+MaxDistance = 330.0
 
 [node name="Lluvia3b" parent="Trampas" instance=ExtResource("10_arrowtrap")]
 position = Vector2(1950, -315)
 Direction = Vector2(0, 1)
 FireInterval = 1.2
 StartOffset = 0.4
-MaxDistance = 330
+MaxDistance = 330.0
 
 [node name="Lluvia3c" parent="Trampas" instance=ExtResource("10_arrowtrap")]
 position = Vector2(2050, -315)
 Direction = Vector2(0, 1)
 FireInterval = 1.2
 StartOffset = 0.8
-MaxDistance = 330
+MaxDistance = 330.0
 
 [node name="FlechaBaja" parent="Trampas" instance=ExtResource("10_arrowtrap")]
 position = Vector2(2595, -24)
 Direction = Vector2(-1, 0)
 FireInterval = 1.6
 StartOffset = 0.0
-MaxDistance = 2600
+MaxDistance = 2600.0
 
 [node name="FlechaMedia" parent="Trampas" instance=ExtResource("10_arrowtrap")]
 position = Vector2(2595, -56)
 Direction = Vector2(-1, 0)
 FireInterval = 1.6
 StartOffset = 0.8
-MaxDistance = 2600
+MaxDistance = 2600.0
 
 [node name="Visible" type="Node2D" parent="."]
 z_index = -5

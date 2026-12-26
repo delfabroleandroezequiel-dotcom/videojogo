@@ -283,11 +283,11 @@ StaggerStep = 0.0
 
 [node name="EscaleraPozoIzq" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(920, 150)
-Length = 340
+Length = 340.0
 
 [node name="EscaleraPozoDer" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(1480, 150)
-Length = 340
+Length = 340.0
 
 [node name="Ritmo1" parent="Trampas" instance=ExtResource("estalactita")]
 position = Vector2(1900, -400)

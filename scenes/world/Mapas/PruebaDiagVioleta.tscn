@@ -154,7 +154,7 @@ Thickness = 40
 [node name="PlataformaDiagonal" parent="Trampas" instance=ExtResource("10_moving")]
 position = Vector2(1080, -192)
 PointBOffset = Vector2(240, -200)
-Speed = 60
+Speed = 60.0
 WaitTimeAtPoints = 0.6
 
 [node name="Descanso2" parent="Greybox" instance=ExtResource("4_corridor")]

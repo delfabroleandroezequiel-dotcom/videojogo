@@ -522,7 +522,7 @@ position = Vector2(976, -528)
 
 [node name="Escalera1" parent="Objetos" instance=ExtResource("escalera")]
 position = Vector2(432, -592)
-Length = 288
+Length = 288.0
 
 [node name="HaciaCocheras" parent="." instance=ExtResource("transicion")]
 position = Vector2(15, 0)

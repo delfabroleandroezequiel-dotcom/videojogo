@@ -147,14 +147,14 @@ shape = SubResource("R_52x64")
 
 [node name="Pinchos" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(852, 480)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Pinchos2" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(916, 480)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="PlintoB" type="CollisionShape2D" parent="Colisiones"]
@@ -177,7 +177,7 @@ position = Vector2(560, 420)
 Targets = Array[NodePath]([NodePath("../Reja"), NodePath("../Techo2")])
 DisarmWith = NodePath("../MuroCargado")
 Pulses = 1
-PulseInterval = 1
+PulseInterval = 1.0
 
 [node name="Placa" parent="Trampas" instance=ExtResource("plate")]
 position = Vector2(560, 480)

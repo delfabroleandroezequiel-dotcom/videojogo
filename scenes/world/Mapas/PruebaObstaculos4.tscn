@@ -141,13 +141,13 @@ ShowFill = true
 [node name="PlataformaHorizontal" parent="Trampas" instance=ExtResource("10_moving")]
 position = Vector2(950, 8)
 PointBOffset = Vector2(300, 0)
-Speed = 80
+Speed = 80.0
 WaitTimeAtPoints = 0.4
 
 [node name="PlataformaVertical" parent="Trampas" instance=ExtResource("10_moving")]
 position = Vector2(1400, 8)
 PointBOffset = Vector2(0, -160)
-Speed = 60
+Speed = 60.0
 WaitTimeAtPoints = 0.6
 
 [node name="RepisaAlta" parent="Greybox" instance=ExtResource("5_plataforma")]

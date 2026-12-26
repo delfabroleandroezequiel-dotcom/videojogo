@@ -114,7 +114,7 @@ shape = SubResource("R_160x20")
 
 [node name="Escalera" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(150, 165)
-Length = 590
+Length = 590.0
 
 [node name="Bloque" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(690, 340)

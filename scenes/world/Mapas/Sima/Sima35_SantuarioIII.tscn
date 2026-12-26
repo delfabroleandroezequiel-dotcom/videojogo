@@ -134,7 +134,7 @@ shape = SubResource("R_160x20")
 
 [node name="Escalera" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(150, 115)
-Length = 490
+Length = 490.0
 
 [node name="Entrepiso" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(130, 380)
@@ -158,20 +158,20 @@ shape = SubResource("R_300x140")
 
 [node name="Pinchos" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(552, 900)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Pinchos2" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(616, 900)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Pinchos3" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(680, 900)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Esqueleto" parent="Enemigos" instance=ExtResource("esqueleto")]
@@ -184,7 +184,7 @@ Height = 500
 
 [node name="Escalera2" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(300, 615)
-Length = 570
+Length = 570.0
 
 [node name="PozoSalida" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(30, 1070)

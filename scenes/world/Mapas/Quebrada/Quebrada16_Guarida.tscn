@@ -112,7 +112,7 @@ z_index = -5
 
 [node name="EscaleraSalida" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(120, -300)
-Length = 600
+Length = 600.0
 
 [node name="PuertaGuarida" parent="." instance=ExtResource("door")]
 position = Vector2(400, -100)

@@ -93,7 +93,7 @@ shape = SubResource("R_1080x40")
 
 [node name="Escalera" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(96, 225)
-Length = 670
+Length = 670.0
 
 [node name="RampaFoso" type="CollisionPolygon2D" parent="Colisiones"]
 polygon = PackedVector2Array(196, 560, 324, 496, 324, 560, 196, 560)
@@ -123,38 +123,38 @@ one_way_collision = true
 
 [node name="Pinchos" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(436, 560)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Pinchos2" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(500, 560)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Pinchos3" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(564, 560)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Pinchos4" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(628, 560)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Pinchos5" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(692, 560)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Pinchos6" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(756, 560)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Intermitente" parent="Trampas" instance=ExtResource("blink")]
@@ -192,7 +192,7 @@ shape = SubResource("R_1200x40")
 
 [node name="Escalera2" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(1104, 720)
-Length = 400
+Length = 400.0
 
 [node name="Santuario" parent="." instance=ExtResource("savepoint")]
 position = Vector2(600, 920)

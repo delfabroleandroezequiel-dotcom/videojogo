@@ -168,7 +168,7 @@ position = Vector2(1300, -270)
 rotation = 1.5708
 OnTime = 1.0
 OffTime = 1.8
-StartOffset = 0
+StartOffset = 0.0
 
 [node name="Flamethrower" parent="Llamas1"]
 Range = 220

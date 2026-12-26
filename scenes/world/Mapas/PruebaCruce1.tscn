@@ -172,7 +172,7 @@ Target = NodePath("../GranSello")
 
 [node name="EscaleraArriba" parent="." instance=ExtResource("12_ladder")]
 position = Vector2(1300, -280)
-Length = 560
+Length = 560.0
 
 [node name="Visible" type="Node2D" parent="."]
 z_index = -5

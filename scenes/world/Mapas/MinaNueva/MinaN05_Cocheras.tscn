@@ -476,7 +476,7 @@ VisualScale = 1.5
 
 [node name="Escalera2" parent="Objetos" unique_id=2110529061 instance=ExtResource("escalera")]
 position = Vector2(2304, 240)
-Length = 544
+Length = 544.0
 
 [node name="Trampas" type="Node2D" parent="." unique_id=1596377012]
 

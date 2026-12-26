@@ -166,7 +166,7 @@ Height = 40
 
 [node name="EscaleraAtajoColector" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(2370, -590)
-Length = 540
+Length = 540.0
 
 [node name="Suelo" type="ColorRect" parent="Visible"]
 offset_left = -20

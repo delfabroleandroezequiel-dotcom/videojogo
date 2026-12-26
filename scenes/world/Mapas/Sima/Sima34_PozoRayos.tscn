@@ -145,7 +145,7 @@ shape = SubResource("R_160x20")
 
 [node name="Escalera" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(100, 85)
-Length = 430
+Length = 430.0
 
 [node name="Cornisa" type="CollisionShape2D" parent="PlataformasOneWay"]
 position = Vector2(130, 306)
@@ -165,7 +165,7 @@ position = Vector2(200, 760)
 
 [node name="Escalera2" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(20, 535)
-Length = 530
+Length = 530.0
 
 [node name="Cornisa2" type="CollisionShape2D" parent="PlataformasOneWay"]
 position = Vector2(530, 816)
@@ -189,11 +189,11 @@ one_way_collision = true
 
 [node name="Escalera3" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(20, 1460)
-Length = 280
+Length = 280.0
 
 [node name="Escalera4" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(280, 1210)
-Length = 280
+Length = 280.0
 
 [node name="Rayo" parent="Trampas" instance=ExtResource("rayo")]
 position = Vector2(0, 980)

@@ -119,7 +119,7 @@ shape = SubResource("R_160x20")
 
 [node name="Escalera" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(150, 215)
-Length = 690
+Length = 690.0
 
 [node name="Reja" parent="Trampas" instance=ExtResource("closing")]
 position = Vector2(380, 760)
@@ -151,9 +151,9 @@ position = Vector2(1060, 340)
 [node name="Flecha" parent="Trampas" instance=ExtResource("arrow")]
 position = Vector2(640, 20)
 Direction = Vector2(0, 1)
-FireInterval = 1
-StartOffset = 0
-MaxDistance = 540
+FireInterval = 1.0
+StartOffset = 0.0
+MaxDistance = 540.0
 OnlyWhenActivated = true
 VolleyCount = 2
 VolleySpacing = 0.250
@@ -161,9 +161,9 @@ VolleySpacing = 0.250
 [node name="Flecha2" parent="Trampas" instance=ExtResource("arrow")]
 position = Vector2(820, 20)
 Direction = Vector2(0, 1)
-FireInterval = 1
-StartOffset = 0
-MaxDistance = 540
+FireInterval = 1.0
+StartOffset = 0.0
+MaxDistance = 540.0
 OnlyWhenActivated = true
 VolleyCount = 2
 VolleySpacing = 0.250
@@ -171,9 +171,9 @@ VolleySpacing = 0.250
 [node name="Flecha3" parent="Trampas" instance=ExtResource("arrow")]
 position = Vector2(1000, 20)
 Direction = Vector2(0, 1)
-FireInterval = 1
-StartOffset = 0
-MaxDistance = 540
+FireInterval = 1.0
+StartOffset = 0.0
+MaxDistance = 540.0
 OnlyWhenActivated = true
 VolleyCount = 2
 VolleySpacing = 0.250

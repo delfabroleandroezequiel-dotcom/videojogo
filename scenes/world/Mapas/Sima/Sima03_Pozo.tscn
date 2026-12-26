@@ -133,7 +133,7 @@ shape = SubResource("R_160x20")
 
 [node name="Escalera" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(100, 85)
-Length = 430
+Length = 430.0
 
 [node name="Cornisa" type="CollisionShape2D" parent="PlataformasOneWay"]
 position = Vector2(130, 306)
@@ -157,48 +157,48 @@ one_way_collision = true
 
 [node name="Escalera2" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(240, 885)
-Length = 1230
+Length = 1230.0
 
 [node name="PinchosPared" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(470, 712)
 rotation = -1.571
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="PinchosPared2" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(470, 776)
 rotation = -1.571
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="PinchosPared3" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(470, 840)
 rotation = -1.571
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="PinchosPared4" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(10, 1032)
 rotation = 1.571
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="PinchosPared5" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(10, 1096)
 rotation = 1.571
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="PinchosPared6" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(10, 1160)
 rotation = 1.571
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Murcielago" parent="Enemigos" instance=ExtResource("murcielago")]

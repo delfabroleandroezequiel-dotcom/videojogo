@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Mapas/PruebaHacha.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/ProtaEspadonPruebaSpriteFrames.tres" id="2_espadon"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/Espadon_Forjado/MainChar_ExecuteDirect_Espadon.png" id="3_remate"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/Espadon_Forjado/MainChar_ExecuteGround_Espadon.png" id="4_remate_piso"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/MainCharacter(FullPack)/Espadon_Forjado/MainChar_BackDash_Espadon.png" id="5_paso_atras"]
+
+[sub_resource type="RectangleShape2D" id="Golpe_espadon"]
+size = Vector2(85, 84)
+
+[node name="PruebaEspadon" instance=ExtResource("1_base")]
+ScenePath = "res://scenes/world/Mapas/PruebaEspadon.tscn"
+
+[node name="Player" parent="." index="0"]
+AttackHitboxDelay = 0.2
+AttackDuration = 0.35
+AttackAnimDuration = 0.81
+AttackHitboxReach = 59.6
+AttackStaminaCost = 22
+PoiseDamageByAttack = Dictionary[String, float]({
+"air_attack1": 13.0,
+"air_attack2": 13.0,
+"air_attack3": 19.0,
+"air_thrust": 24.0,
+"attack1": 16.0,
+"attack2": 11.0,
+"attack3": 11.0,
+"attack4": 10.0,
+"charged_attack": 56.0,
+"crouch_attack": 16.0,
+"ladder_attack": 13.0,
+"run_attack": 24.0,
+"run_thrust": 29.0
+})
+PoundPoiseDamage = 32.0
+HitStopFreezeDuration = 0.09
+BackstabSheet = ExtResource("3_remate")
+RiposteSheet = ExtResource("4_remate_piso")
+BackDashSheet = ExtResource("5_paso_atras")
+RunThrustHitboxSize = Vector2(123, 48)
+ChargedAttackHitboxSize = Vector2(108, 58)
+ChargedAttackReach = 69.0
+PoundHitboxSize = Vector2(68, 76)
+PoundHitboxReach = 49.0
+UpAttackHitboxSize = Vector2(54, 108)
+UpAttackHitboxReach = 49.0
+AirAttack1TrailTiming = Vector2(0, 0.13)
+AirAttack2TrailTiming = Vector2(0, 0.23)
+AirAttack3TrailTiming = Vector2(0.1, 0.21)
+Attack4TrailTiming = Vector2(0.21, 0.12)
+RunAttackTrailTiming = Vector2(0.22, 0.1)
+CrouchTrailTiming = Vector2(0.14, 0.08)
+SwordArcTrailRadius = 68.0
+SwordSpinRadius = 72.0
+SwordSpinDuration = 0.26
+SwordThrustReach = 88.0
+ChargedTrailPath = PackedVector2Array(29, 93, 35, 69, 56, 40, 107, 0, 152, 16, 179, 52, 177, 94)
+AirAttack1TrailPath = PackedVector2Array(133, 95, 152, 59, 142, 21, 112, 3, 79, 2, 50, 16)
+AirAttack2TrailPath = PackedVector2Array(153, 48, 144, 62, 104, 91, 57, 89, 30, 80, 18, 70)
+AirAttack3TrailPath = PackedVector2Array(18, 63, 37, 39, 87, 14, 127, 11, 153, 39, 156, 62, 144, 87, 134, 96)
+Attack4TrailPath = PackedVector2Array(134, 55, 136, 35, 134, 16, 114, -5, 88, -14, 68, -11)
+RunAttackTrailPath = PackedVector2Array(65, -0, 99, 22, 141, 50, 159, 63, 141, 74, 96, 88, 56, 70)
+LadderAttackTrailPath = PackedVector2Array(65, 41, 79, 11, 102, 6, 134, 27, 164, 57, 161, 88, 139, 96, 128, 96)
+CrouchTrailPath = PackedVector2Array(72, 96, 96, 96, 130, 96, 154, 95, 166, 87)
+PoundLandingTrailPath = PackedVector2Array(104, 30, 133, 45, 148, 71, 148, 89, 130, 96, 99, 96)
+
+[node name="CharacterSprite" parent="Player/Visual" index="0"]
+sprite_frames = ExtResource("2_espadon")
+
+[node name="CollisionShape2D" parent="Player/AttackHitbox" index="0"]
+shape = SubResource("Golpe_espadon")
+
+[node name="Stats" parent="Player" index="0"]
+AttackPower = 22

@@ -171,19 +171,19 @@ z_index = -5
 
 [node name="EscaleraVueltaA" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(140, 390)
-Length = 180
+Length = 180.0
 
 [node name="EscaleraVueltaC" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(1120, 870)
-Length = 180
+Length = 180.0
 
 [node name="EscaleraAtajo" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(980, 1110)
-Length = 340
+Length = 340.0
 
 [node name="EscaleraPozo" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(1220, 1400)
-Length = 280
+Length = 280.0
 
 [node name="TrampillaAtajo" parent="." instance=ExtResource("door")]
 position = Vector2(980, 976)

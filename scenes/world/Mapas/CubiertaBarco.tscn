@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Barco.tscn" id="6_barco"]
 [ext_resource type="Script" uid="uid://xy323prms1ue" path="res://scripts/world/RockingFloor.cs" id="7_rockingfloor"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Barquero.tscn" id="8_barquero"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/ProceduralWater.tscn" id="9_agua"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1015.876, 29)
@@ -29,6 +30,26 @@ CameraLimitBottom = 406
 [node name="Background" type="Sprite2D" parent="." unique_id=900453013]
 z_index = -10
 texture = ExtResource("3_bg")
+
+[node name="AguaAtras" parent="." instance=ExtResource("9_agua")]
+z_index = -5
+position = Vector2(-1000, 136)
+Width = 2000
+Height = 320
+WaveFrequency = 30.0
+WaveSpeed = 0.5
+HasWavyTop = false
+CrestThickness = 1.0
+CrestColor = Color(0.45, 0.78, 0.95, 0.8)
+WaveEdgeAmplitude = 2.0
+WaveEdgeFrequency = 60.0
+Pixelated = true
+PixelBlockSize = 2.0
+Opacity = 0.35
+Harmless = true
+InstantKill = false
+ShallowColor = Color(0.12, 0.42, 0.66, 1)
+DeepColor = Color(0.03, 0.16, 0.36, 1)
 
 [node name="Floor" type="AnimatableBody2D" parent="." unique_id=532937665]
 position = Vector2(0, 191.5)
@@ -61,8 +82,8 @@ position = Vector2(-600, 140)
 
 [node name="ReturnToMarNix" parent="." unique_id=308722348 instance=ExtResource("5_transition")]
 position = Vector2(400, 148)
-TargetScenePath = "res://scenes/world/Mapas/MarNix.tscn"
-TargetSpawnPosition = Vector2(979, 26)
+TargetScenePath = "res://scenes/world/Mapas/MuelleNix/Muelle02_Darsena.tscn"
+TargetSpawnPosition = Vector2(1560, -40)
 RequireInteract = true
 UseStoredReturnPosition = true
 
@@ -72,3 +93,23 @@ scale = Vector2(0.64, 0.64)
 
 [node name="Barquero" parent="." instance=ExtResource("8_barquero")]
 position = Vector2(-200, 180)
+
+[node name="AguaFrente" parent="." instance=ExtResource("9_agua")]
+z_index = 5
+position = Vector2(-1000, 296)
+Width = 2000
+Height = 160
+WaveFrequency = 30.0
+WaveSpeed = 0.5
+HasWavyTop = true
+CrestThickness = 1.0
+CrestColor = Color(0.45, 0.78, 0.95, 0.8)
+WaveEdgeAmplitude = 2.0
+WaveEdgeFrequency = 60.0
+Pixelated = true
+PixelBlockSize = 2.0
+Opacity = 0.72
+Harmless = true
+InstantKill = false
+ShallowColor = Color(0.12, 0.42, 0.66, 1)
+DeepColor = Color(0.03, 0.16, 0.36, 1)

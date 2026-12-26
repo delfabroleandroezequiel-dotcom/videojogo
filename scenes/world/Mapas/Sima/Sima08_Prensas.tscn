@@ -125,7 +125,7 @@ shape = SubResource("R_160x20")
 
 [node name="Escalera" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(150, 145)
-Length = 550
+Length = 550.0
 
 [node name="TechoBajo" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(700, 140)
@@ -202,8 +202,8 @@ shape = SubResource("R_40x330")
 position = Vector2(2120, 400)
 Direction = Vector2(-1, 0)
 FireInterval = 2.400
-StartOffset = 0
-MaxDistance = 420
+StartOffset = 0.0
+MaxDistance = 420.0
 OnlyWhenActivated = false
 VolleyCount = 1
 VolleySpacing = 0.250
@@ -213,7 +213,7 @@ position = Vector2(2120, 352)
 Direction = Vector2(-1, 0)
 FireInterval = 4.800
 StartOffset = 1.200
-MaxDistance = 420
+MaxDistance = 420.0
 OnlyWhenActivated = false
 VolleyCount = 1
 VolleySpacing = 0.250

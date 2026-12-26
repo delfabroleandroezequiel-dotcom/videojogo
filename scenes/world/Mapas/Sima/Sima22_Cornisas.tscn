@@ -145,7 +145,7 @@ shape = SubResource("R_160x20")
 
 [node name="Escalera" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(100, 85)
-Length = 430
+Length = 430.0
 
 [node name="Cornisa" type="CollisionShape2D" parent="PlataformasOneWay"]
 position = Vector2(130, 306)
@@ -189,7 +189,7 @@ rotation = -1.571
 
 [node name="Escalera2" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(20, 835)
-Length = 1130
+Length = 1130.0
 
 [node name="MurcielagoGrande" parent="Enemigos" instance=ExtResource("murcielago_grande")]
 position = Vector2(280, 1150)

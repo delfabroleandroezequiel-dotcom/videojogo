@@ -127,15 +127,15 @@ z_index = -5
 
 [node name="EscaleraArriba" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(120, -270)
-Length = 540
+Length = 540.0
 
 [node name="EscaleraCanalIzq" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(1720, 140)
-Length = 320
+Length = 320.0
 
 [node name="EscaleraCanalDer" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(2280, 140)
-Length = 320
+Length = 320.0
 
 [node name="PinchosCanal" parent="Trampas" instance=ExtResource("spikes")]
 position = Vector2(1760, 300)
@@ -146,7 +146,7 @@ StaggerStep = 0.0
 [node name="Balsa" parent="Trampas" instance=ExtResource("moving")]
 position = Vector2(1750, 8)
 PointBOffset = Vector2(500, 0)
-Speed = 90
+Speed = 90.0
 WaitTimeAtPoints = 0.5
 
 [node name="Compuerta1" parent="Trampas" instance=ExtResource("crusher")]
@@ -210,9 +210,9 @@ StoneColor = Color(0.42, 0.43, 0.48, 1)
 [node name="FlechasCloaca" parent="Trampas" instance=ExtResource("arrow")]
 position = Vector2(2985, -196)
 Direction = Vector2(-1, 0)
-FireInterval = 2
-StartOffset = 0
-MaxDistance = 1400
+FireInterval = 2.0
+StartOffset = 0.0
+MaxDistance = 1400.0
 OnlyWhenActivated = true
 VolleyCount = 4
 VolleySpacing = 0.32

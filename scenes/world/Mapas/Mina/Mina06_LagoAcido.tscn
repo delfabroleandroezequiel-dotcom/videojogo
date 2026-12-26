@@ -242,7 +242,7 @@ Length = 230.0
 [node name="Cuerda2" parent="Objetos" unique_id=1009888663 instance=ExtResource("6_ur0lk")]
 position = Vector2(2110, -140)
 Length = 230.0
-PhaseOffset = 0
+PhaseOffset = 0.0
 
 [node name="Cuerda3" parent="Objetos" unique_id=815251617 instance=ExtResource("6_ur0lk")]
 PhaseOffset = 3.1416
@@ -252,7 +252,7 @@ Length = 230.0
 [node name="Cuerda4" parent="Objetos" unique_id=1406785812 instance=ExtResource("6_ur0lk")]
 position = Vector2(1530, -140)
 Length = 230.0
-PhaseOffset = 0
+PhaseOffset = 0.0
 
 [node name="CuerdaHorizontal" parent="Objetos" unique_id=269145282 instance=ExtResource("7_ae0s8")]
 position = Vector2(440, -20)

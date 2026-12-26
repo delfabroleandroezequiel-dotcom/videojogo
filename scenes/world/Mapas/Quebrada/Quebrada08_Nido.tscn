@@ -177,7 +177,7 @@ ShowFill = true
 
 [node name="Escalera1" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(960, -170)
-Length = 340
+Length = 340.0
 
 [node name="EstalactitaPiso2" parent="Trampas" instance=ExtResource("estalactita")]
 position = Vector2(800, -940)

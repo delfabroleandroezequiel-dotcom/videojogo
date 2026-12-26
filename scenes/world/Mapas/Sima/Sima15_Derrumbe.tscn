@@ -140,7 +140,7 @@ shape = SubResource("R_160x20")
 
 [node name="Escalera" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(100, 85)
-Length = 430
+Length = 430.0
 
 [node name="Cornisa" type="CollisionShape2D" parent="PlataformasOneWay"]
 position = Vector2(150, 306)

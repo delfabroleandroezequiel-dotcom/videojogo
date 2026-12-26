@@ -88,7 +88,7 @@ shape = SubResource("R_1080x40")
 
 [node name="Escalera" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(96, 105)
-Length = 430
+Length = 430.0
 
 [node name="Refugio" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(400, 288)
@@ -126,7 +126,7 @@ shape = SubResource("R_1080x40")
 
 [node name="Escalera2" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(1104, 480)
-Length = 400
+Length = 400.0
 
 [node name="RampaFoso" type="CollisionPolygon2D" parent="Colisiones"]
 polygon = PackedVector2Array(874, 680, 746, 616, 746, 680, 874, 680)
@@ -146,14 +146,14 @@ one_way_collision = true
 
 [node name="Pinchos" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(578, 680)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="Pinchos2" parent="Trampas" instance=ExtResource("spike")]
 position = Vector2(642, 680)
-RetractedDuration = 0
-ExtendedDuration = 100000
+RetractedDuration = 0.0
+ExtendedDuration = 100000.0
 HasFloorCollision = false
 
 [node name="ParedOeste3" type="CollisionShape2D" parent="Colisiones"]
@@ -170,7 +170,7 @@ shape = SubResource("R_1080x40")
 
 [node name="Escalera3" parent="Objetos" instance=ExtResource("ladder")]
 position = Vector2(96, 840)
-Length = 400
+Length = 400.0
 
 [node name="TechoBajo" type="CollisionShape2D" parent="Colisiones"]
 position = Vector2(550, 810)
