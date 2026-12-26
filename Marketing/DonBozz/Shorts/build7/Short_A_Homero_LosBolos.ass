@@ -1,0 +1,19 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Short,Georgia,78,&H00D0E8F6,&H00D0E8F6,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,6,3,8,60,60,330,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.62,Short,,0,0,0,,Homero ya\Nhabía renunciado.
+Dialogue: 0,0:00:01.62,0:00:03.68,Short,,0,0,0,,Trabajaba en los bolos\Ny era feliz.
+Dialogue: 0,0:00:03.68,0:00:04.98,Short,,0,0,0,,Volvió con el jefe\Nque odiaba
+Dialogue: 0,0:00:04.98,0:00:06.10,Short,,0,0,0,,porque venía Maggie.
+Dialogue: 0,0:00:06.10,0:00:07.63,Short,,0,0,0,,Y nosotros\Nnos reíamos
+Dialogue: 0,0:00:07.63,0:00:09.87,Short,,0,0,0,,del peor padre\Nde la tele.

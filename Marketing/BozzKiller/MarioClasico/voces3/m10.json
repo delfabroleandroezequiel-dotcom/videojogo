@@ -1,0 +1,130 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Mario.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Mario.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\voces3\\m10_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\Short10_PesaMenosQueUnaFoto.mp4",
+ "body": 7.4,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 20.0,
+   "mode": "box",
+   "x": 100,
+   "y": 40,
+   "w": 248,
+   "h": 440,
+   "d": 1.44
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 38.5,
+   "mode": "box",
+   "x": 60,
+   "y": 40,
+   "w": 248,
+   "h": 440,
+   "d": 0.86
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 1120.0,
+   "mode": "box",
+   "x": 200,
+   "y": 40,
+   "w": 248,
+   "h": 440,
+   "d": 1.35
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\voces3\\miniatura.mp4",
+   "t": 0,
+   "mode": "still",
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 720,
+   "zoom": 0.06,
+   "pad": true,
+   "padoff": -250,
+   "d": 1.52
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 260.0,
+   "mode": "box",
+   "x": 130,
+   "y": 40,
+   "w": 248,
+   "h": 440,
+   "d": 1.13
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 440.0,
+   "mode": "box",
+   "x": 130,
+   "y": 40,
+   "w": 248,
+   "h": 440,
+   "d": 1.1
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0.0,
+   0.53
+  ],
+  [
+   "SUPER|MARIO BROS",
+   "white,yellow",
+   0.53,
+   1.24
+  ],
+  [
+   "PESA SOLO",
+   "white",
+   1.24,
+   1.75
+  ],
+  [
+   "40|KILOBYTES",
+   "yellow",
+   1.75,
+   3.29
+  ],
+  [
+   "UNA|MINIATURA",
+   "white,yellow",
+   3.29,
+   3.97
+  ],
+  [
+   "DE YOUTUBE",
+   "white",
+   3.97,
+   4.43
+  ],
+  [
+   "PUEDE PESAR",
+   "white",
+   4.43,
+   4.96
+  ],
+  [
+   "50 VECES|MAS",
+   "yellow",
+   4.96,
+   6.1
+  ],
+  [
+   "QUE EL JUEGO|ENTERO",
+   "white,yellow",
+   6.1,
+   7.2
+  ]
+ ]
+}

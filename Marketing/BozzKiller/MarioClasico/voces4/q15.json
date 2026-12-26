@@ -1,0 +1,119 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Mario.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Mario.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\voces4\\q15_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\Short15_HermanoMartillo.mp4",
+ "body": 7.8,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 261.4,
+   "mode": "box",
+   "x": 1000,
+   "y": 120,
+   "w": 535,
+   "h": 951,
+   "d": 2.27
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 263.4,
+   "mode": "box",
+   "x": 1180,
+   "y": 300,
+   "w": 355,
+   "h": 631,
+   "d": 1.28
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 263.3,
+   "mode": "fit",
+   "x": 385,
+   "y": 0,
+   "w": 1150,
+   "h": 1080,
+   "off": -250,
+   "d": 1.84
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 265.45,
+   "mode": "box",
+   "x": 950,
+   "y": 120,
+   "w": 535,
+   "h": 951,
+   "d": 1.21
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 266.6,
+   "mode": "fit",
+   "x": 385,
+   "y": 430,
+   "w": 800,
+   "h": 650,
+   "off": -250,
+   "d": 1.2
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0.0,
+   0.575
+  ],
+  [
+   "EL HERMANO|MARTILLO",
+   "white,yellow",
+   0.575,
+   1.454
+  ],
+  [
+   "DE|MARIO BROS",
+   "white",
+   1.454,
+   2.073
+  ],
+  [
+   "TIENE POCA|PACIENCIA",
+   "white,yellow",
+   2.073,
+   3.342
+  ],
+  [
+   "SI TE QUEDAS|ESPERANDO",
+   "white",
+   3.342,
+   4.297
+  ],
+  [
+   "CASI|UN MINUTO",
+   "white,yellow",
+   4.297,
+   5.187
+  ],
+  [
+   "BAJA DE LOS|LADRILLOS",
+   "white,yellow",
+   5.187,
+   6.336
+  ],
+  [
+   "Y SALE A",
+   "white",
+   6.336,
+   6.749
+  ],
+  [
+   "PERSEGUIRTE",
+   "yellow",
+   6.749,
+   7.636
+  ]
+ ]
+}

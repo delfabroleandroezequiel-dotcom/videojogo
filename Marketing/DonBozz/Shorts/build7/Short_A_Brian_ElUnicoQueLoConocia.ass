@@ -1,0 +1,19 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Short,Georgia,78,&H00D0E8F6,&H00D0E8F6,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,6,3,8,60,60,330,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.38,Short,,0,0,0,,Todos querían\Na Dexter,
+Dialogue: 0,0:00:01.38,0:00:03.22,Short,,0,0,0,,pero nadie sabía\Nquién era.
+Dialogue: 0,0:00:03.22,0:00:04.92,Short,,0,0,0,,El único que lo quiso\Nsin máscara
+Dialogue: 0,0:00:04.92,0:00:05.92,Short,,0,0,0,,fue Brian.
+Dialogue: 0,0:00:05.92,0:00:07.13,Short,,0,0,0,,Y Dexter lo mató…
+Dialogue: 0,0:00:07.13,0:00:09.62,Short,,0,0,0,,para poder\Nseguir fingiendo.

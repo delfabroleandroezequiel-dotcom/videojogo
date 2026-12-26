@@ -1,0 +1,128 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Cuphead.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Cuphead.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\voces8\\c39_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\Short39_SallyKefka.mp4",
+ "body": 7.1,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\8PFg7zrFz34\\fuente1080.mp4",
+   "t": 348.6,
+   "mode": "box",
+   "x": 140,
+   "y": 0,
+   "w": 600,
+   "h": 1066,
+   "d": 2.5
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\8PFg7zrFz34\\fuente1080.mp4",
+   "t": 351.3,
+   "mode": "fit",
+   "x": 140,
+   "y": 0,
+   "w": 1640,
+   "h": 1080,
+   "off": -250,
+   "d": 1.15
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\8PFg7zrFz34\\fuente1080.mp4",
+   "t": 354.0,
+   "mode": "still",
+   "x": 640,
+   "y": 165,
+   "w": 330,
+   "h": 587,
+   "zoom": 0.12,
+   "d": 1.05
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\8PFg7zrFz34\\fuente1080.mp4",
+   "t": 354.0,
+   "mode": "still",
+   "x": 290,
+   "y": 165,
+   "w": 1340,
+   "h": 750,
+   "zoom": 0.06,
+   "pad": true,
+   "padoff": -250,
+   "d": 1.22
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\8PFg7zrFz34\\fuente1080.mp4",
+   "t": 352.0,
+   "mode": "box",
+   "x": 140,
+   "y": 0,
+   "w": 560,
+   "h": 995,
+   "d": 1.18
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0.0,
+   0.57
+  ],
+  [
+   "SALLY",
+   "yellow",
+   0.57,
+   1.09
+  ],
+  [
+   "LA ACTRIZ|DE CUPHEAD",
+   "white,yellow",
+   1.09,
+   2.14
+  ],
+  [
+   "EN SU|TERCERA FASE",
+   "white,yellow",
+   2.14,
+   3.07
+  ],
+  [
+   "SE PARECE A",
+   "white",
+   3.07,
+   3.52
+  ],
+  [
+   "KEFKA",
+   "yellow",
+   3.52,
+   4.03
+  ],
+  [
+   "EL VILLANO DE",
+   "white",
+   4.03,
+   4.62
+  ],
+  [
+   "FINAL|FANTASY 6",
+   "white,yellow",
+   4.62,
+   5.77
+  ],
+  [
+   "HASTA TIENE",
+   "white",
+   5.77,
+   6.21
+  ],
+  [
+   "LAS ALAS",
+   "yellow",
+   6.21,
+   6.83
+  ]
+ ]
+}

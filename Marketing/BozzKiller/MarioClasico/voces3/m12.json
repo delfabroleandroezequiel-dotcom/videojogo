@@ -1,0 +1,118 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Mario.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Mario.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\voces3\\m12_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\Short12_SaltarBandera.mp4",
+ "body": 6.95,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 317.7,
+   "mode": "box",
+   "x": 130,
+   "y": 40,
+   "w": 248,
+   "h": 440,
+   "d": 1.59
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 283.9,
+   "mode": "fit",
+   "x": 385,
+   "y": 0,
+   "w": 1155,
+   "h": 1080,
+   "off": -250,
+   "d": 0.81
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 285.0,
+   "mode": "box",
+   "x": 480,
+   "y": 100,
+   "w": 540,
+   "h": 960,
+   "d": 1.1
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 287.0,
+   "mode": "box",
+   "x": 640,
+   "y": 120,
+   "w": 540,
+   "h": 960,
+   "d": 1.75
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 288.7,
+   "mode": "box",
+   "x": 640,
+   "y": 120,
+   "w": 540,
+   "h": 960,
+   "d": 1.7
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0.0,
+   0.615
+  ],
+  [
+   "EN|MARIO BROS",
+   "white,yellow",
+   0.615,
+   1.385
+  ],
+  [
+   "HAY UN TRUCO",
+   "white",
+   1.385,
+   2.0
+  ],
+  [
+   "PARA SALTAR|LA BANDERA",
+   "white,yellow",
+   2.0,
+   3.302
+  ],
+  [
+   "PERO MARIO",
+   "white",
+   3.302,
+   3.833
+  ],
+  [
+   "QUEDA|CORRIENDO",
+   "white,yellow",
+   3.833,
+   4.438
+  ],
+  [
+   "PARA SIEMPRE",
+   "yellow",
+   4.438,
+   5.219
+  ],
+  [
+   "HASTA QUE",
+   "white",
+   5.219,
+   5.594
+  ],
+  [
+   "SE ACABA|EL TIEMPO",
+   "white,yellow",
+   5.594,
+   6.677
+  ]
+ ]
+}

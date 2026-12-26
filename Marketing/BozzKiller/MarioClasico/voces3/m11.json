@@ -1,0 +1,117 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Mario.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Mario.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\voces3\\m11_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\Short11_DosMillones.mp4",
+ "body": 6.95,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 60.0,
+   "mode": "box",
+   "x": 130,
+   "y": 40,
+   "w": 248,
+   "h": 440,
+   "d": 0.96
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 541.0,
+   "mode": "still",
+   "x": 830,
+   "y": 90,
+   "w": 510,
+   "h": 740,
+   "zoom": 0.12,
+   "d": 1.92
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 542.5,
+   "mode": "still",
+   "x": 450,
+   "y": 60,
+   "w": 1010,
+   "h": 960,
+   "zoom": 0.05,
+   "pad": true,
+   "padoff": -420,
+   "d": 1.44
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 542.5,
+   "mode": "still",
+   "x": 440,
+   "y": 150,
+   "w": 350,
+   "h": 622,
+   "zoom": 0.12,
+   "d": 1.14
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 1131.0,
+   "mode": "still",
+   "x": 190,
+   "y": 40,
+   "w": 248,
+   "h": 440,
+   "zoom": 0.12,
+   "d": 1.49
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0.0,
+   0.588
+  ],
+  [
+   "UNA COPIA|SELLADA",
+   "white,yellow",
+   0.588,
+   1.526
+  ],
+  [
+   "DE|MARIO BROS",
+   "white,yellow",
+   1.526,
+   2.175
+  ],
+  [
+   "SE VENDIO POR",
+   "white",
+   2.175,
+   2.784
+  ],
+  [
+   "2 MILLONES|DE DOLARES",
+   "yellow",
+   2.784,
+   3.979
+  ],
+  [
+   "EN 2021",
+   "white",
+   3.979,
+   5.247
+  ],
+  [
+   "Y LA TUYA",
+   "white",
+   5.247,
+   5.742
+  ],
+  [
+   "LA TIRO|TU MAMA",
+   "white,yellow",
+   5.742,
+   6.66
+  ]
+ ]
+}

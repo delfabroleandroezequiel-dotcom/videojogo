@@ -1,0 +1,128 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Mario.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Mario.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\voces3\\m13_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\Short13_NivelesRepetidos.mp4",
+ "body": 7.7,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 440.0,
+   "mode": "box",
+   "x": 130,
+   "y": 40,
+   "w": 248,
+   "h": 440,
+   "d": 1.67
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 1106.5,
+   "mode": "box",
+   "x": 130,
+   "y": 40,
+   "w": 248,
+   "h": 440,
+   "d": 2.0
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 1108.0,
+   "mode": "box",
+   "x": 130,
+   "y": 40,
+   "w": 248,
+   "h": 440,
+   "d": 1.28
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 232.8,
+   "mode": "box",
+   "x": 680,
+   "y": 100,
+   "w": 540,
+   "h": 960,
+   "d": 1.0
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 1109.5,
+   "mode": "box",
+   "x": 130,
+   "y": 40,
+   "w": 248,
+   "h": 440,
+   "d": 0.69
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 238.0,
+   "mode": "fit",
+   "x": 200,
+   "y": 555,
+   "w": 1520,
+   "h": 490,
+   "off": -250,
+   "d": 1.06
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0.0,
+   0.67
+  ],
+  [
+   "MARIO BROS",
+   "white",
+   0.67,
+   1.22
+  ],
+  [
+   "TIENE NIVELES|REPETIDOS",
+   "white,yellow",
+   1.22,
+   2.84
+  ],
+  [
+   "EL CASTILLO",
+   "white",
+   2.84,
+   3.47
+  ],
+  [
+   "5-4",
+   "yellow",
+   3.47,
+   4.12
+  ],
+  [
+   "ES EL MISMO",
+   "white",
+   4.12,
+   4.65
+  ],
+  [
+   "QUE EL 2-4",
+   "yellow",
+   4.65,
+   5.53
+  ],
+  [
+   "PERO CON|MAS FUEGO",
+   "white,yellow",
+   5.53,
+   6.44
+  ],
+  [
+   "COPIAR|Y PEGAR",
+   "white,yellow",
+   6.44,
+   7.48
+  ]
+ ]
+}

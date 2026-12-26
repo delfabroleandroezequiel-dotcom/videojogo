@@ -1,0 +1,124 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Silksong.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Silksong.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Silksong\\voces\\k5_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Silksong\\Short05_TrobbioFinge.mp4",
+ "body": 7.0,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\FHOds2x3q4o\\fuente.mp4",
+   "t": 525.0,
+   "mode": "fit",
+   "x": 400,
+   "y": 390,
+   "w": 740,
+   "h": 690,
+   "off": -250,
+   "d": 1.71
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\FHOds2x3q4o\\fuente.mp4",
+   "t": 526.0,
+   "mode": "fit",
+   "x": 480,
+   "y": 440,
+   "w": 620,
+   "h": 620,
+   "off": -250,
+   "d": 1.44
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\FHOds2x3q4o\\fuente.mp4",
+   "t": 526.95,
+   "mode": "fit",
+   "x": 440,
+   "y": 450,
+   "w": 620,
+   "h": 620,
+   "off": -250,
+   "d": 0.96
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\FHOds2x3q4o\\fuente.mp4",
+   "t": 529.9,
+   "mode": "fit",
+   "x": 1300,
+   "y": 440,
+   "w": 620,
+   "h": 620,
+   "off": -250,
+   "d": 1.25
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\FHOds2x3q4o\\fuente.mp4",
+   "t": 536.3,
+   "mode": "still",
+   "x": 1280,
+   "y": 450,
+   "w": 620,
+   "h": 620,
+   "zoom": 0.15,
+   "pad": true,
+   "padoff": -250,
+   "d": 1.64
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0.0,
+   0.594
+  ],
+  [
+   "TROBBIO",
+   "yellow",
+   0.594,
+   1.115
+  ],
+  [
+   "EL JEFE MAS|DRAMATICO",
+   "white,yellow",
+   1.115,
+   2.177
+  ],
+  [
+   "DE SILKSONG",
+   "white",
+   2.177,
+   2.948
+  ],
+  [
+   "NO MUERE",
+   "yellow",
+   2.948,
+   3.354
+  ],
+  [
+   "CUANDO|LO VENCES",
+   "white",
+   3.354,
+   4.198
+  ],
+  [
+   "SE HACE|EL MUERTO",
+   "white,yellow",
+   4.198,
+   5.115
+  ],
+  [
+   "Y ESPIA",
+   "yellow",
+   5.115,
+   5.573
+  ],
+  [
+   "A VER SI YA|TE FUISTE",
+   "white",
+   5.573,
+   6.729
+  ]
+ ]
+}

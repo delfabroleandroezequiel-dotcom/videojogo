@@ -1,0 +1,123 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Mario.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Mario.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\voces4\\q17_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\Short17_KoopaCaminaEnElAire.mp4",
+ "body": 7.25,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 319.5,
+   "mode": "box",
+   "x": 600,
+   "y": 100,
+   "w": 540,
+   "h": 960,
+   "d": 2.2
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 319.5,
+   "mode": "still",
+   "x": 862,
+   "y": 340,
+   "w": 292,
+   "h": 520,
+   "zoom": 0.12,
+   "d": 1.46
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 323.0,
+   "mode": "still",
+   "x": 450,
+   "y": 520,
+   "w": 700,
+   "h": 560,
+   "zoom": 0.2,
+   "pad": true,
+   "padoff": -250,
+   "d": 1.14
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 327.3,
+   "mode": "fit",
+   "x": 450,
+   "y": 520,
+   "w": 700,
+   "h": 560,
+   "off": -250,
+   "d": 1.23
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 328.7,
+   "mode": "fit",
+   "x": 450,
+   "y": 520,
+   "w": 700,
+   "h": 560,
+   "off": -250,
+   "d": 1.22
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0.0,
+   0.592
+  ],
+  [
+   "SI PISAS|DOS VECES",
+   "white,yellow",
+   0.592,
+   1.44
+  ],
+  [
+   "EN EL AIRE",
+   "white",
+   1.44,
+   2.009
+  ],
+  [
+   "A UN KOOPA|ROJO",
+   "white,yellow",
+   2.009,
+   2.786
+  ],
+  [
+   "CON ALAS",
+   "yellow",
+   2.786,
+   3.46
+  ],
+  [
+   "QUEDA|FLOTANDO",
+   "white,yellow",
+   3.46,
+   4.342
+  ],
+  [
+   "Y CUANDO SALE",
+   "white",
+   4.342,
+   4.981
+  ],
+  [
+   "DEL|CAPARAZON",
+   "white,yellow",
+   4.981,
+   5.828
+  ],
+  [
+   "CAMINA|POR EL AIRE",
+   "white,yellow",
+   5.828,
+   6.96
+  ]
+ ]
+}

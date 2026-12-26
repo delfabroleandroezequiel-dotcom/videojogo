@@ -1,0 +1,17 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Short,Georgia,78,&H00D0E8F6,&H00D0E8F6,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,6,3,8,60,60,330,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.85,Short,,0,0,0,,Todos escondemos\Nuna parte nuestra
+Dialogue: 0,0:00:01.85,0:00:04.52,Short,,0,0,0,,y pensamos que en casa\Nnadie la nota.
+Dialogue: 0,0:00:04.52,0:00:05.72,Short,,0,0,0,,La notan.
+Dialogue: 0,0:00:05.72,0:00:08.52,Short,,0,0,0,,Solo que nadie se anima\Na decírtelo.

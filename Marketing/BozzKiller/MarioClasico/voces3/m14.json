@@ -1,0 +1,102 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Mario.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Mario.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\voces3\\m14_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\Short14_TresPiernas.mp4",
+ "body": 6.9,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 340.0,
+   "mode": "box",
+   "x": 130,
+   "y": 40,
+   "w": 248,
+   "h": 440,
+   "d": 2.11
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+   "t": 360.0,
+   "mode": "box",
+   "x": 130,
+   "y": 40,
+   "w": 248,
+   "h": 440,
+   "d": 1.71
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 370.5,
+   "mode": "box",
+   "x": 640,
+   "y": 120,
+   "w": 540,
+   "h": 960,
+   "d": 1.4
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 365.6,
+   "mode": "still",
+   "x": 712,
+   "y": 130,
+   "w": 490,
+   "h": 871,
+   "zoom": 0.12,
+   "d": 1.68
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0.0,
+   0.553
+  ],
+  [
+   "CON UN CONTROL|ESPECIAL",
+   "white,yellow",
+   0.553,
+   1.915
+  ],
+  [
+   "SI APRIETAS",
+   "white",
+   1.915,
+   2.532
+  ],
+  [
+   "IZQUIERDA|Y DERECHA",
+   "yellow",
+   2.532,
+   3.468
+  ],
+  [
+   "A LA VEZ",
+   "white",
+   3.468,
+   3.787
+  ],
+  [
+   "BAJO EL AGUA",
+   "white",
+   3.787,
+   4.606
+  ],
+  [
+   "A MARIO|LE SALEN",
+   "white",
+   4.606,
+   5.415
+  ],
+  [
+   "TRES|PIERNAS",
+   "yellow",
+   5.415,
+   6.468
+  ]
+ ]
+}

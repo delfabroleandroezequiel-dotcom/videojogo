@@ -1,0 +1,112 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Cuphead.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Cuphead.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\voces8\\c40_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\Short40_PolenYoshi.mp4",
+ "body": 7.05,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 722.6,
+   "mode": "box",
+   "x": 1250,
+   "y": 100,
+   "w": 551,
+   "h": 980,
+   "d": 1.5
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 725.35,
+   "mode": "fit",
+   "x": 240,
+   "y": 0,
+   "w": 1680,
+   "h": 1080,
+   "off": -250,
+   "d": 1.42
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 726.85,
+   "mode": "box",
+   "x": 400,
+   "y": 280,
+   "w": 450,
+   "h": 800,
+   "d": 1.28
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 729.0,
+   "mode": "box",
+   "x": 1300,
+   "y": 100,
+   "w": 551,
+   "h": 980,
+   "d": 0.95
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 731.05,
+   "mode": "box",
+   "x": 560,
+   "y": 20,
+   "w": 590,
+   "h": 1049,
+   "d": 1.9
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0.0,
+   0.52
+  ],
+  [
+   "EN CUPHEAD",
+   "yellow",
+   0.52,
+   1.28
+  ],
+  [
+   "SI TOCAS",
+   "white",
+   1.28,
+   1.75
+  ],
+  [
+   "EL POLEN|DE LA FLOR",
+   "yellow,white",
+   1.75,
+   2.81
+  ],
+  [
+   "LA PANTALLA|SE MAREA",
+   "white,yellow",
+   2.81,
+   4.11
+  ],
+  [
+   "ES UN|HOMENAJE",
+   "white",
+   4.11,
+   4.88
+  ],
+  [
+   "A LAS|PELUSAS",
+   "white,yellow",
+   4.88,
+   5.43
+  ],
+  [
+   "DE YOSHIS|ISLAND",
+   "yellow",
+   5.43,
+   6.73
+  ]
+ ]
+}

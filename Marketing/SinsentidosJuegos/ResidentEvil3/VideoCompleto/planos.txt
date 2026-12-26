@@ -1,0 +1,491 @@
+# Planos del video completo.
+# P parte.parrafo          = parrafo del guion (en orden)
+#   > inicio [| ROTULO]     = primer plano del parrafo
+#   palabras > inicio       = cambia de plano cuando la voz dice esas palabras
+#   palabras >> J ini dur   = antes de esas palabras, la voz para y habla el juego
+# J ini dur                 = escena del juego con su sonido, entre parrafos
+# F = cuadro quieto, Z = cuadro quieto con zoom
+# PLACA dur = "Inspector Bozz presenta". MUS desde hasta = musica de fondo entre esos parrafos.
+MUS 1.1 1.10
+MUS 2.2 2.9
+MUS 3.5 3.7
+MUS 3.11 3.14
+MUS 4.5 4.9
+MUS 4.17 4.19
+MUS 5.7 5.8
+MUS 5.12 5.14
+MUS 6.8 6.13
+P 1.1
+> 2:19.6
+Ya sé que si > 31:42.5
+duraría > 31:57
+Pero hoy > F0:36.3
+PLACA 2.4
+P 1.2
+> 0:44.5
+Umbrella creó > 0:54.5 | UMBRELLA
+Y la ciudad > 1:46.5
+Bueno un error > 1:53.5
+P 1.3
+> 2:04.2
+J 2:09 7
+P 1.4
+> 1:04.6 | JILL
+Ya se había > 1:12
+En su diario > F2:33:50
+que otro lo iba > F2:34:05
+que ella decidió > F2:34:07
+En esta ciudad > 3:21
+Bueno cada uno > 3:31
+P 1.5
+> 3:25.5
+Casco > 10:34
+Se vistió > 28:10.5
+P 1.6
+> 4:25 | DARIO
+Jill le dice > 4:35.5
+Y Dario prefiere > 4:41.5
+J 4:46.4 7.0
+P 1.7
+> 4:54.3
+Más tarde > 1:03:13
+Ahí cuenta > F1:03:23.5
+Y en la última > F1:03:25.3
+P 1.8
+> F4:48
+Escribiste un diario > F1:03:18.5
+De cuatro páginas > F1:03:21.5
+Bueno autoestima > 4:51
+P 1.9
+> 10:22 | BRAD
+Brad está herido > 10:27
+Qué cosa > 10:45
+No Brad > F10:47
+Lo único que > 10:39
+J 10:45 9.2
+P 1.10
+> 10:50
+Y se va > 10:51.6
+Con algo > 10:53.2
+P 1.11
+> 14:11
+J 14:11.5 21.6
+P 1.12
+> 14:17.8 | NEMESIS
+Es enorme > 14:20
+corre y más > 1:11:24
+adelante hasta > 1:33:00
+Acuérdense > F14:32.4
+Porque después > Z1:33:01.3
+P 1.13
+> 15:51.8
+P 1.14
+> 15:31.2
+Hay un mensaje > 15:33
+la llave de la oficina > F15:36.8
+Y abajo > F15:37.5
+Te dicen > 15:38.2
+En la entrada > 15:40
+P 1.15
+> F18:54.6
+Tiene miedo > F18:56
+se calma > F19:00
+Y entonces > F19:02
+P 1.16
+> 58:40
+Quién convocó > F19:02
+Punto uno > 1:54
+Punto dos > 16:49.2
+Y lo peor > 16:12
+P 2.1
+> 20:50
+Es un soldado > 20:55
+J 21:02.2 5
+P 2.2
+> F18:53
+Ella guarda > F18:49
+Cruza media ciudad > 3:33
+abre otro baúl > 1:30:57.6
+y está la escopeta > F1:31:32.5
+Jill inventaste > 2:21:57
+P 2.3
+> F1:18:10.45
+Cómo se juega > F1:18:12.4
+Jill tiene > F1:18:15
+Adentro del juego > 1:18:08
+P 2.4
+> 31:53
+Y con qué > 31:56.6
+Alguien se robó > F32:00
+P 2.5
+> 16:35
+Y encontró > F16:46
+Y qué hicieron > F16:47
+P 2.6
+> 29:43.2
+Que se está > 30:14.4
+Y Jill entra > 30:17.2
+a buscar una > 30:38.8
+P 2.7
+> 31:53.6
+Imaginate > F31:58.2
+Hola Marta > F31:58
+Trajiste > F31:59.5
+No Marta > F30:39
+P 2.8
+> 30:47
+Hay una foto > F29:52
+Primicia > F29:57
+Y es la cara > F29:55
+Con qué cámara > ZC29:55
+Fue su mejor > 30:43
+P 2.9
+> 26:07
+Le da las gracias > F26:15
+Y que por sus > F26:19
+Una estatua de él > 43:08
+Ah y cuenta > F26:19
+Acuérdense > F47:17.5
+Y de los tranvías > 34:50
+P 2.10
+> 26:54 | CARLOS
+Trabaja para > 26:58
+Dice que vinieron > 27:06
+J 28:06.5 9.7
+P 2.11
+> 1:38.5
+Y cómo le fue > 35:52
+Mikhail > 35:27.5 | MIKHAIL
+Y Nicholai > 36:39 | NICHOLAI
+J 36:14 17
+P 2.12
+> 1:17:13
+Y cómo van > 36:32.5
+Que está roto > 34:29.8
+P 2.13
+> 40:12
+el plan depende > 34:50
+A Carlos le > 36:43
+J 36:46.2 7.6
+P 2.14
+> 34:29.8
+Tranquilos > F34:32
+Dice que son > F34:34
+Siempre Salvo > 34:51
+P 2.15
+> 35:44
+No Jill > 35:01
+P 3.1
+> 24:12.8
+Hay un auto > F24:16.4
+Ella agarra > F24:18.45
+Acuérdense de ese > F24:15.5
+P 3.2
+> 39:21
+Pero guardado > 40:28
+Mientras tanto > 40:12
+J 40:12 11
+P 3.3
+> 40:29.2
+Rompé la puerta > 40:48
+Tenés una > F1:31:32.5
+P 3.4
+> 41:10.5
+J 41:53.8 12.8
+P 3.5
+> 48:21
+necesita una batería > 48:33.6
+Dónde vimos > F24:15.5
+Cargándose > F24:16.4
+Estuviste > 24:20
+Te llevaste > F24:18.45
+P 3.6
+> 43:08
+Hay que agarrar > 43:12
+La fuente te > 46:22
+una brújula > 46:26
+La brújula se la > 47:17
+La estatua gira > 47:20.7
+Y adentro >> J 47:21.5 3.3
+una batería de auto > 47:26
+P 3.7
+> 47:22
+inauguración > 46:24
+Cortaron la cinta > F26:18
+vecinos queda > F47:17.5
+Era ingeniero > F26:19
+P 3.8
+> 48:33.6
+Con el ascensor > 48:37
+que está encerrado > 49:44
+Y al aceite > F58:24
+En la oficina > 56:02
+P 3.9
+> 56:04.4
+Dice que se > 56:10
+J 56:15.8 10.4
+P 3.10
+> F56:17
+Con este hombre > 36:43
+P 3.11
+> 57:44
+Puerta blindada > 57:08.4
+Y hay un informe > F56:35
+Dice textual > F56:42.45
+P 3.12
+> F56:42.45
+Y la cambian > 57:09.2
+A ver >> J 56:59.8 5
+y cuál > 57:12
+P 3.13
+> 57:14
+Lo están pasando > 57:01
+Es como si > F57:04
+Esta es la gente > 57:28
+P 3.14
+> F58:24
+Cuál es la dosis > F57:04
+P 3.15
+> 1:11:56
+Se abre el piso > 1:12:15
+y la ataca >> J 1:12:27 5
+Porque era una > 1:12:36
+P 3.16
+> F1:14:21.3
+Mil novecientos > F34:34
+El mecánico > 1:15:15
+P 4.1
+> 1:14:38
+Pero a mitad > 1:15:05
+J 1:15:45.5 28
+P 4.2
+> 1:15:48
+Me gusta pensar > F1:15:49.5
+Mikhail malherido > 1:15:38
+P 4.3
+> 1:15:59
+Acuérdense > 35:10
+P 4.4
+> 1:16:19.7
+J 1:16:20 7
+P 4.5
+> 1:17:16.3
+Se acuerdan de > 20:58
+Jill encuentra > F1:21:08
+Dice que en > F1:21:10
+Primero la > 36:09
+Y dice que para > F1:21:14.4
+P 4.6
+> 56:27
+Che y si > F21:03
+No no no > 1:32:33
+Y le dieron > F36:43
+P 4.7
+> 1:32:00.4
+Para conseguirlo > 1:25:00
+moviendo seis > 1:25:12
+Y después hay que > 1:28:57.6
+P 4.8
+> 2:12
+Saltaste de > 1:38.7
+La ciudad llena > 1:54
+y vos en puntas > 1:25:20
+P 4.9
+> 1:28:22
+con su diario > F1:28:26.45
+Cuenta que > F1:28:30.45
+A los que venían > F28:08
+Es el primer > 1:28:39.6
+P 4.10
+> 1:32:02
+Suena la campana > 1:32:31.9
+J 1:32:34 19.6
+P 4.11
+> F1:32:52
+y mandó al que > 1:33:00
+Dos oficinas > 56:02
+Y nadie se > 57:08
+P 4.12
+> 1:34:00
+Pelean > 1:34:16
+y se desmaya > 1:34:45
+Carlos la encuentra >> J 1:35:04.6 6.8
+la acuesta en > 1:35:33
+Y le dice que > 1:35:46.6
+J 1:36:06.6 7
+P 4.13
+> 1:35:59
+Pero Carlos > F1:36:10
+Dejá de mirarla > ZA1:36:10
+A ver a cuánto > 1:36:14
+R 1:36:41 1:38:41 5.5
+P 4.14
+> 1:38:35.5
+P 4.15
+> 1:39:03
+En su diario > F1:39:55
+y que ojalá > F1:39:59.45
+Pobre hombre > 1:39:51
+P 4.16
+> 1:46:45
+P 4.17
+> 1:44:59
+Con manual > F1:45:02
+Nadie bajó > 1:45:09
+doctor qué > 1:45:30
+P 4.18
+> F1:45:03
+Umbrella tenía > F1:46:10
+Y mandó soldados > 2:12
+Mandá frasquitos > F1:46:10
+P 4.19
+> 1:40:22
+Carlos encuentra > F1:40:14
+Y el ascensor > 1:40:27
+Es el mismo > F57:03
+P 5.1
+> F1:45:07
+fabrica una > 1:45:33
+Seis años > F1:46:10
+P 5.2
+> 1:47:10
+Alguien había > F1:47:51
+Y adentro queda > 1:45:09
+J 1:47:51.5 13.8
+P 5.3
+> 1:49:41
+Y Nemesis > 14:20
+P 5.4
+> F1:33:01.3
+Desmayada > 1:35:34
+Rompés paredes > 14:15.5
+Es tu único > F14:32.4
+P 5.5
+> 1:33:00
+Un monstruo > F1:33:01.3
+J 1:50:01.4 6.6
+P 5.6
+> F1:50:03
+Tiene unas cosas > 1:50:14
+Carlos Qué cosas > F1:50:14
+Recién se > 1:50:18
+Y ya en la puerta >> J 1:50:19.6 9
+se acuerda > 1:50:30
+P 5.7
+> 1:57:15.4
+Esta es para > F1:57:10
+Dice que hay > F1:57:11
+y no llevar > F1:57:13
+Lo dice en > 1:57:08
+P 5.8
+> 2:02:54
+prende la > 2:03:06
+rompe la > 2:03:21
+y pasa por > F2:03:35
+Del otro lado > 2:04:15.2
+Una radio >> J 2:04:25 9
+Una radio > 2:04:18
+El campanario era > 1:32:32.6
+P 5.9
+> 2:04:42.5
+Y qué hace > F2:04:50
+J 2:04:56 26.6
+P 5.10
+> F2:05:02
+Ah Entonces > 1:20:10
+Por eso el > F1:21:14.4
+El helicóptero vino > 1:32:35
+P 5.11
+> 2:05:23
+No le hizo >> J 2:05:26 5
+Quería charlar > F2:04:50
+P 5.12
+> 2:10:09.4
+tiene su manual > F2:21:49
+Y no era > 2:10:29
+P 5.13
+> F2:16:39
+El primer día > F2:16:41
+A las semanas > F2:16:45
+Lo arreglaron > 2:16:38
+Y adivinen >> J 2:25:04.5 6.5
+dónde queda > 2:25:12
+Con Nemesis > 2:25:37
+P 5.14
+> 2:10:46
+Y para abrirla > 2:10:57.6
+Del agua > 2:11:15.8
+Los únicos > 2:13:44
+P 5.15
+> F2:13:05
+Y recién ahí > 2:13:56
+Pero el agua >> J 2:13:59.6 14
+Pero el agua > F2:13:05
+P 6.1
+> 2:31:05
+J 2:30:56.8 8.3
+P 6.2
+> 2:04:43
+Jill le tira > 2:31:08
+Y recién ahí >> J 2:31:19.6 7.5
+Y recién ahí > 2:31:36
+J 2:31:43.4 5.6
+P 6.3
+> F2:31:24
+P 6.4
+> 1:15:56
+Lo volaron > 1:16:11.2
+le dispararon > 2:25:52
+y en la fábrica >> J 2:26:38 7
+y en la fábrica > 2:26:46
+Y vuelve > 2:35:22
+Es el único > 2:35:27
+P 6.5
+> 2:36:12
+Jill lo prende > 2:34:42
+J 2:34:43.6 7.4
+P 6.6
+> F47:26.45
+Son tres > 2:35:44
+y Nemesis atrás > 2:35:24
+Por lo menos > F47:24.45
+J 2:37:07.5 10
+P 6.7
+> 2:37:59
+Persiguió >> J 2:38:04.4 7
+Persiguió > 1:11:24
+Y la única > 1:35:34
+esperó afuera > F1:33:01.3
+J 2:38:50 11
+P 6.8
+> 2:39:21
+Nadie tocó una > 1:32:32
+Nadie afinó > 1:25:20
+Vino solo > 2:39:22.5
+Alguien en esa > F36:46
+J 2:39:49.8 21.5
+P 6.9
+> 2:40:02
+Con la municipalidad > F31:53.8
+la esmeralda > F30:39
+la estatua del > 47:17
+y el auto con > F24:15.5
+P 6.10
+> 2:40:26
+Que hay más > F2:40:58
+Y que acompañan >> J 2:40:50.5 13.5
+Los bombardearon > F2:40:01.5
+Es como que > F2:41:03
+P 6.11
+> 1:45:10
+La que un > F1:46:10
+Se ve que > 56:27
+P 6.12
+> 2:40:09
+Una policía > 28:10.5
+Un diario > F1:03:18.5
+novelista > F1:03:25.3
+P 6.13
+> 2:13:00.5
+era segura > F2:13:05
+FIN 1.8

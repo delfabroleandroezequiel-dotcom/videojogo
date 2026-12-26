@@ -1,0 +1,140 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Mario.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Mario.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\voces4\\q19_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\Short19_OchoMilPuntos.mp4",
+ "body": 7.8,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 436.7,
+   "mode": "fit",
+   "x": 400,
+   "y": 520,
+   "w": 700,
+   "h": 560,
+   "off": -250,
+   "d": 1.56
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 449.9,
+   "mode": "still",
+   "x": 400,
+   "y": 600,
+   "w": 560,
+   "h": 480,
+   "zoom": 0.2,
+   "pad": true,
+   "padoff": -250,
+   "d": 1.72
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 447.9,
+   "mode": "fit",
+   "x": 400,
+   "y": 520,
+   "w": 700,
+   "h": 560,
+   "off": -250,
+   "d": 1.22
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 449.05,
+   "mode": "fit",
+   "x": 480,
+   "y": 640,
+   "w": 500,
+   "h": 440,
+   "off": -250,
+   "d": 1.15
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 409.9,
+   "mode": "fit",
+   "x": 375,
+   "y": 235,
+   "w": 1155,
+   "h": 755,
+   "off": -250,
+   "d": 1.05
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 411.2,
+   "mode": "box",
+   "x": 380,
+   "y": 215,
+   "w": 436,
+   "h": 775,
+   "d": 1.1
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0.0,
+   0.521
+  ],
+  [
+   "PATEAR UN|CAPARAZON",
+   "white,yellow",
+   0.521,
+   1.356
+  ],
+  [
+   "PUEDE DARTE",
+   "white",
+   1.356,
+   2.007
+  ],
+  [
+   "8000|PUNTOS",
+   "yellow",
+   2.007,
+   2.919
+  ],
+  [
+   "TIENES QUE|PATEARLO",
+   "white",
+   2.919,
+   3.689
+  ],
+  [
+   "JUSTO ANTES",
+   "yellow",
+   3.689,
+   4.264
+  ],
+  [
+   "DE QUE EL KOOPA|DESPIERTE",
+   "white,yellow",
+   4.264,
+   5.447
+  ],
+  [
+   "SI TE DEMORAS",
+   "white",
+   5.447,
+   6.282
+  ],
+  [
+   "EL QUE PIERDE",
+   "white",
+   6.282,
+   7.021
+  ],
+  [
+   "ERES TU",
+   "yellow",
+   7.021,
+   7.636
+  ]
+ ]
+}

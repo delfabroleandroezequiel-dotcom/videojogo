@@ -1,0 +1,125 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Silksong.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Silksong.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Silksong\\voces\\k8_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Silksong\\Short08_HueleAMosca.mp4",
+ "body": 7.2,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\FHOds2x3q4o\\fuente.mp4",
+   "t": 333.35,
+   "mode": "fit",
+   "x": 550,
+   "y": 400,
+   "w": 680,
+   "h": 680,
+   "off": -250,
+   "d": 1.6
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\FHOds2x3q4o\\fuente.mp4",
+   "t": 335.75,
+   "mode": "box",
+   "x": 750,
+   "y": 333,
+   "w": 420,
+   "h": 747,
+   "d": 1.0
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\Ewk0cTwAD34\\fuente.mp4",
+   "t": 84.5,
+   "mode": "still",
+   "x": 840,
+   "y": 240,
+   "w": 900,
+   "h": 520,
+   "zoom": 0.06,
+   "pad": true,
+   "padoff": -250,
+   "d": 1.7
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\Ewk0cTwAD34\\fuente.mp4",
+   "t": 87.4,
+   "mode": "box",
+   "x": 700,
+   "y": 360,
+   "w": 405,
+   "h": 720,
+   "d": 1.1
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\Ewk0cTwAD34\\fuente.mp4",
+   "t": 91.2,
+   "mode": "box",
+   "x": 700,
+   "y": 360,
+   "w": 405,
+   "h": 720,
+   "d": 0.85
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\Ewk0cTwAD34\\fuente.mp4",
+   "t": 93.7,
+   "mode": "box",
+   "x": 700,
+   "y": 360,
+   "w": 405,
+   "h": 720,
+   "d": 0.95
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0.0,
+   0.54
+  ],
+  [
+   "EN SILKSONG",
+   "yellow",
+   0.54,
+   1.21
+  ],
+  [
+   "DESPUES DE|LA CARCEL",
+   "white,yellow",
+   1.21,
+   2.39
+  ],
+  [
+   "LA CAPA|DE HORNET",
+   "white",
+   2.39,
+   3.3
+  ],
+  [
+   "HUELE|A MOSCA",
+   "yellow",
+   3.3,
+   4.11
+  ],
+  [
+   "PARA QUITARLE|EL OLOR",
+   "white",
+   4.11,
+   5.14
+  ],
+  [
+   "TIENES QUE|BAÑARTE",
+   "white",
+   5.14,
+   6.09
+  ],
+  [
+   "DOS VECES",
+   "yellow",
+   6.09,
+   6.97
+  ]
+ ]
+}

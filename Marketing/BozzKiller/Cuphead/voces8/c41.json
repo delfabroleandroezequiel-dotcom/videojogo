@@ -1,0 +1,113 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Cuphead.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Cuphead.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\voces8\\c41_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\Short41_HotelIwerks.mp4",
+ "body": 6.75,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\8PFg7zrFz34\\fuente1080.mp4",
+   "t": 371.5,
+   "mode": "box",
+   "x": 330,
+   "y": 250,
+   "w": 467,
+   "h": 830,
+   "d": 1.73
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\8PFg7zrFz34\\fuente1080.mp4",
+   "t": 371.5,
+   "mode": "box",
+   "x": 900,
+   "y": 60,
+   "w": 480,
+   "h": 853,
+   "d": 0.84
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\8PFg7zrFz34\\fuente1080.mp4",
+   "t": 372.0,
+   "mode": "box",
+   "x": 1080,
+   "y": 90,
+   "w": 300,
+   "h": 533,
+   "d": 1.23
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\8PFg7zrFz34\\fuente1080.mp4",
+   "t": 373.6,
+   "mode": "still",
+   "x": 690,
+   "y": 40,
+   "w": 520,
+   "h": 924,
+   "zoom": 0.12,
+   "d": 1.72
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\8PFg7zrFz34\\fuente1080.mp4",
+   "t": 373.6,
+   "mode": "still",
+   "x": 690,
+   "y": 400,
+   "w": 300,
+   "h": 533,
+   "zoom": 0.12,
+   "d": 1.23
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0.0,
+   0.591
+  ],
+  [
+   "EN EL NIVEL|DEL PIRATA",
+   "white,yellow",
+   0.591,
+   1.527
+  ],
+  [
+   "DE CUPHEAD",
+   "white",
+   1.527,
+   2.151
+  ],
+  [
+   "HAY UN|HOTEL IWERKS",
+   "white,yellow",
+   2.151,
+   3.366
+  ],
+  [
+   "ES UN|HOMENAJE",
+   "white",
+   3.366,
+   4.129
+  ],
+  [
+   "AL HOMBRE",
+   "white",
+   4.129,
+   4.484
+  ],
+  [
+   "QUE DIBUJO",
+   "white",
+   4.484,
+   4.903
+  ],
+  [
+   "AL PRIMER|MICKEY MOUSE",
+   "white,yellow",
+   4.903,
+   6.344
+  ]
+ ]
+}

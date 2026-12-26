@@ -1,0 +1,109 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Mario.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Mario.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\voces4\\q16_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\MarioClasico\\Short16_KoopaEuropa.mp4",
+ "body": 6.85,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 398.2,
+   "mode": "fit",
+   "x": 800,
+   "y": 232,
+   "w": 770,
+   "h": 758,
+   "off": -250,
+   "d": 2.3
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 402.4,
+   "mode": "box",
+   "x": 340,
+   "y": 215,
+   "w": 436,
+   "h": 775,
+   "d": 2.33
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 408.0,
+   "mode": "fit",
+   "x": 375,
+   "y": 235,
+   "w": 1155,
+   "h": 755,
+   "off": -250,
+   "d": 1.28
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\G98T8f-IWpc\\fuente.mp4",
+   "t": 411.0,
+   "mode": "box",
+   "x": 380,
+   "y": 215,
+   "w": 436,
+   "h": 775,
+   "d": 0.94
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0.0,
+   0.766
+  ],
+  [
+   "EN EL 8-2",
+   "yellow",
+   0.766,
+   1.324
+  ],
+  [
+   "DE|MARIO BROS",
+   "white",
+   1.324,
+   2.101
+  ],
+  [
+   "SI TE QUEDAS|QUIETO",
+   "white,yellow",
+   2.101,
+   2.949
+  ],
+  [
+   "EL KOOPA",
+   "white",
+   2.949,
+   3.32
+  ],
+  [
+   "TE SALTA|POR ENCIMA",
+   "white,yellow",
+   3.32,
+   4.435
+  ],
+  [
+   "PERO|EN EUROPA",
+   "white,yellow",
+   4.435,
+   5.062
+  ],
+  [
+   "LO MOVIERON",
+   "white",
+   5.062,
+   5.712
+  ],
+  [
+   "Y TE MATA",
+   "yellow",
+   5.712,
+   6.5
+  ]
+ ]
+}

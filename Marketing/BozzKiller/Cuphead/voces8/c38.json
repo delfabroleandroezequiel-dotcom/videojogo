@@ -1,0 +1,118 @@
+{
+ "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\K5yqXTh1IUw\\fuente.mp4",
+ "intro": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Intro_Cuphead.mp4",
+ "cats": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Plantillas\\Gatitos_Cuphead.mp4",
+ "font": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\Recursos\\Fuentes\\Anton-Regular.ttf",
+ "voice": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\voces8\\c38_f.mp3",
+ "out": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Cuphead\\Short38_FinalMalo.mp4",
+ "body": 7.3,
+ "clips": [
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 464.0,
+   "mode": "box",
+   "x": 330,
+   "y": 90,
+   "w": 380,
+   "h": 676,
+   "d": 1.62
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 874.4,
+   "mode": "box",
+   "x": 660,
+   "y": 150,
+   "w": 370,
+   "h": 658,
+   "d": 2.43
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 880.0,
+   "mode": "box",
+   "x": 260,
+   "y": 160,
+   "w": 400,
+   "h": 711,
+   "d": 0.6
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 881.0,
+   "mode": "box",
+   "x": 1130,
+   "y": 160,
+   "w": 400,
+   "h": 711,
+   "d": 0.6
+  },
+  {
+   "src": "C:\\Users\\delfa\\Desktop\\Videojogo\\Marketing\\BozzKiller\\Descargas\\1xwGjvpAP4Y\\fuente.mp4",
+   "t": 880.6,
+   "mode": "fit",
+   "x": 240,
+   "y": 150,
+   "w": 1660,
+   "h": 720,
+   "off": -250,
+   "d": 2.05
+  }
+ ],
+ "caps": [
+  [
+   "SABIAS QUE",
+   "white",
+   0.0,
+   0.67
+  ],
+  [
+   "CUPHEAD",
+   "yellow",
+   0.67,
+   1.11
+  ],
+  [
+   "TIENE UN|FINAL MALO",
+   "white,yellow",
+   1.11,
+   2.18
+  ],
+  [
+   "SI LE ENTREGAS",
+   "white",
+   2.18,
+   2.79
+  ],
+  [
+   "LAS ALMAS|AL DIABLO",
+   "white,yellow",
+   2.79,
+   3.89
+  ],
+  [
+   "CUPHEAD|Y MUGMAN",
+   "yellow",
+   3.89,
+   5.0
+  ],
+  [
+   "SE VUELVEN",
+   "white",
+   5.0,
+   5.47
+  ],
+  [
+   "SUS|SIRVIENTES",
+   "white,yellow",
+   5.47,
+   6.11
+  ],
+  [
+   "PARA SIEMPRE",
+   "yellow",
+   6.11,
+   7.01
+  ]
+ ]
+}
