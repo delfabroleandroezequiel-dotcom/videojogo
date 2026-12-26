@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/NieblaBaja.cs" id="1_script"]
+[ext_resource type="Shader" path="res://resources/shaders/NieblaBaja.gdshader" id="2_shader"]
+
+[sub_resource type="FastNoiseLite" id="Ruido"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="Tex_ruido"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("Ruido")
+
+[sub_resource type="ShaderMaterial" id="Mat_niebla"]
+resource_local_to_scene = true
+shader = ExtResource("2_shader")
+shader_parameter/ruido_tex = SubResource("Tex_ruido")
+
+[node name="NieblaBaja" type="Node2D"]
+z_index = 4
+script = ExtResource("1_script")
+
+[node name="Capa" type="ColorRect" parent="."]
+material = SubResource("Mat_niebla")
+mouse_filter = 2

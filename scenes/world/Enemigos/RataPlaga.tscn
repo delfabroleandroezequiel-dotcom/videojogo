@@ -17,7 +17,7 @@ VoiceCategory = "Voice/Rata"
 Profile = ExtResource("6_profile")
 ExplosionScene = ExtResource("5_explosion")
 ExplodeOnDeath = false
-LedgeCheckDownY = 14.0
+LedgeCheckDownY = 23.0
 BiteRange = 42.0
 BiteHitboxCenter = Vector2(16, 0)
 BiteHitboxSize = Vector2(18, 14)
@@ -34,7 +34,7 @@ shape = SubResource("RectangleShape2D_collision")
 
 [node name="LedgeCheck" type="RayCast2D" parent="."]
 position = Vector2(8, 0)
-target_position = Vector2(0, 14)
+target_position = Vector2(0, 23)
 
 [node name="Visual" type="Node2D" parent="."]
 

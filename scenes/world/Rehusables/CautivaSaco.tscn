@@ -14,7 +14,7 @@ MinIdleTime = 2.5
 MaxIdleTime = 5.0
 MinRunTime = 3.0
 MaxRunTime = 6.0
-LedgeCheckAheadX = 22
+LedgeCheckAheadX = 22.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(1.158, 1.158)

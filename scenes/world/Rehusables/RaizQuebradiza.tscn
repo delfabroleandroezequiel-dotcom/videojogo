@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/CrumbleFloor.tscn" id="1_crumble"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/CuevaBordes/RaizPlataforma.png" id="2_raiz"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_raiz"]
+size = Vector2(96, 12)
+
+[node name="RaizQuebradiza" type="Node2D"]
+
+[node name="Cuerpo" type="AnimatableBody2D" parent="."]
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Colision" type="CollisionShape2D" parent="Cuerpo"]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_raiz")
+one_way_collision = true
+
+[node name="Quiebre" parent="." node_paths=PackedStringArray("AttachedCollision") instance=ExtResource("1_crumble")]
+position = Vector2(0, -8)
+AttachedCollision = NodePath("../Cuerpo/Colision")
+TriggerDelay = 0.55
+RespawnDelay = 2.5
+Persistent = false
+
+[node name="Arte" type="Node2D" parent="Quiebre"]
+modulate = Color(0.95, 0.72, 0.5, 1)
+
+[node name="Raiz" type="NinePatchRect" parent="Quiebre/Arte"]
+offset_left = -52.0
+offset_top = 3.0
+offset_right = 52.0
+offset_bottom = 35.0
+mouse_filter = 2
+texture = ExtResource("2_raiz")
+patch_margin_left = 40
+patch_margin_right = 40

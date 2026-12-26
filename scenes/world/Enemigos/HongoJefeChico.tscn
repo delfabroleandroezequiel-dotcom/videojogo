@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Enemigos/MushroomBoss.tscn" id="base"]
+[ext_resource type="Resource" path="res://resources/balance/enemies/hongojefechico.tres" id="perfil"]
+
+[sub_resource type="RectangleShape2D" id="cuerpo"]
+size = Vector2(36, 48)
+
+[node name="HongoJefeChico" instance=ExtResource("base")]
+Profile = ExtResource("perfil")
+EsJefe = false
+SonidoAtaques = true
+VoiceCategory = "Voice/HongoJefeChico"
+HurtVoiceChance = 0.45
+PhaseTwoHealthRatio = -1.0
+PhaseThreeEnabled = false
+LifestealMultiplier = 0.8
+PhaseOneEngageDistance = 42.0
+StoneMinRange = 150.0
+StoneFirstOffset = 45.0
+StoneSpacing = 55.0
+StoneScale = 1.0
+StoneHitboxSize = Vector2(42, 57)
+SpinRange = 60.0
+SpinRadius = 46.0
+SproutsPerCast = 1
+MaxSproutsAlive = 1
+HealPunishSlamRadius = 48.0
+NeonLightScale = 1.1
+
+[node name="CollisionShape2D" parent="." index="0"]
+shape = SubResource("cuerpo")
+
+[node name="CollisionShape2D" parent="ContactArea" index="0"]
+shape = SubResource("cuerpo")
+
+[node name="CharacterSprite" parent="Visual" index="0"]
+position = Vector2(0, -32)
+scale = Vector2(1.8, 1.8)
+
+[node name="HealthBar" parent="." index="4"]
+position = Vector2(0, 32)
+
+[node name="StaminaBar" parent="." index="5"]
+position = Vector2(0, 38)

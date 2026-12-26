@@ -20,6 +20,8 @@ size = Vector2(34, 22)
 [node name="BandidaRubia" type="CharacterBody2D"]
 collision_layer = 4
 script = ExtResource("1_script")
+VoiceCategory = "Voice/ArqueraLoca"
+HurtVoiceChance = 0.45
 ArrowScene = ExtResource("7_arrow")
 AttackRange = 480.0
 AttackCooldown = 1.2

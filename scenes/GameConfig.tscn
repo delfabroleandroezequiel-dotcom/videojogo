@@ -3,6 +3,36 @@
 [ext_resource type="Script" uid="uid://djjjiyjgusf3x" path="res://scripts/shared/GameConfig.cs" id="1_script"]
 [ext_resource type="Script" uid="uid://bln1d8vkphwvv" path="res://scripts/achievements/AchievementTracker.cs" id="2_achievements"]
 [ext_resource type="PackedScene" path="res://scenes/world/Enemigos/BatEnemy.tscn" id="8_bat"]
+[ext_resource type="Script" path="res://scripts/shared/ZoneMusic.cs" id="9_musica"]
+[ext_resource type="Script" path="res://scripts/shared/PistaZona.cs" id="10_pista"]
+[ext_resource type="AudioStream" path="res://assets/audio/Musica/Ambiente/CuevaEsmeralda.ogg" id="11_cueva"]
+[ext_resource type="AudioStream" path="res://assets/audio/Musica/Ambiente/MinaPulso.ogg" id="12_mina"]
+[ext_resource type="AudioStream" path="res://assets/audio/Musica/Ambiente/NixPesquero.ogg" id="13_nix"]
+[ext_resource type="AudioStream" path="res://assets/audio/Musica/Ambiente/UllatorpMercado.ogg" id="14_ullatorp"]
+
+[sub_resource type="Resource" id="PistaCueva"]
+script = ExtResource("10_pista")
+Mapas = PackedStringArray("res://scenes/world/Mapas/Cueva1/", "res://scenes/world/Mapas/InteriorCueva")
+Pista = ExtResource("11_cueva")
+VolumeDb = -12.0
+
+[sub_resource type="Resource" id="PistaMina"]
+script = ExtResource("10_pista")
+Mapas = PackedStringArray("res://scenes/world/Mapas/MinaNueva/")
+Pista = ExtResource("12_mina")
+VolumeDb = -11.0
+
+[sub_resource type="Resource" id="PistaNix"]
+script = ExtResource("10_pista")
+Mapas = PackedStringArray("res://scenes/world/Mapas/Nix.tscn", "res://scenes/world/Mapas/MuelleNix/")
+Pista = ExtResource("13_nix")
+VolumeDb = -14.0
+
+[sub_resource type="Resource" id="PistaUllatorp"]
+script = ExtResource("10_pista")
+Mapas = PackedStringArray("res://scenes/world/Mapas/Ullatorp/Ullatorp.tscn")
+Pista = ExtResource("14_ullatorp")
+VolumeDb = -15.0
 
 [node name="GameConfig" type="Node"]
 script = ExtResource("1_script")
@@ -14,3 +44,7 @@ FlyingEnemyPool = [ExtResource("8_bat")]
 
 [node name="Achievements" type="Node" parent="."]
 script = ExtResource("2_achievements")
+
+[node name="MusicaZona" type="Node" parent="."]
+script = ExtResource("9_musica")
+Zonas = [SubResource("PistaCueva"), SubResource("PistaMina"), SubResource("PistaNix"), SubResource("PistaUllatorp")]

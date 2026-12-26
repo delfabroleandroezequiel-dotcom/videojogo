@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://b2q40bctr82d4" path="res://scripts/world/MovingPlatform.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/CuevaBordes/RaizPlataforma.png" id="2_raiz"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_raiz"]
+size = Vector2(80, 12)
+
+[node name="RaizElevadora" type="AnimatableBody2D"]
+collision_mask = 0
+script = ExtResource("1_script")
+PointBOffset = Vector2(0, -200)
+Speed = 90.0
+StartOnStep = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_raiz")
+one_way_collision = true
+
+[node name="Raiz" type="NinePatchRect" parent="."]
+offset_left = -44.0
+offset_top = -11.0
+offset_right = 44.0
+offset_bottom = 21.0
+mouse_filter = 2
+texture = ExtResource("2_raiz")
+patch_margin_left = 40
+patch_margin_right = 40

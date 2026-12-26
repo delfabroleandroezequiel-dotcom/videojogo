@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://br5nbtx6hhf2v"]
 
 [ext_resource type="Script" uid="uid://da5mleak77cg4" path="res://scripts/world/SavePoint.cs" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/deco/pixellab/FogataApagada.png" id="2_unlit_tex"]
-[ext_resource type="SpriteFrames" path="res://resources/sprites/FogataVerdeSpriteFrames.tres" id="3_lit_frames"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/pixellab/HogueraAlta/HogueraAltaApagada.png" id="2_unlit_tex"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/HogueraAltaSpriteFrames.tres" id="3_lit_frames"]
 [ext_resource type="Texture2D" path="res://resources/particles/SoftDotGradient.tres" id="4_dot"]
 [ext_resource type="Texture2D" uid="uid://d24xms8u32udn" path="res://resources/lighting/PointLightGradient.tres" id="5_glow"]
 [ext_resource type="Script" path="res://scripts/world/DarkSceneFlickerLight.cs" id="6_flicker"]
@@ -30,7 +30,7 @@ shape = SubResource("CircleShape2D_detect")
 
 [node name="Sprite2D" type="Sprite2D" parent="UnlitVisual" unique_id=1795086640]
 texture_filter = 1
-position = Vector2(0, -19.5)
+position = Vector2(1, -63.5)
 texture = ExtResource("2_unlit_tex")
 
 [node name="LitVisual" type="Node2D" parent="." unique_id=482896313]
@@ -38,7 +38,7 @@ visible = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="LitVisual" unique_id=1744230516]
 texture_filter = 1
-position = Vector2(0, -19.5)
+position = Vector2(1, -63.5)
 sprite_frames = ExtResource("3_lit_frames")
 animation = &"lit"
 autoplay = "lit"
@@ -66,20 +66,22 @@ scale_amount_max = 0.028
 color_ramp = SubResource("Grad_motas")
 
 [node name="LuzVerde" type="PointLight2D" parent="LitVisual"]
-position = Vector2(0, -14)
-color = Color(0.4, 1, 0.5, 1)
+position = Vector2(0, -48)
+color = Color(0.35, 1, 0.68, 1)
 energy = 1.3
 texture = ExtResource("5_glow")
-texture_scale = 3.0
+texture_scale = 3.8
 script = ExtResource("6_flicker")
 BaseEnergy = 1.3
 EnergyFlickerAmount = 0.3
-BaseTextureScale = 3.0
+BaseTextureScale = 3.8
 
 [node name="InteractPrompt" type="Label" parent="." unique_id=2058193667]
 offset_left = -8.0
-offset_top = -44.0
+offset_top = -92.0
 offset_right = 8.0
-offset_bottom = -28.0
+offset_bottom = -76.0
+theme_override_colors/font_outline_color = Color(0, 0.05, 0.04, 1)
+theme_override_constants/outline_size = 6
 text = "UI_INTERACT_PROMPT"
 horizontal_alignment = 1

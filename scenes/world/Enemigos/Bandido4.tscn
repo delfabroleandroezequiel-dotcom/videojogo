@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/GroundFire.tscn" id="9_groundfire"]
 [ext_resource type="ParticleProcessMaterial" path="res://resources/particles/FlameEmberProcess.tres" id="10_ember_process"]
 
+[ext_resource type="Script" path="res://scripts/world/AmbientLoopSound.cs" id="11_sonido"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_collision"]
 size = Vector2(49, 82.25774)
 
@@ -76,6 +78,12 @@ color = Color(1, 0.55, 0.2, 1)
 energy = 1.1
 texture = ExtResource("8_glow_tex")
 texture_scale = 0.35
+
+[node name="SonidoAntorcha" type="Node2D" parent="Visual"]
+position = Vector2(-55, -81)
+script = ExtResource("11_sonido")
+MaxDistance = 420.0
+VolumeDb = -2.0
 
 [node name="Stats" type="Node" parent="." unique_id=1710231116]
 script = ExtResource("2_stats")

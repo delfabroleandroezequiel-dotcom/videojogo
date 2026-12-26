@@ -3,6 +3,7 @@
 [ext_resource type="SpriteFrames" path="res://resources/sprites/CookingAreaSpriteFrames.tres" id="1_frames"]
 [ext_resource type="Texture2D" uid="uid://d24xms8u32udn" path="res://resources/lighting/PointLightGradient.tres" id="2_glow_tex"]
 [ext_resource type="Script" path="res://scripts/world/DarkSceneFlickerLight.cs" id="3_darklight"]
+[ext_resource type="Script" path="res://scripts/world/AmbientLoopSound.cs" id="4_sonido"]
 
 [node name="CookingArea" type="Node2D"]
 
@@ -28,3 +29,17 @@ script = ExtResource("3_darklight")
 BaseEnergy = 1.3
 EnergyFlickerAmount = 0.3
 BaseTextureScale = 3.0
+
+[node name="SonidoFuego" type="Node2D" parent="."]
+position = Vector2(-8, -6)
+script = ExtResource("4_sonido")
+MaxDistance = 420.0
+VolumeDb = 2.0
+
+[node name="SonidoGuiso" type="Node2D" parent="."]
+position = Vector2(-8, -20)
+script = ExtResource("4_sonido")
+Category = "World/Cocina"
+Key = "Guiso Loop"
+MaxDistance = 320.0
+VolumeDb = -9.0

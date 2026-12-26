@@ -17,6 +17,7 @@ size = Vector2(50, 36)
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_script")
+VoiceCategory = "Voice/Cocodrilo"
 Profile = ExtResource("6_profile")
 ExplodeOnDeath = false
 

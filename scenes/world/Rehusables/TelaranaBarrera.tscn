@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/TelaranaBarrera.cs" id="1_script"]
+[ext_resource type="Script" path="res://scripts/shared/Stats.cs" id="2_stats"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/TelaranaBarrera.png" id="3_arte"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/CuevaKit/BultoSeda.png" id="4_bulto"]
+
+[sub_resource type="RectangleShape2D" id="Forma"]
+resource_local_to_scene = true
+size = Vector2(28, 384)
+
+[node name="TelaranaBarrera" type="StaticBody2D"]
+collision_layer = 1
+script = ExtResource("1_script")
+Width = 28.0
+Height = 384.0
+MaxHealth = 1000
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -156)
+shape = SubResource("Forma")
+
+[node name="Arte" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -156)
+texture = ExtResource("3_arte")
+
+[node name="Bulto" type="Node2D" parent="."]
+position = Vector2(54, -72)
+
+[node name="Seda" type="Sprite2D" parent="Bulto"]
+texture_filter = 1
+position = Vector2(-10, 0)
+texture = ExtResource("4_bulto")
+centered = false
+
+[node name="Stats" type="Node" parent="."]
+script = ExtResource("2_stats")
+MaxHealth = 1000

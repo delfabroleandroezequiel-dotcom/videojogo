@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Spikes.tscn" id="base"]
+
+[node name="PinchosCueva" instance=ExtResource("base")]
+z_index = -3
+InstantKill = false
+KnockbackForce = 220.0
+
+[node name="Pinchos" parent="." index="1"]
+Width = 48.0
+Height = 34.0
+HasBase = false
+MetalColor = Color(0.5, 0.6, 0.55, 1)
+StoneColor = Color(0.18, 0.26, 0.22, 1)
+TipGlow = true

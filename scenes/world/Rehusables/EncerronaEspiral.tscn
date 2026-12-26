@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/Encerrona.cs" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/world/Enemigos/RataPlaga.tscn" id="rata"]
+[ext_resource type="PackedScene" path="res://scenes/world/Enemigos/SpiderEnemy.tscn" id="arana"]
+[ext_resource type="PackedScene" path="res://scenes/world/MushroomEnemy.tscn" id="hongo"]
+[ext_resource type="PackedScene" path="res://scenes/world/Enemigos/HongoJefeChico.tscn" id="jefe"]
+
+[sub_resource type="RectangleShape2D" id="zona"]
+size = Vector2(64, 256)
+
+[node name="EncerronaEspiral" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("script")
+FraseKey = "PENSAR_HONGO_OJOS"
+FraseOleada = 3
+
+[node name="Zona" type="CollisionShape2D" parent="."]
+position = Vector2(264, 0)
+shape = SubResource("zona")
+
+[node name="Oleada1" type="Node2D" parent="."]
+
+[node name="Rata1" parent="Oleada1" instance=ExtResource("rata")]
+position = Vector2(-64, 44)
+
+[node name="Rata2" parent="Oleada1" instance=ExtResource("rata")]
+position = Vector2(20, 44)
+
+[node name="Oleada2" type="Node2D" parent="."]
+
+[node name="Arana1" parent="Oleada2" instance=ExtResource("arana")]
+position = Vector2(-96, -90)
+
+[node name="Arana2" parent="Oleada2" instance=ExtResource("arana")]
+position = Vector2(0, -90)
+
+[node name="Arana3" parent="Oleada2" instance=ExtResource("arana")]
+position = Vector2(104, -90)
+
+[node name="Oleada3" type="Node2D" parent="."]
+
+[node name="Rata1" parent="Oleada3" instance=ExtResource("rata")]
+position = Vector2(-150, 78)
+
+[node name="Rata2" parent="Oleada3" instance=ExtResource("rata")]
+position = Vector2(400, 108)
+
+[node name="Arana1" parent="Oleada3" instance=ExtResource("arana")]
+position = Vector2(-96, -90)
+
+[node name="Arana2" parent="Oleada3" instance=ExtResource("arana")]
+position = Vector2(0, -90)
+
+[node name="Arana3" parent="Oleada3" instance=ExtResource("arana")]
+position = Vector2(104, -90)
+
+[node name="Oleada4" type="Node2D" parent="."]
+
+[node name="HongoOeste" parent="Oleada4" instance=ExtResource("hongo")]
+position = Vector2(-224, -18)
+
+[node name="HongoEste" parent="Oleada4" instance=ExtResource("hongo")]
+position = Vector2(256, -18)
+
+[node name="HongoJefeChico" parent="Oleada4" instance=ExtResource("jefe")]
+position = Vector2(0, -90)

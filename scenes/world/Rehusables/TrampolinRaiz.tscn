@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/MovingPlatform.cs" id="1_mov"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Trampolin.tscn" id="2_tramp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/CuevaBordes/RaizPlataforma.png" id="3_raiz"]
+
+[sub_resource type="RectangleShape2D" id="forma"]
+size = Vector2(48, 10)
+
+[node name="TrampolinRaiz" type="AnimatableBody2D"]
+script = ExtResource("1_mov")
+AutoPatrol = false
+
+[node name="Colision" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5)
+shape = SubResource("forma")
+one_way_collision = true
+
+[node name="Raiz" type="NinePatchRect" parent="."]
+offset_left = -36.0
+offset_top = -5.0
+offset_right = 36.0
+offset_bottom = 27.0
+mouse_filter = 2
+texture = ExtResource("3_raiz")
+patch_margin_left = 32
+patch_margin_right = 32
+
+[node name="Trampolin" parent="." instance=ExtResource("2_tramp")]
+Width = 56.0
+BounceVelocity = 600.0
+BouncesEnemies = false

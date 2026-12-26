@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/MineroArrastrado.cs" id="1"]
+[ext_resource type="Script" path="res://scripts/world/VozAmbiente.cs" id="2"]
+[ext_resource type="SpriteFrames" path="res://resources/sprites/MineroSinPiernasSpriteFrames.tres" id="3"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/JefesMina/ArenaSamurai/pila_cadaveres_1.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/JefesMina/ArenaSamurai/pila_cadaveres_2.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/MinaKit/RestosMinero.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/MineroSinPiernas/rastro.png" id="7"]
+[ext_resource type="Texture2D" path="res://resources/lighting/PointLightGradient.tres" id="8"]
+
+[node name="AvisoMineros" type="Node2D"]
+
+[node name="Restos" type="Sprite2D" parent="."]
+position = Vector2(-205, -9)
+texture = ExtResource("6")
+
+[node name="Rastro" type="Sprite2D" parent="."]
+position = Vector2(145, -1)
+texture = ExtResource("7")
+
+[node name="Cuerpos1" type="Sprite2D" parent="."]
+position = Vector2(215, -28)
+texture = ExtResource("4")
+
+[node name="Cuerpos2" type="Sprite2D" parent="."]
+position = Vector2(-110, -19)
+texture = ExtResource("5")
+flip_h = true
+
+[node name="Luz" type="PointLight2D" parent="."]
+position = Vector2(40, -90)
+color = Color(1, 0.72, 0.45, 1)
+energy = 0.9
+texture = ExtResource("8")
+texture_scale = 5.0
+
+[node name="Minero" type="Node2D" parent="."]
+position = Vector2(60, 0)
+script = ExtResource("1")
+Vagoneta = NodePath("../../VagonetaCarrera")
+FraseAlSubir = "AMB_MINERO_VIA_GRITO"
+Descanso = 0.55
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Minero"]
+sprite_frames = ExtResource("3")
+animation = &"arrastra"
+offset = Vector2(0, -28)
+
+[node name="Voz" type="Node2D" parent="Minero"]
+script = ExtResource("2")
+LineKeys = PackedStringArray("AMB_MINERO_VIA_1", "AMB_MINERO_VIA_2", "AMB_MINERO_VIA_3")
+Speakers = [NodePath(".."), NodePath(".."), NodePath("..")]
+MinInterval = 4.0
+VolumeDb = 0.0
+MaxInterval = 6.5
+LineGap = 0.7
+HearDistance = 460.0
+SubtitleHeight = 48.0
+SoloEnPantalla = true
+AlVerloDemora = 2.6

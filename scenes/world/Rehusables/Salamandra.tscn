@@ -14,7 +14,7 @@ MinIdleTime = 2.0
 MaxIdleTime = 6.0
 MinRunTime = 1.0
 MaxRunTime = 2.5
-LedgeCheckAheadX = 16
+LedgeCheckAheadX = 16.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 self_modulate = Color(0.62, 0.52, 0.46, 1)
