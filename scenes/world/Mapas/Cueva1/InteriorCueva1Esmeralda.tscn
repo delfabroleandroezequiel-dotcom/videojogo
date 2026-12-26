@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dtb1wtm25ew56"]
 
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/CristalesVivos.tscn" id="amb_CristalesVivos"]
 [ext_resource type="PackedScene" path="res://scenes/world/Mapas/Cueva1/InteriorCueva1Esmeralda_Arte.tscn" id="arte"]
 [ext_resource type="PackedScene" uid="uid://duh0skspcxwjr" path="res://scenes/world/Enemys/Bandido1.tscn" id="bandido1"]
 [ext_resource type="PackedScene" path="res://scenes/world/Enemys/Bandido2.tscn" id="bandido2"]
@@ -21,6 +22,9 @@
 [ext_resource type="Texture2D" uid="uid://gglrwbyybx4v" path="res://assets/sprites/deco/CuevaKit/EstalactitaVerde1.png" id="tx_estalactita1"]
 [ext_resource type="Texture2D" uid="uid://bhbcg28xxoeju" path="res://assets/sprites/deco/CuevaKit/EstalactitaVerde2.png" id="tx_estalactita2"]
 [ext_resource type="Texture2D" uid="uid://8t5n16x8ouff" path="res://assets/sprites/deco/CavernaEsmeraldaSuave.png" id="tx_fondo"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/HongosVivos.tscn" id="amb_HongosVivos"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/NieblaBaja.tscn" id="amb_NieblaBaja"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/LuzDelCielo.tscn" id="luz_cielo"]
 
 [sub_resource type="RectangleShape2D" id="R_1792x192"]
 size = Vector2(1792, 192)
@@ -101,7 +105,7 @@ offset_bottom = 1360.0
 color = Color(0.17, 0.18, 0.22, 1)
 
 [node name="FondoMina" type="Node2D" parent="." unique_id=238907491]
-modulate = Color(0.82, 0.8, 0.86, 1)
+modulate = Color(0.49, 0.48, 0.52, 1)
 z_index = -20
 script = ExtResource("parallax")
 ParallaxFactor = Vector2(0.9, 1)
@@ -120,7 +124,7 @@ FollowCamera = true
 FitViewHeightSource = 384.0
 
 [node name="Sprite" type="Sprite2D" parent="CapaSiluetasCueva" unique_id=1685938650]
-modulate = Color(0.52, 0.46, 0.5, 1)
+modulate = Color(0.36, 0.32, 0.35, 1)
 texture_repeat = 3
 position = Vector2(-8000, -114)
 scale = Vector2(1.4, 1.4)
@@ -623,3 +627,22 @@ Height = 200.0
 
 [node name="Player" parent="." unique_id=1500867073 instance=ExtResource("jugador")]
 position = Vector2(112, 664)
+
+[node name="LuzDelCielo1" parent="." instance=ExtResource("luz_cielo")]
+position = Vector2(560, 378)
+Largo = 486.0
+Inclinacion = 60.0
+
+[node name="LuzDelCielo2" parent="." instance=ExtResource("luz_cielo")]
+position = Vector2(800, 186)
+Largo = 563.0
+Inclinacion = 70.0
+
+[node name="HongosVivos" parent="." instance=ExtResource("amb_HongosVivos")]
+
+[node name="NieblaBaja" parent="." instance=ExtResource("amb_NieblaBaja")]
+position = Vector2(330, 720)
+Ancho = 440.0
+Alto = 150.0
+
+[node name="CristalesVivos" parent="." instance=ExtResource("amb_CristalesVivos")]

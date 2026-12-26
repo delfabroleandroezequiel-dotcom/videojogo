@@ -1,66 +1,56 @@
 [gd_scene format=3 uid="uid://dx327n30l47ai"]
 
-[ext_resource type="Script" path="res://scripts/save/LevelBootstrap.cs" id="bootstrap"]
+[ext_resource type="PackedScene" path="res://scenes/world/Mapas/SpiderBossArena_Arte.tscn" id="arte"]
+[ext_resource type="Script" uid="uid://cf0cw8l5t4n47" path="res://scripts/save/LevelBootstrap.cs" id="bootstrap"]
 [ext_resource type="Resource" path="res://resources/camera/OpenZoneCamera.tres" id="camara"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Chest.tscn" id="cofre"]
-[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="jugador"]
-[ext_resource type="Script" path="res://scripts/world/ParallaxFollow.cs" id="parallax"]
+[ext_resource type="PackedScene" uid="uid://b3xqj8m0p7v2k" path="res://scenes/player/Player.tscn" id="jugador"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/BossFogWall.tscn" id="niebla_jefe"]
+[ext_resource type="Script" uid="uid://krksx73xr6n7" path="res://scripts/world/ParallaxFollow.cs" id="parallax"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/SecretWall.tscn" id="secreto"]
-[ext_resource type="PackedScene" path="res://scenes/world/LevelTransition.tscn" id="transicion"]
-[ext_resource type="Texture2D" path="res://assets/sprites/deco/Caverna minera con vetas doradas.png" id="tx_fondo"]
-[ext_resource type="Texture2D" path="res://assets/sprites/tiles/MinaBordes/BordePared.png" id="tx_pared"]
-[ext_resource type="Texture2D" path="res://resources/vfx/FogBlobGradient.tres" id="v_10_05bt2"]
-[ext_resource type="Texture2D" path="res://scenes/world/Mapas/pedrasboss.png" id="v_10_eusf1"]
-[ext_resource type="Script" path="res://scripts/world/RockslideBlocker.cs" id="v_12_rockslide"]
-[ext_resource type="PackedScene" path="res://scenes/world/Explosion.tscn" id="v_13_explosion"]
-[ext_resource type="Script" path="res://scripts/world/cinematica/CinematicStep.cs" id="v_22_87qsi"]
+[ext_resource type="PackedScene" uid="uid://dwgsommb60mbk" path="res://scenes/world/LevelTransition.tscn" id="transicion"]
+[ext_resource type="Texture2D" uid="uid://dnqkem80pk854" path="res://assets/sprites/deco/Caverna minera con vetas doradas.png" id="tx_fondo"]
+[ext_resource type="Texture2D" uid="uid://c5dcl07rjtgjr" path="res://assets/backgrounds/MinaCapas/RocasFrenteTileset.png" id="tx_rocas_frente"]
+[ext_resource type="Texture2D" uid="uid://ct6slbpchfl1q" path="res://assets/backgrounds/MinaCapas/RocasSueloB.png" id="tx_rocas_suelo"]
+[ext_resource type="Texture2D" uid="uid://ct617tvxfhnqw" path="res://assets/backgrounds/MinaCapas/CapaSiluetas.png" id="tx_siluetas"]
 [ext_resource type="PackedScene" path="res://scenes/world/SpiderBossArena.tscn" id="v_7_72pjj"]
 [ext_resource type="PackedScene" path="res://scenes/world/CaveCollapseOverlay.tscn" id="v_8_cy052"]
+[ext_resource type="Texture2D" uid="uid://c8u136yyw3rtd" path="res://resources/vfx/FogBlobGradient.tres" id="v_10_05bt2"]
+[ext_resource type="Texture2D" uid="uid://djdarjdumbtkn" path="res://scenes/world/Mapas/pedrasboss.png" id="v_10_eusf1"]
+[ext_resource type="Script" uid="uid://caoxjanbkydxl" path="res://scripts/world/RockslideBlocker.cs" id="v_12_rockslide"]
+[ext_resource type="PackedScene" uid="uid://dq3mb122eef3v" path="res://scenes/world/Explosion.tscn" id="v_13_explosion"]
+[ext_resource type="Script" uid="uid://xgmrwepxxu8g" path="res://scripts/world/cinematica/CinematicStep.cs" id="v_22_87qsi"]
 [ext_resource type="SpriteFrames" path="res://resources/sprites/AlatheaPixelLabSpriteFrames.tres" id="v_at_frames"]
-[ext_resource type="Script" path="res://scripts/world/ArqueraTorre.cs" id="v_at_script"]
-[ext_resource type="Script" path="res://scripts/world/DerrumbeForcejeo.cs" id="v_derrumbe_forcejeo"]
-[ext_resource type="Script" path="res://scripts/world/cinematica/StepCall.cs" id="v_ea_call"]
-[ext_resource type="Script" path="res://scripts/world/cinematica/StepCamera.cs" id="v_ea_cam"]
-[ext_resource type="Script" path="res://scripts/world/cinematica/Cinematic.cs" id="v_ea_cine"]
-[ext_resource type="Script" path="res://scripts/world/cinematica/StepFace.cs" id="v_ea_face"]
-[ext_resource type="AudioStream" path="res://assets/audio/Musica/Arana/LaTejedora.mp3" id="v_ea_musica"]
-[ext_resource type="Script" path="res://scripts/world/cinematica/StepSay.cs" id="v_ea_say"]
-[ext_resource type="Script" path="res://scripts/world/EntradaArana.cs" id="v_ea_script"]
-[ext_resource type="Script" path="res://scripts/world/cinematica/StepWait.cs" id="v_ea_wait"]
-[ext_resource type="Script" path="res://scripts/world/VozAmbiente.cs" id="v_voz_amb"]
-[ext_resource type="Script" path="res://scripts/world/cinematica/ZonaCinematica.cs" id="zona_cine"]
-[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/BossFogWall.tscn" id="niebla_jefe"]
-[ext_resource type="PackedScene" path="res://scenes/world/Mapas/SpiderBossArena_Arte.tscn" id="arte"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/MinaCapas/CapaSiluetas.png" id="tx_siluetas"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/MinaCapas/RocasFrenteTileset.png" id="tx_rocas_frente"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/MinaCapas/RocasSueloB.png" id="tx_rocas_suelo"]
-
-[sub_resource type="RectangleShape2D" id="R_128x12"]
-size = Vector2(128, 12)
-
-[sub_resource type="RectangleShape2D" id="R_128x64"]
-size = Vector2(128, 64)
-
-[sub_resource type="RectangleShape2D" id="R_160x64"]
-size = Vector2(160, 64)
-
-[sub_resource type="RectangleShape2D" id="R_192x96"]
-size = Vector2(192, 96)
-
-[sub_resource type="RectangleShape2D" id="R_2208x128"]
-size = Vector2(2208, 128)
+[ext_resource type="Script" uid="uid://p5ra44it32hv" path="res://scripts/world/ArqueraTorre.cs" id="v_at_script"]
+[ext_resource type="Script" uid="uid://du7p2saabtm5v" path="res://scripts/world/DerrumbeForcejeo.cs" id="v_derrumbe_forcejeo"]
+[ext_resource type="Script" uid="uid://c177qajgundr4" path="res://scripts/world/cinematica/StepCall.cs" id="v_ea_call"]
+[ext_resource type="Script" uid="uid://clggpxxhsgjgx" path="res://scripts/world/cinematica/StepCamera.cs" id="v_ea_cam"]
+[ext_resource type="Script" uid="uid://cy3ah6bjntr48" path="res://scripts/world/cinematica/Cinematic.cs" id="v_ea_cine"]
+[ext_resource type="Script" uid="uid://c55xouyt2ph2s" path="res://scripts/world/cinematica/StepFace.cs" id="v_ea_face"]
+[ext_resource type="AudioStream" uid="uid://csxmiomtrytl6" path="res://assets/audio/Musica/Arana/LaTejedora.mp3" id="v_ea_musica"]
+[ext_resource type="Script" uid="uid://clnqaevrbiax8" path="res://scripts/world/cinematica/StepSay.cs" id="v_ea_say"]
+[ext_resource type="Script" uid="uid://wwmcy47v80hw" path="res://scripts/world/EntradaArana.cs" id="v_ea_script"]
+[ext_resource type="Script" uid="uid://drhhq2kanh0q6" path="res://scripts/world/cinematica/StepWait.cs" id="v_ea_wait"]
+[ext_resource type="Script" uid="uid://4mtch3ihux0j" path="res://scripts/world/VozAmbiente.cs" id="v_voz_amb"]
+[ext_resource type="Script" uid="uid://dn20ohvqcbpta" path="res://scripts/world/cinematica/ZonaCinematica.cs" id="zona_cine"]
 
 [sub_resource type="RectangleShape2D" id="R_2688x160"]
 size = Vector2(2688, 160)
 
-[sub_resource type="RectangleShape2D" id="R_32x224"]
-size = Vector2(32, 224)
+[sub_resource type="RectangleShape2D" id="R_832x64"]
+size = Vector2(832, 64)
 
-[sub_resource type="RectangleShape2D" id="R_384x448"]
-size = Vector2(384, 448)
+[sub_resource type="RectangleShape2D" id="R_128x64"]
+size = Vector2(128, 64)
 
-[sub_resource type="RectangleShape2D" id="R_384x64"]
-size = Vector2(384, 64)
+[sub_resource type="RectangleShape2D" id="R_96x96"]
+size = Vector2(96, 96)
+
+[sub_resource type="RectangleShape2D" id="R_160x64"]
+size = Vector2(160, 64)
+
+[sub_resource type="RectangleShape2D" id="R_736x160"]
+size = Vector2(736, 160)
 
 [sub_resource type="RectangleShape2D" id="R_448x64"]
 size = Vector2(448, 64)
@@ -68,71 +58,33 @@ size = Vector2(448, 64)
 [sub_resource type="RectangleShape2D" id="R_544x160"]
 size = Vector2(544, 160)
 
+[sub_resource type="RectangleShape2D" id="R_384x448"]
+size = Vector2(384, 448)
+
 [sub_resource type="RectangleShape2D" id="R_64x384"]
 size = Vector2(64, 384)
 
-[sub_resource type="RectangleShape2D" id="R_736x160"]
-size = Vector2(736, 160)
+[sub_resource type="RectangleShape2D" id="R_384x64"]
+size = Vector2(384, 64)
 
-[sub_resource type="RectangleShape2D" id="R_832x64"]
-size = Vector2(832, 64)
+[sub_resource type="RectangleShape2D" id="R_192x96"]
+size = Vector2(192, 96)
 
-[sub_resource type="RectangleShape2D" id="R_96x96"]
-size = Vector2(96, 96)
+[sub_resource type="RectangleShape2D" id="R_32x224"]
+size = Vector2(32, 224)
 
-[sub_resource type="Resource" id="v_Ea_vuelve"]
-script = ExtResource("v_ea_cam")
-Target = null
-WaitSeconds = 0.3
+[sub_resource type="RectangleShape2D" id="R_2208x128"]
+size = Vector2(2208, 128)
 
-[sub_resource type="Resource" id="v_Ea_chillido"]
+[sub_resource type="RectangleShape2D" id="R_128x12"]
+size = Vector2(128, 12)
+
+[sub_resource type="RectangleShape2D" id="v_RectangleShape2D_pedrasboss"]
+size = Vector2(300, 400)
+
+[sub_resource type="Resource" id="v_Ea_aterriza"]
 script = ExtResource("v_ea_wait")
-Seconds = 1.0
-
-[sub_resource type="Resource" id="v_Ea_despertar"]
-script = ExtResource("v_ea_call")
-Target = NodePath("../EntradaArana")
-Method = "Despertar"
-
-[sub_resource type="Resource" id="v_Ea_tirarEspera"]
-script = ExtResource("v_ea_wait")
-Seconds = 1.2
-
-[sub_resource type="Resource" id="v_Ea_tirar"]
-script = ExtResource("v_ea_call")
-Target = NodePath("../EntradaArana")
-Method = "Tirar"
-
-[sub_resource type="Resource" id="v_Ea_abre"]
-script = ExtResource("v_ea_cam")
-Target = NodePath("../MarcoArena")
-Zoom = 1.0
-WaitSeconds = 0.3
-
-[sub_resource type="Resource" id="v_Ea_ojosEspera"]
-script = ExtResource("v_ea_wait")
-Seconds = 1.3
-
-[sub_resource type="Resource" id="v_Ea_cara"]
-script = ExtResource("v_ea_cam")
-Target = NodePath("../EntradaArana")
-Zoom = 1.5
-WaitSeconds = 0.6
-
-[sub_resource type="Resource" id="v_Ea_silencio"]
-script = ExtResource("v_ea_wait")
-Seconds = 0.8
-
-[sub_resource type="Resource" id="v_Ea_mira"]
-script = ExtResource("v_ea_face")
-Actor = null
-Target = NodePath("../MarcoRocas")
-
-[sub_resource type="Resource" id="v_Ea_voz"]
-script = ExtResource("v_ea_say")
-SpeakerKeys = PackedStringArray("CIN_ARANA_VOZ")
-LineKeys = PackedStringArray("CIN_ARANA_GRANSIN_1")
-GapAfterVoice = 0.4
+Seconds = 1.4
 
 [sub_resource type="Resource" id="v_Ea_general"]
 script = ExtResource("v_ea_cam")
@@ -140,32 +92,78 @@ Target = NodePath("../MarcoArena")
 Zoom = 0.85
 WaitSeconds = 1.6
 
-[sub_resource type="Resource" id="v_Ea_aterriza"]
+[sub_resource type="Resource" id="v_Ea_voz"]
+script = ExtResource("v_ea_say")
+SpeakerKeys = PackedStringArray("CIN_ARANA_VOZ")
+LineKeys = PackedStringArray("CIN_ARANA_GRANSIN_1")
+GapAfterVoice = 0.4
+
+[sub_resource type="Resource" id="v_Ea_mira"]
+script = ExtResource("v_ea_face")
+Actor = null
+Target = NodePath("../MarcoRocas")
+
+[sub_resource type="Resource" id="v_Ea_silencio"]
 script = ExtResource("v_ea_wait")
-Seconds = 1.4
+Seconds = 0.8
 
-[sub_resource type="RectangleShape2D" id="v_RectangleShape2D_pedrasboss"]
-size = Vector2(300, 400)
+[sub_resource type="Resource" id="v_Ea_cara"]
+script = ExtResource("v_ea_cam")
+Target = NodePath("../EntradaArana")
+Zoom = 1.5
+WaitSeconds = 0.6
 
-[node name="SpiderBossArenaTestRoom" type="Node2D"]
+[sub_resource type="Resource" id="v_Ea_ojosEspera"]
+script = ExtResource("v_ea_wait")
+Seconds = 1.3
+
+[sub_resource type="Resource" id="v_Ea_abre"]
+script = ExtResource("v_ea_cam")
+Target = NodePath("../MarcoArena")
+Zoom = 1.0
+WaitSeconds = 0.3
+
+[sub_resource type="Resource" id="v_Ea_tirar"]
+script = ExtResource("v_ea_call")
+Target = NodePath("../EntradaArana")
+Method = "Tirar"
+
+[sub_resource type="Resource" id="v_Ea_tirarEspera"]
+script = ExtResource("v_ea_wait")
+Seconds = 1.2
+
+[sub_resource type="Resource" id="v_Ea_despertar"]
+script = ExtResource("v_ea_call")
+Target = NodePath("../EntradaArana")
+Method = "Despertar"
+
+[sub_resource type="Resource" id="v_Ea_chillido"]
+script = ExtResource("v_ea_wait")
+Seconds = 1.0
+
+[sub_resource type="Resource" id="v_Ea_vuelve"]
+script = ExtResource("v_ea_cam")
+Target = null
+WaitSeconds = 0.3
+
+[node name="SpiderBossArenaTestRoom" type="Node2D" unique_id=624259562]
 script = ExtResource("bootstrap")
 ScenePath = "res://scenes/world/Mapas/SpiderBossArena.tscn"
-ZoneName = "GUARIDA DE LA ARAÑA"
 CameraProfile = ExtResource("camara")
 CameraLimitLeft = 0
 CameraLimitRight = 2688
 CameraLimitTop = -288
 CameraLimitBottom = 544
 
-[node name="Fondo" type="ColorRect" parent="."]
+[node name="Fondo" type="ColorRect" parent="." unique_id=1767658121]
 z_index = -50
-offset_left = -400
-offset_top = -688
-offset_right = 3088
-offset_bottom = 944
+offset_left = -400.0
+offset_top = -688.0
+offset_right = 3088.0
+offset_bottom = 944.0
 color = Color(0.17, 0.18, 0.22, 1)
 
-[node name="FondoMina" type="Node2D" parent="."]
+[node name="FondoMina" type="Node2D" parent="." unique_id=1355422615]
 modulate = Color(0.85, 0.85, 0.92, 1)
 z_index = -20
 script = ExtResource("parallax")
@@ -174,17 +172,17 @@ FollowCamera = true
 FitViewHeightSource = 384.0
 FitOverscan = 1.35
 
-[node name="Sprite" type="Sprite2D" parent="FondoMina"]
+[node name="Sprite" type="Sprite2D" parent="FondoMina" unique_id=915329740]
 texture = ExtResource("tx_fondo")
 
-[node name="CapaSiluetas" type="Node2D" parent="."]
+[node name="CapaSiluetas" type="Node2D" parent="." unique_id=1474909984]
 z_index = -19
 script = ExtResource("parallax")
 ParallaxFactor = Vector2(0.75, 1)
 FollowCamera = true
 FitViewHeightSource = 384.0
 
-[node name="Sprite" type="Sprite2D" parent="CapaSiluetas"]
+[node name="Sprite" type="Sprite2D" parent="CapaSiluetas" unique_id=235692511]
 texture_repeat = 2
 position = Vector2(-8000, -132)
 scale = Vector2(2, 2)
@@ -193,13 +191,13 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 8000, 166)
 
-[node name="RocasFrente" type="Node2D" parent="."]
+[node name="RocasFrente" type="Node2D" parent="." unique_id=955507398]
 z_index = 10
 script = ExtResource("parallax")
 ParallaxFactor = Vector2(-0.15, 0)
 FollowCamera = true
 
-[node name="Techo" type="Sprite2D" parent="RocasFrente"]
+[node name="Techo" type="Sprite2D" parent="RocasFrente" unique_id=1198588236]
 texture_repeat = 2
 position = Vector2(-1000, -330)
 scale = Vector2(1.2, 1.2)
@@ -208,7 +206,7 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 3864, 190)
 
-[node name="Suelo" type="Sprite2D" parent="RocasFrente"]
+[node name="Suelo" type="Sprite2D" parent="RocasFrente" unique_id=854311345]
 texture_repeat = 2
 position = Vector2(-1000, 424)
 scale = Vector2(1.2, 1.2)
@@ -217,261 +215,254 @@ centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 3840, 135)
 
-[node name="Oscuridad" type="CanvasModulate" parent="."]
+[node name="Oscuridad" type="CanvasModulate" parent="." unique_id=678691171]
 color = Color(0.05, 0.05, 0.08, 1)
 
-[node name="Colisiones"type="StaticBody2D" parent="."]
+[node name="Colisiones" type="StaticBody2D" parent="." unique_id=882791480]
 
-[node name="PlataformasOneWay" type="StaticBody2D" parent="."]
-collision_layer = 49
-
-[node name="Visible" type="Node2D" parent="."]
-visible = false
-z_index = -1
-
-[node name="Arte" parent="." instance=ExtResource("arte")]
-
-[node name="Objetos" type="Node2D" parent="."]
-
-[node name="Trampas" type="Node2D" parent="."]
-
-[node name="Enemigos" type="Node2D" parent="."]
-
-[node name="Roca1" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca1" type="CollisionShape2D" parent="Colisiones" unique_id=1052867531]
 position = Vector2(1344, -208)
 shape = SubResource("R_2688x160")
 
-[node name="Roca1" type="ColorRect" parent="Visible"]
-offset_left = 0
-offset_top = -288
-offset_right = 2688
-offset_bottom = -128
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca2" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca2" type="CollisionShape2D" parent="Colisiones" unique_id=1992768667]
 position = Vector2(416, -96)
 shape = SubResource("R_832x64")
 
-[node name="Roca2" type="ColorRect" parent="Visible"]
-offset_left = 0
-offset_top = -128
-offset_right = 832
-offset_bottom = -64
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca3" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca3" type="CollisionShape2D" parent="Colisiones" unique_id=598508385]
 position = Vector2(1152, -96)
 shape = SubResource("R_128x64")
 
-[node name="Roca3" type="ColorRect" parent="Visible"]
-offset_left = 1088
-offset_top = -128
-offset_right = 1216
-offset_bottom = -64
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca4" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca4" type="CollisionShape2D" parent="Colisiones" unique_id=340416444]
 position = Vector2(1488, -80)
 shape = SubResource("R_96x96")
 
-[node name="Roca4" type="ColorRect" parent="Visible"]
-offset_left = 1440
-offset_top = -128
-offset_right = 1536
-offset_bottom = -32
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca5" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca5" type="CollisionShape2D" parent="Colisiones" unique_id=958815643]
 position = Vector2(1776, -96)
 shape = SubResource("R_160x64")
 
-[node name="Roca5" type="ColorRect" parent="Visible"]
-offset_left = 1696
-offset_top = -128
-offset_right = 1856
-offset_bottom = -64
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca6" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca6" type="CollisionShape2D" parent="Colisiones" unique_id=706903041]
 position = Vector2(2320, -48)
 shape = SubResource("R_736x160")
 
-[node name="Roca6" type="ColorRect" parent="Visible"]
-offset_left = 1952
-offset_top = -128
-offset_right = 2688
-offset_bottom = 32
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca7" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca7" type="CollisionShape2D" parent="Colisiones" unique_id=1456694322]
 position = Vector2(608, -32)
 shape = SubResource("R_448x64")
 
-[node name="Roca7" type="ColorRect" parent="Visible"]
-offset_left = 384
-offset_top = -64
-offset_right = 832
-offset_bottom = 0
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca8" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca8" type="CollisionShape2D" parent="Colisiones" unique_id=639777543]
 position = Vector2(2416, 112)
 shape = SubResource("R_544x160")
 
-[node name="Roca8" type="ColorRect" parent="Visible"]
-offset_left = 2144
-offset_top = 32
-offset_right = 2688
-offset_bottom = 192
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca9" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca9" type="CollisionShape2D" parent="Colisiones" unique_id=1200876663]
 position = Vector2(192, 320)
 shape = SubResource("R_384x448")
 
-[node name="Roca9" type="ColorRect" parent="Visible"]
-offset_left = 0
-offset_top = 96
-offset_right = 384
-offset_bottom = 544
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca10" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca10" type="CollisionShape2D" parent="Colisiones" unique_id=89343127]
 position = Vector2(416, 352)
 shape = SubResource("R_64x384")
 
-[node name="Roca10" type="ColorRect" parent="Visible"]
-offset_left = 384
-offset_top = 160
-offset_right = 448
-offset_bottom = 544
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca11" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca11" type="CollisionShape2D" parent="Colisiones" unique_id=1799474821]
 position = Vector2(2496, 224)
 shape = SubResource("R_384x64")
 
-[node name="Roca11" type="ColorRect" parent="Visible"]
-offset_left = 2304
-offset_top = 192
-offset_right = 2688
-offset_bottom = 256
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca12" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca12" type="CollisionShape2D" parent="Colisiones" unique_id=2095195622]
 position = Vector2(544, 272)
 shape = SubResource("R_192x96")
 
-[node name="Roca12" type="ColorRect" parent="Visible"]
-offset_left = 448
-offset_top = 224
-offset_right = 640
-offset_bottom = 320
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca13" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca13" type="CollisionShape2D" parent="Colisiones" unique_id=1865448682]
 position = Vector2(464, 432)
 shape = SubResource("R_32x224")
 
-[node name="Roca13" type="ColorRect" parent="Visible"]
-offset_left = 448
-offset_top = 320
-offset_right = 480
-offset_bottom = 544
-color = Color(0.1, 0.1, 0.12, 1)
-
-[node name="Roca14" type="CollisionShape2D" parent="Colisiones"]
+[node name="Roca14" type="CollisionShape2D" parent="Colisiones" unique_id=135495937]
 position = Vector2(1584, 480)
 shape = SubResource("R_2208x128")
 
-[node name="Roca14" type="ColorRect" parent="Visible"]
-offset_left = 480
-offset_top = 416
-offset_right = 2688
-offset_bottom = 544
-color = Color(0.1, 0.1, 0.12, 1)
+[node name="PlataformasOneWay" type="StaticBody2D" parent="." unique_id=1288757898]
+collision_layer = 49
 
-[node name="Borde1" type="ColorRect" parent="Visible"]
-offset_left = 0
-offset_top = 96
-offset_right = 384
-offset_bottom = 100
-color = Color(0.45, 0.4, 0.33, 1)
-
-[node name="Borde2" type="ColorRect" parent="Visible"]
-offset_left = 384
-offset_top = 160
-offset_right = 448
-offset_bottom = 164
-color = Color(0.45, 0.4, 0.33, 1)
-
-[node name="Borde3" type="ColorRect" parent="Visible"]
-offset_left = 448
-offset_top = 224
-offset_right = 640
-offset_bottom = 228
-color = Color(0.45, 0.4, 0.33, 1)
-
-[node name="Borde4" type="ColorRect" parent="Visible"]
-offset_left = 480
-offset_top = 416
-offset_right = 2688
-offset_bottom = 420
-color = Color(0.45, 0.4, 0.33, 1)
-
-[node name="Tablon1" type="CollisionShape2D" parent="PlataformasOneWay"]
+[node name="Tablon1" type="CollisionShape2D" parent="PlataformasOneWay" unique_id=628656466]
 position = Vector2(704, 294)
 shape = SubResource("R_128x12")
 one_way_collision = true
 
-[node name="Tablon1" type="ColorRect" parent="Visible"]
-offset_left = 640
-offset_top = 288
-offset_right = 768
-offset_bottom = 296
-color = Color(0.62, 0.46, 0.27, 1)
-
-[node name="Tablon2" type="CollisionShape2D" parent="PlataformasOneWay"]
+[node name="Tablon2" type="CollisionShape2D" parent="PlataformasOneWay" unique_id=637842328]
 position = Vector2(832, 358)
 shape = SubResource("R_128x12")
 one_way_collision = true
 
-[node name="Tablon2" type="ColorRect" parent="Visible"]
-offset_left = 768
-offset_top = 352
-offset_right = 896
-offset_bottom = 360
+[node name="Visible" type="Node2D" parent="." unique_id=429834260]
+visible = false
+z_index = -1
+
+[node name="Roca1" type="ColorRect" parent="Visible" unique_id=32247788]
+offset_top = -288.0
+offset_right = 2688.0
+offset_bottom = -128.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca2" type="ColorRect" parent="Visible" unique_id=571102560]
+offset_top = -128.0
+offset_right = 832.0
+offset_bottom = -64.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca3" type="ColorRect" parent="Visible" unique_id=1708831797]
+offset_left = 1088.0
+offset_top = -128.0
+offset_right = 1216.0
+offset_bottom = -64.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca4" type="ColorRect" parent="Visible" unique_id=1486031387]
+offset_left = 1440.0
+offset_top = -128.0
+offset_right = 1536.0
+offset_bottom = -32.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca5" type="ColorRect" parent="Visible" unique_id=1806845867]
+offset_left = 1696.0
+offset_top = -128.0
+offset_right = 1856.0
+offset_bottom = -64.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca6" type="ColorRect" parent="Visible" unique_id=1086802700]
+offset_left = 1952.0
+offset_top = -128.0
+offset_right = 2688.0
+offset_bottom = 32.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca7" type="ColorRect" parent="Visible" unique_id=948585801]
+offset_left = 384.0
+offset_top = -64.0
+offset_right = 832.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca8" type="ColorRect" parent="Visible" unique_id=1103909001]
+offset_left = 2144.0
+offset_top = 32.0
+offset_right = 2688.0
+offset_bottom = 192.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca9" type="ColorRect" parent="Visible" unique_id=1439616725]
+offset_top = 96.0
+offset_right = 384.0
+offset_bottom = 544.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca10" type="ColorRect" parent="Visible" unique_id=2117436068]
+offset_left = 384.0
+offset_top = 160.0
+offset_right = 448.0
+offset_bottom = 544.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca11" type="ColorRect" parent="Visible" unique_id=233380898]
+offset_left = 2304.0
+offset_top = 192.0
+offset_right = 2688.0
+offset_bottom = 256.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca12" type="ColorRect" parent="Visible" unique_id=105928974]
+offset_left = 448.0
+offset_top = 224.0
+offset_right = 640.0
+offset_bottom = 320.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca13" type="ColorRect" parent="Visible" unique_id=536645926]
+offset_left = 448.0
+offset_top = 320.0
+offset_right = 480.0
+offset_bottom = 544.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Roca14" type="ColorRect" parent="Visible" unique_id=618048867]
+offset_left = 480.0
+offset_top = 416.0
+offset_right = 2688.0
+offset_bottom = 544.0
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="Borde1" type="ColorRect" parent="Visible" unique_id=1640703102]
+offset_top = 96.0
+offset_right = 384.0
+offset_bottom = 100.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde2" type="ColorRect" parent="Visible" unique_id=377177834]
+offset_left = 384.0
+offset_top = 160.0
+offset_right = 448.0
+offset_bottom = 164.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde3" type="ColorRect" parent="Visible" unique_id=2058139428]
+offset_left = 448.0
+offset_top = 224.0
+offset_right = 640.0
+offset_bottom = 228.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Borde4" type="ColorRect" parent="Visible" unique_id=2038911830]
+offset_left = 480.0
+offset_top = 416.0
+offset_right = 2688.0
+offset_bottom = 420.0
+color = Color(0.45, 0.4, 0.33, 1)
+
+[node name="Tablon1" type="ColorRect" parent="Visible" unique_id=504951114]
+offset_left = 640.0
+offset_top = 288.0
+offset_right = 768.0
+offset_bottom = 296.0
 color = Color(0.62, 0.46, 0.27, 1)
 
-[node name="MuroSecreto1" parent="." node_paths=PackedStringArray("OverlayArte") instance=ExtResource("secreto")]
-position = Vector2(608, 368)
-Width = 64
-Height = 96
-CustomPersistenceId = "arana_secreto"
-OverlayArte = NodePath("../Arte/TapaSecreto1")
+[node name="Tablon2" type="ColorRect" parent="Visible" unique_id=492573504]
+offset_left = 768.0
+offset_top = 352.0
+offset_right = 896.0
+offset_bottom = 360.0
+color = Color(0.62, 0.46, 0.27, 1)
 
-[node name="CofreSecreto" parent="Objetos" instance=ExtResource("cofre")]
+[node name="Arte" parent="." unique_id=146935147 instance=ExtResource("arte")]
+
+[node name="Objetos" type="Node2D" parent="." unique_id=1095430014]
+
+[node name="CofreSecreto" parent="Objetos" unique_id=1260272712 instance=ExtResource("cofre")]
 position = Vector2(496, 392)
 GoldReward = 250
 
-[node name="HaciaAntesala" parent="." instance=ExtResource("transicion")]
+[node name="Trampas" type="Node2D" parent="." unique_id=556703976]
+
+[node name="Enemigos" type="Node2D" parent="." unique_id=122123133]
+
+[node name="MuroSecreto1" parent="." unique_id=1033500340 node_paths=PackedStringArray("OverlayArte") instance=ExtResource("secreto")]
+position = Vector2(608, 368)
+OverlayArte = NodePath("../Arte/TapaSecreto1")
+CustomPersistenceId = "arana_secreto"
+
+[node name="HaciaAntesala" parent="." unique_id=607920551 instance=ExtResource("transicion")]
 position = Vector2(15, 96)
 TargetScenePath = "res://scenes/world/Mapas/AntesalaArana.tscn"
 TargetSpawnPosition = Vector2(656, -40)
-Width = 30
-Height = 200
+Width = 30.0
+Height = 200.0
 
-[node name="ToHabitacionRecompensaSpider" parent="." instance=ExtResource("transicion")]
+[node name="ToHabitacionRecompensaSpider" parent="." unique_id=756871597 instance=ExtResource("transicion")]
 position = Vector2(2673, 416)
 TargetScenePath = "res://scenes/world/Mapas/HabitacionRecompensaSpider.tscn"
 TargetSpawnPosition = Vector2(112, -40)
-Width = 30
-Height = 200
+Width = 30.0
+Height = 200.0
 
-[node name="Player" parent="." instance=ExtResource("jugador")]
+[node name="Player" parent="." unique_id=414614812 instance=ExtResource("jugador")]
 position = Vector2(80, 56)
 
-[node name="SpiderBossArena" parent="." instance=ExtResource("v_7_72pjj")]
+[node name="SpiderBossArena" parent="." unique_id=811317299 instance=ExtResource("v_7_72pjj")]
 position = Vector2(1823, 371)
 PhaseSpiderTargetCount = PackedInt32Array(1, 1, 1)
 FallingSpiderSpawnHeight = 500.0
@@ -480,7 +471,7 @@ FallingSpiderInitialDelay = 1.0
 FallingSpiderRespawnDelay = 3.5
 FallingSpiderLostTimeout = 6.0
 PhaseWebSpitCooldownMultiplier = PackedFloat32Array(1, 0.75, 0.55)
-PhaseExplosionInterval = PackedFloat32Array(4.5, 3.2, 2.2)
+PhaseExplosionInterval = PackedFloat32Array(4.5, 2.8, 2.2)
 ExplosionTelegraphDuration = 0.85
 ExplosionActiveDuration = 0.55
 ExplosionDamage = 35
@@ -500,6 +491,61 @@ ExplosionFlashDuration = 0.3
 StartDormant = true
 SleepAnimation = "dormida"
 WakeAnimation = "despertar"
+Phase2SpitRange = 900.0
+CeilingCooldown = 3.8
+CeilingRocks = 3
+CeilingRockTelegraph = 0.75
+CeilingRockGap = 0.28
+CeilingRockDamage = 25
+CeilingRockRadius = 17.0
+CeilingRecover = 0.35
+ForcejeoPath = NodePath("../Pedrasboss/Forcejeo")
+ParryStunDuration = 2.0
+StompRange = 190.0
+StompReach = 200.0
+StompTelegraph = 0.55
+StompCooldown = 2.6
+StompDamage = 30
+StompHitDelay = 0.85
+StompRecover = 0.55
+BreakFreeDistance = 240.0
+ArenaMinX = 900.0
+ArenaMaxX = 1770.0
+BreakFreeQuakeTime = 1.8
+BreakFreePileOffset = Vector2(150, -90)
+FreeIdleMin = 1.4
+FreeIdleMax = 2.2
+RestEvery = 2
+RestDuration = 2.8
+DiveChance = 0.6
+DiveRiseHeight = 700.0
+DiveTrackTime = 0.75
+DiveLockTime = 0.4
+DiveFallTime = 0.2
+DiveWidth = 190.0
+DiveDamage = 40
+DiveRecover = 1.7
+WebTelegraph = 0.5
+WebSpeed = 330.0
+WebSnareDuration = 1.3
+MashPresses = 8
+MaxTrapTime = 4.5
+WaveTilesPerSide = 3
+WaveTileSpacing = 58.0
+WaveTileSize = Vector2(52, 36)
+WaveWarningLead = 0.22
+WaveStrikeGap = 0.11
+WaveDamage = 25
+FloorBelowOrigin = 45.0
+PoiseMax = 7.0
+PoiseDecay = 1.2
+StaggerDuration = 1.6
+StaggerCooldown = 6.0
+EntradaPath = NodePath("../EntradaArana")
+GransinLineKey = "CIN_ARANA_GRANSIN_2"
+GransinLineDelay = 3.4
+GransinVoiceFrom = NodePath("../Pedrasboss")
+FinalPhaseMusicPitch = 1.06
 SoundCategory = "Bosses/AranaGigante"
 NeonColor = Color(0.35, 1, 0.45, 1)
 PhaseColor = Color(1, 0.2, 0.25, 1)
@@ -509,30 +555,28 @@ HurtSoundChance = 0.45
 FallWarningDuration = 0.55
 AttackRange = 130.0
 CustomPersistenceId = "spider_boss_arena_test"
-ArenaMinX = 900.0
-ArenaMaxX = 1770.0
 
-[node name="CaveCollapseOverlay" parent="." instance=ExtResource("v_8_cy052")]
+[node name="CaveCollapseOverlay" parent="." unique_id=558186736 instance=ExtResource("v_8_cy052")]
 TriggerEnemyPath = NodePath("../SpiderBossArena")
 
-[node name="Pedrasboss" type="Node2D" parent="."]
+[node name="Pedrasboss" type="Node2D" parent="." unique_id=490997921]
 position = Vector2(2112, 245)
 script = ExtResource("v_12_rockslide")
 TriggerEnemyPath = NodePath("../SpiderBossArena")
 ExplosionScene = ExtResource("v_13_explosion")
 ExplosionScale = 2.5
 
-[node name="Sprite2D" type="Sprite2D" parent="Pedrasboss"]
+[node name="Sprite2D" type="Sprite2D" parent="Pedrasboss" unique_id=772169087]
 modulate = Color(0.3, 0.3, 0.3, 1)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("v_10_eusf1")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Pedrasboss"]
+[node name="StaticBody2D" type="StaticBody2D" parent="Pedrasboss" unique_id=34740651]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pedrasboss/StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pedrasboss/StaticBody2D" unique_id=1555243182]
 shape = SubResource("v_RectangleShape2D_pedrasboss")
 
-[node name="Forcejeo" type="Node2D" parent="Pedrasboss"]
+[node name="Forcejeo" type="Node2D" parent="Pedrasboss" unique_id=1717548947]
 script = ExtResource("v_derrumbe_forcejeo")
 BossPath = NodePath("../../SpiderBossArena")
 DustTexture = ExtResource("v_10_05bt2")
@@ -541,36 +585,36 @@ ContactTo = Vector2(-152, 19)
 FloorY = 416.0
 BigRockFrom = Vector2(-40, -180)
 
-[node name="MarcoArena" type="Marker2D" parent="."]
+[node name="MarcoArena" type="Marker2D" parent="." unique_id=501813251]
 position = Vector2(1640, 264)
 
-[node name="MarcoRocas" type="Marker2D" parent="."]
+[node name="MarcoRocas" type="Marker2D" parent="." unique_id=390353259]
 position = Vector2(2112, 245)
 
-[node name="EntradaArana" type="Node2D" parent="."]
+[node name="EntradaArana" type="Node2D" parent="." unique_id=444229448]
 position = Vector2(1774, 310)
 script = ExtResource("v_ea_script")
 BossMusic = ExtResource("v_ea_musica")
 EsperarZona = true
 
-[node name="CinematicaEntradaArana" type="Node" parent="."]
+[node name="CinematicaEntradaArana" type="Node" parent="." unique_id=611429789]
 script = ExtResource("v_ea_cine")
 Steps = Array[ExtResource("v_22_87qsi")]([SubResource("v_Ea_aterriza"), SubResource("v_Ea_general"), SubResource("v_Ea_voz"), SubResource("v_Ea_mira"), SubResource("v_Ea_silencio"), SubResource("v_Ea_cara"), SubResource("v_Ea_ojosEspera"), SubResource("v_Ea_abre"), SubResource("v_Ea_tirar"), SubResource("v_Ea_tirarEspera"), SubResource("v_Ea_despertar"), SubResource("v_Ea_chillido"), SubResource("v_Ea_vuelve")])
-PlayOnStart = false
 PersistenceId = "cine_arana_entrada"
 
-[node name="AlatheaCornisa" type="Node2D" parent="."]
+[node name="AlatheaCornisa" type="Node2D" parent="." unique_id=1321286374]
 position = Vector2(528, 184)
 script = ExtResource("v_at_script")
 Frames = ExtResource("v_at_frames")
-BossAliveId = "spider_boss_arena_test"
-Damage = 20
-Cooldown = 2.2
 Range = 1500.0
+Cooldown = 2.2
+Damage = 20
+BossAliveId = "spider_boss_arena_test"
 DespedidaKey = "AMB_ALATHEA_ARANA_6"
+LlegadaKey = "AMB_ALATHEA_ARANA_LLEGADA"
 Puestos = PackedVector2Array(440, 184, 600, 184, 704, 248, 832, 312, 940, 376, 1090, 376)
 
-[node name="CharlaAlathea" type="Node2D" parent="AlatheaCornisa"]
+[node name="CharlaAlathea" type="Node2D" parent="AlatheaCornisa" unique_id=127058033]
 script = ExtResource("v_voz_amb")
 LineKeys = PackedStringArray("AMB_ALATHEA_ARANA_1", "AMB_ALATHEA_ARANA_2", "AMB_ALATHEA_ARANA_3", "AMB_ALATHEA_ARANA_4", "AMB_ALATHEA_ARANA_5")
 Conversation = false
@@ -580,21 +624,16 @@ HearDistance = 1400.0
 MaxDistance = 1600.0
 SubtitleHeight = 50.0
 
-[node name="ZonaEntradaArana" type="Area2D" parent="."]
+[node name="ZonaEntradaArana" type="Area2D" parent="." unique_id=1131696103]
 position = Vector2(1000, 216)
 script = ExtResource("zona_cine")
 Cinematica = NodePath("../CinematicaEntradaArana")
 AlternativaNodo = NodePath("../EntradaArana")
 AlternativaMetodo = "VersionCorta"
-Ancho = 64.0
-Alto = 400.0
 
-[node name="NieblaJefe" parent="." instance=ExtResource("niebla_jefe")]
+[node name="NieblaJefe" parent="." unique_id=1945052209 instance=ExtResource("niebla_jefe")]
 position = Vector2(48, 96)
 Width = 32.0
-Height = 192
+Height = 192.0
 Anchor = Vector2(0.5, 1)
 BossPath = NodePath("../SpiderBossArena")
-
-[node name="Visual" parent="SpiderBossArena"]
-position = Vector2(0, 12)

@@ -220,9 +220,9 @@ flip_h = true
 [node name="Luz" type="PointLight2D" parent="DecoCueva/HongosLuz1"]
 position = Vector2(0, -13.5)
 color = Color(0.78, 0.92, 0.72, 1)
-energy = 0.7
+energy = 0.53
 texture = ExtResource("tx_luz")
-texture_scale = 3.0
+texture_scale = 2.55
 
 [node name="HongosLuz2" type="Sprite2D" parent="DecoCueva"]
 position = Vector2(215, 584.5)
@@ -232,9 +232,9 @@ flip_h = false
 [node name="Luz" type="PointLight2D" parent="DecoCueva/HongosLuz2"]
 position = Vector2(0, -14.25)
 color = Color(0.78, 0.92, 0.72, 1)
-energy = 0.7
+energy = 0.53
 texture = ExtResource("tx_luz")
-texture_scale = 3.0
+texture_scale = 2.55
 
 [node name="HongosLuz3" type="Sprite2D" parent="DecoCueva"]
 position = Vector2(366, 968.5)
@@ -244,9 +244,9 @@ flip_h = true
 [node name="Luz" type="PointLight2D" parent="DecoCueva/HongosLuz3"]
 position = Vector2(0, -14.25)
 color = Color(0.78, 0.92, 0.72, 1)
-energy = 0.7
+energy = 0.53
 texture = ExtResource("tx_luz")
-texture_scale = 3.0
+texture_scale = 2.55
 
 [node name="HongosLuz4" type="Sprite2D" parent="DecoCueva"]
 position = Vector2(688, 968.5)
@@ -256,9 +256,9 @@ flip_h = false
 [node name="Luz" type="PointLight2D" parent="DecoCueva/HongosLuz4"]
 position = Vector2(0, -14.25)
 color = Color(0.78, 0.92, 0.72, 1)
-energy = 0.7
+energy = 0.53
 texture = ExtResource("tx_luz")
-texture_scale = 3.0
+texture_scale = 2.55
 
 [node name="Helechos5" type="Sprite2D" parent="DecoCueva"]
 position = Vector2(593, 839.5)
@@ -283,9 +283,9 @@ flip_h = false
 [node name="Luz" type="PointLight2D" parent="DecoCueva/HongosLuz8"]
 position = Vector2(0, -13.75)
 color = Color(0.78, 0.92, 0.72, 1)
-energy = 0.7
+energy = 0.53
 texture = ExtResource("tx_luz")
-texture_scale = 3.0
+texture_scale = 2.55
 
 [node name="RaicesMusgo9" type="Sprite2D" parent="DecoCueva"]
 position = Vector2(208, 468.5)

@@ -445,7 +445,7 @@ GoldReward = 300
 
 [node name="Escalera1" parent="Objetos" instance=ExtResource("escalera")]
 position = Vector2(1296, -640)
-Length = 384
+Length = 384.0
 
 [node name="ToSpiderBossArena" parent="." instance=ExtResource("transicion")]
 position = Vector2(15, 0)

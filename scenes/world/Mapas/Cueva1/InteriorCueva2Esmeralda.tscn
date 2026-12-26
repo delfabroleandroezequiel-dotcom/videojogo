@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cesq6xyh5pwoo"]
 
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/CristalesVivos.tscn" id="amb_CristalesVivos"]
 [ext_resource type="Texture2D" uid="uid://cer80rk0co4h5" path="res://assets/external/Chars/PixelLab/JefesMina/ArenaSamurai/pica_cabeza.png" id="21_w4h8l"]
 [ext_resource type="PackedScene" path="res://scenes/world/Enemigos/BandidaRubia.tscn" id="24_hcqxu"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/AguaCueva.tscn" id="agua"]
@@ -25,6 +26,14 @@
 [ext_resource type="Texture2D" uid="uid://bt2ipbdkle6ti" path="res://assets/sprites/deco/CuevaKit/EscaleraRaices.png" id="tx_escalera_raices"]
 [ext_resource type="Texture2D" uid="uid://gglrwbyybx4v" path="res://assets/sprites/deco/CuevaKit/EstalactitaVerde1.png" id="tx_estalactita1"]
 [ext_resource type="Texture2D" uid="uid://8t5n16x8ouff" path="res://assets/sprites/deco/CavernaEsmeraldaSuave.png" id="tx_fondo"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/HongosVivos.tscn" id="amb_HongosVivos"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/ReflejosAgua.tscn" id="amb_ReflejosAgua"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/LuzDelCielo.tscn" id="luz_cielo"]
+[ext_resource type="PackedScene" path="res://scenes/world/ItemPickup.tscn" id="item_pickup"]
+[ext_resource type="Resource" path="res://resources/items/piedra_vida.tres" id="item_piedra_vida"]
+[ext_resource type="Script" uid="uid://4mtch3ihux0j" path="res://scripts/world/VozAmbiente.cs" id="voz_ambiente"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/CascadaFondo.tscn" id="cascada_fondo"]
+[ext_resource type="Script" path="res://scripts/world/AmbientLoopSound.cs" id="sonido_loop"]
 
 [sub_resource type="RectangleShape2D" id="R_1600x128"]
 size = Vector2(1600, 128)
@@ -99,7 +108,7 @@ offset_bottom = 1680.0
 color = Color(0.17, 0.18, 0.22, 1)
 
 [node name="FondoMina" type="Node2D" parent="." unique_id=1493768047]
-modulate = Color(0.82, 0.8, 0.86, 1)
+modulate = Color(0.49, 0.48, 0.52, 1)
 z_index = -20
 script = ExtResource("parallax")
 ParallaxFactor = Vector2(0.9, 1)
@@ -118,7 +127,7 @@ FollowCamera = true
 FitViewHeightSource = 384.0
 
 [node name="Sprite" type="Sprite2D" parent="CapaSiluetasCueva" unique_id=1739649837]
-modulate = Color(0.52, 0.46, 0.5, 1)
+modulate = Color(0.36, 0.32, 0.35, 1)
 texture_repeat = 3
 position = Vector2(-8000, -114)
 scale = Vector2(1.4, 1.4)
@@ -126,6 +135,31 @@ texture = ExtResource("tx_cueva_siluetas")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 8448, 224)
+
+[node name="CascadaLejana" parent="." instance=ExtResource("cascada_fondo")]
+position = Vector2(1250, 60)
+Ancho = 26.0
+Alto = 1010.0
+AltoBruma = 70.0
+Velocidad = 60.0
+Opacidad = 0.2
+Semilla = 3.0
+Profundidad = Vector2(0.75, 0.35)
+
+[node name="CascadaGrande" parent="." instance=ExtResource("cascada_fondo")]
+position = Vector2(985, 40)
+Ancho = 100.0
+Alto = 1165.0
+AltoBruma = 150.0
+Opacidad = 0.38
+
+[node name="SonidoCascada" type="Node2D" parent="."]
+position = Vector2(985, 1050)
+script = ExtResource("sonido_loop")
+Category = "World/Water"
+Key = "Waterfall Loop"
+MaxDistance = 700.0
+VolumeDb = -22.0
 
 [node name="RocasFrenteCueva" type="Node2D" parent="." unique_id=266585546]
 z_index = 10
@@ -580,3 +614,40 @@ position = Vector2(112, 312)
 
 [node name="BandidaRubia" parent="." unique_id=1554847626 instance=ExtResource("24_hcqxu")]
 position = Vector2(1015, 440)
+FraseAlVerte = "AMB_ARQUERA_LOCA_3"
+AnimPasatiempo = &"sentada"
+AnimSusto = &"levantarse"
+PasatiempoDetectionFactor = 0.35
+PasatiempoEspaldaFactor = 0.85
+OrientacionInicial = 2
+
+[node name="VozArqueraLoca" type="Node2D" parent="."]
+position = Vector2(1015, 440)
+script = ExtResource("voz_ambiente")
+LineKeys = PackedStringArray("AMB_ARQUERA_LOCA_1", "-", "AMB_ARQUERA_LOCA_2", "-")
+Speakers = [NodePath("../BandidaRubia"), NodePath("../BandidaRubia"), NodePath("../BandidaRubia")]
+MinInterval = 4.0
+MaxInterval = 7.0
+HearDistance = 520.0
+CallaEnCombate = true
+SoloEnPantalla = true
+
+[node name="PiedraVida1" parent="." instance=ExtResource("item_pickup")]
+position = Vector2(720, 1140)
+Item = ExtResource("item_piedra_vida")
+
+[node name="LuzDelCielo1" parent="." instance=ExtResource("luz_cielo")]
+position = Vector2(1088, 378)
+Largo = 102.0
+Ancho = 95.0
+Inclinacion = 12.0
+Intensidad = 0.3
+
+[node name="HongosVivos" parent="." instance=ExtResource("amb_HongosVivos")]
+
+[node name="ReflejosCharco" parent="." instance=ExtResource("amb_ReflejosAgua")]
+position = Vector2(536, 386)
+Ancho = 240.0
+Alto = 220.0
+
+[node name="CristalesVivos" parent="." instance=ExtResource("amb_CristalesVivos")]

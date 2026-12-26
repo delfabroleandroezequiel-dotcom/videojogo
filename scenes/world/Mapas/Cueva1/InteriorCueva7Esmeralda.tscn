@@ -1,5 +1,23 @@
 [gd_scene format=3 uid="uid://d3t8tot06aicf"]
 
+[ext_resource type="PackedScene" path="res://scenes/world/iluminacion/BosqueBrasero.tscn" id="cv_brasero"]
+[ext_resource type="Texture2D" path="res://resources/lighting/PointLightGradient.tres" id="cv_luz"]
+[ext_resource type="Script" path="res://scripts/world/cinematica/CinematicStep.cs" id="cv_CinematicStep"]
+[ext_resource type="Script" path="res://scripts/world/cinematica/StepCall.cs" id="cv_StepCall"]
+[ext_resource type="Script" path="res://scripts/world/cinematica/StepCamera.cs" id="cv_StepCamera"]
+[ext_resource type="Script" path="res://scripts/world/cinematica/StepSay.cs" id="cv_StepSay"]
+[ext_resource type="Script" path="res://scripts/world/cinematica/StepWait.cs" id="cv_StepWait"]
+[ext_resource type="Script" path="res://scripts/world/cinematica/StepShake.cs" id="cv_StepShake"]
+[ext_resource type="Script" path="res://scripts/world/cinematica/Cinematic.cs" id="cv_Cinematic"]
+[ext_resource type="Script" path="res://scripts/world/cinematica/ZonaCinematica.cs" id="cv_ZonaCinematica"]
+[ext_resource type="Script" path="res://scripts/world/RinconVerdugo.cs" id="cv_rincon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/Cueva7Verdugo/PilaCadaveres.png" id="cv_PilaCadaveres"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/Cueva7Verdugo/ArmeroGrande.png" id="cv_ArmeroGrande"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/Cueva7Verdugo/BarrilArmas.png" id="cv_BarrilArmas"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/Cueva7Verdugo/MontonArmas.png" id="cv_MontonArmas"]
+[ext_resource type="Texture2D" path="res://assets/sprites/deco/Cueva7Verdugo/TajoVerdugo.png" id="cv_TajoVerdugo"]
+[ext_resource type="Texture2D" path="res://assets/external/Chars/PixelLab/MineroSinPiernas/rastro.png" id="cv_rastro"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/CristalesVivos.tscn" id="amb_CristalesVivos"]
 [ext_resource type="PackedScene" path="res://scenes/world/Mapas/Cueva1/InteriorCueva7Esmeralda_Arte.tscn" id="arte"]
 [ext_resource type="PackedScene" uid="uid://h2wn6f1r0jji" path="res://scenes/world/Enemigos/Bandido4.tscn" id="bandido4"]
 [ext_resource type="Script" uid="uid://cf0cw8l5t4n47" path="res://scripts/save/LevelBootstrap.cs" id="bootstrap"]
@@ -15,6 +33,9 @@
 [ext_resource type="Texture2D" uid="uid://cmj2ld8oqwo7u" path="res://assets/backgrounds/CuevaCapas/RocasTechoVerde.png" id="tx_cueva_techo"]
 [ext_resource type="Texture2D" uid="uid://bt2ipbdkle6ti" path="res://assets/sprites/deco/CuevaKit/EscaleraRaices.png" id="tx_escalera_raices"]
 [ext_resource type="Texture2D" uid="uid://8t5n16x8ouff" path="res://assets/sprites/deco/CavernaEsmeraldaSuave.png" id="tx_fondo"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/HongosVivos.tscn" id="amb_HongosVivos"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/NieblaBaja.tscn" id="amb_NieblaBaja"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/LuzDelCielo.tscn" id="luz_cielo"]
 
 [sub_resource type="RectangleShape2D" id="R_1248x64"]
 size = Vector2(1248, 64)
@@ -49,6 +70,90 @@ size = Vector2(96, 160)
 [sub_resource type="RectangleShape2D" id="R_736x160"]
 size = Vector2(736, 160)
 
+[sub_resource type="Resource" id="cv_quieto"]
+script = ExtResource("cv_StepCall")
+Target = NodePath("../RinconVerdugo")
+Method = "Quieto"
+
+[sub_resource type="Resource" id="cv_general"]
+script = ExtResource("cv_StepCamera")
+Target = NodePath("../RinconVerdugo/MarcoGeneral")
+Zoom = 1.05
+WaitSeconds = 2.6
+
+[sub_resource type="Resource" id="cv_medio"]
+script = ExtResource("cv_StepCamera")
+Target = NodePath("../RinconVerdugo/MarcoDos")
+Zoom = 1.8
+WaitSeconds = 0.7
+
+[sub_resource type="Resource" id="cv_s1"]
+script = ExtResource("cv_StepSay")
+SpeakerKeys = PackedStringArray("NPC_BANDITINCENDIARIO_NAME")
+LineKeys = PackedStringArray("CIN_VERDUGO_1")
+GapAfterVoice = 0.4
+
+[sub_resource type="Resource" id="cv_s2"]
+script = ExtResource("cv_StepSay")
+SpeakerKeys = PackedStringArray("NPC_VERDUGO_NAME")
+LineKeys = PackedStringArray("CIN_VERDUGO_2")
+GapAfterVoice = 0.4
+
+[sub_resource type="Resource" id="cv_pozo"]
+script = ExtResource("cv_StepCamera")
+Target = NodePath("../RinconVerdugo/MarcoCompuerta")
+Zoom = 1.6
+WaitSeconds = 0.8
+
+[sub_resource type="Resource" id="cv_golpe"]
+script = ExtResource("cv_StepCall")
+Target = NodePath("../RinconVerdugo")
+Method = "AlgoAbajo"
+
+[sub_resource type="Resource" id="cv_temblor"]
+script = ExtResource("cv_StepShake")
+Strength = 2.5
+Duration = 0.5
+
+[sub_resource type="Resource" id="cv_espera"]
+script = ExtResource("cv_StepWait")
+Seconds = 1.2
+
+[sub_resource type="Resource" id="cv_vuelve"]
+script = ExtResource("cv_StepCamera")
+Target = NodePath("../RinconVerdugo/MarcoDos")
+Zoom = 1.8
+WaitSeconds = 0.7
+
+[sub_resource type="Resource" id="cv_s3"]
+script = ExtResource("cv_StepSay")
+SpeakerKeys = PackedStringArray("NPC_BANDITINCENDIARIO_NAME")
+LineKeys = PackedStringArray("CIN_VERDUGO_3")
+GapAfterVoice = 0.4
+
+[sub_resource type="Resource" id="cv_silencio"]
+script = ExtResource("cv_StepWait")
+Seconds = 0.6
+
+[sub_resource type="Resource" id="cv_s4"]
+script = ExtResource("cv_StepSay")
+SpeakerKeys = PackedStringArray("NPC_VERDUGO_NAME")
+LineKeys = PackedStringArray("CIN_VERDUGO_4")
+GapAfterVoice = 0.4
+
+[sub_resource type="Resource" id="cv_remate"]
+script = ExtResource("cv_StepWait")
+Seconds = 1.2
+
+[sub_resource type="Resource" id="cv_fin"]
+script = ExtResource("cv_StepCamera")
+WaitSeconds = 0.9
+
+[sub_resource type="Resource" id="cv_soltar"]
+script = ExtResource("cv_StepCall")
+Target = NodePath("../RinconVerdugo")
+Method = "Soltar"
+
 [node name="InteriorCueva7Esmeralda" type="Node2D" unique_id=727174223]
 script = ExtResource("bootstrap")
 ScenePath = "res://scenes/world/Mapas/Cueva1/InteriorCueva7Esmeralda.tscn"
@@ -68,7 +173,7 @@ offset_bottom = 1168.0
 color = Color(0.17, 0.18, 0.22, 1)
 
 [node name="FondoMina" type="Node2D" parent="." unique_id=568179769]
-modulate = Color(0.82, 0.8, 0.86, 1)
+modulate = Color(0.49, 0.48, 0.52, 1)
 z_index = -20
 script = ExtResource("parallax")
 ParallaxFactor = Vector2(0.9, 1)
@@ -87,7 +192,7 @@ FollowCamera = true
 FitViewHeightSource = 384.0
 
 [node name="Sprite" type="Sprite2D" parent="CapaSiluetasCueva" unique_id=1523855545]
-modulate = Color(0.52, 0.46, 0.5, 1)
+modulate = Color(0.36, 0.32, 0.35, 1)
 texture_repeat = 3
 position = Vector2(-8000, -114)
 scale = Vector2(1.4, 1.4)
@@ -363,10 +468,12 @@ TileSourceRect = Rect2(0, 0, 32, 97)
 [node name="Enemigos" type="Node2D" parent="." unique_id=8822414]
 
 [node name="BandidoCorpulento1" parent="Enemigos" unique_id=1201707430 instance=ExtResource("corpulento")]
-position = Vector2(1104, 565)
+position = Vector2(1030, 565)
+VoiceCategory = "Voice/Verdugo"
 
 [node name="Bandido4_1" parent="Enemigos" unique_id=510925542 instance=ExtResource("bandido4")]
-position = Vector2(1232, 568)
+position = Vector2(1150, 568)
+VoiceCategory = "Voice/BandidoAntorcha"
 
 [node name="GranSello1" parent="." unique_id=873123764 instance=ExtResource("compuerta")]
 position = Vector2(848, 616)
@@ -406,5 +513,104 @@ TargetSpawnPosition = Vector2(208, -864)
 Width = 96.0
 Height = 40.0
 
+[node name="RinconVerdugo" type="Node2D" parent="."]
+z_index = -1
+script = ExtResource("cv_rincon")
+Verdugo = NodePath("../Enemigos/BandidoCorpulento1")
+Antorcha = NodePath("../Enemigos/Bandido4_1")
+Zona = NodePath("../ZonaCinematicaVerdugo")
+
+[node name="PilaAtras" type="Sprite2D" parent="RinconVerdugo"]
+modulate = Color(0.42, 0.45, 0.45, 1)
+position = Vector2(1290, 527.5)
+texture = ExtResource("cv_PilaCadaveres")
+flip_h = true
+
+[node name="Pila" type="Sprite2D" parent="RinconVerdugo"]
+modulate = Color(0.72, 0.72, 0.7, 1)
+position = Vector2(1215, 527.5)
+texture = ExtResource("cv_PilaCadaveres")
+
+[node name="Rastro" type="Sprite2D" parent="RinconVerdugo"]
+position = Vector2(935, 609)
+texture = ExtResource("cv_rastro")
+
+[node name="Tajo" type="Sprite2D" parent="RinconVerdugo"]
+modulate = Color(0.9, 0.9, 0.88, 1)
+position = Vector2(968, 559)
+texture = ExtResource("cv_TajoVerdugo")
+
+[node name="Armero" type="Sprite2D" parent="RinconVerdugo"]
+modulate = Color(0.85, 0.85, 0.83, 1)
+position = Vector2(1574, 554.5)
+texture = ExtResource("cv_ArmeroGrande")
+
+[node name="Barril" type="Sprite2D" parent="RinconVerdugo"]
+modulate = Color(0.9, 0.9, 0.88, 1)
+position = Vector2(1622, 555.5)
+texture = ExtResource("cv_BarrilArmas")
+
+[node name="Monton" type="Sprite2D" parent="RinconVerdugo"]
+modulate = Color(0.9, 0.9, 0.88, 1)
+position = Vector2(1392, 568)
+texture = ExtResource("cv_MontonArmas")
+
+[node name="Brasero" parent="RinconVerdugo" instance=ExtResource("cv_brasero")]
+position = Vector2(1494, 608)
+
+[node name="LuzPareja" type="PointLight2D" parent="RinconVerdugo"]
+position = Vector2(1090, 520)
+color = Color(1, 0.66, 0.38, 1)
+energy = 0.8
+texture = ExtResource("cv_luz")
+texture_scale = 1.1
+
+[node name="LuzPila" type="PointLight2D" parent="RinconVerdugo"]
+position = Vector2(1240, 500)
+color = Color(1, 0.66, 0.38, 1)
+energy = 0.55
+texture = ExtResource("cv_luz")
+texture_scale = 1.3
+
+[node name="MarcoGeneral" type="Marker2D" parent="RinconVerdugo"]
+position = Vector2(1210, 480)
+
+[node name="MarcoDos" type="Marker2D" parent="RinconVerdugo"]
+position = Vector2(1090, 540)
+
+[node name="MarcoCompuerta" type="Marker2D" parent="RinconVerdugo"]
+position = Vector2(870, 570)
+
+[node name="CinematicaVerdugo" type="Node" parent="."]
+script = ExtResource("cv_Cinematic")
+Steps = Array[ExtResource("cv_CinematicStep")]([SubResource("cv_quieto"), SubResource("cv_general"), SubResource("cv_medio"), SubResource("cv_s1"), SubResource("cv_s2"), SubResource("cv_pozo"), SubResource("cv_golpe"), SubResource("cv_temblor"), SubResource("cv_espera"), SubResource("cv_vuelve"), SubResource("cv_s3"), SubResource("cv_silencio"), SubResource("cv_s4"), SubResource("cv_remate"), SubResource("cv_fin"), SubResource("cv_soltar")])
+PersistenceId = "cine_verdugo_pila"
+
+[node name="ZonaCinematicaVerdugo" type="Area2D" parent="."]
+position = Vector2(150, 176)
+script = ExtResource("cv_ZonaCinematica")
+Cinematica = NodePath("../CinematicaVerdugo")
+Ancho = 60.0
+Alto = 150.0
+
 [node name="Player" parent="." unique_id=1118528341 instance=ExtResource("jugador")]
 position = Vector2(68.14865, 210.37483)
+
+[node name="LuzDelCielo1" parent="." instance=ExtResource("luz_cielo")]
+position = Vector2(420, 58)
+Largo = 486.0
+Inclinacion = 60.0
+
+[node name="LuzDelCielo2" parent="." instance=ExtResource("luz_cielo")]
+position = Vector2(900, 58)
+Largo = 550.0
+Inclinacion = 70.0
+
+[node name="HongosVivos" parent="." instance=ExtResource("amb_HongosVivos")]
+
+[node name="NieblaBaja" parent="." instance=ExtResource("amb_NieblaBaja")]
+position = Vector2(0, 500)
+Ancho = 760.0
+Alto = 160.0
+
+[node name="CristalesVivos" parent="." instance=ExtResource("amb_CristalesVivos")]

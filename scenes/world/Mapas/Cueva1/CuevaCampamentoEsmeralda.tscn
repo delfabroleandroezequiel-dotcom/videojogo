@@ -1,6 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/CristalesVivos.tscn" id="amb_CristalesVivos"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/PozaAcido.tscn" id="acido"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Chest.tscn" id="cofre"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/RaizElevadora.tscn" id="raiz_elevadora"]
 [ext_resource type="Script" path="res://scripts/save/LevelBootstrap.cs" id="bootstrap"]
 [ext_resource type="Resource" path="res://resources/camera/OpenZoneCamera.tres" id="camara"]
 [ext_resource type="PackedScene" path="res://scenes/world/Rehusables/Rope.tscn" id="cuerda"]
@@ -11,10 +14,16 @@
 [ext_resource type="Script" path="res://scripts/world/ParallaxFollow.cs" id="parallax"]
 [ext_resource type="PackedScene" path="res://scenes/world/LevelTransition.tscn" id="transicion"]
 [ext_resource type="Texture2D" path="res://assets/sprites/deco/CavernaEsmeraldaSuave.png" id="tx_fondo"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/HongosVivos.tscn" id="amb_HongosVivos"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/ReflejosAgua.tscn" id="amb_ReflejosAgua"]
+[ext_resource type="PackedScene" path="res://scenes/world/Rehusables/LuzDelCielo.tscn" id="luz_cielo"]
 [ext_resource type="PackedScene" path="res://scenes/world/Mapas/Cueva1/CuevaCampamentoEsmeralda_Arte.tscn" id="arte"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/CuevaCapas/CapaSiluetasVerdeSinTecho.png" id="tx_cueva_siluetas"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/CuevaCapas/RocasTechoVerde.png" id="tx_cueva_techo"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/CuevaCapas/RocasSueloVerde.png" id="tx_cueva_suelo"]
+
+[sub_resource type="RectangleShape2D" id="R_128x96"]
+size = Vector2(128, 96)
 
 [sub_resource type="RectangleShape2D" id="R_1440x32"]
 size = Vector2(1440, 32)
@@ -53,7 +62,7 @@ offset_bottom = 1264
 color = Color(0.17, 0.18, 0.22, 1)
 
 [node name="FondoMina" type="Node2D" parent="."]
-modulate = Color(0.82, 0.8, 0.86, 1)
+modulate = Color(0.49, 0.48, 0.52, 1)
 z_index = -20
 script = ExtResource("parallax")
 ParallaxFactor = Vector2(0.9, 1)
@@ -73,7 +82,7 @@ FitViewHeightSource = 384.0
 
 [node name="Sprite" type="Sprite2D" parent="CapaSiluetasCueva"]
 texture_repeat = 3
-modulate = Color(0.52, 0.46, 0.5, 1)
+modulate = Color(0.36, 0.32, 0.35, 1)
 position = Vector2(-8000, -114)
 scale = Vector2(1.4, 1.4)
 texture = ExtResource("tx_cueva_siluetas")
@@ -192,6 +201,17 @@ offset_right = 1120
 offset_bottom = 864
 color = Color(0.1, 0.1, 0.12, 1)
 
+[node name="RocaIsla" type="CollisionShape2D" parent="Colisiones"]
+position = Vector2(736, 752)
+shape = SubResource("R_128x96")
+
+[node name="RocaIsla" type="ColorRect" parent="Visible"]
+offset_left = 672
+offset_top = 704
+offset_right = 800
+offset_bottom = 800
+color = Color(0.1, 0.1, 0.12, 1)
+
 [node name="Borde1" type="ColorRect" parent="Visible"]
 offset_left = 32
 offset_top = 320
@@ -219,35 +239,41 @@ Width = 800
 Depth = 58
 
 [node name="Cuerda1" parent="Objetos" instance=ExtResource("cuerda")]
-position = Vector2(490, 32)
+position = Vector2(550, 32)
 Length = 220.0
 PhaseOffset = 3.1416
 
 [node name="Cuerda2" parent="Objetos" instance=ExtResource("cuerda")]
-position = Vector2(660, 32)
-Length = 220.0
-
-[node name="Cuerda3" parent="Objetos" instance=ExtResource("cuerda")]
-position = Vector2(830, 32)
-Length = 220.0
-PhaseOffset = 3.1416
-
-[node name="Cuerda4" parent="Objetos" instance=ExtResource("cuerda")]
-position = Vector2(1000, 32)
+position = Vector2(890, 32)
 Length = 220.0
 
 [node name="AnilloCapulino" parent="Objetos" instance=ExtResource("llave")]
 position = Vector2(112, 290)
 Item = ExtResource("llave_anillo_capulino")
 
+[node name="CofreIsla" parent="Objetos" instance=ExtResource("cofre")]
+position = Vector2(720, 702)
+GoldReward = 250
+SkinIndex = 2
+
+[node name="RaizIsla" parent="Objetos" instance=ExtResource("raiz_elevadora")]
+position = Vector2(840, 710)
+PointBOffset = Vector2(144, -368)
+
 [node name="LuzSogas" parent="Objetos" instance=ExtResource("luz")]
 position = Vector2(720, 240)
+energy = 0.45
+texture_scale = 4.25
 
 [node name="LuzAcidoOeste" parent="Objetos" instance=ExtResource("luz")]
 position = Vector2(528, 656)
+energy = 0.45
+texture_scale = 4.25
 
 [node name="LuzAcidoEste" parent="Objetos" instance=ExtResource("luz")]
 position = Vector2(944, 656)
+energy = 0.45
+texture_scale = 4.25
 
 [node name="HaciaCueva4" parent="." instance=ExtResource("transicion")]
 position = Vector2(1425, 320)
@@ -259,3 +285,19 @@ Height = 200
 [node name="Player" parent="." instance=ExtResource("jugador")]
 position = Vector2(1328, 280)
 
+[node name="LuzDelCielo1" parent="." instance=ExtResource("luz_cielo")]
+position = Vector2(655, 26)
+Largo = 678.0
+Inclinacion = 65.0
+Intensidad = 0.2
+
+[node name="HongosVivos" parent="." instance=ExtResource("amb_HongosVivos")]
+
+[node name="ReflejosAcido" parent="." instance=ExtResource("amb_ReflejosAgua")]
+position = Vector2(300, 744)
+Ancho = 840.0
+Alto = 380.0
+Intensidad = 0.7
+Tinte = Color(0.5, 1, 0.35, 1)
+
+[node name="CristalesVivos" parent="." instance=ExtResource("amb_CristalesVivos")]
